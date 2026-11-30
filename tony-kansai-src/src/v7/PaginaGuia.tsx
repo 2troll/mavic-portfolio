@@ -822,7 +822,7 @@ function TablaTemporadas({ lang, titulo = true }: { lang: string; titulo?: boole
           <thead><tr><th scope="col">{t.temporada}</th><th scope="col">{t.medio}</th><th scope="col">{t.completo}</th><th scope="col">{t.lejos}</th></tr></thead>
           <tbody>
             {TEMPORADAS_PRECIO.map((x) => {
-              const f = filaTemporada(PRECIO, x.recargo)
+              const f = filaTemporada(PRECIO, x)
               return (
                 <tr key={x.id} className={`v7-tp-${x.id}`}>
                   <th scope="row"><span aria-hidden="true">{x.emoji}</span> {x.nombre[l]}<small>{x.fechas[l]}</small></th>
@@ -836,6 +836,7 @@ function TablaTemporadas({ lang, titulo = true }: { lang: string; titulo?: boole
         </table>
       </div>
       <p className="v7-temporadas-nota">{t.nota}</p>
+      <p className="v7-temporadas-nota">{t.condiciones}</p>
     </div>
   )
 }
@@ -1092,7 +1093,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Guía', 'Tony Hanma, español, vive en Osaka'],
     ['Idiomas', 'Español (nativo), inglés y árabe'],
     ['Dónde', 'Todo Japón: Kansai (Kioto, Osaka, Nara, Kobe, Himeji), Tokio, el monte Fuji y más'],
-    ['Precio', 'Desde ¥38.000 medio día (4 h) y ¥58.000 día completo (8 h), por grupo, no por persona. Sakura +30 %, otoño +20 %, invierno +10 %'],
+    ['Precio', 'Desde ¥38.000 medio día (4 h) y ¥58.000 día completo (8 h), por grupo, no por persona. Sakura (15 mar – 25 abr): ¥45.000 medio día y ¥70.000 día completo; otoño +20 %, invierno +10 %'],
     ['Tour corto', `2 horas en Kioto, ${yenLocal(PRECIO_CORTO, 'es')} por grupo`],
     ['En bici', 'Kioto en bici con el guía, al precio de medio día o día completo; las bicis se alquilan aparte'],
     ['Grupos', 'Solo tu grupo; grupos grandes, precio a consultar'],
@@ -1106,7 +1107,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Guide', 'Tony Hanma, from Spain, lives in Osaka'],
     ['Languages', 'Spanish (native), English and Arabic'],
     ['Where', 'All of Japan: Kansai (Kyoto, Osaka, Nara, Kobe, Himeji), Tokyo, Mount Fuji and more'],
-    ['Price', 'From ¥38,000 half day (4 h) and ¥58,000 full day (8 h), per group, not per person. Cherry blossom +30 %, autumn +20 %, winter +10 %'],
+    ['Price', 'From ¥38,000 half day (4 h) and ¥58,000 full day (8 h), per group, not per person. Cherry blossom (15 Mar – 25 Apr): ¥45,000 half day and ¥70,000 full day; autumn +20 %, winter +10 %'],
     ['Short tour', `2 hours in Kyoto, ${yenLocal(PRECIO_CORTO, 'en')} per group`],
     ['By bike', 'Kyoto by bike with your guide, at the half-day or full-day price; bikes are rented separately'],
     ['Groups', 'Your group only; larger groups, price on request'],

@@ -22,7 +22,7 @@ const MODIFICADO = new Date().toISOString().slice(0, 10)
 export const RUTAS_USA = { en: '/en/usa/', es: '/es/usa/' }
 const NOMBRE = { en: 'English', es: 'Español' }
 const yen = (n) => `¥${n.toLocaleString('en-US')}`
-const sakura = filaTemporada(P, TEMPORADAS_PRECIO.find((x) => x.id === 'sakura').recargo)
+const sakura = filaTemporada(P, TEMPORADAS_PRECIO.find((x) => x.id === 'sakura'))
 
 const T = {
   en: {
@@ -103,7 +103,7 @@ const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`
 
 function tabla(lang, t) {
   const filas = TEMPORADAS_PRECIO.map((x) => {
-    const f = filaTemporada(P, x.recargo)
+    const f = filaTemporada(P, x)
     return `<tr><th scope="row">${esc(x.nombre[lang])}<br><small>${esc(x.fechas[lang])}</small></th><td>${yen(f.medio)}</td><td>${yen(f.completo)}</td><td>${yen(f.lejos)}</td></tr>`
   }).join('')
   return `<div class="tabla"><table><thead><tr>${t.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${filas}</tbody></table></div>`
@@ -120,7 +120,7 @@ function jsonLd(lang, t) {
       audience: { '@type': 'Audience', audienceType: 'Travelers from the United States', geographicArea: { '@type': 'Country', name: 'United States' } },
       availableLanguage: ['en', 'es', 'ar'],
       offers: TEMPORADAS_PRECIO.flatMap((x) => {
-        const f = filaTemporada(P, x.recargo)
+        const f = filaTemporada(P, x)
         return [['Half day (4 h)', f.medio], ['Full day (8 h)', f.completo]].map(([n, p]) => ({ '@type': 'Offer', name: `${n} · ${x.nombre.en} (${x.fechas.en})`, price: p, priceCurrency: 'JPY', eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 6, unitText: 'people per group' }, offeredBy: tony }))
       }) },
     { '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },

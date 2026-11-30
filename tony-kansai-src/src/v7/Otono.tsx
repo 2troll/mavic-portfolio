@@ -46,10 +46,11 @@ const PUBLICO: Record<string, string> = { es: 'Viajeros de España y México', e
 
 export default function Otono({ id }: { id: OtonoId }) {
   const p = P[id]
-  // Tony cobra por temporada (preciosTemporada.ts: sakura +30 %, otoño +20 %, invierno +10 %);
+  // Tony cobra por temporada (preciosTemporada.ts: sakura con precios fijos 45.000/70.000 ¥, otoño +20 %, invierno +10 %);
   // las páginas de Larion mantienen su tarifa base.
-  const recargo = p.guia === 'tony' ? (TEMPORADAS_PRECIO.find((t) => t.id === p.temporada)?.recargo ?? 0) : 0
-  const PRECIO = { medio: precioTemporada(PRECIO_OTONO.medio, recargo), completo: precioTemporada(PRECIO_OTONO.completo, recargo) }
+  const tp = p.guia === 'tony' ? TEMPORADAS_PRECIO.find((t) => t.id === p.temporada) : undefined
+  const recargo = tp?.recargo ?? 0
+  const PRECIO = { medio: precioTemporada(PRECIO_OTONO.medio, recargo, tp?.fijo), completo: precioTemporada(PRECIO_OTONO.completo, recargo, tp?.fijo) }
   const { setLang } = useLanguage()
   useEffect(() => { setLang(p.lang) }, [p.lang, setLang])
 

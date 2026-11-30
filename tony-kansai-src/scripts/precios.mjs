@@ -65,15 +65,15 @@ const tc = (s, lang) => (lang === 'en' ? s : DIC[lang][s] ?? s)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const yen = (n, lang) => `<bdi dir="ltr">${yenLocal(n, lang)}</bdi>`
 
-// Precio según la temporada (preciosTemporada.ts, Tony 25-11-2026): sakura +30 %,
+// Precio según la temporada (preciosTemporada.ts, Tony 25-11-2026; sakura fijo 45/70/85 mil ¥ desde el 30-11-2026),
 // otoño +20 %, invierno +10 %. Tabla real en el HTML para buscadores e IAs.
 function temporadasHTML(lang) {
   const t = TXT_TEMPORADAS[lang]
   const filas = TEMPORADAS_PRECIO.map((x) => {
-    const f = filaTemporada(PRECIO_RUTA, x.recargo)
+    const f = filaTemporada(PRECIO_RUTA, x)
     return `<tr class="tp-${x.id}"><th scope="row"><span aria-hidden="true">${x.emoji}</span> ${esc(x.nombre[lang])}<small>${esc(x.fechas[lang])}</small></th><td data-l="${esc(t.medio)}">${yen(f.medio, lang)}</td><td data-l="${esc(t.completo)}">${yen(f.completo, lang)}</td><td data-l="${esc(t.lejos)}">${yen(f.lejos, lang)}</td></tr>`
   }).join('')
-  return `<div class="temporadas" id="temporadas"><h3>${esc(t.titulo)}</h3><div class="temporadas-tabla"><table><thead><tr><th scope="col">${esc(t.temporada)}</th><th scope="col">${esc(t.medio)}</th><th scope="col">${esc(t.completo)}</th><th scope="col">${esc(t.lejos)}</th></tr></thead><tbody>${filas}</tbody></table></div><p class="temporadas-nota">${esc(t.nota)}</p></div>`
+  return `<div class="temporadas" id="temporadas"><h3>${esc(t.titulo)}</h3><div class="temporadas-tabla"><table><thead><tr><th scope="col">${esc(t.temporada)}</th><th scope="col">${esc(t.medio)}</th><th scope="col">${esc(t.completo)}</th><th scope="col">${esc(t.lejos)}</th></tr></thead><tbody>${filas}</tbody></table></div><p class="temporadas-nota">${esc(t.nota)}</p><p class="temporadas-nota">${esc(t.condiciones)}</p></div>`
 }
 
 // Tarifas base de la página de Tony (contenido.ts): [medio, completo, lejos].
@@ -441,7 +441,7 @@ ${extras.length ? `<div class="pn-x"><p>${esc(t.extrasT)}</p><div>${extras.map((
           // para que buscadores e IAs no den solo la tarifa base.
           ...TEMPORADAS_PRECIO.filter((x) => x.recargo > 0 && x.md).flatMap((x) => {
             const v = proximaVentana(x.md, HOY)
-            const f = filaTemporada(PRECIO_RUTA, x.recargo)
+            const f = filaTemporada(PRECIO_RUTA, x)
             const tt = TXT_TEMPORADAS[lang]
             return [['medio', tt.medio], ['completo', tt.completo], ['lejos', tt.lejos]].map(([k, n]) => ({
               '@type': 'Offer', '@id': `${url}#temporada-${x.id}-${k}`, name: `${n} · ${x.nombre[lang]} (${x.fechas[lang]})`,
@@ -1039,7 +1039,7 @@ for (const lang of LANGS) {
 {
   const tramos = { half_day_4h: PRECIO_RUTA.medio, full_day_8h: PRECIO_RUTA.completo, long_day_trip_from: PRECIO_RUTA.lejos }
   const temporadas = TEMPORADAS_PRECIO.map((x) => {
-    const f = filaTemporada(PRECIO_RUTA, x.recargo)
+    const f = filaTemporada(PRECIO_RUTA, x)
     return {
       id: x.id,
       name: x.nombre.en,
