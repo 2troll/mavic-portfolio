@@ -1,7 +1,8 @@
 // Precios por temporada (Tony, 25-11-2026: «la temporada más cara es la del
 // sakura, porque es temporada alta; el invierno también»). Recargo sobre la
 // tarifa normal (PRECIO de datosRutas.ts, que se pasa como base), redondeado a mil yenes:
-//   otoño (momiji) +20 % · invierno +10 % · resto del año, normal.
+//   otoño (momiji) +15 % · invierno +10 % · resto del año, normal.
+// Otoño (Tony, 1-12-2026): fijos 44.000 / 67.000 / 81.000 ¥, siempre por debajo del sakura.
 // Sakura (Tony, 30-11-2026): precios fijos 45.000 / 70.000 / desde 85.000 ¥,
 // hora extra 8.000 ¥, depósito del 30 % y cancelación gratis hasta 7 días antes.
 // Las fechas son las mismas ventanas que usa la web para la caída y los avisos
@@ -25,7 +26,7 @@ export const TEMPORADAS_PRECIO: {
   { id: 'sakura', recargo: 0.2, fijo: { 38000: 45000, 58000: 70000, 70000: 85000 }, emoji: '🌸', md: ['03-15', '04-25'],
     nombre: { es: 'Sakura · temporada alta', en: 'Cherry blossom · peak season', ar: 'موسم الساكورا · ذروة الموسم' },
     fechas: { es: '15 de marzo – 25 de abril', en: '15 March – 25 April', ar: '15 مارس – 25 أبريل' } },
-  { id: 'otono', recargo: 0.2, emoji: '🍁', md: ['10-20', '12-12'],
+  { id: 'otono', recargo: 0.15, fijo: { 38000: 44000, 58000: 67000, 70000: 81000 }, emoji: '🍁', md: ['10-20', '12-12'],
     nombre: { es: 'Otoño · hojas rojas', en: 'Autumn leaves', ar: 'الخريف · الأوراق الحمراء' },
     fechas: { es: '20 de octubre – 12 de diciembre', en: '20 October – 12 December', ar: '20 أكتوبر – 12 ديسمبر' } },
   { id: 'invierno', recargo: 0.1, emoji: '❄️', md: ['12-13', '02-28'],

@@ -66,7 +66,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const yen = (n, lang) => `<bdi dir="ltr">${yenLocal(n, lang)}</bdi>`
 
 // Precio según la temporada (preciosTemporada.ts, Tony 25-11-2026; sakura fijo 45/70/85 mil ¥ desde el 30-11-2026),
-// otoño +20 %, invierno +10 %. Tabla real en el HTML para buscadores e IAs.
+// otoño +15 %, invierno +10 %. Tabla real en el HTML para buscadores e IAs.
 function temporadasHTML(lang) {
   const t = TXT_TEMPORADAS[lang]
   const filas = TEMPORADAS_PRECIO.map((x) => {

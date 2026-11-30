@@ -48,11 +48,11 @@
         "start": "2026-10-20",
         "end": "2026-12-12"
       },
-      "surcharge_percent": 20,
+      "surcharge_percent": 15,
       "prices_jpy": {
-        "half_day_4h": 46000,
-        "full_day_8h": 70000,
-        "long_day_trip_from": 84000
+        "half_day_4h": 44000,
+        "full_day_8h": 67000,
+        "long_day_trip_from": 81000
       }
     },
     {
