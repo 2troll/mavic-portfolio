@@ -28,9 +28,9 @@
     {
       "id": "sakura",
       "name": "Cherry blossom · peak season",
-      "dates": "15 March – 25 April",
+      "dates": "1 March – 25 April",
       "next_window": {
-        "start": "2027-03-15",
+        "start": "2027-03-01",
         "end": "2027-04-25"
       },
       "surcharge_percent": 20,
@@ -73,7 +73,7 @@
     {
       "id": "normal",
       "name": "Rest of the year",
-      "dates": "early March, late April – mid October",
+      "dates": "late April – mid October",
       "surcharge_percent": 0,
       "prices_jpy": {
         "half_day_4h": 38000,

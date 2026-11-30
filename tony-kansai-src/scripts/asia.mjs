@@ -28,9 +28,9 @@ const sakura = filaTemporada(P, TEMPORADAS_PRECIO.find((x) => x.id === 'sakura')
 
 // Nombres y fechas de temporada en cada idioma (preciosTemporada.ts solo trae es/en/ar).
 const TEMP = {
-  'zh-Hans': { sakura: ['樱花季', '3月15日 – 4月25日'], otono: ['红叶季', '10月20日 – 12月12日'], invierno: ['冬季', '12月13日 – 2月28日'], normal: ['平季', '3月上旬、4月下旬 – 10月中旬'] },
-  'zh-Hant': { sakura: ['櫻花季', '3月15日 – 4月25日'], otono: ['紅葉季', '10月20日 – 12月12日'], invierno: ['冬季', '12月13日 – 2月28日'], normal: ['平季', '3月上旬、4月下旬 – 10月中旬'] },
-  ko: { sakura: ['벚꽃 시즌', '3월 15일 – 4월 25일'], otono: ['단풍 시즌', '10월 20일 – 12월 12일'], invierno: ['겨울', '12월 13일 – 2월 28일'], normal: ['일반 시즌', '3월 초, 4월 말 – 10월 중순'] },
+  'zh-Hans': { sakura: ['樱花季', '3月1日 – 4月25日'], otono: ['红叶季', '10月20日 – 12月12日'], invierno: ['冬季', '12月13日 – 2月28日'], normal: ['平季', '4月下旬 – 10月中旬'] },
+  'zh-Hant': { sakura: ['櫻花季', '3月1日 – 4月25日'], otono: ['紅葉季', '10月20日 – 12月12日'], invierno: ['冬季', '12月13日 – 2月28日'], normal: ['平季', '4月下旬 – 10月中旬'] },
+  ko: { sakura: ['벚꽃 시즌', '3월 1일 – 4월 25일'], otono: ['단풍 시즌', '10월 20일 – 12월 12일'], invierno: ['겨울', '12월 13일 – 2월 28일'], normal: ['일반 시즌', '4월 말 – 10월 중순'] },
 }
 
 const T = {
@@ -57,7 +57,7 @@ const T = {
     ],
     faqH: '常见问题',
     faq: [
-      ['京都私人导游多少钱？', `整团最多6人一个价格：半天 ${yen(P.medio)}，全天 ${yen(P.completo)}，远程一日游 ${yen(P.lejos)} 起（基础价）。樱花季（3月15日–4月25日）为 ${yen(sakura.medio)} / ${yen(sakura.completo)} / ${yen(sakura.lejos)} 起。`],
+      ['京都私人导游多少钱？', `整团最多6人一个价格：半天 ${yen(P.medio)}，全天 ${yen(P.completo)}，远程一日游 ${yen(P.lejos)} 起（基础价）。樱花季（3月1日–4月25日）为 ${yen(sakura.medio)} / ${yen(sakura.completo)} / ${yen(sakura.lejos)} 起。`],
       ['导游会说中文吗？', '不会。讲解语言是英语，也可以用西班牙语或阿拉伯语。如果团里有人会英语，或者使用翻译软件，就可以顺利沟通。'],
       ['怎么付款？', '当天用日元现金支付，或在 WhatsApp 确认日期后通过 Wise、Revolut、PayPay 或银行转账预付。'],
       ['需要给小费吗？', '不需要。日本没有小费习惯，价格就是导游的全部费用。'],
@@ -91,7 +91,7 @@ const T = {
     ],
     faqH: '常見問題',
     faq: [
-      ['京都私人導遊多少錢？', `整團最多6人一個價格：半天 ${yen(P.medio)}，全天 ${yen(P.completo)}，遠程一日遊 ${yen(P.lejos)} 起（基本價）。櫻花季（3月15日–4月25日）為 ${yen(sakura.medio)} / ${yen(sakura.completo)} / ${yen(sakura.lejos)} 起。`],
+      ['京都私人導遊多少錢？', `整團最多6人一個價格：半天 ${yen(P.medio)}，全天 ${yen(P.completo)}，遠程一日遊 ${yen(P.lejos)} 起（基本價）。櫻花季（3月1日–4月25日）為 ${yen(sakura.medio)} / ${yen(sakura.completo)} / ${yen(sakura.lejos)} 起。`],
       ['導遊會說中文嗎？', '不會。導覽語言是英語，也可以用西班牙語或阿拉伯語。團裡有人會英語，或使用翻譯 App，就能順利溝通。'],
       ['怎麼付款？', '當天以日圓現金支付，或在 WhatsApp 確認日期後透過 Wise、Revolut、PayPay 或銀行轉帳預付。'],
       ['需要給小費嗎？', '不需要。日本沒有小費文化，價格就是導遊的全部費用。'],
@@ -125,7 +125,7 @@ const T = {
     ],
     faqH: '자주 묻는 질문',
     faq: [
-      ['교토 프라이빗 가이드 요금은?', `최대 6명 그룹 전체에 한 가격: 반일 ${yen(P.medio)}, 종일 ${yen(P.completo)}, 원거리 일일 투어 ${yen(P.lejos)}부터 (기본 요금). 벚꽃 시즌(3월 15일–4월 25일)은 ${yen(sakura.medio)} / ${yen(sakura.completo)} / ${yen(sakura.lejos)}부터입니다.`],
+      ['교토 프라이빗 가이드 요금은?', `최대 6명 그룹 전체에 한 가격: 반일 ${yen(P.medio)}, 종일 ${yen(P.completo)}, 원거리 일일 투어 ${yen(P.lejos)}부터 (기본 요금). 벚꽃 시즌(3월 1일–4월 25일)은 ${yen(sakura.medio)} / ${yen(sakura.completo)} / ${yen(sakura.lejos)}부터입니다.`],
       ['가이드가 한국어를 하나요?', '아니요. 안내는 영어로 하며 스페인어나 아랍어도 가능합니다. 일행 중 영어를 하는 분이 있거나 번역 앱을 쓰면 문제없이 소통할 수 있습니다.'],
       ['결제는 어떻게 하나요?', '당일 엔화 현금으로, 또는 WhatsApp에서 날짜를 확정한 뒤 Wise, Revolut, PayPay, 계좌이체로 미리 낼 수 있습니다.'],
       ['팁을 줘야 하나요?', '아니요. 일본에는 팁 문화가 없고, 요금이 가이드 비용 전부입니다.'],
