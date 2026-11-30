@@ -234,8 +234,41 @@ export const FOTO_EXP: Record<string, string> = {
 
 /** Fotos que nos manda el propio socio (public/v7/socios/<clave>-600|-900|.webp).
  *  Van antes que la foto de zona; el crédito es del socio. */
-export const FOTO_SOCIO: Record<string, { foto: string; ancho: number; credito: string; web: string; alt: Record<IdG, string> }> = {
+export const FOTO_SOCIO: Record<string, { foto: string; ancho: number; credito: string; web: string; alt: Record<IdG, string>; pos?: string }> = {
   hakusan: { foto: 'hakusan-shishi', ancho: 1280, credito: 'Hakusan City Tourism League', web: 'https://www.urara-hakusanbito.com/', alt: { es: 'Dos pequeñas cabezas de león de Kaga talladas y pintadas', en: 'Two small carved and painted Kaga lion heads', ar: 'رأسا أسد كاغا صغيران منحوتان وملوّنان', ru: 'Две маленькие резные расписные головы льва Кага' } },
   hakusansanpai: { foto: 'hakusan-sanpai', ancho: 1800, credito: 'Hakusan City Tourism League', web: 'https://www.urara-hakusanbito.com/', alt: { es: 'Danza de una miko en el pabellón del santuario Shirayama Hime', en: 'A shrine maiden dancing in the hall of Shirayama Hime Shrine', ar: 'رقصة إحدى فتيات المزار داخل قاعة مزار شيراياما هيمي', ru: 'Танец мико в зале святилища Сираяма-химэ' } },
   hakusanmisogi: { foto: 'hakusan-misogi', ancho: 1800, credito: 'Hakusan City Tourism League', web: 'https://www.urara-hakusanbito.com/', alt: { es: 'Grupo vestido de blanco durante el misogi en el agua', en: 'A group dressed in white during misogi in the water', ar: 'مجموعة بملابس بيضاء أثناء طقس ميسوغي في الماء', ru: 'Группа в белом во время мисоги в воде' } },
+  // 30-11-2026: fotos enviadas por Akiko Funatsu (NPO 富士山アウトドアミュージアム), «You are welcome to use any of them».
+  fujioutdoor: { foto: 'fujioutdoor-fuji-2', ancho: 1280, pos: 'right center', credito: 'Fuji Mountain Outdoor Museum', web: 'https://www.fom3776.com', alt: { es: 'Cumbre nevada del monte Fuji sobre los bosques de otoño', en: 'Snow-capped summit of Mt Fuji above the autumn forests', ar: 'قمة جبل فوجي المكسوة بالثلج فوق غابات الخريف', ru: 'Заснеженная вершина Фудзи над осенними лесами' } },
+}
+
+/** Galería de fotos que nos manda el socio, agrupadas por actividad (public/v7/socios/<foto>-600|-900|.webp).
+ *  Se enseñan en su ficha, debajo de «Cómo funciona», con el crédito del socio. */
+export interface FotoGaleria { foto: string; ancho: number; alto: number; alt: Record<IdG, string> }
+export interface GrupoGaleria { titulo: Record<IdG, string>; fotos: FotoGaleria[] }
+export const GALERIA_SOCIO: Record<string, { credito: string; web: string; grupos: GrupoGaleria[] }> = {
+  // 30-11-2026: las 10 fotos de su correo, en sus grupos (①② Fuji · ③④⑩ Aokigahara · ⑤⑦ Funatsu Tainai · ⑥⑧⑨ palillos).
+  fujioutdoor: {
+    credito: 'Fuji Mountain Outdoor Museum', web: 'https://www.fom3776.com',
+    grupos: [
+      { titulo: { es: 'Bosque de Aokigahara', en: 'Aokigahara forest', ar: 'غابة أوكيغاهارا', ru: 'Лес Аокигахара' }, fotos: [
+        { foto: 'fujioutdoor-bosque-3', ancho: 1251, alto: 996, alt: { es: 'El guía explica el bosque de Aokigahara a un grupo', en: 'The guide explaining Aokigahara forest to a group', ar: 'المرشد يشرح غابة أوكيغاهارا لمجموعة', ru: 'Гид рассказывает группе о лесе Аокигахара' } },
+        { foto: 'fujioutdoor-bosque-2', ancho: 1365, alto: 1024, alt: { es: 'Rocas de lava cubiertas de musgo en el bosque de Aokigahara', en: 'Moss-covered lava rocks in Aokigahara forest', ar: 'صخور بركانية مكسوة بالطحالب في غابة أوكيغاهارا', ru: 'Покрытые мхом лавовые камни в лесу Аокигахара' } },
+        { foto: 'fujioutdoor-bosque-1', ancho: 1476, alto: 1108, alt: { es: 'Raíces con musgo sobre la lava en el bosque de Aokigahara', en: 'Mossy roots over the lava in Aokigahara forest', ar: 'جذور مكسوة بالطحالب فوق الحمم في غابة أوكيغاهارا', ru: 'Корни во мху на лаве в лесу Аокигахара' } },
+      ] },
+      { titulo: { es: 'Moldes de lava de Funatsu Tainai', en: 'Funatsu Tainai lava tree molds', ar: 'قوالب الحمم في فوناتسو تايناي', ru: 'Лавовые слепки Фунацу-Тайнай' }, fotos: [
+        { foto: 'fujioutdoor-cueva-2', ancho: 1366, alto: 1024, alt: { es: 'Una niña dentro de la cueva de lava de Funatsu Tainai', en: 'A girl inside the Funatsu Tainai lava cave', ar: 'طفلة داخل كهف الحمم في فوناتسو تايناي', ru: 'Девочка в лавовой пещере Фунацу-Тайнай' } },
+        { foto: 'fujioutdoor-cueva-1', ancho: 1365, alto: 1024, alt: { es: 'Torii rojo del santuario Muroana Sengen, en Funatsu Tainai', en: 'Red torii of Muroana Sengen Shrine at Funatsu Tainai', ar: 'بوابة توري الحمراء لمزار موروانا سينغين في فوناتسو تايناي', ru: 'Красные тории святилища Муроана-Сэнгэн в Фунацу-Тайнай' } },
+      ] },
+      { titulo: { es: 'Taller de palillos', en: 'Chopstick-making workshop', ar: 'ورشة صنع عيدان الأكل', ru: 'Мастер-класс палочек для еды' }, fotos: [
+        { foto: 'fujioutdoor-palillos-3', ancho: 1706, alto: 960, alt: { es: 'Participantes cepillando sus palillos con el cepillo de carpintero', en: 'Participants shaping their chopsticks with a hand plane', ar: 'مشاركون يصنعون عيدانهم بالمسحج اليدوي', ru: 'Участники строгают свои палочки рубанком' } },
+        { foto: 'fujioutdoor-palillos-2', ancho: 1280, alto: 1280, alt: { es: 'Palillos terminados con los nombres grabados', en: 'Finished chopsticks with names engraved', ar: 'عيدان جاهزة محفور عليها الأسماء', ru: 'Готовые палочки с выжженными именами' } },
+        { foto: 'fujioutdoor-palillos-1', ancho: 400, alto: 533, alt: { es: 'Cepillo de carpintero y palillos de madera', en: 'Hand plane and wooden chopsticks', ar: 'مسحج يدوي وعيدان خشبية', ru: 'Рубанок и деревянные палочки' } },
+      ] },
+      { titulo: { es: 'Monte Fuji', en: 'Mt Fuji', ar: 'جبل فوجي', ru: 'Гора Фудзи' }, fotos: [
+        { foto: 'fujioutdoor-fuji-1', ancho: 1704, alto: 960, alt: { es: 'El monte Fuji nevado con el cielo despejado', en: 'Snow-capped Mt Fuji under a clear sky', ar: 'جبل فوجي المكسو بالثلج تحت سماء صافية', ru: 'Заснеженная Фудзи под ясным небом' } },
+        { foto: 'fujioutdoor-fuji-2', ancho: 1280, alto: 1280, alt: { es: 'Cumbre nevada del monte Fuji sobre los bosques de otoño', en: 'Snow-capped summit of Mt Fuji above the autumn forests', ar: 'قمة جبل فوجي المكسوة بالثلج فوق غابات الخريف', ru: 'Заснеженная вершина Фудзи над осенними лесами' } },
+      ] },
+    ],
+  },
 }

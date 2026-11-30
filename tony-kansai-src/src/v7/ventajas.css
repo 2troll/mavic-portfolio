@@ -698,3 +698,14 @@ html:not([lang='ru']) .vt-idiomas a { display: inline-flex; align-items: center;
 }
 /* Versión rusa (Larion): el contacto va por Telegram, con su azul. */
 .vt-wa[href^="https://t.me/"], .vn-boton-wa[href^="https://t.me/"], .vt-exp-reservar[href^="https://t.me/"] { background: #229ED9; color: #fff !important; }
+
+/* Galería de fotos del socio (30-11-2026, Fuji Mountain Outdoor Museum): por actividad, con su crédito.
+   Cada foto a su tamaño natural (sin recortar), para que se vea entera con la marca de agua del socio. */
+.vt-galeria-grupo { margin-top: 1.25rem; }
+.vt-galeria-grupo h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.vt-galeria-fotos { display: flex; flex-wrap: wrap; gap: .75rem; }
+.vt-galeria-fotos figure { margin: 0; flex-shrink: 1; min-width: 0; border-radius: 18px; overflow: hidden; background: var(--marca, #111); }
+.vt-galeria-fotos img { width: 100%; height: auto; display: block; transition: transform .6s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .vt-galeria-fotos figure:hover img { transform: scale(1.03); } }
+.vt-galeria-credito { margin-top: .25rem; font-size: .8rem; opacity: .75; }
+.vt-galeria-credito a { color: inherit; }

@@ -2,7 +2,7 @@
 // qué es, para qué sirve en Kansai, cómo empezar paso a paso, consejos y precio.
 // Los textos largos están en datosVentajasDetalle.ts; aquí solo el armazón.
 
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { CodigoCifrado } from './Cocina'
@@ -11,7 +11,7 @@ import { DETALLE, T_RU } from './datosVentajasDetalle'
 import { LOGOS, ICONOS_APP } from './logosMarcas'
 import { IconoCanal } from './IconoWa'
 import { GuiaTienda } from './GuiaTienda'
-import { FOTO_EXP, FOTO_SOCIO } from './datosVentajasGuia'
+import { FOTO_EXP, FOTO_SOCIO, GALERIA_SOCIO } from './datosVentajasGuia'
 import { FotoSocio, FotoZona } from './FotoZona'
 import { ICONO_EXP } from './iconosExperiencia'
 import { SelloVentaja, Vistazo } from './Vistazo'
@@ -28,6 +28,37 @@ const TODAS_EXP: Record<Id, string> = { es: 'Todas las experiencias', en: 'All e
 // Fuera de Kansai (Tokio, Hokkaido, Kyushu…) el título no puede decir «en Kansai».
 const PARA_QUIEN: Record<Id, string> = { es: 'Para quién es', en: 'Who it is for', ar: 'لمن تناسب', ru: 'Кому подойдёт' }
 const KANSAI = new Set(['osaka', 'kioto', 'nara', 'kumano', 'kansai'])
+const FOTOS_TIT: Record<Id, string> = { es: 'Fotos', en: 'Photos', ar: 'صور', ru: 'Фото' }
+
+/** Galería con las fotos que nos mandó el socio (GALERIA_SOCIO), por actividad y con su crédito.
+ *  srcset solo con los tamaños que de verdad existen (no se amplía ninguna foto). */
+function GaleriaSocio({ clave, id, marca }: { clave: string; id: Id; marca: CSSProperties }) {
+  const g = GALERIA_SOCIO[clave]
+  if (!g) return null
+  return (
+    <section className="vt-ficha-bloque vt-galeria" style={marca}>
+      <h2>{FOTOS_TIT[id]}</h2>
+      {g.grupos.map((gr) => (
+        <div className="vt-galeria-grupo" key={gr.titulo.en}>
+          <h3>{gr.titulo[id]}</h3>
+          <div className="vt-galeria-fotos">
+            {gr.fotos.map((f) => {
+              const base = `/v7/socios/${f.foto}`
+              const tam = [600, 900].filter((w) => w < f.ancho).map((w) => `${base}-${w}.webp ${w}w`)
+              return (
+                <figure key={f.foto} style={{ flexGrow: f.ancho / f.alto, flexBasis: `${Math.round((f.ancho / f.alto) * 220)}px` }}>
+                  <img src={f.ancho > 900 ? `${base}-900.webp` : `${base}.webp`} srcSet={[...tam, `${base}.webp ${f.ancho}w`].join(', ')}
+                    sizes="(max-width: 800px) 100vw, 560px" width={f.ancho} height={f.alto} alt={f.alt[id]} loading="lazy" decoding="async" />
+                </figure>
+              )
+            })}
+          </div>
+        </div>
+      ))}
+      <p className="vt-galeria-credito"><a href={g.web} target="_blank" rel="noopener noreferrer" dir="ltr">© {g.credito}</a></p>
+    </section>
+  )
+}
 
 export const MAS: Record<Id, string> = { es: 'Cómo funciona', en: 'How it works', ar: 'كيف يعمل', ru: 'Как это работает' }
 
@@ -163,6 +194,8 @@ export function FichaApp({ a, id, lista, wa, final }: {
           <AcuerdoSocio a={a} id={id} nivel="h2" ficha onPase={() => setPase(true)} />
         </div>
       )}
+
+      <GaleriaSocio clave={a.clave} id={id} marca={marca} />
 
       {d && (
         <>
