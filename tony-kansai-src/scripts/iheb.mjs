@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
 import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas } from './iheb-estilo.mjs'
+import { resenasIhebHTML, RESENAS_IHEB_CSS } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -186,7 +187,7 @@ ${alts}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${ANIME_FUENTES}
 ${equipoFuente}
-<style>${CSS_BASE}${ANIME_CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${IHEB_OPCIONES_CSS}</style>
+<style>${CSS_BASE}${ANIME_CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${IHEB_OPCIONES_CSS}${RESENAS_IHEB_CSS}</style>
 <link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#ff4f7b;--rb-acento2:#3ec5ff}</style>
 </head>
 <body>
@@ -195,6 +196,7 @@ ${ihebIdiomas(ruta, lang)}
 ${navHTML({ etiqueta: l.menu, abrir: l.abrir, variante: 'fr', grupos, cta: { t: 'WhatsApp', h: l.waGenel, aria: l.waBoton } })}</div></header>
 <main>
 ${corps}
+${/id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhebHTML(lang)}
 </main>
 <footer>${pieHTML({ variante: 'fr', mas: l.mas, intro, columnas: grupos.map((g) => ({ t: g.t, enlaces: g.enlaces })).concat([{ t: lang === 'ar' ? 'تواصل' : 'Contact', fija: true, html: `<p>WhatsApp: <a href="${l.waGenel}" dir="ltr">${WA_VISIBLE}</a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` }]),
   equipo: equipoHTML({ lang, actual: 'iheb', variante: 'fr' }),

@@ -35,6 +35,7 @@ import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
 import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas } from './iheb-estilo.mjs'
+import { resenasIhebHTML } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -1098,6 +1099,7 @@ ${navHTML({ etiqueta: 'Menu principal', abrir: 'Ouvrir le menu', variante: 'fr',
 ], cta: { t: 'WhatsApp', h: WA_GENEL, aria: 'WhatsApp : Iheb' } })}</div></header>
 <main>
 ${corps}
+${yol === 'avis' || /id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhebHTML(lang)}
 </main>
 <footer>${pieHTML({ variante: 'fr', mas: 'Tout voir',
   intro: `<p>Iheb est le guide francophone de <a href="/">Tony Kansai Guide</a> pour Tokyo et l’est du Japon ; Tony, de la même équipe, guide à Kyoto et Osaka en espagnol, anglais et arabe.</p><p><a href="/fr/${AVIS_PAGE}/">Avis des voyageurs sur Iheb</a>${RESUME_AVIS ? ` (${RESUME_AVIS})` : ''} · <a href="/fr/avis/">Laisser un avis</a></p>`,
