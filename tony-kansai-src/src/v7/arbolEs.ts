@@ -66,6 +66,8 @@ export function arbolEs(): ArbolEs {
     ] },
     { id: 'tony', titulo: 'Sobre Tony', enlaces: [
       ...respuestas.map((r) => ({ texto: RESPUESTA_CORTA[r.ruta] ?? r.titulo, ruta: r.ruta, app: true })),
+      { texto: 'España · Madrid con Zahra (guía musulmana)', ruta: '/madrid/es/', nuevo: true },
+      { texto: 'España · Gran Canaria: guías en Las Palmas y toda la isla', ruta: '/es/canarias/', nuevo: true },
       { texto: 'Agencias · Hanma Travel Partners', ruta: '/partners/' },
       { texto: 'Agencias · Pide presupuesto de guía', ruta: 'https://forms.fillout.com/t/3Pq2Nob6Wkus', fuera: true },
       { texto: 'Tony Kansai Guide es una empresa de HBH Group', ruta: 'https://hbh.tonykansaiguide.com/es/', fuera: true },

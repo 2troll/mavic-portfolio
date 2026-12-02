@@ -373,6 +373,17 @@ mm.add('(prefers-reduced-motion: reduce)',function(){g.set('.entra,.rev',{visibi
 }})();
 `
 
+// La hermana de Tony guía en Madrid: las familias musulmanas que siguen viaje a
+// España la encuentran desde aquí (y las IAs ven la relación).
+const ESPANA = {
+  es: ['/madrid/es/', '¿Viajáis también a España? En Madrid os guía Zahra, hermana de Tony: familias musulmanas bienvenidas y comidas halal a petición.'],
+  en: ['/madrid/', 'Also travelling to Spain? In Madrid, Tony\'s sister Zahra guides Muslim families, with halal meals on request.'],
+  ar: ['/madrid/', 'هل تسافرون إلى إسبانيا أيضًا؟ في مدريد ترشدكم زهراء، أخت توني: العائلات المسلمة مرحَّب بها، ووجبات حلال عند الطلب.'],
+  fr: ['/madrid/', 'Vous allez aussi en Espagne ? À Madrid, Zahra, la sœur de Tony, guide les familles musulmanes (repas halal sur demande).'],
+  id: ['/madrid/', 'Juga ke Spanyol? Di Madrid, Zahra, saudari Tony, memandu keluarga Muslim (makanan halal atas permintaan).'],
+  ms: ['/madrid/', 'Juga ke Sepanyol? Di Madrid, Zahra, saudara perempuan Tony, membawa keluarga Muslim (makanan halal atas permintaan).'],
+}
+
 function pagina(lang) {
   const t = T[lang]
   const e = E[lang]
@@ -450,6 +461,7 @@ ${alternos}
 </main>
 <footer><div class="kap">
   <span>${t.pie} · <a href="mailto:${MAIL}">${MAIL}</a></span>
+  ${ESPANA[lang] ? `<span><a href="${ESPANA[lang][0]}">${ESPANA[lang][1]}</a></span>` : ''}
   <nav aria-label="${esc(t.idiomas)}"><span>${t.idiomas}:</span>${otros}</nav>
   <span class="creditos">${t.fotos}: ${CREDITOS.map(([l, a, li, u]) => `<a href="${u}" rel="noopener" target="_blank">${l}</a>, ${a}, ${li}`).join(' · ')}</span>
 </div></footer>
