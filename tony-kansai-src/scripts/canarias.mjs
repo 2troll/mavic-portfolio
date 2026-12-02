@@ -23,85 +23,89 @@ const GUIAS = ['Patrick', 'Wilson', 'Roberto']
 const T = {
   en: {
     lang: 'en',
-    title: 'Private Guides in the Canary Islands, in English | Patrick, Wilson & Roberto',
-    desc: 'Private English-speaking guides in the Canary Islands: Patrick, Wilson and Roberto, a local Canarian family of guides. Hotel pick-up, your own pace, price per group on request.',
-    kicker: 'Canary Islands · Private guides',
-    h1: 'Private guides in the Canary Islands, in English',
-    sub: 'Patrick, Wilson and Roberto are a Canarian family of guides. They show you the islands the way locals know them: just your party, at your pace, in English or Spanish.',
+    title: 'Private Guides in Gran Canaria, in English | Las Palmas & the Whole Island',
+    desc: 'Private English-speaking guides in Gran Canaria: Las Palmas and the whole island with Patrick, Wilson and Roberto, a local family of guides. Hotel pick-up, price per group on request.',
+    kicker: 'Gran Canaria · Canary Islands · Private guides',
+    h1: 'Private guides in Gran Canaria, in English',
+    sub: 'Patrick, Wilson and Roberto are a family of guides from Las Palmas. They show you Gran Canaria the way locals know it, from Las Palmas to the mountains and the south coast: just your party, at your pace, in English or Spanish.',
     cta: 'Message us on WhatsApp',
-    msg: 'Hello, I found your Canary Islands guides on the website.\nIsland:\nDates:\nPeople:\nWhat we would like to see:',
+    msg: 'Hello, I found your Gran Canaria guides on the website.\nWhere we are staying:\nDates:\nPeople:\nWhat we would like to see:',
     garantia: 'Free quote, no commitment',
     guiasH: 'Your guides',
-    guiaTxt: 'Local guide in the Canary Islands · English and Spanish',
+    guiaTxt: 'Local guide in Gran Canaria · English and Spanish',
     porqueH: 'Why a local guide',
     porque: [
       ['Just your party', 'No coach and no strangers: the day is planned around you, your family or your friends.'],
-      ['Local knowledge', 'A family that lives on the islands knows the quiet viewpoints, the village food and the best time of day for each place.'],
+      ['Local knowledge', 'A family that lives in Las Palmas knows the quiet viewpoints, the village food and the best time of day for each place.'],
       ['In your language', 'All three guide in English, and in Spanish if you prefer.'],
-      ['Easy to book', 'One WhatsApp message with your island, dates and group size. We reply with a plan and a price.'],
+      ['Easy to book', 'One WhatsApp message with your hotel area, dates and group size. We reply with a plan and a price.'],
     ],
     ideasH: 'Ideas for your day',
     ideas: [
-      'Volcanic landscapes, viewpoints and pine forests in the mountains',
-      'Old towns, markets and local food',
-      'Beaches, coastal villages and natural pools',
+      'Las Palmas: Vegueta old town, the cathedral, Casa de Colón and Las Canteras beach',
+      'The mountains: Roque Nublo, Tejeda and the pine forests of the summit',
+      'Villages and local food: Teror, Arucas, Agaete and the markets',
+      'The south and the coast: Maspalomas dunes, Puerto de Mogán and natural pools',
       'A slow day for families, children or grandparents',
     ],
     pasosH: 'How it works',
-    pasos: [['Send a message', 'Tell us the island, your dates, how many you are and what you enjoy.'], ['Get a plan and a price', 'We suggest a day and a price for your whole group.'], ['Meet your guide', 'Your guide picks you up and the day is yours.']],
+    pasos: [['Send a message', 'Tell us where you are staying, your dates, how many you are and what you enjoy.'], ['Get a plan and a price', 'We suggest a day and a price for your whole group.'], ['Meet your guide', 'Your guide picks you up and the day is yours.']],
     faqH: 'Questions',
     faq: [
-      ['Which islands do you cover?', 'Tell us where you are staying when you write and we confirm which guide can take you.'],
-      ['How much does a private guide cost?', 'The price is per group, not per person, and depends on the island and the length of the day. Send your dates and group size for a free quote.'],
+      ['Where do you guide?', 'All of Gran Canaria: Las Palmas, the north, the mountains and the south (Maspalomas, Playa del Inglés, Mogán). We pick you up at your hotel.'],
+      ['How much does a private guide cost?', 'The price is per group, not per person, and depends on the length of the day and the route. Send your dates and group size for a free quote.'],
       ['Do the guides speak English?', 'Yes. Patrick, Wilson and Roberto guide in English and in Spanish.'],
       ['Can we bring children or older relatives?', 'Yes. Tell us when you write and the day is planned at an easy pace.'],
     ],
-    finalH: 'Plan your day in the Canary Islands',
-    final: 'Island, dates and group size are enough to start.',
+    finalH: 'Plan your day in Gran Canaria',
+    final: 'Hotel area, dates and group size are enough to start.',
     mail: 'or email',
     otro: 'Español',
-    pie: 'A family of guides, from the team behind Tony Kansai Guide.',
+    pie: 'A family of guides, from the team behind Tony Kansai Guide. Also in Spain: Madrid with Zahra',
+    pieMadrid: '/madrid/',
   },
   es: {
     lang: 'es',
-    title: 'Guías privados en las Islas Canarias | Patrick, Wilson y Roberto',
-    desc: 'Guías privados en las Islas Canarias, en español e inglés: Patrick, Wilson y Roberto, una familia canaria de guías. Recogida en tu hotel, a tu ritmo, precio por grupo a petición.',
-    kicker: 'Islas Canarias · Guías privados',
-    h1: 'Guías privados en las Islas Canarias',
-    sub: 'Patrick, Wilson y Roberto son una familia canaria de guías. Te enseñan las islas como las conoce la gente de aquí: solo tu grupo, a tu ritmo, en español o en inglés.',
+    title: 'Guías privados en Gran Canaria | Las Palmas y toda la isla',
+    desc: 'Guías privados en Gran Canaria, en español e inglés: Las Palmas y toda la isla con Patrick, Wilson y Roberto, una familia de guías de aquí. Recogida en tu hotel, precio por grupo a petición.',
+    kicker: 'Gran Canaria · Islas Canarias · Guías privados',
+    h1: 'Guías privados en Gran Canaria',
+    sub: 'Patrick, Wilson y Roberto son una familia de guías de Las Palmas. Te enseñan Gran Canaria como la conoce la gente de aquí, de Las Palmas a la cumbre y al sur: solo tu grupo, a tu ritmo, en español o en inglés.',
     cta: 'Escríbenos por WhatsApp',
-    msg: 'Hola, he visto en la web los guías de Canarias.\nIsla:\nFechas:\nPersonas:\nQué nos gustaría ver:',
+    msg: 'Hola, he visto en la web los guías de Gran Canaria.\nDónde nos alojamos:\nFechas:\nPersonas:\nQué nos gustaría ver:',
     garantia: 'Presupuesto gratis y sin compromiso',
     guiasH: 'Tus guías',
-    guiaTxt: 'Guía local en las Islas Canarias · español e inglés',
+    guiaTxt: 'Guía local en Gran Canaria · español e inglés',
     porqueH: 'Por qué un guía local',
     porque: [
       ['Solo tu grupo', 'Sin autobús ni desconocidos: el día se organiza para ti, tu familia o tus amigos.'],
-      ['Conocen las islas', 'Una familia que vive en Canarias conoce los miradores tranquilos, la comida de los pueblos y la mejor hora para cada sitio.'],
+      ['Conocen la isla', 'Una familia que vive en Las Palmas conoce los miradores tranquilos, la comida de los pueblos y la mejor hora para cada sitio.'],
       ['En tu idioma', 'Los tres guían en español y en inglés.'],
-      ['Fácil de reservar', 'Un WhatsApp con la isla, las fechas y cuántos sois. Te contestamos con un plan y un precio.'],
+      ['Fácil de reservar', 'Un WhatsApp con la zona del hotel, las fechas y cuántos sois. Te contestamos con un plan y un precio.'],
     ],
     ideasH: 'Ideas para tu día',
     ideas: [
-      'Paisajes volcánicos, miradores y pinares en la cumbre',
-      'Cascos históricos, mercados y comida canaria',
-      'Playas, pueblos de costa y piscinas naturales',
+      'Las Palmas: Vegueta, la catedral, la Casa de Colón y Las Canteras',
+      'La cumbre: Roque Nublo, Tejeda y los pinares',
+      'Pueblos y comida canaria: Teror, Arucas, Agaete y los mercados',
+      'El sur y la costa: dunas de Maspalomas, Puerto de Mogán y piscinas naturales',
       'Un día tranquilo para familias, niños o abuelos',
     ],
     pasosH: 'Cómo funciona',
-    pasos: [['Escríbenos', 'Dinos la isla, las fechas, cuántos sois y qué os gusta.'], ['Recibe plan y precio', 'Te proponemos un día y un precio para todo el grupo.'], ['Conoce a tu guía', 'Tu guía te recoge y el día es vuestro.']],
+    pasos: [['Escríbenos', 'Dinos dónde te alojas, las fechas, cuántos sois y qué os gusta.'], ['Recibe plan y precio', 'Te proponemos un día y un precio para todo el grupo.'], ['Conoce a tu guía', 'Tu guía te recoge y el día es vuestro.']],
     faqH: 'Preguntas',
     faq: [
-      ['¿En qué islas guiáis?', 'Dinos dónde te alojas cuando escribas y te confirmamos qué guía puede acompañarte.'],
-      ['¿Cuánto cuesta un guía privado?', 'El precio es por grupo, no por persona, y depende de la isla y de la duración. Mándanos fechas y cuántos sois y te damos presupuesto gratis.'],
+      ['¿Dónde guiáis?', 'Toda Gran Canaria: Las Palmas, el norte, la cumbre y el sur (Maspalomas, Playa del Inglés, Mogán). Te recogemos en tu hotel.'],
+      ['¿Cuánto cuesta un guía privado?', 'El precio es por grupo, no por persona, y depende de la duración y de la ruta. Mándanos fechas y cuántos sois y te damos presupuesto gratis.'],
       ['¿Hablan inglés?', 'Sí. Patrick, Wilson y Roberto guían en español y en inglés.'],
       ['¿Podemos ir con niños o con personas mayores?', 'Sí. Dínoslo al escribir y el día se organiza a un ritmo cómodo.'],
     ],
-    finalH: 'Organiza tu día en Canarias',
-    final: 'Con la isla, las fechas y cuántos sois basta para empezar.',
+    finalH: 'Organiza tu día en Gran Canaria',
+    final: 'Con la zona del hotel, las fechas y cuántos sois basta para empezar.',
     mail: 'o por correo',
     otro: 'English',
-    pie: 'Una familia de guías, del equipo de Tony Kansai Guide.',
+    pie: 'Una familia de guías, del equipo de Tony Kansai Guide. También en España: Madrid con Zahra',
+    pieMadrid: '/madrid/es/',
   },
 }
 
@@ -116,8 +120,8 @@ function pagina(id) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'TravelAgency', '@id': `${BASE}/canary-islands/#guias`, name: 'Canary Islands private guides',
-        url, description: t.desc, areaServed: { '@type': 'Place', name: 'Canary Islands, Spain' },
+        '@type': 'TravelAgency', '@id': `${BASE}/canary-islands/#guias`, name: 'Gran Canaria private guides',
+        url, description: t.desc, areaServed: { '@type': 'Place', name: 'Gran Canaria, Canary Islands, Spain' }, address: { '@type': 'PostalAddress', addressLocality: 'Las Palmas de Gran Canaria', addressRegion: 'Canarias', addressCountry: 'ES' },
         knowsLanguage: ['en', 'es'], telephone: `+${WA}`, email: MAIL,
         employee: GUIAS.map((n) => ({ '@type': 'Person', name: n, jobTitle: id === 'en' ? 'Private tour guide' : 'Guía privado', knowsLanguage: ['en', 'es'] })),
         parentOrganization: { '@type': 'Organization', name: 'Tony Kansai Guide', url: BASE },
@@ -172,7 +176,7 @@ footer{padding:28px 0 90px;color:var(--suave);font-size:14px;border-top:1px soli
 </style>
 </head>
 <body>
-<header><div class="kap"><a class="marca" href="${RUTAS_CANARIAS[id]}">Canary Islands Guides</a><a href="${RUTAS_CANARIAS[otroId]}" hreflang="${otroId}">${t.otro}</a></div></header>
+<header><div class="kap"><a class="marca" href="${RUTAS_CANARIAS[id]}">Gran Canaria Guides</a><a href="${RUTAS_CANARIAS[otroId]}" hreflang="${otroId}">${t.otro}</a></div></header>
 <main>
 <div class="heroe"><div class="kap">
 <p class="kicker">${esc(t.kicker)}</p>
@@ -208,7 +212,7 @@ ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
 <p class="garantia">${esc(t.mail)} <a href="mailto:${MAIL}">${MAIL}</a></p>
 </div></section>
 </main>
-<footer><div class="kap">${esc(t.pie)} · WhatsApp <a href="${waUrl(t.msg)}">+34 634 193 106</a></div></footer>
+<footer><div class="kap">${esc(t.pie.split(':')[0])}: <a href="${t.pieMadrid}">${esc(t.pie.split(': ')[1])}</a> · WhatsApp <a href="${waUrl(t.msg)}">+34 634 193 106</a></div></footer>
 <a class="wa-fijo" href="${waUrl(t.msg)}" rel="noopener">WhatsApp</a>
 </body>
 </html>

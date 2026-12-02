@@ -86,6 +86,12 @@ const paginas = [
   // Hanma Travel Partners: socio local en Japón para agencias, HTML estático (scripts/partners-dmc.mjs, 28-11-2026).
   ...Object.values(RUTAS_DMC).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'partnersDmc' })),
   ...Object.values(RUTAS_USA).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'usa' })),
+  // Zahra (Madrid), hermana de Tony: copia estática de ~/projects/zahra-madrid-guide en public/madrid/.
+  { loc: '/madrid', priority: '0.85', changefreq: 'monthly', v7: 'madrid' },
+  { loc: '/madrid/es', priority: '0.85', changefreq: 'monthly', v7: 'madrid' },
+  { loc: '/madrid/toledo-segovia-day-trip-from-madrid', priority: '0.8', changefreq: 'monthly', v7: 'madridToledo' },
+  { loc: '/madrid/es/excursion-toledo-segovia-desde-madrid', priority: '0.8', changefreq: 'monthly', v7: 'madridToledo' },
+  ...['madrid-private-walking-tour', 'madrid-food-tour', 'real-madrid-bernabeu-and-football-tour'].map((c) => ({ loc: `/madrid/${c}`, priority: '0.75', changefreq: 'monthly', v7: 'madridSolo' })),
   ...Object.values(RUTAS_CANARIAS).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.8', changefreq: 'monthly', v7: 'canarias' })),
   // Chino simplificado, tradicional y coreano: HTML estático (scripts/asia.mjs, 30-11-2026).
   ...Object.values(RUTAS_ASIA).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'asia' })),
@@ -239,6 +245,9 @@ const V7 = {
   leyendasMisterio: [['es', '/es/leyendas/lugares-misteriosos/'], ['en', '/en/legends/mysterious-places/'], ['ar', '/ar/asatir/amakin-ghamida/']],
   partnersMuslimah: Object.entries(RUTAS_PM),
   canarias: Object.entries(RUTAS_CANARIAS),
+  madrid: [['en', '/madrid/'], ['es', '/madrid/es/']],
+  madridToledo: [['en', '/madrid/toledo-segovia-day-trip-from-madrid/'], ['es', '/madrid/es/excursion-toledo-segovia-desde-madrid/']],
+  madridSolo: [],
   ...HERR_RUTAS,
 }
 
@@ -271,7 +280,7 @@ const FUENTE = {
   otono: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'], sakura: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   invierno: ['src/v7/datosInvierno.ts', 'src/v7/datosTemporadas.ts', 'src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   osakaKioto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'], aeropuerto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'],
-  empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], canarias: ['scripts/canarias.mjs'], partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
+  empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], canarias: ['scripts/canarias.mjs'], madrid: ['public/madrid'], madridToledo: ['public/madrid'], madridSolo: ['public/madrid'], partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
   ventajas: ['src/v7/datosVentajas.ts', 'src/v7/Ventajas.tsx'], ventajaApp: ['src/v7/datosVentajas.ts', 'src/v7/datosVentajasDetalle.ts'],
   coste: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], mezquitas: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], halal: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'],
   ...Object.fromEntries(['kansai', 'privado', 'arabe'].map((g) => [g, ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx']])),
