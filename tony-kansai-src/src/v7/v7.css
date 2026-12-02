@@ -1489,6 +1489,7 @@ html .v7 { --radio: 26px; --cristal-fondo: color-mix(in srgb, var(--superficie) 
   /* Titular, botón de reservar y nota de las reseñas en la primera pantalla; el texto, debajo. */
   .v9-portada-texto > h1 { order: 1; }
   .v9-portada-texto > .v7-acciones { order: 2; }
+  .v9-portada-texto > .v7-hero-garantia { order: 2; }
   .v9-portada-texto > .v7-hero-nota { order: 3; }
   .v9-portada-texto > * { order: 4; }
   /* Portada: la foto apaisada y baja, y el titular con el botón a la vista. */

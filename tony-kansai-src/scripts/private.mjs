@@ -1094,9 +1094,13 @@ ${tabla(['Day', 'Why guide it', 'Mario’s rate'], [
   },
   {
     yol: 'kyoto-private-tour-car-driver', kapak: 'arashiyama', kapakAlt: 'The bamboo grove of Arashiyama in Kyoto',
-    titre: 'Kyoto Private Tour with Car and Driver: A Complete Guide',
-    desc: 'Kyoto private tour with car and driver: when a car beats buses and trains, typical costs, a sample route from Fushimi Inari to Arashiyama.',
-    h1: 'Is a Kyoto private tour with car and driver worth it?',
+    // 2-12-2026: 1.836 impresiones/mes en Google y 0 clics en la posición 29 con un
+    // título de artículo («A Complete Guide»). Quien busca «kyoto private car tour»
+    // quiere reservar: título, descripción y H1 de oferta, con precio.
+    titre: 'Kyoto Private Car Tour with Driver & English Guide | Mario',
+    desc: 'Private Kyoto tour by car with driver and an English-speaking guide: hotel pick-up, Fushimi Inari to Arashiyama in one day. Guide ¥69,600 per group; free cancellation.',
+    h1: 'Kyoto private tour with car, driver and guide',
+    cta: 'Ask Mario for a car day in Kyoto',
     kisaBaslik: 'Kyoto with car and driver', kisa: 'When a car beats the bus, typical costs and a sample route.',
     cevap: 'Yes, for a full day that links distant areas such as Fushimi Inari, Higashiyama, Kinkaku-ji and Arashiyama, a car with driver saves an hour or more compared with Kyoto’s slow, crowded buses, and suits families and guests who prefer less walking. Expect roughly ¥50,000 to ¥120,000 for the car, plus the guide. Mario arranges both; his full day is ¥69,600.',
     govde: `<h2>Why Kyoto, more than Tokyo, suits a car</h2>
@@ -1296,8 +1300,8 @@ ${tabla(['Item', 'With Mario'], [
   },
   {
     yol: 'best-time-to-visit-japan', kapak: 'kawaguchiko-sakura', kapakAlt: 'Cherry blossoms by Lake Kawaguchi with Mount Fuji',
-    titre: 'Best Time to Visit Japan in 2027: Season by Season',
-    desc: 'Best time to visit Japan: cherry blossoms late March to early April, autumn color mid-November to early December, clear winters, holidays to avoid.',
+    titre: 'Best Time to Visit Japan 2027: Sakura, Autumn & Crowds',
+    desc: 'When to go to Japan in 2027: sakura dates (late March–early April), autumn color (mid-Nov–early Dec), the weeks to avoid and the quietest months.',
     h1: 'When is the best time to visit Japan?',
     kisaBaslik: 'Best time to visit Japan', kisa: 'Cherry blossoms, autumn color and the weeks to avoid.',
     cevap: 'Spring and autumn are the best times to visit Japan. Cherry blossoms usually peak in Tokyo and Kyoto in late March and early April, and autumn color peaks in Kyoto from mid-November to early December. Winter brings the clearest views of Mount Fuji. Avoid Golden Week (29 April to 5 May), Obon in mid-August and the New Year holidays if you can.',
@@ -2333,6 +2337,7 @@ ${(c.kapak ? (x) => hero(c.kapak, c.kapakAlt, x, 'kisa') : heroDuz)(`<span class
 <div><p class="etiket">The short answer</p><p class="cevap">${esc(c.cevap)}</p></div>
 ${fiche('Quick facts', [['Topic', esc(c.kisaBaslik)]])}
 </div></section>
+<section class="blok"><div class="kap">${contactCard(lien, c.cta ?? 'Get a day plan from Mario on WhatsApp')}</div></section>
 ${c.yol === 'otaku-japan-private-guide' ? HUB_IZGARA : ''}<section class="blok"><div class="kap"><article class="yazi">
 ${c.govde}
 </article></div></section>

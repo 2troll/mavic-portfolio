@@ -559,11 +559,16 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) :is(.v9-portada-foto, .v8-portada > .v7-hero-foto, .v9-fila-foto, .v8-otra, .v7-resena-foto) { background-color: var(--cielo-velo); }
 @media (max-width: 900px) {
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v9-portada-foto {
-    margin: 0; width: 100%; height: min(48svh, 100vw); max-height: none; aspect-ratio: auto;
+    margin: 0; width: 100%; height: min(30svh, 62vw); max-height: none; aspect-ratio: auto;
     border-radius: 0 0 var(--r-4) var(--r-4);
   }
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v9-portada-texto { padding: 20px 20px 32px; gap: 14px; }
 }
+/* 2-12-2026: la foto bajó de 48 a 30 svh en el móvil para que titular, frase,
+   botón, precio y reseñas quepan en la primera pantalla (Clarity: 4 de cada 5
+   no bajaban). */
+.v7-hero-garantia { margin: -4px 0 0; font-size: 15px; color: var(--tinta); opacity: .85; }
+.v7-hero-garantia a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v9-portada h1 { font-size: clamp(30px, 8.6vw, 38px); line-height: 1.16; }
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v9-portada .v7-acciones .v7-boton { min-height: 54px; font-size: 17px; }

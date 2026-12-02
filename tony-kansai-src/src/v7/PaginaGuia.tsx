@@ -597,6 +597,10 @@ function TemporadaPortada({ p }: { p: Pagina }) {
 const EJ_FECHAS: Record<string, string> = { es: '18–21 nov.', en: '18–21 Nov', ar: '18–21 نوفمبر', ru: '18–21 нояб.' }
 
 const VER_MAS: Record<string, string> = { es: 'Ver más reseñas', en: 'More reviews', ar: 'المزيد من التقييمات', ru: 'Показать ещё' }
+// 2-12-2026 (Clarity: el 80 % se iba sin pasar de la primera pantalla del móvil):
+// lo que frena a quien no conoce a nadie es «¿cuánto cuesta?» y «¿me compromete
+// escribir?». Una línea bajo el botón responde a las dos, sin abrir #precios.
+const GARANTIA_TXT: Record<string, string> = { es: 'Presupuesto gratis y sin compromiso', en: 'Free quote, no commitment', ar: 'عرض سعر مجاني ودون أي التزام', ru: 'Бесплатный расчёт, ни к чему не обязывает' }
 const RESENAS_TXT: Record<string, string> = { es: 'reseñas de clientes', en: 'guest reviews', ar: 'تقييمات من العملاء', ru: 'отзывы гостей' }
 const mediaResenas = (l: Resena[], lang: string) =>
   (l.reduce((a, r) => a + r.stars, 0) / l.length).toLocaleString(lang === 'ar' ? 'ar-u-nu-latn' : lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
@@ -1435,6 +1439,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               <a className={`v7-boton${g.tg ? ' v7-tg' : ''}`} href={enlaceGuia(p.guia, msgCorto)} target="_blank" rel="noopener noreferrer" aria-label={`${p.hero.cta} — ${canal(p)}`}><IconoCanal tg={!!g.tg} /> {p.hero.cta}</a>
               {!troncal && <a className="v9-enlace" href="#contacto">{p.hero.cta2}</a>}
             </div>
+            {troncal && <p className="v7-hero-garantia"><a href="#precios">{desdeHero(p.lang)}</a> · {GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}</p>}
             {g.tg && <p className="v7-nota-tg">Telegram {TG_LARION_VISIBLE} · {notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
             {/* La nota sale de las reseñas reales; sin reseñas no se enseña nada. */}
             {resenas.length > 0 && (

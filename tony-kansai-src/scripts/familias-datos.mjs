@@ -290,7 +290,7 @@ export const PAGINAS = [
   },
   {
     slug: 'viaje-japon-desde-centroamerica',
-    titulo: 'Viaje a Japón desde Centroamérica: ¿necesito visa? 2026',
+    titulo: 'Viaje a Japón desde Centroamérica: ¿necesito visa? País por país',
     descripcion: 'Visa para Japón desde Guatemala, El Salvador, Honduras, Costa Rica, Panamá y Nicaragua en 2026, y cómo organizar el viaje en familia o grupo.',
     h1: 'Viajar a Japón desde Centroamérica: visa y organización',
     entradilla: 'Guatemala, El Salvador, Honduras, Costa Rica y Panamá están exentos de visa para turismo en Japón hasta 90 días; Panamá exige pasaporte biométrico. Nicaragua no figura en la lista de exención, así que los nicaragüenses deben pedir visa en la Embajada de Japón antes de viajar.',
@@ -365,7 +365,7 @@ export const PAGINAS = [
   },
   {
     slug: 'tarjeta-icoca-japon',
-    titulo: 'Tarjeta ICOCA en Japón: qué es y cómo usarla en familia',
+    titulo: 'Tarjeta ICOCA: qué es, cómo recargarla y usarla en el iPhone',
     descripcion: 'Qué es la tarjeta ICOCA, dónde funciona, cómo recargarla, ICOCA en iPhone y la ICOCA con 5.000 ¥ que Antonio da a cada viajero.',
     h1: 'Tarjeta ICOCA: qué es y cómo usarla en tu viaje',
     entradilla: 'La ICOCA es la tarjeta de transporte recargable de JR West: la pasas por el torniquete y paga sola el tren, el metro y muchos autobuses, y también sirve en tiendas de conveniencia. Funciona en las grandes ciudades de Japón, también en Tokio. Antonio da a cada viajero una ICOCA con 5.000 ¥ cargados para empezar.',

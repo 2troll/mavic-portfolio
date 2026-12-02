@@ -190,7 +190,7 @@ export const PAGINAS_EXTRA = [
   },
   {
     slug: 'viaje-japon-desde-peru',
-    titulo: 'Viaje a Japón desde Perú: sin visa con pasaporte electrónico',
+    titulo: 'Viaje a Japón desde Perú: sin visa desde 2025, vuelos y consejos',
     descripcion: 'Desde el 1-7-2025 los peruanos con pasaporte electrónico entran a Japón sin visa hasta 90 días. Vuelos, diferencia horaria y cómo organiza Antonio tu grupo.',
     h1: 'Viajar a Japón desde Perú en familia o en grupo',
     entradilla: 'Desde el 1 de julio de 2025, los peruanos con pasaporte electrónico (con chip, según la norma OACI) no necesitan visa para viajar a Japón como turistas hasta 90 días. Quien tenga un pasaporte sin chip debe tramitar la visa en la Embajada de Japón. No hay vuelos directos desde Lima y Japón va 14 horas por delante. Antonio, coordinador de viajes que vive en Japón desde hace cuatro años, organiza a medida el viaje de tu familia o grupo dentro de Japón y te prepara el presupuesto por WhatsApp.',
@@ -440,7 +440,7 @@ export const PAGINAS_EXTRA = [
   },
   {
     slug: 'vuelos-latinoamerica-japon-escalas',
-    titulo: 'Vuelos de Latinoamérica a Japón: escalas y aeropuerto',
+    titulo: 'Vuelos de Latinoamérica a Japón: mejores escalas y rutas con niños',
     descripcion: 'Cómo volar a Japón desde Latinoamérica con la familia: rutas con escala, visas de tránsito, Tokio o Osaka, maletas y cómo llegar descansados.',
     h1: 'Vuelos de Latinoamérica a Japón: escalas, aeropuertos y consejos',
     entradilla: 'Desde Latinoamérica, el único vuelo directo habitual a Japón sale de Ciudad de México hacia Tokio; desde Bogotá, Lima, Santiago o Buenos Aires se vuela con una o dos escalas en Estados Unidos, México, Europa o el Golfo. Lo que más cuenta para una familia es elegir una escala para la que todos tengan los documentos, y un aeropuerto de llegada que encaje con el itinerario: Tokio (Narita o Haneda) o Osaka (Kansai). Antonio, coordinador de viajes en Japón, organiza el viaje del grupo desde que aterrizan; los vuelos los reservas tú.',
