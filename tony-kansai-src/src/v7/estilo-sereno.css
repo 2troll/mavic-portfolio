@@ -568,6 +568,8 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
    botón, precio y reseñas quepan en la primera pantalla (Clarity: 4 de cada 5
    no bajaban). */
 .v7-hero-garantia { margin: -4px 0 0; font-size: 15px; color: var(--tinta); opacity: .85; }
+.v7-hero-musulmanes { margin: 0; font-size: 15px; }
+.v7-hero-musulmanes a { color: var(--tinta); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .v7-hero-garantia a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v9-portada h1 { font-size: clamp(30px, 8.6vw, 38px); line-height: 1.16; }

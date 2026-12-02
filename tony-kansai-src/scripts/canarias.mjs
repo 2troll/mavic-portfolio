@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+// Guías privados en las Islas Canarias (2-12-2026, pedido de Tony): su familia vive allí y
+// su padre y sus hermanos guían. Salen con nombres de guía (Patrick, Wilson y Roberto), que
+// es lo que pidió Tony. Público: sobre todo turistas de habla inglesa (Reino Unido, Irlanda,
+// EE. UU.), y también hispanohablantes.
+// Solo hechos ciertos: tres guías locales, inglés y español, contacto por el WhatsApp de Tony.
+// Sin licencias, sin años de experiencia, sin precios ni reseñas: precio a petición.
+// Rutas: /canary-islands/ (en) · /es/canarias/ (es). Ejecutar: node scripts/canarias.mjs
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const BASE = 'https://tonykansaiguide.com'
+const WA = '34634193106'
+const MAIL = 'tony@tonykansaiguide.com'
+const MODIFICADO = '2026-12-02'
+
+export const RUTAS_CANARIAS = { en: '/canary-islands/', es: '/es/canarias/' }
+
+const GUIAS = ['Patrick', 'Wilson', 'Roberto']
+
+const T = {
+  en: {
+    lang: 'en',
+    title: 'Private Guides in the Canary Islands, in English | Patrick, Wilson & Roberto',
+    desc: 'Private English-speaking guides in the Canary Islands: Patrick, Wilson and Roberto, a local Canarian family of guides. Hotel pick-up, your own pace, price per group on request.',
+    kicker: 'Canary Islands · Private guides',
+    h1: 'Private guides in the Canary Islands, in English',
+    sub: 'Patrick, Wilson and Roberto are a Canarian family of guides. They show you the islands the way locals know them: just your party, at your pace, in English or Spanish.',
+    cta: 'Message us on WhatsApp',
+    msg: 'Hello, I found your Canary Islands guides on the website.\nIsland:\nDates:\nPeople:\nWhat we would like to see:',
+    garantia: 'Free quote, no commitment',
+    guiasH: 'Your guides',
+    guiaTxt: 'Local guide in the Canary Islands · English and Spanish',
+    porqueH: 'Why a local guide',
+    porque: [
+      ['Just your party', 'No coach and no strangers: the day is planned around you, your family or your friends.'],
+      ['Local knowledge', 'A family that lives on the islands knows the quiet viewpoints, the village food and the best time of day for each place.'],
+      ['In your language', 'All three guide in English, and in Spanish if you prefer.'],
+      ['Easy to book', 'One WhatsApp message with your island, dates and group size. We reply with a plan and a price.'],
+    ],
+    ideasH: 'Ideas for your day',
+    ideas: [
+      'Volcanic landscapes, viewpoints and pine forests in the mountains',
+      'Old towns, markets and local food',
+      'Beaches, coastal villages and natural pools',
+      'A slow day for families, children or grandparents',
+    ],
+    pasosH: 'How it works',
+    pasos: [['Send a message', 'Tell us the island, your dates, how many you are and what you enjoy.'], ['Get a plan and a price', 'We suggest a day and a price for your whole group.'], ['Meet your guide', 'Your guide picks you up and the day is yours.']],
+    faqH: 'Questions',
+    faq: [
+      ['Which islands do you cover?', 'Tell us where you are staying when you write and we confirm which guide can take you.'],
+      ['How much does a private guide cost?', 'The price is per group, not per person, and depends on the island and the length of the day. Send your dates and group size for a free quote.'],
+      ['Do the guides speak English?', 'Yes. Patrick, Wilson and Roberto guide in English and in Spanish.'],
+      ['Can we bring children or older relatives?', 'Yes. Tell us when you write and the day is planned at an easy pace.'],
+    ],
+    finalH: 'Plan your day in the Canary Islands',
+    final: 'Island, dates and group size are enough to start.',
+    mail: 'or email',
+    otro: 'Español',
+    pie: 'A family of guides, from the team behind Tony Kansai Guide.',
+  },
+  es: {
+    lang: 'es',
+    title: 'Guías privados en las Islas Canarias | Patrick, Wilson y Roberto',
+    desc: 'Guías privados en las Islas Canarias, en español e inglés: Patrick, Wilson y Roberto, una familia canaria de guías. Recogida en tu hotel, a tu ritmo, precio por grupo a petición.',
+    kicker: 'Islas Canarias · Guías privados',
+    h1: 'Guías privados en las Islas Canarias',
+    sub: 'Patrick, Wilson y Roberto son una familia canaria de guías. Te enseñan las islas como las conoce la gente de aquí: solo tu grupo, a tu ritmo, en español o en inglés.',
+    cta: 'Escríbenos por WhatsApp',
+    msg: 'Hola, he visto en la web los guías de Canarias.\nIsla:\nFechas:\nPersonas:\nQué nos gustaría ver:',
+    garantia: 'Presupuesto gratis y sin compromiso',
+    guiasH: 'Tus guías',
+    guiaTxt: 'Guía local en las Islas Canarias · español e inglés',
+    porqueH: 'Por qué un guía local',
+    porque: [
+      ['Solo tu grupo', 'Sin autobús ni desconocidos: el día se organiza para ti, tu familia o tus amigos.'],
+      ['Conocen las islas', 'Una familia que vive en Canarias conoce los miradores tranquilos, la comida de los pueblos y la mejor hora para cada sitio.'],
+      ['En tu idioma', 'Los tres guían en español y en inglés.'],
+      ['Fácil de reservar', 'Un WhatsApp con la isla, las fechas y cuántos sois. Te contestamos con un plan y un precio.'],
+    ],
+    ideasH: 'Ideas para tu día',
+    ideas: [
+      'Paisajes volcánicos, miradores y pinares en la cumbre',
+      'Cascos históricos, mercados y comida canaria',
+      'Playas, pueblos de costa y piscinas naturales',
+      'Un día tranquilo para familias, niños o abuelos',
+    ],
+    pasosH: 'Cómo funciona',
+    pasos: [['Escríbenos', 'Dinos la isla, las fechas, cuántos sois y qué os gusta.'], ['Recibe plan y precio', 'Te proponemos un día y un precio para todo el grupo.'], ['Conoce a tu guía', 'Tu guía te recoge y el día es vuestro.']],
+    faqH: 'Preguntas',
+    faq: [
+      ['¿En qué islas guiáis?', 'Dinos dónde te alojas cuando escribas y te confirmamos qué guía puede acompañarte.'],
+      ['¿Cuánto cuesta un guía privado?', 'El precio es por grupo, no por persona, y depende de la isla y de la duración. Mándanos fechas y cuántos sois y te damos presupuesto gratis.'],
+      ['¿Hablan inglés?', 'Sí. Patrick, Wilson y Roberto guían en español y en inglés.'],
+      ['¿Podemos ir con niños o con personas mayores?', 'Sí. Dínoslo al escribir y el día se organiza a un ritmo cómodo.'],
+    ],
+    finalH: 'Organiza tu día en Canarias',
+    final: 'Con la isla, las fechas y cuántos sois basta para empezar.',
+    mail: 'o por correo',
+    otro: 'English',
+    pie: 'Una familia de guías, del equipo de Tony Kansai Guide.',
+  },
+}
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const waUrl = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`
+
+function pagina(id) {
+  const t = T[id]
+  const otroId = id === 'en' ? 'es' : 'en'
+  const url = BASE + RUTAS_CANARIAS[id]
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TravelAgency', '@id': `${BASE}/canary-islands/#guias`, name: 'Canary Islands private guides',
+        url, description: t.desc, areaServed: { '@type': 'Place', name: 'Canary Islands, Spain' },
+        knowsLanguage: ['en', 'es'], telephone: `+${WA}`, email: MAIL,
+        employee: GUIAS.map((n) => ({ '@type': 'Person', name: n, jobTitle: id === 'en' ? 'Private tour guide' : 'Guía privado', knowsLanguage: ['en', 'es'] })),
+        parentOrganization: { '@type': 'Organization', name: 'Tony Kansai Guide', url: BASE },
+      },
+      { '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'WebPage', url, name: t.title, inLanguage: t.lang, dateModified: MODIFICADO },
+    ],
+  }
+  return `<!doctype html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(t.title)}</title>
+<meta name="description" content="${esc(t.desc)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="en" href="${BASE}${RUTAS_CANARIAS.en}">
+<link rel="alternate" hreflang="es" href="${BASE}${RUTAS_CANARIAS.es}">
+<link rel="alternate" hreflang="x-default" href="${BASE}${RUTAS_CANARIAS.en}">
+<meta property="og:title" content="${esc(t.title)}">
+<meta property="og:description" content="${esc(t.desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>
+:root{--fondo:#f6f3ec;--tinta:#1e2a36;--suave:#4a5563;--azul:#1e3a5f;--mar:#2a7f9e;--linea:#e2ddd2;--blanco:#fff}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--tinta)}
+a{color:var(--azul)}.kap{max-width:880px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--linea)}header .kap{display:flex;justify-content:space-between;align-items:center}
+.marca{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;text-decoration:none;color:var(--tinta)}
+.heroe{padding:44px 0 32px;background:linear-gradient(180deg,#e4f1f5 0,var(--fondo) 100%)}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mar);font-weight:700;margin:0 0 8px}
+h1{font:600 clamp(32px,7vw,48px)/1.12 Georgia,"Times New Roman",serif;margin:0 0 16px}
+h2{font:600 clamp(24px,4.5vw,32px)/1.2 Georgia,serif;margin:0 0 18px}
+.sub{font-size:19px;color:var(--suave);margin:0 0 24px;max-width:38em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:18px}
+.garantia{margin:12px 0 0;color:var(--suave);font-size:15px}
+section{padding:36px 0;border-top:1px solid var(--linea)}
+.guias{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.guias li{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:20px}
+.guias b{display:block;font:600 24px Georgia,serif;margin-bottom:4px}.guias span{color:var(--suave);font-size:15px}
+.ini{width:48px;height:48px;border-radius:50%;background:var(--mar);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.rej{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.rej h3{margin:0 0 6px;font-size:18px}.rej p{margin:0;color:var(--suave)}
+ul.ideas{padding-left:20px;margin:0}ul.ideas li{margin:6px 0}
+ol.pasos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.pasos li{counter-increment:p;padding-left:46px;position:relative}ol.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-weight:700}
+details{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:14px 18px;margin:0 0 10px}summary{font-weight:700;cursor:pointer}
+.final{text-align:center}.final p{color:var(--suave)}
+footer{padding:28px 0 90px;color:var(--suave);font-size:14px;border-top:1px solid var(--linea)}
+.wa-fijo{position:fixed;right:16px;bottom:16px;background:#1f8f4e;color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+<header><div class="kap"><a class="marca" href="${RUTAS_CANARIAS[id]}">Canary Islands Guides</a><a href="${RUTAS_CANARIAS[otroId]}" hreflang="${otroId}">${t.otro}</a></div></header>
+<main>
+<div class="heroe"><div class="kap">
+<p class="kicker">${esc(t.kicker)}</p>
+<h1>${esc(t.h1)}</h1>
+<p class="sub">${esc(t.sub)}</p>
+<a class="btn" href="${waUrl(t.msg)}" rel="noopener">${esc(t.cta)}</a>
+<p class="garantia">${esc(t.garantia)}</p>
+</div></div>
+<section><div class="kap">
+<h2>${esc(t.guiasH)}</h2>
+<ul class="guias">${GUIAS.map((n) => `<li><div class="ini" aria-hidden="true">${n[0]}</div><b>${n}</b><span>${esc(t.guiaTxt)}</span></li>`).join('')}</ul>
+</div></section>
+<section><div class="kap">
+<h2>${esc(t.porqueH)}</h2>
+<div class="rej">${t.porque.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
+</div></section>
+<section><div class="kap">
+<h2>${esc(t.ideasH)}</h2>
+<ul class="ideas">${t.ideas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+</div></section>
+<section><div class="kap">
+<h2>${esc(t.pasosH)}</h2>
+<ol class="pasos">${t.pasos.map(([h, p]) => `<li><strong>${esc(h)}.</strong> ${esc(p)}</li>`).join('')}</ol>
+</div></section>
+<section><div class="kap">
+<h2>${esc(t.faqH)}</h2>
+${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</div></section>
+<section class="final"><div class="kap">
+<h2>${esc(t.finalH)}</h2>
+<p>${esc(t.final)}</p>
+<a class="btn" href="${waUrl(t.msg)}" rel="noopener">${esc(t.cta)}</a>
+<p class="garantia">${esc(t.mail)} <a href="mailto:${MAIL}">${MAIL}</a></p>
+</div></section>
+</main>
+<footer><div class="kap">${esc(t.pie)} · WhatsApp <a href="${waUrl(t.msg)}">+34 634 193 106</a></div></footer>
+<a class="wa-fijo" href="${waUrl(t.msg)}" rel="noopener">WhatsApp</a>
+</body>
+</html>
+`
+}
+
+for (const id of Object.keys(RUTAS_CANARIAS)) {
+  const dir = join(root, 'public', RUTAS_CANARIAS[id])
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'index.html'), pagina(id))
+}
+console.log('canarias.mjs: 2 páginas (/canary-islands/, /es/canarias/)')

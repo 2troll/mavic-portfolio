@@ -16,6 +16,7 @@ import { RUTAS_PM } from './partners-muslimah.mjs'
 import { RUTAS_DMC } from './partners-dmc.mjs'
 import { RUTAS_USA } from './usa.mjs'
 import { RUTAS_ASIA } from './asia.mjs'
+import { RUTAS_CANARIAS } from './canarias.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -85,6 +86,7 @@ const paginas = [
   // Hanma Travel Partners: socio local en Japón para agencias, HTML estático (scripts/partners-dmc.mjs, 28-11-2026).
   ...Object.values(RUTAS_DMC).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'partnersDmc' })),
   ...Object.values(RUTAS_USA).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'usa' })),
+  ...Object.values(RUTAS_CANARIAS).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.8', changefreq: 'monthly', v7: 'canarias' })),
   // Chino simplificado, tradicional y coreano: HTML estático (scripts/asia.mjs, 30-11-2026).
   ...Object.values(RUTAS_ASIA).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'asia' })),
   // «Kansai de TikTok»: sitios virales por temporada + Ruta TikTok (scripts/tiktok.mjs).
@@ -236,6 +238,7 @@ const V7 = {
   leyendasTerror: [['es', '/es/leyendas/terror-real/'], ['en', '/en/legends/true-horror-stories/'], ['ar', '/ar/asatir/ruab-haqiqi/']],
   leyendasMisterio: [['es', '/es/leyendas/lugares-misteriosos/'], ['en', '/en/legends/mysterious-places/'], ['ar', '/ar/asatir/amakin-ghamida/']],
   partnersMuslimah: Object.entries(RUTAS_PM),
+  canarias: Object.entries(RUTAS_CANARIAS),
   ...HERR_RUTAS,
 }
 
@@ -268,7 +271,7 @@ const FUENTE = {
   otono: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'], sakura: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   invierno: ['src/v7/datosInvierno.ts', 'src/v7/datosTemporadas.ts', 'src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   osakaKioto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'], aeropuerto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'],
-  empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
+  empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], canarias: ['scripts/canarias.mjs'], partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
   ventajas: ['src/v7/datosVentajas.ts', 'src/v7/Ventajas.tsx'], ventajaApp: ['src/v7/datosVentajas.ts', 'src/v7/datosVentajasDetalle.ts'],
   coste: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], mezquitas: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], halal: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'],
   ...Object.fromEntries(['kansai', 'privado', 'arabe'].map((g) => [g, ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx']])),

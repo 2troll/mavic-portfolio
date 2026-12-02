@@ -601,6 +601,13 @@ const VER_MAS: Record<string, string> = { es: 'Ver más reseñas', en: 'More rev
 // lo que frena a quien no conoce a nadie es «¿cuánto cuesta?» y «¿me compromete
 // escribir?». Una línea bajo el botón responde a las dos, sin abrir #precios.
 const GARANTIA_TXT: Record<string, string> = { es: 'Presupuesto gratis y sin compromiso', en: 'Free quote, no commitment', ar: 'عرض سعر مجاني ودون أي التزام', ru: 'Бесплатный расчёт, ни к чему не обязывает' }
+// 2-12-2026 (Tony): las familias musulmanas, a un toque desde la portada: comida
+// halal, rezos y guías musulmanas (páginas estáticas de scripts/guias-musulmanas.mjs).
+const MUSULMANES: Record<string, { txt: string; ruta: string }> = {
+  es: { txt: 'Familias musulmanas: comida halal, horas de rezo y guías musulmanas', ruta: '/es/guia-musulmana-japon/' },
+  en: { txt: 'Muslim families: halal food, prayer times and Muslim guides', ruta: '/en/muslim-female-guide-japan/' },
+  ar: { txt: 'للعائلات المسلمة: طعام حلال وأوقات الصلاة ومرشدات مسلمات', ruta: '/ar/murshida-muslima-yaban/' },
+}
 const RESENAS_TXT: Record<string, string> = { es: 'reseñas de clientes', en: 'guest reviews', ar: 'تقييمات من العملاء', ru: 'отзывы гостей' }
 const mediaResenas = (l: Resena[], lang: string) =>
   (l.reduce((a, r) => a + r.stars, 0) / l.length).toLocaleString(lang === 'ar' ? 'ar-u-nu-latn' : lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
@@ -1082,9 +1089,29 @@ const RAZONES: Record<PaginaId, { titulo: string; lista: [string, string, string
 // ── Página ───────────────────────────────────────────────────────────────────
 
 /** «Desde ¥38.000 por grupo», del precio real del medio día: nunca se desfasa. */
+/** Temporada de precios en curso, con la fecha de Japón (no la del visitante).
+ *  2-12-2026 (Tony): el «desde» de la portada sigue la temporada en vez de
+ *  enseñar siempre la tarifa normal. Cambia sola cada día al abrir la página. */
+function temporadaHoy(): (typeof TEMPORADAS_PRECIO)[number] {
+  const md = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit' }).format(new Date())
+  const dentro = (v: [string, string]) => (v[0] <= v[1] ? md >= v[0] && md <= v[1] : md >= v[0] || md <= v[1])
+  return TEMPORADAS_PRECIO.find((t) => t.md && dentro(t.md)) ?? TEMPORADAS_PRECIO.find((t) => t.id === 'normal')!
+}
+
 function desdeHero(lang: string): string {
-  const n = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-US' : 'es-ES').format(PRECIO.medio)
+  const t = temporadaHoy()
+  const n = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-US' : 'es-ES').format(filaTemporada(PRECIO, t).medio)
   return ({ es: `Desde ¥${n} por grupo`, en: `From ¥${n} per group`, ar: `ابتداءً من ${n} ين للمجموعة`, ru: `От ${n} ¥ за группу` } as Record<string, string>)[lang] ?? `From ¥${n} per group`
+}
+
+/** Nombre corto de la temporada en curso para la línea de la portada (ruso: sin traducción en TEMPORADAS_PRECIO). */
+const NOMBRE_RU: Record<string, string> = { sakura: 'Сакура', otono: 'Осень', invierno: 'Зима', normal: 'Сейчас' }
+function temporadaCorta(lang: string): string {
+  const t = temporadaHoy()
+  if (t.id === 'normal') return ''
+  if (lang === 'ru') return `${t.emoji} ${NOMBRE_RU[t.id]}`
+  const nombre = t.nombre[(lang === 'es' || lang === 'ar' ? lang : 'en') as 'es' | 'en' | 'ar']
+  return `${t.emoji} ${nombre.split(' · ')[0]}`
 }
 
 
@@ -1439,7 +1466,8 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               <a className={`v7-boton${g.tg ? ' v7-tg' : ''}`} href={enlaceGuia(p.guia, msgCorto)} target="_blank" rel="noopener noreferrer" aria-label={`${p.hero.cta} — ${canal(p)}`}><IconoCanal tg={!!g.tg} /> {p.hero.cta}</a>
               {!troncal && <a className="v9-enlace" href="#contacto">{p.hero.cta2}</a>}
             </div>
-            {troncal && <p className="v7-hero-garantia"><a href="#precios">{desdeHero(p.lang)}</a> · {GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}</p>}
+            {troncal && <p className="v7-hero-garantia"><a href="#precios">{temporadaCorta(p.lang) && `${temporadaCorta(p.lang)}: `}{desdeHero(p.lang)}</a> · {GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}</p>}
+            {troncal && MUSULMANES[p.lang] && <p className="v7-hero-musulmanes"><a href={MUSULMANES[p.lang].ruta}>☪ {MUSULMANES[p.lang].txt} {p.dir === 'rtl' ? '←' : '→'}</a></p>}
             {g.tg && <p className="v7-nota-tg">Telegram {TG_LARION_VISIBLE} · {notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
             {/* La nota sale de las reseñas reales; sin reseñas no se enseña nada. */}
             {resenas.length > 0 && (
