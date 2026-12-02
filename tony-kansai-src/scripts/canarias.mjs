@@ -127,7 +127,7 @@ function pagina(id) {
     ],
   }
   return `<!doctype html>
-<html lang="${t.lang}">
+<html lang="${t.lang}" data-estatica="canarias">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
