@@ -429,6 +429,8 @@ const NAV = [['Туры', '/ru/kndr/#tury'], ['VIP', '/ru/kndr/vip-tur-v-kndr/']
 
 // Bloques de conversión (6-11-2026): grupo de 15 y «Как это работает».
 const CSS_GRUPO = `
+.galeria{columns:3 260px;column-gap:12px}.galeria figure{margin:0 0 12px;break-inside:avoid}.galeria img{width:100%;height:auto;display:block;border-radius:10px}
+@media(max-width:700px){.galeria{columns:2;column-gap:8px}.galeria figure{margin-bottom:8px}}
 .grupo{background:var(--tinta);color:var(--bg);border-radius:12px;padding:clamp(20px,4vw,36px);display:grid;gap:14px}
 .grupo h2{color:inherit;margin:0}.grupo .ceja{color:#d9b45a}
 .plazas{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;max-width:520px}
@@ -558,6 +560,26 @@ ${TURY.map((t) => `<a role="row" href="/ru/kndr/${t.yol}/"><span class="f${/\d/.
 </div>`
 
 // Grupo de 15: 15 círculos vacíos, sin contar plazas (no hay cifras que inventar).
+// Fotos reales de la RPDC que mandó el touroperador (Проект Пхеньян) el 3-12-2026 para
+// promocionar los grupos. No son de nuestros viajes: la nota lo dice.
+const GALERIA = [
+  ['g1', 720, 960, 'Массовые танцы на площади Ким Ир Сена в праздник'],
+  ['g2', 444, 960, 'Девушка в ханбоке на праздничных народных танцах'],
+  ['g3', 720, 960, 'Новый небоскрёб Пхеньяна вечером'],
+  ['g4', 720, 960, 'Гостиница «Рюгён» и флаги'],
+  ['g5', 960, 740, 'Площадь Ким Ир Сена'],
+  ['g6', 720, 960, 'Здание на площади Ким Ир Сена'],
+  ['g7', 720, 960, 'Монумент на холме Мансудэ'],
+  ['g8', 960, 518, 'Улицы Пхеньяна'],
+  ['g9', 425, 960, 'Гостиница «Рюгён» — самое высокое здание Пхеньяна'],
+  ['g10', 960, 644, 'Холм Мансудэ'],
+]
+const galeriaBloque = `<section id="foto"><div class="kap">
+<span class="ceja">Как это выглядит</span>
+<h2>Северная Корея сегодня</h2>
+<div class="galeria">${GALERIA.map(([k, w, h, alt]) => `<figure><img src="/ru/kndr/galereya/${k}-960.webp" srcset="/ru/kndr/galereya/${k}-480.webp 480w, /ru/kndr/galereya/${k}-960.webp 960w" sizes="(max-width:700px) 50vw, 300px" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`).join('')}</div>
+<p class="nota">Фото предоставлены туроператором. Праздничные массовые танцы проходят 15 апреля и 1 мая.</p>
+</div></section>`
 const grupoBloque = `<section id="gruppa"><div class="kap"><div class="grupo">
 <span class="ceja">Групповой тур 2027</span>
 <h2>Набираем группу 15 человек — можно парами</h2>
@@ -607,6 +629,7 @@ ${tablo}
 <p class="nota">Цена с человека в группе 15 человек, визовый сбор включён, оплата в рублях по курсу ЦБ. Перелёт до Владивостока не входит. Точные даты и программу подтверждает туроператор при бронировании.</p>
 </div></section>
 ${grupoBloque}
+${galeriaBloque}
 ${vipBloque}
 <section><div class="kap dos">
 <div style="display:grid;gap:14px"><span class="ceja">Что делает Макс</span><h2>Свой человек в поездке</h2>
@@ -685,6 +708,7 @@ ${ctaBloque(waTur)}`)}
 </div></section>
 ${comoBloque}
 ${grupoBloque}
+${galeriaBloque}
 <section><div class="kap dos">
 <div style="display:grid;gap:14px"><h2>Программа</h2><ol class="prog">${t.programa.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
 <p class="nota">Программу по дням подтверждает туроператор; порядок экскурсий может меняться.</p></div>
