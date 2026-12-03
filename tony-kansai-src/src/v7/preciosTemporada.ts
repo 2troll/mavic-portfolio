@@ -80,3 +80,19 @@ export const TXT_TEMPORADAS: Record<'es' | 'en' | 'ar', { titulo: string; tempor
     nota: 'السعر للمجموعة حتى 6 أشخاص، وليس للشخص. يُحتسب الموسم حسب تاريخ الجولة. موسما الساكورا والخريف يمتلئان بسرعة.',
     condiciones: 'شروط ذروة الموسم (الساكورا، 1 مارس – 25 أبريل): الساعة الإضافية \u2066¥8,000\u2069، عربون 30 % لتأكيد الموعد، والإلغاء مجاني حتى 7 أيام قبل الجولة.' },
 }
+
+/** Ruso (página de Larion, /ru/): mismas temporadas y precios (Tony, 3-12-2026:
+ *  «añade todos los precios… también la del área en ruso»). Aparte de TXT_TEMPORADAS
+ *  para no tocar los tipos que leen scripts/precios.mjs y compañía. */
+export const TEMPORADAS_RU: Record<IdTemporadaPrecio, { nombre: string; fechas: string }> = {
+  sakura: { nombre: 'Сакура · высокий сезон', fechas: '1 марта – 25 апреля' },
+  otono: { nombre: 'Осень · красные клёны', fechas: '20 октября – 12 декабря' },
+  invierno: { nombre: 'Зима', fechas: '13 декабря – 28 февраля' },
+  normal: { nombre: 'Остальное время года', fechas: 'конец апреля – середина октября' },
+}
+
+export const TXT_TEMPORADAS_RU = {
+  titulo: 'Цена по сезонам', temporada: 'Сезон', fechas: 'Даты', medio: 'Полдня (4 ч)', completo: 'Целый день (8 ч)', lejos: 'Дальняя поездка (от)',
+  nota: 'Цена за группу до 6 человек, а не с человека. Сезон определяется датой экскурсии. В сезон сакуры и осенью Кансай заполняется быстро — бронируйте заранее.',
+  condiciones: 'Условия высокого сезона (сакура, 1 марта – 25 апреля): дополнительный час 8000 ¥, предоплата 30 % для подтверждения даты и бесплатная отмена не позднее чем за 7 дней до экскурсии.',
+}

@@ -51,7 +51,7 @@ import { useAparicion } from './aparicion'
 import { HistoriaManga } from '../v8/HistoriaManga'
 import { DIA, HISTORIA_LISTA, ROTULOS } from '../v8/historia'
 import { PRECIO } from './datosRutas'
-import { TEMPORADAS_PRECIO, TXT_TEMPORADAS, filaTemporada } from './preciosTemporada'
+import { TEMPORADAS_PRECIO, TXT_TEMPORADAS, TEMPORADAS_RU, TXT_TEMPORADAS_RU, filaTemporada } from './preciosTemporada'
 import { listaTours } from '../v8/seoTours'
 import { CIUDADES, CIUDADES_LARION, CIUDADES_TONY } from '../v8/ciudades'
 import type { Lengua } from '../v8/ciudades'
@@ -719,6 +719,8 @@ function Precios({ p, resenas }: { p: Pagina; resenas: Resena[] }) {
           </article>
         ))}
       </div>
+      {/* Ruso (Larion): mismos precios por temporada que el resto de la web (Tony, 3-12-2026). */}
+      {p.lang === 'ru' && <TablaTemporadas lang="ru" />}
       {/* Tour corto de 2 h (11-11-2026): línea aparte para no mover la tarjeta destacada. */}
       {p.guia === 'tony' && CORTO_TXT[p.lang] && (
         <p className="v7-entradilla v7-corto"><Link to={CORTO_TXT[p.lang].ruta}>{CORTO_TXT[p.lang].texto} →</Link></p>
@@ -822,9 +824,10 @@ function Contacto({ p }: { p: Pagina }) {
 /** Precio según la temporada (preciosTemporada.ts): tabla real en el HTML para
  *  que Google y las IAs lean cada temporada con sus fechas y su precio. */
 function TablaTemporadas({ lang, titulo = true }: { lang: string; titulo?: boolean }) {
+  const ru = lang === 'ru'
   const l = (lang === 'en' || lang === 'ar' ? lang : lang === 'es' ? 'es' : null) as 'es' | 'en' | 'ar' | null
-  if (!l) return null
-  const t = TXT_TEMPORADAS[l]
+  if (!l && !ru) return null
+  const t = ru ? TXT_TEMPORADAS_RU : TXT_TEMPORADAS[l!]
   return (
     <div className="v7-temporadas-precio">
       {titulo && <h3>{t.titulo}</h3>}
@@ -836,7 +839,7 @@ function TablaTemporadas({ lang, titulo = true }: { lang: string; titulo?: boole
               const f = filaTemporada(PRECIO, x)
               return (
                 <tr key={x.id} className={`v7-tp-${x.id}`}>
-                  <th scope="row"><span aria-hidden="true">{x.emoji}</span> {x.nombre[l]}<small>{x.fechas[l]}</small></th>
+                  <th scope="row"><span aria-hidden="true">{x.emoji}</span> {ru ? TEMPORADAS_RU[x.id].nombre : x.nombre[l!]}<small>{ru ? TEMPORADAS_RU[x.id].fechas : x.fechas[l!]}</small></th>
                   <td data-l={t.medio}><bdi dir="ltr">{yenLocal(f.medio, lang)}</bdi></td>
                   <td data-l={t.completo}><bdi dir="ltr">{yenLocal(f.completo, lang)}</bdi></td>
                   <td data-l={t.lejos}><bdi dir="ltr">{yenLocal(f.lejos, lang)}</bdi></td>
@@ -1124,7 +1127,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Guía', 'Tony Hanma, español, vive en Osaka'],
     ['Idiomas', 'Español (nativo), inglés y árabe'],
     ['Dónde', 'Todo Japón: Kansai (Kioto, Osaka, Nara, Kobe, Himeji), Tokio, el monte Fuji y más'],
-    ['Precio', 'Desde ¥38.000 medio día (4 h) y ¥58.000 día completo (8 h), por grupo, no por persona. Sakura (15 mar – 25 abr): ¥45.000 medio día y ¥70.000 día completo; otoño +20 %, invierno +10 %'],
+    ['Precio', 'Desde ¥38.000 medio día (4 h) y ¥58.000 día completo (8 h), por grupo, no por persona. Sakura (1 mar – 25 abr): ¥45.000 medio día y ¥70.000 día completo; otoño (20 oct – 12 dic): ¥44.000 y ¥67.000; invierno (13 dic – 28 feb): ¥42.000 y ¥64.000'],
     ['Tour corto', `2 horas en Kioto, ${yenLocal(PRECIO_CORTO, 'es')} por grupo`],
     ['En bici', 'Kioto en bici con el guía, al precio de medio día o día completo; las bicis se alquilan aparte'],
     ['Grupos', 'Solo tu grupo; grupos grandes, precio a consultar'],
@@ -1138,7 +1141,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Guide', 'Tony Hanma, from Spain, lives in Osaka'],
     ['Languages', 'Spanish (native), English and Arabic'],
     ['Where', 'All of Japan: Kansai (Kyoto, Osaka, Nara, Kobe, Himeji), Tokyo, Mount Fuji and more'],
-    ['Price', 'From ¥38,000 half day (4 h) and ¥58,000 full day (8 h), per group, not per person. Cherry blossom (15 Mar – 25 Apr): ¥45,000 half day and ¥70,000 full day; autumn +20 %, winter +10 %'],
+    ['Price', 'From ¥38,000 half day (4 h) and ¥58,000 full day (8 h), per group, not per person. Cherry blossom (1 Mar – 25 Apr): ¥45,000 half day and ¥70,000 full day; autumn (20 Oct – 12 Dec): ¥44,000 and ¥67,000; winter (13 Dec – 28 Feb): ¥42,000 and ¥64,000'],
     ['Short tour', `2 hours in Kyoto, ${yenLocal(PRECIO_CORTO, 'en')} per group`],
     ['By bike', 'Kyoto by bike with your guide, at the half-day or full-day price; bikes are rented separately'],
     ['Groups', 'Your group only; larger groups, price on request'],
@@ -1152,7 +1155,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['المرشد', 'طوني هانما، إسباني مسلم يعيش في أوساكا'],
     ['اللغات', 'العربية والإسبانية والإنجليزية'],
     ['الأماكن', 'كل اليابان: كانساي (كيوتو وأوساكا ونارا وكوبي وهيميجي) وطوكيو وجبل فوجي وغيرها'],
-    ['السعر', 'ابتداءً من ٣٨٬٠٠٠ ين لنصف يوم (٤ ساعات) و٥٨٬٠٠٠ ين ليوم كامل (٨ ساعات)، للمجموعة لا للشخص. الساكورا +٣٠٪، الخريف +٢٠٪، الشتاء +١٠٪'],
+    ['السعر', 'ابتداءً من ٣٨٬٠٠٠ ين لنصف يوم (٤ ساعات) و٥٨٬٠٠٠ ين ليوم كامل (٨ ساعات)، للمجموعة لا للشخص. الساكورا (١ مارس – ٢٥ أبريل): ٤٥٬٠٠٠ ين لنصف يوم و٧٠٬٠٠٠ ين ليوم كامل؛ الخريف (٢٠ أكتوبر – ١٢ ديسمبر): ٤٤٬٠٠٠ و٦٧٬٠٠٠ ين؛ الشتاء (١٣ ديسمبر – ٢٨ فبراير): ٤٢٬٠٠٠ و٦٤٬٠٠٠ ين'],
     ['جولة قصيرة', `ساعتان في كيوتو، ${new Intl.NumberFormat('ar-EG').format(PRECIO_CORTO)} ين للمجموعة`],
     ['بالدراجة', 'كيوتو بالدراجة مع المرشد، بسعر نصف اليوم أو اليوم الكامل؛ والدراجات تُستأجر على حدة'],
     ['المجموعات', 'مجموعتك وحدها؛ المجموعات الكبيرة بسعر حسب الطلب'],
