@@ -56,6 +56,7 @@ export function arbolEn(): ArbolEn {
       { texto: 'Travelling from the UK', ruta: '/en/from-uk/', app: true },
       { texto: 'Travelling from the US', ruta: '/en/from-usa/', app: true },
       { texto: 'Perks and discounts', ruta: '/en/perks/', app: true },
+      { texto: 'Airport ⇄ hotel escort', ruta: '/en/airport-to-hotel-escort-japan/', nuevo: true },
       { texto: 'Kansai Airport', ruta: '/en/kansai-airport/', app: true },
       { texto: 'Osaka to Kyoto', ruta: '/en/osaka-to-kyoto/', app: true },
       ...respuestas.filter((r) => VIAJE.has(r.ruta)),

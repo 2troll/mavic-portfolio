@@ -100,6 +100,7 @@ const CLAVE = [
   '/es/tour-privado-o-en-grupo-japon/', '/es/guia-espanol-kansai/', '/es/guia-musulmana-japon/',
   '/es/excursion-hiroshima-miyajima-desde-osaka/', '/es/excursion-nara-desde-osaka/', '/es/viajar-a-japon-desde-espana-y-latinoamerica/',
   '/ar/from-gulf/',
+  '/en/airport-to-hotel-escort-japan/', '/es/acompanante-aeropuerto-hotel-japon/', '/ar/airport-to-hotel-escort-japan/',
 ]
 const peso = (r) => (r === '/' || /^\/(es|en|ar|ru|larion|tr|fr|private|familias|ru\/filipp)\/$/.test(r) ? 0 : /calculadora|calculator|herramientas\/$|tools\/$|tiktok\/$|partners|precios|prices|resenas|reviews|avis|otzyv/.test(r) ? 1 : CLAVE.includes(r) ? 1.5 : 2)
 paginas.sort((a, b) => peso(a.ruta) - peso(b.ruta) || (peso(a.ruta) === 1.5 ? CLAVE.indexOf(a.ruta) - CLAVE.indexOf(b.ruta) : a.ruta.localeCompare(b.ruta)))
