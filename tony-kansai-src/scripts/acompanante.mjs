@@ -16,6 +16,7 @@ import { cabeceraEsHTML, cabeceraEsCSS, esc, iconoWa } from './cabecera-es.mjs'
 import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 import { cabeceraEnHTML, cabeceraEnCSS } from './cabecera-en.mjs'
 import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
+import { idiomasExtra } from './acompanante-idiomas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -26,7 +27,14 @@ const MODIFICADO = new Date().toISOString().slice(0, 10)
 const A = await import('../src/v7/acompanante.ts')
 export const { RUTAS_ACOMPANANTE, TARIFAS } = A
 const { DESDE, NOCHE, ESPERA_MIN, ESPERA_EXTRA, MAX, DTO_IDA_VUELTA, DTO_PASE, PRIMERA_HORA, precioTrayecto: precio, yenAcompanante: yen } = A
-const NOMBRE = { es: 'Español', en: 'English', ar: 'العربية' }
+const NOMBRE = { es: 'Español', en: 'English', ar: 'العربية', fr: 'Français', ru: 'Русский', tr: 'Türkçe' }
+// Cabecera y pie sencillos de los idiomas sin cabecera común (ar, fr, ru, tr).
+const SENCILLO = {
+  ar: { inicio: '/ar/', idiomas: 'اللغات', lugar: 'أوساكا، اليابان', principal: 'الصفحة الرئيسية', precios: ['الأسعار', '/ar/prices/'] },
+  fr: { inicio: '/fr/', idiomas: 'Langues', lugar: 'Osaka, Japon', principal: 'Accueil', precios: ['Tarifs (en anglais)', '/en/prices/'] },
+  ru: { inicio: '/ru/', idiomas: 'Языки', lugar: 'Осака, Япония', principal: 'Главная', precios: ['Бонусы', '/ru/perks/'] },
+  tr: { inicio: '/tr/', idiomas: 'Diller', lugar: 'Osaka, Japonya', principal: 'Ana sayfa', precios: ['Fiyatlar (İngilizce)', '/en/prices/'] },
+}
 // Ejemplos de los packs, calculados (nunca escritos a mano).
 const IV = 2 * precio('MR-04')                                       // KIX ⇄ Osaka, ida y vuelta
 const PASE = precio('MR-04') + precio('MR-03') + precio('MR-05')     // KIX → Osaka → Kioto → KIX
@@ -343,6 +351,8 @@ export const T = {
   },
 }
 
+Object.assign(T, idiomasExtra({ yen, precio, DESDE, NOCHE, ESPERA_MIN, ESPERA_EXTRA, MAX, DTO_IDA_VUELTA, DTO_PASE, PRIMERA_HORA, IV, PASE }))
+
 export const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`
 
 // ── Dibujos (trazo de tinta, un amarillo y un azul): uno por paso ──
@@ -492,7 +502,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f);fo
 /* Cabecera y pie sencillos de la versión árabe */
 .mr-cab-ar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--tinta)}
 .mr-cab-ar .an{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px}
-.mr-cab-ar a{text-decoration:none;font-weight:700;color:var(--tinta)}.mr-cab-ar nav{display:flex;gap:14px;font-size:.9rem;font-weight:500}
+.mr-cab-ar a{text-decoration:none;font-weight:700;color:var(--tinta)}.mr-cab-ar nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px;font-size:.86rem;font-weight:500}
 .mr-pie-ar{background:var(--tinta);color:#fff;padding-block:28px 96px;font-size:.9rem}
 .mr-pie-ar p{margin:0 0 8px}.mr-pie-ar a{color:#fff}
 /* Entrada al hacer scroll: solo con JS y sin «reducir movimiento» */
@@ -565,10 +575,10 @@ function pagina(lang) {
   const extra = `${esc(t.actualizado)}: <time datetime="${MODIFICADO}">${MODIFICADO}</time>`
   const cabecera = lang === 'es' ? cabeceraEsHTML({ actual: RUTAS_ACOMPANANTE.es, enPagina, idiomas })
     : lang === 'en' ? cabeceraEnHTML({ actual: RUTAS_ACOMPANANTE.en, enPagina, idiomas })
-      : `<header class="mr-cab-ar"><div class="an"><a href="/ar/">Tony Kansai Guide</a><nav aria-label="اللغات">${idiomas.map((o) => `<a href="${o.ruta}" hreflang="${o.lang}" lang="${o.lang}" dir="ltr">${o.texto}</a>`).join('')}</nav></div></header>`
+      : `<header class="mr-cab-ar"><div class="an"><a href="${SENCILLO[lang].inicio}">Tony Kansai Guide</a><nav aria-label="${SENCILLO[lang].idiomas}">${idiomas.map((o) => `<a href="${o.ruta}" hreflang="${o.lang}" lang="${o.lang}" dir="ltr">${o.texto}</a>`).join('')}</nav></div></header>`
   const pie = lang === 'es' ? pieEsHTML({ idiomas, creditos, extra })
     : lang === 'en' ? pieEnHTML({ idiomas, creditos, extra })
-      : `<footer class="mr-pie-ar"><div class="an"><p>Tony Kansai Guide · أوساكا، اليابان · <a href="mailto:${MAIL}" dir="ltr">${MAIL}</a> · <a href="https://wa.me/${WA}" dir="ltr">WhatsApp +34 634 193 106</a></p><p><a href="/ar/">الصفحة الرئيسية</a> · <a href="/ar/prices/">الأسعار</a> · ${idiomas.map((o) => `<a href="${o.ruta}" hreflang="${o.lang}" lang="${o.lang}" dir="ltr">${o.texto}</a>`).join(' · ')}</p><ul style="margin:12px 0 0;padding:0;list-style:none;opacity:.75;font-size:.8rem"><li>${esc(t.creditosH)}:</li>${creditos}</ul><p style="opacity:.75;font-size:.8rem;margin-top:8px">${extra}</p></div></footer>`
+      : `<footer class="mr-pie-ar"><div class="an"><p>Tony Kansai Guide · ${SENCILLO[lang].lugar} · <a href="mailto:${MAIL}" dir="ltr">${MAIL}</a> · <a href="https://wa.me/${WA}" dir="ltr">WhatsApp +34 634 193 106</a></p><p><a href="${SENCILLO[lang].inicio}">${SENCILLO[lang].principal}</a> · <a href="${SENCILLO[lang].precios[1]}">${SENCILLO[lang].precios[0]}</a> · ${idiomas.map((o) => `<a href="${o.ruta}" hreflang="${o.lang}" lang="${o.lang}" dir="ltr">${o.texto}</a>`).join(' · ')}</p><ul style="margin:12px 0 0;padding:0;list-style:none;opacity:.75;font-size:.8rem"><li>${esc(t.creditosH)}:</li>${creditos}</ul><p style="opacity:.75;font-size:.8rem;margin-top:8px">${extra}</p></div></footer>`
   const cssComun = lang === 'es' ? cabeceraEsCSS + pieEsCSS : lang === 'en' ? cabeceraEnCSS + pieEnCSS : ''
   const lista = (zona) => `<ul class="mr-lista">${TARIFAS.filter((x) => x.zona === zona).map((x, i) => {
     const [n, d, tiempo] = t.trayectos[x.id]
@@ -585,7 +595,7 @@ function pagina(lang) {
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
 ${alt}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(t.h1)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${BASE}${FOTOS.kix.base}-1920.webp"><meta property="og:locale" content="${{ es: 'es_ES', en: 'en_US', ar: 'ar_AR' }[lang]}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(t.h1)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${BASE}${FOTOS.kix.base}-1920.webp"><meta property="og:locale" content="${{ es: 'es_ES', en: 'en_US', ar: 'ar_AR', fr: 'fr_FR', ru: 'ru_RU', tr: 'tr_TR' }[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFD400">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -7,6 +7,9 @@ export const RUTAS_ACOMPANANTE = {
   es: '/es/acompanante-aeropuerto-hotel-japon/',
   en: '/en/airport-to-hotel-escort-japan/',
   ar: '/ar/airport-to-hotel-escort-japan/',
+  fr: '/fr/accompagnateur-aeroport-hotel-japon/',
+  ru: '/ru/soprovozhdenie-aeroport-otel-yaponiya/',
+  tr: '/tr/havalimani-otel-refakatci-japonya/',
 }
 
 /** Por grupo de 1 a 6 personas con un acompañante, en yenes. */
