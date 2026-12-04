@@ -1154,6 +1154,8 @@ ${tabla(['Item', 'Typical cost'], [
     titre: 'Japan Honeymoon with a Private Guide: Plan & Ideas',
     desc: 'Plan a Japan honeymoon with a private guide: Tokyo, a Hakone ryokan, Kyoto and Miyajima, kaiseki dinners, tea ceremony and quiet early starts.',
     h1: 'Planning a Japan honeymoon with a private guide',
+    // Respuesta directa para «honeymoon tour packages»: va justo bajo el H1.
+    ofrece: 'Yes — we plan private Japan honeymoon tours with a local guide: Tokyo, Hakone, Kyoto and Miyajima, at your pace, with ryokan, kaiseki and tea ceremony booked for you. Guide fees per couple start at ¥45,600 for a half day and ¥69,600 for a full day; transport and admissions are paid at cost.',
     kisaBaslik: 'Japan honeymoon', kisa: 'A romantic route, ryokan nights and quiet early starts.',
     cevap: 'A Japan honeymoon works beautifully as a slow route: a few days in Tokyo, a night in a Hakone ryokan with a private onsen and kaiseki dinner, four nights in Kyoto, and a day on Miyajima. A private guide on the key days handles reservations in Japanese, the timing and the trains, so you can simply enjoy the trip together.',
     govde: `<h2>Why Japan suits a honeymoon</h2>
@@ -1193,6 +1195,7 @@ ${tabla(['Nights', 'Where', 'Moments to plan'], [
       ['Is Japan good for a honeymoon?', 'Yes. It is safe, comfortable and romantic in every season, with ryokan stays, private onsen, seasonal cuisine and beautiful gardens and temples.'],
       ['How many days should a Japan honeymoon be?', 'Ten to fourteen days allows Tokyo, Hakone, Kyoto and Hiroshima with Miyajima at a relaxed pace.'],
       ['Can a private guide book a ryokan and kaiseki dinner?', 'Mario reserves restaurants and experiences in Japanese and can help you choose and contact a ryokan. Costs are paid at cost.'],
+      ['Do you offer private honeymoon tour packages in Japan?', 'Yes — we plan private Japan honeymoon tours with a local guide: Tokyo, Hakone, Kyoto and Miyajima, at your pace, with ryokan, kaiseki and tea ceremony booked for you. Guide fees per couple start at ¥45,600 for a half day and ¥69,600 for a full day; transport and admissions are paid at cost.'],
     ],
     voir: ['luxury-private-tour-guide-japan', 'best-time-to-visit-japan', 'japan-itinerary-two-weeks'],
   },
@@ -2331,7 +2334,7 @@ for (const c of RESPUESTAS) {
   const lien = wa(`Hello Mario, I read "${c.h1}". I would like a private guide in Japan. Dates: `)
   const corps = `
 ${(c.kapak ? (x) => hero(c.kapak, c.kapakAlt, x, 'kisa') : heroDuz)(`<span class="etiket"><a href="/private/">Private guide</a> · ${c.otaku ? '<a href="/private/otaku-japan-private-guide/">Otaku Japan</a>' : c.servis ? '<a href="/private/japan-trip-for-seniors-private-guide/">Full-service trips</a>' : 'Plan your trip'}</span>
-<h1>${esc(c.h1)}</h1>
+<h1>${esc(c.h1)}</h1>${c.ofrece ? `\n<p class="alt">${esc(c.ofrece)}</p>` : ''}
 <p class="maj">Updated <time datetime="${HOY}">${HOY_EN}</time> · by Mario, private guide in Japan</p>`)}
 <section class="blok"><div class="kap giris">
 <div><p class="etiket">The short answer</p><p class="cevap">${esc(c.cevap)}</p></div>

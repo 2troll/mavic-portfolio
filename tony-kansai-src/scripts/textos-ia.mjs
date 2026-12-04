@@ -99,6 +99,13 @@ let usado = llms.length
 for (const p of paginas) {
   if (usado + p.md.length < LIMITE) { dentro.push(p); usado += p.md.length } else fuera.push(p)
 }
+// Páginas cuyo texto debe estar SIEMPRE en llms-full (respuestas que queremos que la IA
+// cite). Entran por encima del límite, al final, sin desplazar a ninguna otra.
+const SIEMPRE = ['/private/japan-honeymoon-private-guide/']
+for (const r of SIEMPRE) {
+  const i = fuera.findIndex((p) => p.ruta === r)
+  if (i !== -1) dentro.push(...fuera.splice(i, 1))
+}
 const resto = fuera.length ? `\n---\n\n# Más páginas (${fuera.length}), cada una con su versión en texto (index.md)\n\n${fuera.map((p) => `- ${BASE}${p.ruta} · ${BASE}${p.ruta}index.md`).join('\n')}\n` : ''
 const completo = `${llms}\n\n---\n\n# Contenido completo de tonykansaiguide.com (${hoy})\n\nLas páginas principales en texto, con reseñas y precios tal como salen en la web.\n\n${dentro.map((p) => p.md).join('\n---\n\n')}${resto}`
 writeFileSync(join(dest, 'llms-full.txt'), completo)
