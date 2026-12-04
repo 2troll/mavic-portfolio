@@ -3,7 +3,8 @@
 // su padre y sus hermanos guían. Salen con nombres de guía (Patrick, Wilson y Roberto), que
 // es lo que pidió Tony. Público: sobre todo turistas de habla inglesa (Reino Unido, Irlanda,
 // EE. UU.), y también hispanohablantes.
-// Solo hechos ciertos: tres guías locales, inglés y español, contacto por el WhatsApp de Tony.
+// Solo hechos ciertos: tres guías locales, inglés y español, contacto por el WhatsApp de Tony
+// o por el Messenger de la página de Facebook de Tony Kansai Guide.
 // Sin licencias, sin años de experiencia, sin precios ni reseñas: precio a petición.
 // Rutas: /canary-islands/ (en) · /es/canarias/ (es). Ejecutar: node scripts/canarias.mjs
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -14,7 +15,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
 const WA = '34634193106'
 const MAIL = 'tony@tonykansaiguide.com'
-const MODIFICADO = '2026-12-02'
+// Messenger de la página de Facebook «Tony Kansai Guide» (4-12-2026): en EE. UU. casi nadie usa
+// WhatsApp, y Messenger es lo que tienen a mano. El enlace m.me con el id abre el chat de la página.
+const MESSENGER = 'https://m.me/61596734232406'
+const MODIFICADO = '2026-12-04'
 
 export const RUTAS_CANARIAS = { en: '/canary-islands/', es: '/es/canarias/' }
 
@@ -29,6 +33,7 @@ const T = {
     h1: 'Private guides in Gran Canaria, in English',
     sub: 'Patrick, Wilson and Roberto are a family of guides from Las Palmas. They show you Gran Canaria the way locals know it, from Las Palmas to the mountains and the south coast: just your party, at your pace, in English or Spanish.',
     cta: 'Message us on WhatsApp',
+    ctaMsn: 'Message us on Messenger',
     msg: 'Hello, I found your Gran Canaria guides on the website.\nWhere we are staying:\nDates:\nPeople:\nWhat we would like to see:',
     garantia: 'Free quote, no commitment',
     guiasH: 'Your guides',
@@ -38,7 +43,7 @@ const T = {
       ['Just your party', 'No coach and no strangers: the day is planned around you, your family or your friends.'],
       ['Local knowledge', 'A family that lives in Las Palmas knows the quiet viewpoints, the village food and the best time of day for each place.'],
       ['In your language', 'All three guide in English, and in Spanish if you prefer.'],
-      ['Easy to book', 'One WhatsApp message with your hotel area, dates and group size. We reply with a plan and a price.'],
+      ['Easy to book', 'One message on WhatsApp or Messenger with your hotel area, dates and group size. We reply with a plan and a price.'],
     ],
     ideasH: 'Ideas for your day',
     ideas: [
@@ -72,6 +77,7 @@ const T = {
     h1: 'Guías privados en Gran Canaria',
     sub: 'Patrick, Wilson y Roberto son una familia de guías de Las Palmas. Te enseñan Gran Canaria como la conoce la gente de aquí, de Las Palmas a la cumbre y al sur: solo tu grupo, a tu ritmo, en español o en inglés.',
     cta: 'Escríbenos por WhatsApp',
+    ctaMsn: 'Escríbenos por Messenger',
     msg: 'Hola, he visto en la web los guías de Gran Canaria.\nDónde nos alojamos:\nFechas:\nPersonas:\nQué nos gustaría ver:',
     garantia: 'Presupuesto gratis y sin compromiso',
     guiasH: 'Tus guías',
@@ -81,7 +87,7 @@ const T = {
       ['Solo tu grupo', 'Sin autobús ni desconocidos: el día se organiza para ti, tu familia o tus amigos.'],
       ['Conocen la isla', 'Una familia que vive en Las Palmas conoce los miradores tranquilos, la comida de los pueblos y la mejor hora para cada sitio.'],
       ['En tu idioma', 'Los tres guían en español y en inglés.'],
-      ['Fácil de reservar', 'Un WhatsApp con la zona del hotel, las fechas y cuántos sois. Te contestamos con un plan y un precio.'],
+      ['Fácil de reservar', 'Un mensaje por WhatsApp o Messenger con la zona del hotel, las fechas y cuántos sois. Te contestamos con un plan y un precio.'],
     ],
     ideasH: 'Ideas para tu día',
     ideas: [
@@ -159,6 +165,7 @@ h1{font:600 clamp(32px,7vw,48px)/1.12 Georgia,"Times New Roman",serif;margin:0 0
 h2{font:600 clamp(24px,4.5vw,32px)/1.2 Georgia,serif;margin:0 0 18px}
 .sub{font-size:19px;color:var(--suave);margin:0 0 24px;max-width:38em}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:18px}
+.botones{display:flex;flex-wrap:wrap;gap:10px}.final .botones{justify-content:center}.btn-msn{background:#0866ff}
 .garantia{margin:12px 0 0;color:var(--suave);font-size:15px}
 section{padding:36px 0;border-top:1px solid var(--linea)}
 .guias{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;list-style:none;padding:0;margin:0}
@@ -182,7 +189,7 @@ footer{padding:28px 0 90px;color:var(--suave);font-size:14px;border-top:1px soli
 <p class="kicker">${esc(t.kicker)}</p>
 <h1>${esc(t.h1)}</h1>
 <p class="sub">${esc(t.sub)}</p>
-<a class="btn" href="${waUrl(t.msg)}" rel="noopener">${esc(t.cta)}</a>
+<div class="botones"><a class="btn" href="${waUrl(t.msg)}" rel="noopener">${esc(t.cta)}</a><a class="btn btn-msn" href="${MESSENGER}" rel="noopener">${esc(t.ctaMsn)}</a></div>
 <p class="garantia">${esc(t.garantia)}</p>
 </div></div>
 <section><div class="kap">
@@ -208,11 +215,11 @@ ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
 <section class="final"><div class="kap">
 <h2>${esc(t.finalH)}</h2>
 <p>${esc(t.final)}</p>
-<a class="btn" href="${waUrl(t.msg)}" rel="noopener">${esc(t.cta)}</a>
+<div class="botones"><a class="btn" href="${waUrl(t.msg)}" rel="noopener">${esc(t.cta)}</a><a class="btn btn-msn" href="${MESSENGER}" rel="noopener">${esc(t.ctaMsn)}</a></div>
 <p class="garantia">${esc(t.mail)} <a href="mailto:${MAIL}">${MAIL}</a></p>
 </div></section>
 </main>
-<footer><div class="kap">${esc(t.pie.split(':')[0])}: <a href="${t.pieMadrid}">${esc(t.pie.split(': ')[1])}</a> · WhatsApp <a href="${waUrl(t.msg)}">+34 634 193 106</a></div></footer>
+<footer><div class="kap">${esc(t.pie.split(':')[0])}: <a href="${t.pieMadrid}">${esc(t.pie.split(': ')[1])}</a> · WhatsApp <a href="${waUrl(t.msg)}">+34 634 193 106</a> · <a href="${MESSENGER}" rel="noopener">Messenger</a></div></footer>
 <a class="wa-fijo" href="${waUrl(t.msg)}" rel="noopener">WhatsApp</a>
 </body>
 </html>
