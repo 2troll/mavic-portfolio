@@ -56,6 +56,16 @@ export function ponerConsentimiento(aceptado: boolean) {
   enviaConsentimiento(aceptado ? 'granted' : 'denied')
 }
 
+// De quién es cada WhatsApp o Telegram enlazado desde la app. Las páginas HTML
+// sueltas de los demás guías usan la misma tabla en public/medicion.js: si cambia
+// un número, cambiarlo en los dos sitios.
+const GUIA_POR_CONTACTO: Record<string, string> = {
+  '34634193106': 'tony', '818085067586': 'larion', '817089968582': 'mario',
+  '818024786402': 'ferhat', '817090508554': 'antonio', '818080155322': 'iheb',
+  '34658694189': 'zahra',
+  larik_yokota: 'larion', luigi19: 'tony',
+}
+
 // Qué contacto es cada clic, o null si no interesa.
 function tipoDeClic(el: Element): string | null {
   if (el instanceof HTMLButtonElement) {
@@ -70,9 +80,12 @@ function tipoDeClic(el: Element): string | null {
   }
   const href = (el as HTMLAnchorElement).href || ''
   if (href.includes('paypal.me/')) return 'paypal'
-  // Larion atiende por Telegram (t.me/Larik_Yokota, lo lleva Tony); WhatsApp ya es solo de Tony.
-  if (href.includes('t.me/')) return 'telegram_larion'
-  if (href.includes('wa.me/')) return 'whatsapp_tony'
+  // Un evento por guía (whatsapp_tony, whatsapp_larion, telegram_larion…): se mira de
+  // quién es el número o el usuario, no la página. wa.me sin número es «compartir».
+  const wa = href.match(/wa\.me\/\+?(\d{6,})/)
+  if (wa) return `whatsapp_${GUIA_POR_CONTACTO[wa[1]] || 'otro'}`
+  const tg = href.match(/\/\/t\.me\/([A-Za-z0-9_]+)/)
+  if (tg) return `telegram_${GUIA_POR_CONTACTO[tg[1].toLowerCase()] || 'otro'}`
   if (href.startsWith('mailto:')) return 'correo'
   if (href.startsWith('tel:')) return 'telefono'
   // Después de WhatsApp: un enlace a wa.me cuyo texto nombre PayPal sigue siendo WhatsApp.

@@ -87,6 +87,11 @@ jobs:
         working-directory: tony-kansai-src
         run: node scripts/textos-ia.mjs ../deploy
 
+      # Sin esto no se sabe cuántos visitantes escriben a cada guía.
+      - name: Medición en las páginas sueltas de cada guía (Clarity)
+        working-directory: tony-kansai-src
+        run: node scripts/medicion.mjs ../deploy
+
       - name: Correo visible para Google y las IAs (sin ofuscar por Cloudflare)
         working-directory: tony-kansai-src
         run: node scripts/correo-visible.mjs ../deploy
