@@ -23,40 +23,21 @@ const WA = '34634193106'
 const MAIL = 'tony@tonykansaiguide.com'
 const MODIFICADO = new Date().toISOString().slice(0, 10)
 
-export const RUTAS_ACOMPANANTE = {
-  es: '/es/acompanante-aeropuerto-hotel-japon/',
-  en: '/en/airport-to-hotel-escort-japan/',
-  ar: '/ar/airport-to-hotel-escort-japan/',
-}
+const A = await import('../src/v7/acompanante.ts')
+export const { RUTAS_ACOMPANANTE, TARIFAS } = A
+const { DESDE, NOCHE, ESPERA_MIN, ESPERA_EXTRA, MAX, DTO_IDA_VUELTA, DTO_PASE, PRIMERA_HORA, precioTrayecto: precio, yenAcompanante: yen } = A
 const NOMBRE = { es: 'Español', en: 'English', ar: 'العربية' }
+// Ejemplos de los packs, calculados (nunca escritos a mano).
+const IV = 2 * precio('MR-04')                                       // KIX ⇄ Osaka, ida y vuelta
+const PASE = precio('MR-04') + precio('MR-03') + precio('MR-05')     // KIX → Osaka → Kioto → KIX
 
-// ── Tarifas (fuente única). Por grupo de 1 a 6 personas, un acompañante, en yenes. ──
-export const TARIFAS = [
-  { id: 'MR-01', zona: 'kansai', yenes: 8000 },   // estación ↔ hotel, misma ciudad
-  { id: 'MR-02', zona: 'kansai', yenes: 12000 },  // Itami / Kobe (aeropuertos) ↔ hotel
-  { id: 'MR-03', zona: 'kansai', yenes: 12000 },  // hotel ↔ hotel entre ciudades
-  { id: 'MR-04', zona: 'kansai', yenes: 14000 },  // KIX ↔ Osaka
-  { id: 'MR-05', zona: 'kansai', yenes: 18000 },  // KIX ↔ Kioto / Nara / Kobe
-  { id: 'MR-06', zona: 'tokio', yenes: 14000 },   // Haneda ↔ Tokio centro
-  { id: 'MR-07', zona: 'tokio', yenes: 18000 },   // Narita ↔ Tokio centro
-]
-const DESDE = Math.min(...TARIFAS.map((x) => x.yenes))
-const NOCHE = 3000        // recogida entre las 22:00 y las 6:00
-const ESPERA_MIN = 90     // minutos de espera incluidos desde el aterrizaje
-const ESPERA_EXTRA = 2000 // por cada 30 min más
-const MAX = 6
-
-const miles = (n, sep) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep)
-const yen = (n, lang) => (lang === 'es' ? `${miles(n, '.')} ¥` : `¥${miles(n, ',')}`)
-const precio = (id) => TARIFAS.find((x) => x.id === id).yenes
-
-const FOTOS = {
+export const FOTOS = {
   kix: { base: '/tr/foto/kix', anchos: [1080, 1920, 3840], autor: 'Ankou1192', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:関西国際空港全体写真20220811.jpg' },
   tren: { base: '/familias/foto/tren', anchos: [720, 1080, 1920], autor: 'tansaisuketti', licencia: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Shinkansen_N700_with_Mount_Fuji.jpg' },
 }
 const srcset = (f) => f.anchos.map((a) => `${f.base}-${a}.webp ${a}w`).join(', ')
 
-const T = {
+export const T = {
   es: {
     title: 'Acompañante del aeropuerto al hotel en Japón, en tren | Tony Kansai Guide',
     desc: `Una persona del equipo te espera en llegadas con tu nombre y va contigo en tren hasta la puerta del hotel, o del hotel al aeropuerto. Osaka, Kioto, Nara, Kobe y Tokio. Desde ${yen(DESDE, 'es')} por grupo.`,
@@ -70,6 +51,7 @@ const T = {
     bandas: {
       como: ['HOW IT WORKS', 'Cómo funciona, paso a paso'],
       precios: ['PRICE LIST', 'Precios por trayecto'],
+      packs: ['PACKS & OPTIONS', 'Ida y vuelta, pase de viaje y extras'],
       incluye: ['WHAT YOU GET', 'Qué entra y qué no'],
       quien: ['MADE FOR', 'Para quién es'],
       cerca: ['NEAREST GUIDE', 'Va quien está más cerca'],
@@ -93,6 +75,12 @@ const T = {
       'MR-07': ['Narita ⇄ hotel en Tokio', 'Centro de Tokio, en Narita Express o Skyliner.', 'en torno a 1 h'],
     },
     notaPrecio: `Precio por grupo, no por persona: de 1 a ${MAX} viajeros con un acompañante. El tiempo es el del tren, sin contar la salida del aeropuerto ni el camino al hotel. ¿Otro trayecto u otra ciudad? Pregúntanos.`,
+    packs: [
+      ['Ida y vuelta', 'La llegada y la salida del mismo viaje: te esperamos el primer día y te llevamos al aeropuerto el último.', `−${yen(DTO_IDA_VUELTA, 'es')}`, `Ejemplo: aeropuerto de Kansai ⇄ Osaka, los dos trayectos, ${yen(IV - DTO_IDA_VUELTA, 'es')} en vez de ${yen(IV, 'es')}.`],
+      ['Pase de viaje', 'Tres trayectos: la llegada, el cambio de ciudad con las maletas y la salida. Todo el viaje acompañado.', `−${yen(DTO_PASE, 'es')}`, `Ejemplo: Kansai → Osaka, Osaka → Kioto y Kioto → Kansai, ${yen(PASE - DTO_PASE, 'es')} en vez de ${yen(PASE, 'es')}.`],
+      ['Primera hora en Japón', 'Una hora más después del check-in: cajero, SIM, la primera compra en el konbini, la estación de tu hotel y cómo moverte mañana por tu cuenta.', `+${yen(PRIMERA_HORA, 'es')}`, 'Se añade a cualquier trayecto de llegada.'],
+    ],
+    packsTour: ['¿Y al día siguiente? Un guía del equipo te enseña la ciudad en un tour privado, solo para tu grupo.', 'Ver los tours y sus precios', '/es/precios/'],
     siH: 'Entra en el precio', noH: 'No entra',
     si: [
       'Un acompañante que habla tu idioma, de puerta a puerta',
@@ -132,6 +120,7 @@ const T = {
       ['¿Qué pasa si mi vuelo se retrasa?', `Seguimos el vuelo y llegamos a la hora real, sin recargo. Desde que aterriza hay ${ESPERA_MIN} minutos de espera incluidos para inmigración y maletas; a partir de ahí son ${yen(ESPERA_EXTRA, 'es')} por cada 30 minutos.`],
       ['¿Puedo pedirlo para hoy o para mañana?', 'Escribe por WhatsApp con el vuelo, la hora y el hotel. Si hay alguien libre cerca, lo confirmamos en el momento. Con poca antelación no siempre es posible, así que cuanto antes mejor.'],
       ['¿También del hotel al aeropuerto o de una ciudad a otra?', 'Sí, al mismo precio. Te recogemos en el vestíbulo del hotel y vamos contigo hasta el mostrador de facturación, hasta el andén del shinkansen o hasta tu siguiente hotel en otra ciudad.'],
+      ['¿Hay descuento por ida y vuelta?', `Sí. Dos trayectos del mismo viaje (por ejemplo, la llegada y la salida) cuestan ${yen(DTO_IDA_VUELTA, 'es')} menos que por separado, y tres trayectos (llegada, cambio de ciudad y salida), ${yen(DTO_PASE, 'es')} menos. Aeropuerto de Kansai ⇄ Osaka ida y vuelta: ${yen(IV - DTO_IDA_VUELTA, 'es')}.`],
       ['¿Y si llego de noche?', `Entre las 22:00 y las 6:00 hay un suplemento de ${yen(NOCHE, 'es')}. Cuando ya no circulan trenes, el trayecto es en taxi o en autobús nocturno, a tu cargo; te decimos antes cuánto cuesta.`],
       ['¿En qué idiomas?', 'En el equipo se habla español, inglés, árabe, ruso, turco, francés, japonés e indonesio. El idioma depende de quién esté libre en tu zona ese día; lo confirmamos al reservar.'],
       ['¿Cómo se paga y cómo se cancela?', 'En efectivo en yenes al llegar al hotel, o por adelantado con Wise o Revolut. Cancelar es gratis hasta 72 horas antes; con menos de 72 horas se cobra la mitad.'],
@@ -147,7 +136,7 @@ const T = {
     ],
     alt: { kix: 'El aeropuerto de Kansai (KIX), una isla artificial en la bahía de Osaka, visto desde el aire', tren: 'Un shinkansen pasa por delante del monte Fuji' },
     fotoPie: 'De Tokio a Kioto en shinkansen: te dejamos en tu asiento o hacemos el viaje contigo.',
-    enlaces: [['Guía del aeropuerto de Kansai', '/es/aeropuerto-kansai/'], ['Precios de los tours', '/es/precios/'], ['Ventajas: eSIM y coche con chófer', '/es/ventajas/']],
+    enlaces: [['A Kioto con niños y maletas', '/es/aeropuerto-kansai-a-kioto-con-ninos-y-maletas/'], ['Llegar de noche a Kansai', '/es/llegar-de-noche-aeropuerto-kansai/'], ['Padres mayores que viajan solos', '/es/asistencia-aeropuerto-japon-personas-mayores/'], ['Guía del aeropuerto de Kansai', '/es/aeropuerto-kansai/'], ['Precios de los tours', '/es/precios/'], ['Ventajas: eSIM y coche con chófer', '/es/ventajas/']],
     enlacesH: 'Para seguir leyendo', creditosH: 'Fotos', actualizado: 'Actualizado',
   },
   en: {
@@ -163,6 +152,7 @@ const T = {
     bandas: {
       como: ['HOW IT WORKS', 'Step by step'],
       precios: ['PRICE LIST', 'Prices per trip'],
+      packs: ['PACKS & OPTIONS', 'Round trip, trip pass and extras'],
       incluye: ['WHAT YOU GET', 'Included and not included'],
       quien: ['MADE FOR', 'Who it is for'],
       cerca: ['NEAREST GUIDE', 'We send whoever is closest'],
@@ -186,6 +176,12 @@ const T = {
       'MR-07': ['Narita ⇄ Tokyo hotel', 'Central Tokyo, on the Narita Express or Skyliner.', 'around 1 h'],
     },
     notaPrecio: `Price per group, not per person: 1 to ${MAX} travelers with one escort. Times are for the train ride only, not counting the walk out of the airport or to the hotel. Another route or city? Ask us.`,
+    packs: [
+      ['Round trip', 'Arrival and departure on the same trip: we meet you on the first day and take you to the airport on the last.', `−${yen(DTO_IDA_VUELTA, 'en')}`, `Example: Kansai Airport ⇄ Osaka, both trips, ${yen(IV - DTO_IDA_VUELTA, 'en')} instead of ${yen(IV, 'en')}.`],
+      ['Trip pass', 'Three trips: arrival, the move between cities with all your bags, and departure. The whole journey escorted.', `−${yen(DTO_PASE, 'en')}`, `Example: Kansai → Osaka, Osaka → Kyoto and Kyoto → Kansai, ${yen(PASE - DTO_PASE, 'en')} instead of ${yen(PASE, 'en')}.`],
+      ['First hour in Japan', 'One more hour after check-in: ATM, SIM, your first convenience-store run, the station next to your hotel and how to get around on your own tomorrow.', `+${yen(PRIMERA_HORA, 'en')}`, 'Added to any arrival trip.'],
+    ],
+    packsTour: ['And the next day? A guide from the team shows you the city on a private tour, just your group.', 'See tours and prices', '/en/prices/'],
     siH: 'In the price', noH: 'Not in the price',
     si: [
       'An escort who speaks your language, door to door',
@@ -225,6 +221,7 @@ const T = {
       ['What if my flight is delayed?', `We track the flight and arrive for the real landing time, at no extra cost. From landing, ${ESPERA_MIN} minutes of waiting are included for immigration and bags; after that it is ${yen(ESPERA_EXTRA, 'en')} per 30 minutes.`],
       ['Can I book for today or tomorrow?', 'Message us on WhatsApp with your flight, time and hotel. If someone is free nearby, we confirm right away. On short notice it is not always possible, so the earlier the better.'],
       ['Also from the hotel to the airport, or from one city to another?', 'Yes, at the same price. We meet you in the hotel lobby and go with you to the check-in counter, the bullet train platform or your next hotel in another city.'],
+      ['Is there a round-trip discount?', `Yes. Two trips on the same journey (for example arrival and departure) cost ${yen(DTO_IDA_VUELTA, 'en')} less than booked separately, and three trips (arrival, change of city and departure) cost ${yen(DTO_PASE, 'en')} less. Kansai Airport ⇄ Osaka round trip: ${yen(IV - DTO_IDA_VUELTA, 'en')}.`],
       ['What if I arrive at night?', `Between 22:00 and 6:00 there is a ${yen(NOCHE, 'en')} surcharge. Once trains have stopped running, the trip is by taxi or night bus at your cost; we tell you the amount beforehand.`],
       ['Which languages?', 'The team speaks Spanish, English, Arabic, Russian, Turkish, French, Japanese and Indonesian. The language depends on who is free in your area that day; we confirm it when you book.'],
       ['How do I pay and cancel?', 'Cash in yen when you reach the hotel, or in advance with Wise or Revolut. Cancelling is free up to 72 hours before; with less than 72 hours notice, half the price is charged.'],
@@ -240,7 +237,7 @@ const T = {
     ],
     alt: { kix: 'Kansai International Airport (KIX), an artificial island in Osaka Bay, seen from the air', tren: 'A shinkansen bullet train passing in front of Mount Fuji' },
     fotoPie: 'Tokyo to Kyoto by bullet train: we see you to your seat or make the trip with you.',
-    enlaces: [['Kansai Airport guide', '/en/kansai-airport/'], ['Tour prices', '/en/prices/'], ['Perks: eSIM and car with driver', '/en/perks/']],
+    enlaces: [['To Kyoto with kids and luggage', '/en/kansai-airport-to-kyoto-with-kids-and-luggage/'], ['Arriving late at night', '/en/arriving-late-at-night-kansai-airport/'], ['Elderly parents travelling alone', '/en/airport-assistance-japan-elderly-parents/'], ['Kansai Airport guide', '/en/kansai-airport/'], ['Tour prices', '/en/prices/'], ['Perks: eSIM and car with driver', '/en/perks/']],
     enlacesH: 'Keep reading', creditosH: 'Photos', actualizado: 'Updated',
   },
   ar: {
@@ -256,6 +253,7 @@ const T = {
     bandas: {
       como: ['HOW IT WORKS', 'كيف تتم الخدمة خطوة بخطوة'],
       precios: ['PRICE LIST', 'الأسعار حسب المسار'],
+      packs: ['PACKS & OPTIONS', 'الذهاب والعودة وباقة الرحلة والإضافات'],
       incluye: ['WHAT YOU GET', 'ما يشمله السعر وما لا يشمله'],
       quien: ['MADE FOR', 'لمن هذه الخدمة'],
       cerca: ['NEAREST GUIDE', 'نرسل الأقرب إليك'],
@@ -279,6 +277,12 @@ const T = {
       'MR-07': ['مطار ناريتا ⇄ فندق في طوكيو', 'وسط طوكيو، بقطار ناريتا إكسبرس أو سكايلاينر.', 'نحو ساعة'],
     },
     notaPrecio: `السعر للمجموعة لا للشخص: من شخص إلى ${MAX} مسافرين مع مرافق واحد. المدة هي مدة القطار فقط، دون احتساب الخروج من المطار أو المشي إلى الفندق. مسار آخر أو مدينة أخرى؟ اسألنا.`,
+    packs: [
+      ['ذهاب وعودة', 'الوصول والمغادرة في الرحلة نفسها: ننتظرك في اليوم الأول ونوصلك إلى المطار في اليوم الأخير.', `−${yen(DTO_IDA_VUELTA, 'ar')}`, `مثال: مطار كانساي ⇄ أوساكا، المساران معًا ${yen(IV - DTO_IDA_VUELTA, 'ar')} بدلًا من ${yen(IV, 'ar')}.`],
+      ['باقة الرحلة', 'ثلاثة مسارات: الوصول، والانتقال بين المدن مع الحقائب، والمغادرة. الرحلة كلها بمرافق.', `−${yen(DTO_PASE, 'ar')}`, `مثال: كانساي ← أوساكا، أوساكا ← كيوتو، كيوتو ← كانساي: ${yen(PASE - DTO_PASE, 'ar')} بدلًا من ${yen(PASE, 'ar')}.`],
+      ['الساعة الأولى في اليابان', 'ساعة إضافية بعد تسجيل الدخول: الصراف الآلي، شريحة الهاتف، أول تسوق من الكونبيني، محطة فندقك، وكيف تتنقل غدًا بمفردك.', `+${yen(PRIMERA_HORA, 'ar')}`, 'تُضاف إلى أي مسار وصول.'],
+    ],
+    packsTour: ['وفي اليوم التالي؟ مرشد من الفريق يعرّفك على المدينة في جولة خاصة لمجموعتك فقط.', 'الجولات وأسعارها', '/ar/prices/'],
     siH: 'يشمله السعر', noH: 'لا يشمله السعر',
     si: [
       'مرافق يتحدث لغتك من الباب إلى الباب',
@@ -318,6 +322,7 @@ const T = {
       ['ماذا لو تأخرت رحلتي؟', `نتابع الرحلة ونحضر في وقت الهبوط الفعلي دون رسوم. من لحظة الهبوط يشمل السعر ${ESPERA_MIN} دقيقة انتظار للجوازات والحقائب، وبعدها ${yen(ESPERA_EXTRA, 'ar')} لكل 30 دقيقة.`],
       ['هل أستطيع الطلب لليوم أو للغد؟', 'راسلنا على واتساب برقم الرحلة والوقت والفندق. إن كان أحدنا متاحًا بالقرب منك نؤكد فورًا. مع ضيق الوقت لا يكون ذلك ممكنًا دائمًا، فكلما بكّرت كان أفضل.'],
       ['وهل تشمل الخدمة من الفندق إلى المطار أو من مدينة إلى أخرى؟', 'نعم وبالسعر نفسه. نلتقيك في بهو الفندق ونرافقك حتى مكتب تسجيل الأمتعة أو رصيف الشينكانسن أو فندقك التالي في مدينة أخرى.'],
+      ['هل يوجد خصم للذهاب والعودة؟', `نعم. مساران في الرحلة نفسها (مثل الوصول والمغادرة) أقل بـ ${yen(DTO_IDA_VUELTA, 'ar')} من حجزهما منفصلين، وثلاثة مسارات (الوصول والانتقال بين المدن والمغادرة) أقل بـ ${yen(DTO_PASE, 'ar')}. مطار كانساي ⇄ أوساكا ذهابًا وعودة: ${yen(IV - DTO_IDA_VUELTA, 'ar')}.`],
       ['وماذا لو وصلت ليلًا؟', `بين الساعة 22:00 و6:00 تُضاف ${yen(NOCHE, 'ar')}. وبعد توقف القطارات يكون التنقل بسيارة الأجرة أو الحافلة الليلية على حسابك، ونخبرك بالتكلفة مسبقًا.`],
       ['بأي لغات؟', 'يتحدث الفريق العربية والإنجليزية والإسبانية والروسية والتركية والفرنسية واليابانية والإندونيسية. اللغة تعتمد على المتاح في منطقتك ذلك اليوم، ونؤكدها عند الحجز.'],
       ['كيف أدفع وكيف ألغي؟', 'نقدًا بالين عند الوصول إلى الفندق، أو مسبقًا عبر Wise أو Revolut. الإلغاء مجاني حتى 72 ساعة قبل الموعد، وبأقل من 72 ساعة يُحتسب نصف السعر.'],
@@ -338,7 +343,7 @@ const T = {
   },
 }
 
-const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`
+export const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`
 
 // ── Dibujos (trazo de tinta, un amarillo y un azul): uno por paso ──
 const DIBUJOS = [
@@ -352,7 +357,7 @@ const DIBUJOS = [
   `<svg viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#111418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 98V22h70v76" fill="#fff"/><path d="M40 36h10M58 36h10M76 36h10M40 50h10M58 50h10M76 50h10"/><path d="M50 98V70c0-4 3-7 7-7h12c4 0 7 3 7 7v28" fill="#1296DB"/><path d="M63 63v35"/><path d="M20 22h86"/><circle cx="124" cy="52" r="18" fill="#FFD400"/><path d="M115 52l7 7 12-14"/><path d="M12 98h136"/></g></svg>`,
 ]
 
-const CSS = `
+export const CSS = `
 @font-face{font-family:'Geist TK';src:url(/v7/letra/geist-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Oswald TK';src:url(/v9/letra/oswald-latin.woff2) format('woff2');font-weight:200 700;font-display:swap}
 :root{--am:#FFD400;--tinta:#111418;--cielo:#0B7FC0;--papel:#fff;--gris:#F2F3EF;--tenue:#4b5560;--linea:rgba(17,20,24,.18);--f:'Geist TK',system-ui,-apple-system,'Segoe UI',sans-serif;--rot:'Oswald TK','Arial Narrow','Helvetica Neue',Impact,sans-serif}
@@ -421,6 +426,14 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f);fo
 .mr-pieza .t{display:block;margin-top:6px;color:var(--tinta);font-weight:600;font-size:.86rem}
 .mr-precio{font-family:var(--rot);font-weight:700;font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
 .mr-nota{margin-top:20px!important;font-size:.92rem;color:var(--tenue);max-width:80ch}
+/* Packs y extras */
+.mr-packs{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.mr-pack{display:flex;flex-direction:column;border:2px solid var(--tinta);border-radius:14px;background:#fff;overflow:hidden}
+.mr-pack h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--am);border-bottom:2px solid var(--tinta);font-size:1.05rem;font-weight:700}
+.mr-pack h3 b{font-family:var(--rot);font-weight:700;font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
+.mr-pack p{padding:14px 16px 0;font-size:.96rem}
+.mr-pack .ej{margin-top:auto!important;padding:12px 16px 14px;font-size:.88rem;color:var(--tenue)}
+.mr-mas{margin-top:22px!important;font-size:1.02rem}.mr-mas a{font-weight:700}
 /* Qué entra y qué no */
 .mr-dos{display:grid;gap:18px;grid-template-columns:1fr 1fr}
 .mr-caja{border:2px solid var(--tinta);border-radius:14px;overflow:hidden;background:#fff}
@@ -496,14 +509,14 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f);fo
   .mr-pasos{grid-template-columns:1fr 1fr}.mr-pasos::before,.mr-tren{display:none}
   .mr-paso{padding-top:0}.mr-paso::before{top:-16px;inset-inline-start:auto;inset-inline-end:-8px;z-index:3;background:var(--am)}
   .mr-dib svg{width:auto;max-height:150px;margin-inline:auto}
-  .mr-quien{grid-template-columns:1fr 1fr}.mr-cerca{grid-template-columns:1fr}
+  .mr-quien{grid-template-columns:1fr 1fr}.mr-cerca{grid-template-columns:1fr}.mr-packs{grid-template-columns:1fr}
   .mr-cifras{grid-template-columns:1fr 1fr}.mr-cifras li:nth-child(3){border-inline-start:0}.mr-cifras li:nth-child(n+3){border-top:2px solid var(--tinta)}
 }
 @media (max-width:640px){
   body{font-size:16px}
   .mr .an,.mr-cab-ar .an,.mr-pie-ar .an{width:min(1120px,100% - 32px)}
   .mr-portada{min-height:auto}.mr-portada .an{padding-block:56px 30px}
-  .mr-pasos,.mr-dos,.mr-quien{grid-template-columns:1fr}.mr-pasos{gap:30px}
+  .mr-pasos,.mr-dos,.mr-quien,.mr-packs{grid-template-columns:1fr}.mr-pasos{gap:30px}
   .mr-lista{grid-template-columns:1fr}
   .mr-banda .an{gap:10px;flex-wrap:wrap;row-gap:2px}.mr-banda h2{flex-basis:100%}
   .mr-sec{padding-block:34px 48px}
@@ -513,7 +526,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f);fo
 `
 
 // Entrada escalonada y altura real de la cabecera (para que las bandas se peguen debajo).
-const JS = `(()=>{var d=document,r=d.documentElement,c=d.querySelector('.cab-es,.cab-en,.mr-cab-ar');
+export const JS = `(()=>{var d=document,r=d.documentElement,c=d.querySelector('.cab-es,.cab-en,.mr-cab-ar');
 function a(){c&&r.style.setProperty('--cab',c.offsetHeight+'px')}a();addEventListener('resize',a);
 if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 r.classList.add('mr-js');var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');o.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
@@ -547,7 +560,7 @@ function pagina(lang) {
   const mailto = `mailto:${MAIL}?subject=${encodeURIComponent('Meet & Ride')}&body=${encodeURIComponent(t.waTexto)}`
   const btn = `<a class="mr-btn" href="${wa(t.waTexto)}" target="_blank" rel="noopener">${iconoWa} ${esc(t.wa)}</a>`
   const idiomas = Object.entries(RUTAS_ACOMPANANTE).filter(([l]) => l !== lang).map(([l, r]) => ({ lang: l, ruta: r, texto: NOMBRE[l] }))
-  const enPagina = [[t.bandas.como[1], '#como'], [t.bandas.precios[1], '#precios'], [t.bandas.incluye[1], '#incluye'], [t.bandas.faq[1], '#faq']]
+  const enPagina = [[t.bandas.como[1], '#como'], [t.bandas.precios[1], '#precios'], [t.bandas.packs[1], '#packs'], [t.bandas.incluye[1], '#incluye'], [t.bandas.faq[1], '#faq']]
   const creditos = Object.values(FOTOS).map((f) => `<li>${esc(t.alt[f === FOTOS.kix ? 'kix' : 'tren'])}: <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.autor)}</a>, ${esc(f.licencia)}</li>`).join('')
   const extra = `${esc(t.actualizado)}: <time datetime="${MODIFICADO}">${MODIFICADO}</time>`
   const cabecera = lang === 'es' ? cabeceraEsHTML({ actual: RUTAS_ACOMPANANTE.es, enPagina, idiomas })
@@ -607,27 +620,33 @@ ${cabecera}
 <p class="mr-nota">${esc(t.notaPrecio)}</p>
 </div></div></section>
 
-<section id="incluye">${banda(3, t.bandas.incluye)}
+<section id="packs">${banda(3, t.bandas.packs)}
 <div class="mr-sec"><div class="an">
+<ul class="mr-packs">${t.packs.map(([h, p, cifra, ej], i) => `<li class="mr-pack" data-ver style="--i:${i}"><h3>${esc(h)} <b>${esc(cifra)}</b></h3><p>${esc(p)}</p><p class="ej">${esc(ej)}</p></li>`).join('')}</ul>
+<p class="mr-mas">${esc(t.packsTour[0])} <a href="${t.packsTour[2]}">${esc(t.packsTour[1])}</a></p>
+</div></div></section>
+
+<section id="incluye">${banda(4, t.bandas.incluye, true)}
+<div class="mr-sec gris"><div class="an">
 <div class="mr-dos"><div class="mr-caja" data-ver><h3>${esc(t.siH)}</h3><ul>${t.si.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="mr-caja no" data-ver style="--i:1"><h3>${esc(t.noH)}</h3><ul>${t.no.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
 <ul class="mr-cifras" data-ver>${t.cifras.map(([n, d]) => `<li><b dir="ltr">${esc(n)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
 </div></div></section>
 
-<section id="para-quien">${banda(4, t.bandas.quien, true)}
-<div class="mr-sec gris"><div class="an">
+<section id="para-quien">${banda(5, t.bandas.quien)}
+<div class="mr-sec"><div class="an">
 <ul class="mr-quien">${t.quien.map(([h, p], i) => `<li data-ver style="--i:${i % 3}"><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul>
 </div></div></section>
 
-<section id="cerca">${banda(5, t.bandas.cerca)}
-<div class="mr-sec"><div class="an">
+<section id="cerca">${banda(6, t.bandas.cerca, true)}
+<div class="mr-sec gris"><div class="an">
 <div class="mr-cerca"><div><p>${esc(t.cercaP)}</p>
 <div class="mr-tabla"><table><thead><tr>${t.cercaCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.cercaFilas.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>
 <p class="mr-nota">${esc(t.cercaNota)}</p></div>
 <figure class="mr-foto" data-ver><img src="${FOTOS.tren.base}-1080.webp" srcset="${srcset(FOTOS.tren)}" sizes="(max-width:900px) 100vw, 520px" width="1080" height="720" alt="${esc(t.alt.tren)}" loading="lazy" decoding="async"><figcaption>${esc(t.fotoPie)}</figcaption></figure></div>
 </div></div></section>
 
-<section id="faq">${banda(6, t.bandas.faq, true)}
-<div class="mr-sec gris"><div class="an">
+<section id="faq">${banda(7, t.bandas.faq)}
+<div class="mr-sec"><div class="an">
 <div class="mr-faq">${t.faq.map(([q, r], i) => `<details${i < 2 ? ' open' : ''}><summary><h3 style="font:inherit;margin:0">${esc(q)}</h3></summary><p>${esc(r)}</p></details>`).join('')}</div>
 </div></div></section>
 

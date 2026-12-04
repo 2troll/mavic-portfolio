@@ -39,6 +39,8 @@ import { cabeceraEsHTML, cabeceraEsCSS } from './cabecera-es.mjs'
 import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 import { cabeceraEnHTML, cabeceraEnCSS } from './cabecera-en.mjs'
 import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
+// Meet & Ride (acompañante aeropuerto ⇄ hotel): rutas y precios de la fuente única.
+const AC = await import('../src/v7/acompanante.ts')
 
 // datosItinerarios.ts importa './itin-en' sin extensión (Vite sí, Node no).
 registerHooks({
@@ -713,7 +715,7 @@ const TR = {
       ['¿Puedo usar ICOCA o Suica en todos los trenes?', 'En JR, Hankyu, Hanshin, Keihan, Kintetsu, Nankai y el metro de Osaka, sí. En el shinkansen no con saldo: necesitas billete, o reservar en smartEX con la tarjeta registrada. En el Haruka y el rapi:t, el billete de limited express va aparte.'],
       ['¿Me compensa el JR Pass para Kansai?', 'Casi nunca si solo te mueves por Kansai: los trenes son baratos y los mejores muchas veces no son de JR. Suma tus trayectos con la tabla y compáralo con el precio del pase en japanrailpass.net.'],
       ['¿Cómo se llega a Kōyasan?', `Desde Namba, con el Nankai de la línea Kōya hasta Gokurakubashi y el funicular hasta Kōyasan: ${p.ky} y ≈ ${p.kyMin}. Con el limited express Kōya, ${p.kyle}. Desde la estación, un autobús sube al pueblo.`],
-      ['¿Me recoges en el aeropuerto?', 'No: soy guía de día y no hago traslados al aeropuerto. Te recojo en el vestíbulo de tu hotel en Osaka o en Kioto el día del tour.'],
+      ['¿Me recoges en el aeropuerto?', `Sí, con el servicio <a href="${AC.RUTAS_ACOMPANANTE.es}">Meet &amp; Ride</a>: una persona del equipo te espera en llegadas con tu nombre y va contigo en tren hasta el hotel, desde ${AC.yenAcompanante(AC.precioTrayecto('MR-04'), 'es')} por grupo hasta Osaka. No es un traslado en coche: vamos en transporte público. El día del tour te recojo en el vestíbulo del hotel.`],
     ],
     fuentesP: `Tarifas y tiempos: buscador de trayectos Jorudan, consultado el ${FECHA.es} para cada trayecto, con un tren de referencia del martes 17-11-2026 a las 10:00 (cada fila de la tabla enlaza su búsqueda). Normas de ICOCA, JR Pass y pases: webs oficiales.`,
     ctaH: 'Dime fechas y dónde duermes', ctaP: 'Te contesto yo, Tony, con la ruta del día y el precio cerrado del guía.', ctaB: 'Escribir por WhatsApp',
@@ -767,7 +769,7 @@ const TR = {
       ['Can I use ICOCA or Suica on every train?', 'On JR, Hankyu, Hanshin, Keihan, Kintetsu, Nankai and the Osaka Metro, yes. Not with stored value on the shinkansen: you need a ticket, or a smartEX booking with your registered card. On the Haruka and the rapi:t, the limited express ticket is separate.'],
       ['Is the JR Pass worth it for Kansai?', 'Rarely, if you only travel within Kansai: trains are cheap and the best ones are often not JR. Add up your trips with the table and compare with the pass price on japanrailpass.net.'],
       ['How do I get to Kōyasan?', `From Namba, the Nankai Kōya Line to Gokurakubashi and the cable car up to Kōyasan: ${p.ky} and ≈ ${p.kyMin}. On the Kōya limited express, ${p.kyle}. From the station a bus goes up to the town.`],
-      ['Do you pick us up at the airport?', 'No: I am a day guide and I do not do airport transfers. I meet you in your hotel lobby in Osaka or Kyoto on the day of the tour.'],
+      ['Do you pick us up at the airport?', `Yes, with the <a href="${AC.RUTAS_ACOMPANANTE.en}">Meet &amp; Ride</a> service: a member of the team waits at arrivals holding your name and rides the train with you to the hotel, from ${AC.yenAcompanante(AC.precioTrayecto('MR-04'), 'en')} per group to Osaka. It is not a car transfer: we travel on public transport. On the day of the tour I meet you in your hotel lobby.`],
     ],
     fuentesP: `Fares and times: the Jorudan route finder, checked on ${FECHA.en} for each route, using a reference train on Tuesday 17 Nov 2026 at 10:00 (each table row links to its search). ICOCA, JR Pass and pass rules: official websites.`,
     ctaH: 'Tell me your dates and where you stay', ctaP: 'I, Tony, reply with the day’s route and one fixed guide price.', ctaB: 'Message on WhatsApp',
@@ -821,7 +823,7 @@ const TR = {
       ['هل أستطيع استعمال ICOCA أو Suica في كل القطارات؟', 'في JR وهانكيو وهانشين وكيهان وكينتيتسو ونانكاي ومترو أوساكا، نعم. وفي الشينكانسن لا بالرصيد: تحتاج تذكرة أو حجزاً في smartEX ببطاقة مسجّلة. وفي Haruka وrapi:t تُدفع تذكرة Limited Express على حدة.'],
       ['هل يستحق JR Pass في كانساي؟', 'نادراً إن كان تنقلك داخل كانساي فقط: القطارات رخيصة، وأفضلها كثيراً ليست من JR. اجمع رحلاتك من الجدول وقارنها بسعر البطاقة في japanrailpass.net.'],
       ['كيف أصل إلى كوياسان؟', `من نامبا بقطار نانكاي على خط Kōya حتى Gokurakubashi، ثم القطار الجبلي إلى كوياسان: ${p.ky} و≈ ${p.kyMin}. وبقطار Kōya Limited Express: ${p.kyle}. ومن المحطة حافلة تصعد إلى البلدة.`],
-      ['هل تستقبلنا في المطار؟', 'لا: أنا مرشد نهاري ولا أقدّم خدمة النقل من المطار وإليه. أستقبلكم في بهو فندقكم في أوساكا أو كيوتو يوم الجولة.'],
+      ['هل تستقبلنا في المطار؟', `نعم، عبر خدمة <a href="${AC.RUTAS_ACOMPANANTE.ar}">Meet &amp; Ride</a>: أحد أفراد الفريق ينتظركم في صالة الوصول بلافتة تحمل اسمكم ويرافقكم بالقطار حتى الفندق، ابتداءً من ${AC.yenAcompanante(AC.precioTrayecto('MR-04'), 'ar')} للمجموعة إلى أوساكا. ليست توصيلًا بالسيارة: نتنقل بالمواصلات العامة. ويوم الجولة أستقبلكم في بهو الفندق.`],
     ],
     fuentesP: `الأسعار والأوقات: باحث الرحلات Jorudan، راجعته في <bdi dir="ltr">${FECHA.ar}</bdi> لكل رحلة، بقطار مرجعي يوم الثلاثاء <bdi dir="ltr">17-11-2026</bdi> الساعة <bdi dir="ltr">10:00</bdi> (كل صف في الجدول يربط ببحثه). قواعد ICOCA وJR Pass والبطاقات: المواقع الرسمية.`,
     ctaH: 'أخبرني بالتواريخ وأين تقيمون', ctaP: 'أردّ عليكم أنا، طوني، بمسار اليوم وسعر ثابت للمرشد.', ctaB: 'راسلني على واتساب',
@@ -866,7 +868,7 @@ const PL = {
       ['¿Se pueden hacer Hiroshima y Miyajima en días distintos?', `Mejor no: se hacen juntos en un día, la ciudad por la mañana y la isla por la tarde. Desde Shin-Osaka son ≈ ${p.hiMin} de shinkansen Nozomi (${p.hi} con asiento reservado).`],
       ['¿Y si viajamos con niños?', 'Nara es el día favorito con niños por los ciervos, y Osaka también funciona muy bien. El ritmo se ajusta a ellos y evitamos los autobuses llenos de Kioto.'],
       ['¿Hay comida halal y mezquitas?', 'Sí. Hay restaurantes con certificado halal cerca de Gion en Kioto y en Namba en Osaka, y en Kobe está la mezquita más antigua de Japón, de 1935. Si marcas «Halal y mezquitas», el plan incluye Kobe con guía.'],
-      ['¿Me recoges en el aeropuerto?', 'No: soy guía de día y no hago traslados al aeropuerto. Te recojo en el vestíbulo de tu hotel en Osaka o Kioto.'],
+      ['¿Me recoges en el aeropuerto?', `Sí, con el servicio <a href="${AC.RUTAS_ACOMPANANTE.es}">Meet &amp; Ride</a>: una persona del equipo te espera en llegadas con tu nombre y va contigo en tren hasta el hotel, desde ${AC.yenAcompanante(AC.precioTrayecto('MR-04'), 'es')} por grupo hasta Osaka. No es un traslado en coche: vamos en transporte público. El día del tour te recojo en el vestíbulo del hotel.`],
     ],
     cuantos: (r) => `Con 1 día, ${r[1]}. Con 2, ${r[2]}. Con 3 ves lo esencial: ${r[3]}. Con 5 añades ${r.extra5}, y con 7 también ${r.extra7}, sin prisas.`,
     ctaH: '¿Te preparo el plan con fechas?', ctaP: 'Dime fechas, dónde duermes y cuántos sois. Te contesto yo, Tony, con el plan y un precio cerrado.', ctaB: 'Escribir por WhatsApp',
@@ -906,7 +908,7 @@ const PL = {
       ['Can Hiroshima and Miyajima be done on different days?', `Better not: they go together in one day, the city in the morning and the island in the afternoon. From Shin-Osaka it is ≈ ${p.hiMin} on the Nozomi shinkansen (${p.hi} with a reserved seat).`],
       ['What if we travel with children?', 'Nara is the favourite day with children because of the deer, and Osaka works very well too. The pace adapts to them and we skip Kyoto’s crowded buses.'],
       ['Is there halal food and are there mosques?', 'Yes. There are halal-certified restaurants near Gion in Kyoto and in Namba in Osaka, and Kobe has Japan’s oldest mosque, built in 1935. If you tick “Halal and mosques”, the plan includes Kobe with a guide.'],
-      ['Do you pick us up at the airport?', 'No: I am a day guide and I do not do airport transfers. I meet you in your hotel lobby in Osaka or Kyoto.'],
+      ['Do you pick us up at the airport?', `Yes, with the <a href="${AC.RUTAS_ACOMPANANTE.en}">Meet &amp; Ride</a> service: a member of the team waits at arrivals holding your name and rides the train with you to the hotel, from ${AC.yenAcompanante(AC.precioTrayecto('MR-04'), 'en')} per group to Osaka. It is not a car transfer: we travel on public transport. On the day of the tour I meet you in your hotel lobby.`],
     ],
     cuantos: (r) => `With 1 day, ${r[1]}. With 2, ${r[2]}. With 3 you see the essentials: ${r[3]}. With 5 you add ${r.extra5}, and with 7 also ${r.extra7}, without rushing.`,
     ctaH: 'Shall I put the plan together with dates?', ctaP: 'Tell me your dates, where you stay and how many you are. I, Tony, reply with the plan and one fixed price.', ctaB: 'Message on WhatsApp',

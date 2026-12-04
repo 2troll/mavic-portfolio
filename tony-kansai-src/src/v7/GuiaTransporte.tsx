@@ -126,6 +126,12 @@ export default function GuiaTransporte({ id }: { id: GuiaId }) {
         </section>
 
         <section className="v7-seccion" id="precios">
+          {p.acompanante && (
+            <>
+              <h2>{p.acompanante.titulo}</h2>
+              <p className="v7-entradilla">{p.acompanante.texto} <a href={p.acompanante.ruta}>{p.acompanante.enlace}</a></p>
+            </>
+          )}
           <h2>{p.tour.titulo}</h2>
           <p className="v7-entradilla">{p.tour.texto}</p>
           <h3>{visible(p.preciosTitulo)}</h3>

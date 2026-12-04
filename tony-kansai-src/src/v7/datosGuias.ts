@@ -1,3 +1,4 @@
+import { RUTAS_ACOMPANANTE, precioTrayecto, yenAcompanante } from './acompanante'
 // Textos de las guías prácticas de transporte (GuiaTransporte.tsx): «Cómo ir de
 // Osaka a Kioto» y «Del aeropuerto de Kansai a Osaka y Kioto». Van aparte
 // para que la app y las cabeceras SEO conozcan las rutas sin cargar la página.
@@ -72,6 +73,8 @@ export interface PaginaGuia {
   etiquetas: { trayecto: string; tiempo: string; para: string }
   consejosTitulo: string; consejos: string[]
   tour: { titulo: string; texto: string }
+  /** Meet & Ride: acompañante del aeropuerto (o de la otra ciudad) al hotel; página estática. */
+  acompanante?: { titulo: string; texto: string; enlace: string; ruta: string }
   preciosTitulo: string; medio: string; completo: string; porGrupo: string
   notas: string[]
   faqTitulo: string; faq: { p: string; r: string }[]
@@ -127,6 +130,11 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
       'Si quieres ir sentado seguro, mira el coche Premium de Keihan, el «A-Seat» de JR o un asiento reservado en el shinkansen. Todos llevan suplemento.',
       'Antes de elegir tren, piensa dónde está tu hotel: muchas veces el mejor tren es el que sale más cerca.',
     ],
+    acompanante: {
+      titulo: '¿Cambias de hotel con todas las maletas?',
+      texto: `Con Meet & Ride, una persona del equipo te recoge en el vestíbulo de tu hotel de Osaka y va contigo en tren hasta la recepción del hotel de Kioto (o al revés): andén, transbordos y ascensores resueltos. ${yenAcompanante(precioTrayecto('MR-03'), 'es')} por grupo de 1 a 6 personas, billetes aparte.`,
+      enlace: 'Ver el servicio de acompañante', ruta: RUTAS_ACOMPANANTE.es,
+    },
     tour: {
       titulo: 'O te recojo en el hotel y vamos juntos',
       texto: 'Si prefieres no pensar en trenes, te recojo en el vestíbulo de tu hotel en Osaka y vamos a Kioto juntos. Soy Tony, guía privado: solo tu grupo, a tu ritmo.',
@@ -199,6 +207,11 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
       'If you want a guaranteed seat, look at Keihan\'s Premium Car, JR\'s "A-Seat" or a reserved seat on the shinkansen. All cost extra.',
       'Before choosing a train, think about where your hotel is: often the best train is simply the one that leaves closest.',
     ],
+    acompanante: {
+      titulo: 'Changing hotels with all your bags?',
+      texto: `With Meet & Ride, a member of the team meets you in your Osaka hotel lobby and rides the train with you to the front desk of your Kyoto hotel (or the other way): platform, transfers and elevators sorted. ${yenAcompanante(precioTrayecto('MR-03'), 'en')} per group of 1 to 6 people, tickets separate.`,
+      enlace: 'See the escort service', ruta: RUTAS_ACOMPANANTE.en,
+    },
     tour: {
       titulo: 'Or I pick you up at your hotel and we go together',
       texto: 'If you\'d rather not think about trains, I meet you in your hotel lobby in Osaka and we go to Kyoto together. I\'m Tony, a private guide: just your group, at your pace.',
@@ -279,7 +292,12 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     ],
     tour: {
       titulo: 'Y al día siguiente, te recojo en el hotel y vamos juntos',
-      texto: 'No hago traslados desde el aeropuerto: soy guía de día. Cuando ya te hayas instalado, te recojo en el vestíbulo de tu hotel en Osaka o Kioto y salimos a ver la ciudad. Soy Tony, guía privado: solo tu grupo, a tu ritmo.',
+      texto: 'Cuando ya te hayas instalado, te recojo en el vestíbulo de tu hotel en Osaka o Kioto y salimos a ver la ciudad. Soy Tony, guía privado: solo tu grupo, a tu ritmo.',
+    },
+    acompanante: {
+      titulo: '¿Prefieres que alguien te espere en llegadas?',
+      texto: `Con Meet & Ride, una persona del equipo te espera en el aeropuerto con tu nombre, saca contigo los billetes y va a tu lado en tren hasta la recepción del hotel. No es un coche: vamos en transporte público. Hasta un hotel de Osaka, ${yenAcompanante(precioTrayecto('MR-04'), 'es')} por grupo de 1 a 6 personas; hasta Kioto, Nara o Kobe, ${yenAcompanante(precioTrayecto('MR-05'), 'es')}.`,
+      enlace: 'Ver el servicio de acompañante', ruta: RUTAS_ACOMPANANTE.es,
     },
     preciosTitulo: 'Precio por grupo, hasta 6 personas',
     medio: 'Medio día · 4 horas', completo: 'Día completo · 8 horas', porGrupo: 'por grupo',
@@ -293,7 +311,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
       { p: '¿Cuál es la forma más rápida de ir del aeropuerto de Kansai a Namba?', r: 'El Nankai rapi:t, desde unos 34 minutos hasta Nankai Namba. Necesitas un billete de limited express además del normal. El Nankai Airport Express hace el mismo trayecto en unos 45 minutos sin ese suplemento.' },
       { p: '¿Cómo voy del aeropuerto de Kansai a Kioto sin cambiar de transporte?', r: 'En el JR Haruka, unos 80 minutos hasta la estación de Kioto, o en el Airport Limousine Bus, entre 1 h 25 y 1 h 30 hasta la salida Hachijō de la estación de Kioto, según el tráfico.' },
       { p: '¿Puedo usar ICOCA o Suica desde el aeropuerto?', r: 'Sí, para el billete normal en JR y en Nankai. Para el Haruka y el rapi:t necesitas además un billete de limited express.' },
-      { p: '¿Me recoges en el aeropuerto?', r: 'No: soy guía de día y no hago traslados. Te recojo en el vestíbulo de tu hotel en Osaka o Kioto el día del tour.' },
+      { p: '¿Me recoges en el aeropuerto?', r: `Sí, con el servicio Meet & Ride: una persona del equipo te espera en llegadas con tu nombre y va contigo en tren hasta el hotel, desde ${yenAcompanante(precioTrayecto('MR-04'), 'es')} por grupo hasta Osaka. No es un traslado en coche: vamos en transporte público. El día del tour te recojo en el vestíbulo del hotel.` },
     ],
     final: { titulo: '¿Vemos Osaka o Kioto juntos?', texto: 'Dime cuándo llegas, dónde está tu hotel y cuántas personas vienen. Te contesto yo, Tony, normalmente el mismo día.', boton: 'Escríbeme por WhatsApp' },
     altFoto: 'Canal de Dōtonbori con sus carteles luminosos, Osaka',
@@ -355,7 +373,12 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     ],
     tour: {
       titulo: 'And the next day, I pick you up at your hotel and we go together',
-      texto: 'I don\'t do airport transfers: I\'m a day guide. Once you\'ve settled in, I meet you in your hotel lobby in Osaka or Kyoto and we head out to see the city. I\'m Tony, a private guide: just your group, at your pace.',
+      texto: 'Once you\'ve settled in, I meet you in your hotel lobby in Osaka or Kyoto and we head out to see the city. I\'m Tony, a private guide: just your group, at your pace.',
+    },
+    acompanante: {
+      titulo: 'Would you rather have someone waiting at arrivals?',
+      texto: `With Meet & Ride, a member of the team waits at the airport holding your name, gets the tickets with you and rides the train by your side to the hotel front desk. It is not a car: we travel on public transport. To an Osaka hotel, ${yenAcompanante(precioTrayecto('MR-04'), 'en')} per group of 1 to 6 people; to Kyoto, Nara or Kobe, ${yenAcompanante(precioTrayecto('MR-05'), 'en')}.`,
+      enlace: 'See the escort service', ruta: RUTAS_ACOMPANANTE.en,
     },
     preciosTitulo: 'Price per group, up to 6 people',
     medio: 'Half day · 4 hours', completo: 'Full day · 8 hours', porGrupo: 'per group',
@@ -369,7 +392,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
       { p: 'What is the fastest way from Kansai Airport to Namba?', r: 'The Nankai rapi:t, from about 34 minutes to Nankai Namba. You need a limited express ticket on top of the basic fare. The Nankai Airport Express makes the same trip in about 45 minutes without that extra ticket.' },
       { p: 'How do I get from Kansai Airport to Kyoto without changing?', r: 'On the JR Haruka, about 80 minutes to Kyoto Station, or on the Airport Limousine Bus, 1 h 25 to 1 h 30 to Kyoto Station\'s Hachijō exit, depending on traffic.' },
       { p: 'Can I use ICOCA or Suica from the airport?', r: 'Yes, for the basic fare on JR and Nankai. Haruka and rapi:t also need a limited express ticket.' },
-      { p: 'Do you pick us up at the airport?', r: 'No: I\'m a day guide and don\'t do transfers. I meet you in your hotel lobby in Osaka or Kyoto on the day of the tour.' },
+      { p: 'Do you pick us up at the airport?', r: `Yes, with the Meet & Ride service: a member of the team waits at arrivals holding your name and rides the train with you to the hotel, from ${yenAcompanante(precioTrayecto('MR-04'), 'en')} per group to Osaka. It is not a car transfer: we travel on public transport. On the day of the tour I meet you in your hotel lobby.` },
     ],
     final: { titulo: 'Shall we see Osaka or Kyoto together?', texto: 'Tell me when you arrive, where your hotel is and how many you are. I reply myself, usually the same day.', boton: 'Message me on WhatsApp' },
     altFoto: 'Dōtonbori canal with its neon signs, Osaka',
