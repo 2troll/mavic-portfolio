@@ -26,11 +26,18 @@
 .cv-precios > * { margin: 0; }
 .cv-precios-tit { font-weight: 700; color: var(--tinta, #1e2a36); font-size: 1rem; }
 .cv-precios ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.cv-precios li {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-  padding: 10px 0; border-bottom: 1px solid var(--linea, rgba(30, 42, 54, 0.12));
-  color: var(--tenue, #515b67); font-size: 1rem;
+.cv-precios li { border-bottom: 1px solid var(--linea, rgba(30, 42, 54, 0.12)); }
+/* La fila entera es el enlace a WhatsApp: 44 px de alto para el dedo. */
+.cv-precios li a {
+  display: flex; align-items: baseline; gap: 12px; min-height: 44px;
+  padding: 10px 0; color: var(--tenue, #515b67); font-size: 1rem; text-decoration: none;
 }
+.cv-precios li a strong { margin-inline-start: auto; }
+.cv-precios li a .cv-ir { color: #1f7a4d; font-size: 1.25rem; line-height: 1; }
+.cv-precios li a:hover span:first-child, .cv-precios li a:focus-visible span:first-child { text-decoration: underline; }
+.v8-faq-wa a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: #1f7a4d; text-decoration: none; }
+.v8-faq-wa a:hover { text-decoration: underline; }
+.v8-faq-wa svg { width: 18px; height: 18px; }
 .cv-precios li:last-child { border-bottom: 0; }
 .cv-precios li strong { color: var(--tinta, #1e2a36); font-size: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cv-precios-nota { color: var(--tenue, #515b67); font-size: 0.95rem; }

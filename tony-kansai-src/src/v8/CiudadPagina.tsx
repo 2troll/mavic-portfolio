@@ -99,10 +99,16 @@ const VENTA = {
   en: { resenas: 'reviews', leer: 'Read all reviews', titulo: 'What guests say', precio: 'One fixed price per group, not per person', corto: 'Kyoto, 2 hours', medio: 'Half day', completo: 'Full day', traducida: 'Translated from Spanish', nota: 'A private guide just for your group. Hotel pick-up.' },
 } as const
 /** Mensaje de WhatsApp ya escrito con la ciudad: el cliente solo añade fechas y personas. */
-function mensajeCiudad(lang: 'es' | 'en', ciudad: string) {
+function mensajeCiudad(lang: 'es' | 'en', ciudad: string, opcion?: string) {
+  const que = opcion ? ` (${opcion})` : ''
   return lang === 'es'
-    ? `Hola, me interesa un guía privado en ${ciudad}.\nFechas: \nPersonas: `
-    : `Hi, I'd like a private guide in ${ciudad}.\nDates: \nGroup size: `
+    ? `Hola, me interesa un guía privado en ${ciudad}${que}.\nFechas: \nPersonas: `
+    : `Hi, I'd like a private guide in ${ciudad}${que}.\nDates: \nGroup size: `
+}
+/** Enlace al final de cada respuesta de las preguntas frecuentes. */
+const PREGUNTA_CTA: Record<Lengua | 'tg', string> = {
+  es: 'Pregúntanos por WhatsApp', en: 'Ask us on WhatsApp', ar: 'اسألنا على واتساب',
+  ru: 'Спросить в WhatsApp', tg: 'Спросить в Telegram',
 }
 const RESENAS_PAG: Record<'es' | 'en', string> = { es: '/es/#resenas', en: '/en/#resenas' }
 
@@ -118,7 +124,7 @@ function FranjaNota({ lang, lista }: { lang: 'es' | 'en'; lista: ResenaC[] }) {
   )
 }
 
-function FranjaVenta({ lang, ciudad, lista, wa }: { lang: 'es' | 'en'; ciudad: CiudadId; lista: ResenaC[]; wa: string }) {
+function FranjaVenta({ lang, ciudad, lista, wa, waOpcion }: { lang: 'es' | 'en'; ciudad: CiudadId; lista: ResenaC[]; wa: string; waOpcion: (opcion: string) => string }) {
   const t = VENTA[lang]
   const citas = useMemo(() => citasCiudad(lista, ciudad, lang), [lista, ciudad, lang])
   const yen = (n: number) => '¥' + n.toLocaleString(lang === 'es' ? 'de-DE' : 'en-US')
@@ -133,7 +139,16 @@ function FranjaVenta({ lang, ciudad, lista, wa }: { lang: 'es' | 'en'; ciudad: C
     <section className="cv-franja" aria-label={t.titulo}>
       <div className="cv-precios">
         <p className="cv-precios-tit">{t.precio}</p>
-        <ul>{precios.map(([n, v]) => <li key={n + v}><span>{n}</span><strong><bdi>{yen(v)}</bdi></strong></li>)}</ul>
+        {/* Clarity, móvil, 5-12-2026: en /es/kyoto/ se tocaban más los precios que el botón,
+            y no pasaba nada. Cada fila abre WhatsApp con esa opción ya escrita. */}
+        <ul>{precios.map(([n, v]) => (
+          <li key={n + v}>
+            <a href={waOpcion(`${n}, ${yen(v)}`)} target="_blank" rel="noopener noreferrer"
+              onClick={() => window.gtag?.('event', 'generate_lead', { pagina: `ciudad-${ciudad}`, canal: 'whatsapp_fila_precio', valor: v })}>
+              <span>{n}</span><strong><bdi>{yen(v)}</bdi></strong><span className="cv-ir" aria-hidden="true">›</span>
+            </a>
+          </li>
+        ))}</ul>
         <p className="cv-precios-nota">{t.nota}</p>
         <a className="v7-boton cv-wa" href={wa} target="_blank" rel="noopener noreferrer"
           onClick={() => window.gtag?.('event', 'generate_lead', { pagina: `ciudad-${ciudad}`, canal: 'whatsapp_franja' })}>
@@ -309,7 +324,7 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
           </div>
         </section>
 
-        {venta && <FranjaVenta lang={venta} ciudad={c.id} lista={resenas} wa={wa} />}
+        {venta && <FranjaVenta lang={venta} ciudad={c.id} lista={resenas} wa={wa} waOpcion={(o) => enlaceGuia(guia, mensajeCiudad(venta, c.nombre[venta], o))} />}
 
         {/* Ficha rápida (ciudades.ts): qué es, cuánto cuesta y cómo se reserva, antes
             de la galería. Es lo primero que lee una IA y lo que busca el cliente. */}
@@ -382,6 +397,13 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
               <details key={f.q}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
+                {/* También se tocaban las respuestas (Clarity, 5-12-2026): quien lee una, quiere preguntar. */}
+                <p className="v8-faq-wa">
+                  <a href={wa} target="_blank" rel="noopener noreferrer"
+                    onClick={() => window.gtag?.('event', 'generate_lead', { pagina: `ciudad-${c.id}`, canal: tg ? 'telegram_pregunta' : 'whatsapp_pregunta' })}>
+                    <IconoCanal tg={tg} /> {PREGUNTA_CTA[tg ? 'tg' : lang]}
+                  </a>
+                </p>
               </details>
             ))}
           </div>
