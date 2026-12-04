@@ -85,15 +85,32 @@ if (paginas.length === 0) {
 }
 
 // Primero las páginas de Tony y Larion y las de respuesta; el resto, por ruta.
-const peso = (r) => (/^\/(es|en|ar|ru|larion|tr|fr|private|familias|ru\/filipp)\/$/.test(r) ? 0 : /calculadora|calculator|herramientas\/$|tools\/$|tiktok\/$|partners|precios|prices|resenas|reviews|avis|otzyv/.test(r) ? 1 : 2)
-paginas.sort((a, b) => peso(a.ruta) - peso(b.ruta) || a.ruta.localeCompare(b.ruta))
+// Después de portadas y precios, las páginas que responden lo que se pregunta a una IA
+// antes de contratar (ciudades, coste, rutas, idioma del guía). Antes ese hueco lo
+// llenaba el orden alfabético (leyendas en árabe) y estas quedaban solo como URL.
+const CLAVE = [
+  '/private/private-tour-guide-japan-cost/', '/private/luxury-private-tour-guide-japan/', '/private/japan-itinerary-two-weeks/',
+  '/private/japan-honeymoon-private-guide/', '/private/kyoto-private-tour-car-driver/', '/private/japan-family-trip-private-guide/',
+  '/private/multi-day-private-guide-japan/', '/private/japan-trip-for-seniors-private-guide/', '/private/about-mario/',
+  '/private/kyoto/', '/private/tokyo/', '/private/hiroshima-miyajima/',
+  '/en/kyoto/', '/en/osaka/', '/en/nara/', '/en/hiroshima/', '/en/himeji/', '/en/kobe/', '/en/routes/',
+  '/en/halal-kyoto-osaka/', '/en/muslim-female-guide-japan/', '/en/spanish-speaking-guide-japan/', '/en/arabic-speaking-guide-japan/',
+  '/en/kyoto-private-guide-family/', '/en/nara-day-trip-from-osaka/', '/en/travel-to-japan-from-uk-and-usa/',
+  '/es/kyoto/', '/es/osaka/', '/es/nara/', '/es/hiroshima/', '/es/himeji/', '/es/kobe/', '/es/rutas/',
+  '/es/tour-privado-o-en-grupo-japon/', '/es/guia-espanol-kansai/', '/es/guia-musulmana-japon/',
+  '/es/excursion-hiroshima-miyajima-desde-osaka/', '/es/excursion-nara-desde-osaka/', '/es/viajar-a-japon-desde-espana-y-latinoamerica/',
+  '/ar/from-gulf/',
+]
+const peso = (r) => (r === '/' || /^\/(es|en|ar|ru|larion|tr|fr|private|familias|ru\/filipp)\/$/.test(r) ? 0 : /calculadora|calculator|herramientas\/$|tools\/$|tiktok\/$|partners|precios|prices|resenas|reviews|avis|otzyv/.test(r) ? 1 : CLAVE.includes(r) ? 1.5 : 2)
+paginas.sort((a, b) => peso(a.ruta) - peso(b.ruta) || (peso(a.ruta) === 1.5 ? CLAVE.indexOf(a.ruta) - CLAVE.indexOf(b.ruta) : a.ruta.localeCompare(b.ruta)))
 
 const llms = existsSync(join(dest, 'llms.txt')) ? readFileSync(join(dest, 'llms.txt'), 'utf8').trim() : '# Tony Kansai Guide'
 const hoy = new Date().toISOString().slice(0, 10)
 // Con 500 páginas el archivo pasaba de 3 MB y los asistentes lo recortaban o no lo leían.
 // Entra el texto completo hasta ~450 KB (portadas de cada guía primero); del resto se da
 // la lista de URL, y cada página tiene además su propio index.md.
-const LIMITE = 450 * 1024
+// 730 KB desde el 4-12-2026 para que quepan las páginas CLAVE (~320 KB) sin echar a nadie.
+const LIMITE = 730 * 1024
 const dentro = [], fuera = []
 let usado = llms.length
 for (const p of paginas) {
