@@ -80,7 +80,7 @@ const T: Record<ContractLang, Template> = {
       },
       {
         title: '8. Payment Terms',
-        body: 'Payment is due on the terms agreed at the time of booking. Accepted methods: cash (JPY), bank transfer, or Wise. Non-payment of the agreed amount entitles the Guide to cancel services without refund.\n\nAll prices are in Japanese Yen (JPY) unless otherwise agreed in writing.',
+        body: 'Payment is due on the terms agreed at the time of booking. Accepted methods: cash (JPY), Wise or Revolut. Non-payment of the agreed amount entitles the Guide to cancel services without refund.\n\nAll prices are in Japanese Yen (JPY) unless otherwise agreed in writing.',
       },
     ],
     sigClientLabel: 'Client Signature',
@@ -133,7 +133,7 @@ const T: Record<ContractLang, Template> = {
       },
       {
         title: '8. Condiciones de Pago',
-        body: 'El pago se realizará en los términos acordados en el momento de la reserva. Métodos aceptados: efectivo (JPY), transferencia bancaria o Wise. El impago del importe acordado faculta al Guía a cancelar los servicios sin reembolso.\n\nTodos los precios se expresan en yenes japoneses (JPY) salvo acuerdo escrito en contrario.',
+        body: 'El pago se realizará en los términos acordados en el momento de la reserva. Métodos aceptados: efectivo (JPY), Wise o Revolut. El impago del importe acordado faculta al Guía a cancelar los servicios sin reembolso.\n\nTodos los precios se expresan en yenes japoneses (JPY) salvo acuerdo escrito en contrario.',
       },
     ],
     sigClientLabel: 'Firma del Cliente',
@@ -186,7 +186,7 @@ const T: Record<ContractLang, Template> = {
       },
       {
         title: '8. Условия оплаты',
-        body: 'Оплата производится на условиях, согласованных при бронировании. Принимаемые способы оплаты: наличные (иены, JPY), банковский перевод или Wise. Неоплата согласованной суммы даёт гиду право аннулировать услуги без возврата средств.\n\nВсе цены указаны в японских иенах (JPY), если иное не оговорено в письменном виде.',
+        body: 'Оплата производится на условиях, согласованных при бронировании. Принимаемые способы оплаты: наличные (иены, JPY), Wise или Revolut. Неоплата согласованной суммы даёт гиду право аннулировать услуги без возврата средств.\n\nВсе цены указаны в японских иенах (JPY), если иное не оговорено в письменном виде.',
       },
     ],
     sigClientLabel: 'Подпись клиента',

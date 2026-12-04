@@ -51,7 +51,7 @@ const T = {
     faqH: 'Questions from US travelers',
     faq: [
       ['How much does a private guide in Kyoto cost?', `One price for your whole group of up to 6 people: half day ${yen(P.medio)}, full day ${yen(P.completo)}, long day trips from ${yen(P.lejos)} (base rate). In cherry blossom season (1 March - 25 April) it is ${yen(sakura.medio)} / ${yen(sakura.completo)} / from ${yen(sakura.lejos)}.`],
-      ['Can I pay from the US?', 'Yes. Pay in cash in yen on the day, or in advance with Wise, Revolut, PayPay or bank transfer once the date is confirmed on WhatsApp.'],
+      ['Can I pay from the US?', 'Yes. Pay in cash in yen on the day, or in advance with Wise or Revolut once the date is confirmed on WhatsApp.'],
       ['Do I need to tip?', 'No. Tipping is not customary in Japan, and the price is the full guide fee.'],
       ['What is the time difference for planning calls?', 'Japan is 14 hours ahead of New York in winter (13 in summer) and 17 hours ahead of Los Angeles (16 in summer). WhatsApp messages are answered in Japan time.'],
       ['When should I book for cherry blossom season?', 'As early as you can. Late March and early April is the busiest time of the year in Kyoto and the first dates fill up months ahead.'],
@@ -86,7 +86,7 @@ const T = {
     faqH: 'Preguntas de viajeros de EE. UU.',
     faq: [
       ['¿Cuánto cuesta un guía privado en Kioto?', `Un precio para todo el grupo de hasta 6 personas: medio día ${yen(P.medio)}, día completo ${yen(P.completo)}, excursiones lejanas desde ${yen(P.lejos)} (tarifa base). En sakura (1 de marzo - 25 de abril): ${yen(sakura.medio)} / ${yen(sakura.completo)} / desde ${yen(sakura.lejos)}.`],
-      ['¿Puedo pagar desde Estados Unidos?', 'Sí. En efectivo en yenes el mismo día, o por adelantado con Wise, Revolut, PayPay o transferencia cuando la fecha esté confirmada por WhatsApp.'],
+      ['¿Puedo pagar desde Estados Unidos?', 'Sí. En efectivo en yenes el mismo día, o por adelantado con Wise o Revolut cuando la fecha esté confirmada por WhatsApp.'],
       ['¿Hay que dejar propina?', 'No. En Japón no se da propina y el precio es el total del guía.'],
       ['¿Qué diferencia horaria hay?', 'Japón va 14 horas por delante de Nueva York y Miami en invierno (13 en verano) y 17 por delante de Los Ángeles (16 en verano).'],
       ['¿Cuándo reservar para el sakura?', 'Cuanto antes. Finales de marzo y principios de abril es la época más llena del año en Kioto.'],

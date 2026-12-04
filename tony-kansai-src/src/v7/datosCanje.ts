@@ -144,10 +144,10 @@ export const REGLAS: Record<string, Record<Lang, string[]>> = {
     ru: ['−10 %, если бронируем мы', 'Один час, в помещении'],
   },
   maikoyate: {
-    es: ['10 % menos reservando conmigo', 'En la privada entro a traducir'],
-    en: ['10% off when I book', 'In a private session I translate'],
-    ar: ['خصم 10% عندما أحجز أنا', 'في الجلسة الخاصة أترجم أنا'],
-    ru: ['−10 %, если бронируем мы', 'На частной церемонии мы переводим'],
+    es: ['10 % menos reservando conmigo', 'Sesiones privadas traducidas por vuestro guía'],
+    en: ['10% off when I book', 'Private sessions translated by your guide'],
+    ar: ['خصم 10% عندما أحجز أنا', 'جلسات خاصة يترجمها مرشدك'],
+    ru: ['−10 %, если бронируем мы', 'Частные церемонии с переводом вашего гида'],
   },
   shaquda: {
     es: ['10 % menos conmigo', 'Sin los 10.000 ¥ de intérprete', 'Envío del pincel aparte'],

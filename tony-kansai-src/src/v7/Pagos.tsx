@@ -1,8 +1,8 @@
-// Pago por adelantado de Tony: Wise, Revolut y PayPay (25-11-2026: «quita PayPal»).
+// Pago por adelantado de Tony: Wise y Revolut (25-11-2026: «quita PayPal»; 4-12-2026: fuera PayPay y transferencia).
 // Siempre después del WhatsApp: primero se confirma la fecha, luego se paga.
-// Si falta el enlace de un medio (REVOLUT_TONY / PAYPAY_TONY vacíos en contenido.ts),
+// Si falta el enlace de un medio (REVOLUT_TONY vacío en contenido.ts),
 // el botón abre WhatsApp pidiendo los datos de ese medio: nunca un enlace inventado.
-import { WISE_TONY, REVOLUT_TONY, PAYPAY_TONY, WA_TONY } from './contenido'
+import { WISE_TONY, REVOLUT_TONY, WA_TONY } from './contenido'
 
 const TXT: Record<string, { antes: string; pedir: (m: string) => string }> = {
   es: { antes: 'o paga por adelantado con', pedir: (m) => `Hola, Tony. Quiero pagar el tour por ${m}.` },
@@ -13,7 +13,6 @@ const TXT: Record<string, { antes: string; pedir: (m: string) => string }> = {
 const MEDIOS = [
   { nombre: 'Wise', url: WISE_TONY },
   { nombre: 'Revolut', url: REVOLUT_TONY },
-  { nombre: 'PayPay', url: PAYPAY_TONY },
 ]
 
 export function PagosAdelantado({ lang, pagina, valor, className = 'v7-plan-pagar-enlace' }: { lang: string; pagina?: string; valor?: number; className?: string }) {

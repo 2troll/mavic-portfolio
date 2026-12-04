@@ -553,9 +553,9 @@ const LISTA: App[] = [
     marca: { fondo: '#7a1f2b', tinta: '#f6e9dc', boton: '#f6e9dc', botonTinta: '#7a1f2b', palabra: '舞' },
     vistazo: { reserva: 'tony' },
     t: {
-      es: { que: 'Ceremonia del té en Kioto, en grupo o privada, con explicación en inglés.', ventaja: 'Escríbeme por WhatsApp con la fecha y cuántos sois: te la reservo yo con un 10 % menos. En la privada entro contigo a traducir.' },
-      en: { que: 'Tea ceremony in Kyoto, shared or private, explained in English.', ventaja: 'Send me the date and group size on WhatsApp: I book it for you with 10% off. For a private one I come in to translate.' },
-      ar: { que: 'حفل الشاي في كيوتو، جماعي أو خاص، مع شرح بالإنجليزية.', ventaja: 'أرسل لي التاريخ وعددكم عبر واتساب: أحجزه لك بخصم 10%. في الحفل الخاص أدخل معك لأترجم.' },
+      es: { que: 'Ceremonia del té en Kioto, en grupo o privada, con explicación en inglés.', ventaja: 'Escríbeme por WhatsApp con la fecha y cuántos sois: te la reservo yo con un 10 % menos. Sesiones privadas traducidas por vuestro guía.' },
+      en: { que: 'Tea ceremony in Kyoto, shared or private, explained in English.', ventaja: 'Send me the date and group size on WhatsApp: I book it for you with 10% off. Private sessions translated by your guide.' },
+      ar: { que: 'حفل الشاي في كيوتو، جماعي أو خاص، مع شرح بالإنجليزية.', ventaja: 'أرسل لي التاريخ وعددكم عبر واتساب: أحجزه لك بخصم 10%. الجلسات الخاصة يترجمها مرشدك.' },
     },
   },
   {
