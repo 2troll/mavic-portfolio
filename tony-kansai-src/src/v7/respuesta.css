@@ -58,3 +58,8 @@
 .v7-lista-respuesta { display: grid; gap: 10px; padding-inline-start: 1.2em; max-width: 46rem; }
 .v7-fuentes { display: grid; gap: 6px; padding-inline-start: 1.2em; font-size: 0.92rem; word-break: break-word; }
 .v7-cambio { color: var(--tenue); font-size: 0.95rem; }
+
+/* Reseñas citadas dentro de una respuesta: mismas tarjetas que la portada, con
+   la firma abajo aunque los textos midan distinto. */
+.v7 .v7-resp-opiniones { margin-top: 20px; }
+.v7 .v7-resp-opiniones figcaption { margin-top: auto; }

@@ -67,7 +67,9 @@ export type LangRespuesta = 'es' | 'en' | 'ar'
 export const REVISADO = '2026-10-14'
 
 export interface Tabla { cabecera: string[]; filas: string[][]; nota: string }
-export interface Seccion { titulo: string; parrafos?: string[]; lista?: string[]; tabla?: Tabla }
+/** Reseña real de reviews.json citada dentro de una respuesta. `traducida`: el original está en español. */
+export interface Opinion { texto: string; nombre: string; lugar: string; traducida?: boolean }
+export interface Seccion { titulo: string; parrafos?: string[]; lista?: string[]; tabla?: Tabla; opiniones?: Opinion[]; cierre?: string }
 export interface PaginaRespuesta {
   lang: LangRespuesta; ruta: string; inicio: string; grupo: GrupoRespuesta
   // Foto de portada (clave de creditosZonas.json) y su nombre para los créditos.

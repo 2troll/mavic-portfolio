@@ -242,6 +242,21 @@ export function SeccionesRespuesta({ id, fuentes = false }: { id: RespuestaId; f
           {s.parrafos?.map((t) => <p key={t} className="v7-entradilla">{visible(t)}</p>)}
           {s.lista && <ul className="v7-lista-respuesta">{s.lista.map((t) => <li key={t}>{visible(t)}</li>)}</ul>}
           {s.tabla && <TablaRespuesta tabla={s.tabla} />}
+          {s.opiniones && (
+            <div className="v7-resenas v7-resp-opiniones">
+              {s.opiniones.map((o) => (
+                <figure key={o.nombre} className="tarjeta">
+                  <div className="v7-estrellas" aria-label="5/5">★★★★★</div>
+                  <blockquote>{o.texto}</blockquote>
+                  <figcaption>
+                    <span className="v7-resena-inicial" aria-hidden="true">{[...o.nombre][0]}</span>
+                    <span><strong>{o.nombre}</strong><small>{o.lugar}{o.traducida ? ' · translated from Spanish' : ''}</small></span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          {s.cierre && <p className="v7-tabla-nota">{s.cierre}</p>}
         </section>
       ))}
       {seguir && (

@@ -463,13 +463,13 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
       },
       {
         titulo: 'What travellers say',
-        parrafos: [
-          '28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish; the ones below marked “translated” are translated from Spanish.',
-          '“We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!” Jhon & Lisa, Australia and England, Kyoto, October 2026.',
-          '“Tony made our family trip incredible, and his warmth is wonderful.” Lau Perdomo, Colombia, Kyoto, November 2026 (translated).',
-          '“Tony is an extraordinary guide. He designed the route for us, taking into account what we had seen the day before, and he picked us up at the hotel.” Alba Romero Villa, Spain, Kyoto, October 2026 (translated).',
-          'All the reviews, in their original language, are on the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
+        parrafos: ['28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish.'],
+        opiniones: [
+          { texto: 'We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!', nombre: 'Jhon & Lisa', lugar: 'Kyoto · Australia and England' },
+          { texto: 'Tony made our family trip incredible, and his warmth is wonderful.', nombre: 'Lau Perdomo', lugar: 'Kyoto · Colombia', traducida: true },
+          { texto: 'Tony is an extraordinary guide. He designed the route for us, taking into account what we had seen the day before, and he picked us up at the hotel.', nombre: 'Alba Romero Villa', lugar: 'Kyoto · Spain', traducida: true },
         ],
+        cierre: 'All the reviews, in their original language, are in the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
       },
     ],
     precios: {
@@ -541,13 +541,13 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
       },
       {
         titulo: 'What travellers say',
-        parrafos: [
-          '28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish; the ones below marked “translated” are translated from Spanish.',
-          '“We arrived at the hotel and Tony was already waiting for us. In the few hours we had, he showed us the main sights of Osaka.” Laura M., Spain, Osaka, October 2026 (translated).',
-          '“Punctual and friendly. He showed us around Osaka in detail.” Marc, Osaka, October 2026 (translated).',
-          '“We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!” Jhon & Lisa, Australia and England, Kyoto, October 2026.',
-          'All the reviews, in their original language, are on the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
+        parrafos: ['28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish.'],
+        opiniones: [
+          { texto: 'We arrived at the hotel and Tony was already waiting for us. In the few hours we had, he showed us the main sights of Osaka.', nombre: 'Laura M.', lugar: 'Osaka · Spain', traducida: true },
+          { texto: 'Punctual and friendly. He showed us around Osaka in detail.', nombre: 'Marc', lugar: 'Osaka', traducida: true },
+          { texto: 'We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!', nombre: 'Jhon & Lisa', lugar: 'Kyoto · Australia and England' },
         ],
+        cierre: 'All the reviews, in their original language, are in the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
       },
     ],
     precios: {
@@ -623,13 +623,13 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
       },
       {
         titulo: 'What travellers say',
-        parrafos: [
-          '28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish; the ones below marked “translated” are translated from Spanish.',
-          '“Ten out of ten. Tony explains everything, he is very patient and great fun.” Sara Gil, Spain, Nara, October 2026 (translated).',
-          '“He was attentive to the whole group at all times (five of us) and adapted perfectly to the changes we asked for.” Teddy Maiden, Spain, Kyoto, November 2026 (translated).',
-          '“We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!” Jhon & Lisa, Australia and England, Kyoto, October 2026.',
-          'All the reviews, in their original language, are on the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
+        parrafos: ['28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish.'],
+        opiniones: [
+          { texto: 'Ten out of ten. Tony explains everything, he is very patient and great fun.', nombre: 'Sara Gil', lugar: 'Nara · Spain', traducida: true },
+          { texto: 'He was attentive to the whole group at all times (five of us) and adapted perfectly to the changes we asked for.', nombre: 'Teddy Maiden', lugar: 'Kyoto · Spain', traducida: true },
+          { texto: 'We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!', nombre: 'Jhon & Lisa', lugar: 'Kyoto · Australia and England' },
         ],
+        cierre: 'All the reviews, in their original language, are in the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
       },
     ],
     precios: {
