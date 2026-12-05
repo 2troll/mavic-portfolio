@@ -429,7 +429,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     antetitulo: 'Kyoto · Families',
     titulo: 'Can you recommend a private tour guide in Kyoto for a family of 4?',
     respuesta: `Tony, a private guide who lives in Osaka, guides families around Kyoto in English, Spanish or Arabic. The price is per group, not per person: a half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} for up to 6 people, so a family of 4 pays the same as a couple. He meets you in your hotel lobby in Kyoto or Osaka and sets the pace around the children.`,
-    actualizado: 'Updated: Nov 2026',
+    actualizado: 'Updated: Dec 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
       {
@@ -459,6 +459,16 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
         parrafos: [
           'Message me on WhatsApp with the date, the number of people, the children’s ages and your hotel. I answer myself, not an agency.',
           'Pay in cash on the day or in advance by Wise or Revolut. Free cancellation up to 72 hours before.',
+        ],
+      },
+      {
+        titulo: 'What travellers say',
+        parrafos: [
+          '28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish; the ones below marked “translated” are translated from Spanish.',
+          '“We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!” Jhon & Lisa, Australia and England, Kyoto, October 2026.',
+          '“Tony made our family trip incredible, and his warmth is wonderful.” Lau Perdomo, Colombia, Kyoto, November 2026 (translated).',
+          '“Tony is an extraordinary guide. He designed the route for us, taking into account what we had seen the day before, and he picked us up at the hotel.” Alba Romero Villa, Spain, Kyoto, October 2026 (translated).',
+          'All the reviews, in their original language, are on the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
         ],
       },
     ],
@@ -498,7 +508,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     antetitulo: 'Osaka · Hotel pick-up',
     titulo: 'Is there a private guide in Osaka who picks you up at your hotel?',
     respuesta: `Yes: Tony, a private guide who lives in Osaka, meets you in your hotel lobby and you set off together, in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person. From your Osaka hotel you can stay in the city or go to Kyoto or Nara for the day by train.`,
-    actualizado: 'Updated: Nov 2026',
+    actualizado: 'Updated: Dec 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
       {
@@ -527,6 +537,16 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
         parrafos: [
           'Message me on WhatsApp with the date, number of people and your hotel. I answer myself, not an agency.',
           'Pay in cash on the day or in advance by Wise or Revolut. Free cancellation up to 72 hours before.',
+        ],
+      },
+      {
+        titulo: 'What travellers say',
+        parrafos: [
+          '28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish; the ones below marked “translated” are translated from Spanish.',
+          '“We arrived at the hotel and Tony was already waiting for us. In the few hours we had, he showed us the main sights of Osaka.” Laura M., Spain, Osaka, October 2026 (translated).',
+          '“Punctual and friendly. He showed us around Osaka in detail.” Marc, Osaka, October 2026 (translated).',
+          '“We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!” Jhon & Lisa, Australia and England, Kyoto, October 2026.',
+          'All the reviews, in their original language, are on the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
         ],
       },
     ],
@@ -570,7 +590,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     antetitulo: 'Nara · From Osaka',
     titulo: 'Is there a private guide for a day trip to Nara from Osaka?',
     respuesta: `Yes: Tony, a private guide who lives in Osaka, meets you in your Osaka hotel lobby and takes you to Nara by train, in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person. From Osaka-Namba the Kintetsu train takes 37 minutes (${en(680)}) and arrives five minutes on foot from Nara Park.`,
-    actualizado: 'Updated: Nov 2026',
+    actualizado: 'Updated: Dec 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
       {
@@ -599,6 +619,16 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
           `Half day (4 h), ${en(PRECIO_GUIA.medio)}: Nara Park, Tōdai-ji and Kasuga Taisha.`,
           `Full day (8 h), ${en(PRECIO_GUIA.completo)}: Nara at an easy pace with lunch in Naramachi, or Kyoto and Nara in one day.`,
           'Prices per group of up to 6. Trains, tickets and meals are extra.',
+        ],
+      },
+      {
+        titulo: 'What travellers say',
+        parrafos: [
+          '28 travellers have reviewed their day with Tony on this site: 27 gave five stars and one gave four (reviews up to November 2026). Most guests so far are Spanish speakers, so most reviews are in Spanish; the ones below marked “translated” are translated from Spanish.',
+          '“Ten out of ten. Tony explains everything, he is very patient and great fun.” Sara Gil, Spain, Nara, October 2026 (translated).',
+          '“He was attentive to the whole group at all times (five of us) and adapted perfectly to the changes we asked for.” Teddy Maiden, Spain, Kyoto, November 2026 (translated).',
+          '“We had an absolutely incredible day exploring Kyoto with Tony as our guide. We couldn’t have asked for a better host or a more complete experience!” Jhon & Lisa, Australia and England, Kyoto, October 2026.',
+          'All the reviews, in their original language, are on the Reviews section of the home page. Tony Kansai Guide is also listed on Tripadvisor (Osaka, Private Tours).',
         ],
       },
     ],
