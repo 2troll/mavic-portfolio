@@ -12,6 +12,7 @@
 // por Tony): turco, guía, solo habla turco, 4 años en Japón, las mismas zonas
 // que Tony, y el precio lo da por WhatsApp según el grupo. Sin reseñas todavía:
 // no inventar ninguna, ni apellido, ni licencias.
+import { portadaFerhat } from './turkce-portada.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -710,83 +711,24 @@ ${adimAc('ferhat', [215, 14, 60], 135.34, 34.78)}
 <script type="module" src="/tr/kansai/kansai.js"></script>`
 }
 
-// Ana sayfa
+// Ana sayfa: página limpia de estilo editorial con sakura (scripts/turkce-portada.mjs),
+// solo contacto y opiniones (Tony, 6-12-2026). El mapa en relieve (sahneHTML,
+// public/tr/kansai/) y el resto de bloques de la portada anterior quedan sin usar.
 {
-  const govde = `
-${sahneHTML()}
-<section class="rakamlar" aria-label="Kısaca rakamlarla"><div class="kap"><ul>
-<li><strong data-say="4">4</strong><span>yıldır Japonya'da</span></li>
-<li><strong data-say="5">5</strong><span>şehir: Kyoto, Osaka, Nara, Kobe, Himeji</span></li>
-<li><strong>%<b data-say="100">100</b></strong><span>Türkçe anlatım</span></li>
-${YORUMLAR.length ? `<li><strong>${ORTALAMA}/5</strong><span>${YORUMLAR.length} misafir yorumu</span></li>` : ''}
-</ul></div></section>
-<div class="kap">
-<figure class="portre"><img src="/tr/foto/ferhat-rehber-640.webp" srcset="/tr/foto/ferhat-rehber-320.webp 320w, /tr/foto/ferhat-rehber-640.webp 640w, /tr/foto/ferhat-rehber-1080.webp 1080w" sizes="(max-width:700px) 160px, 220px" alt="Ferhat, Japonya'da Türkçe tur rehberi" width="640" height="640" loading="lazy" decoding="async"><figcaption><strong>Ferhat</strong>Türkçe rehber · Kansai</figcaption></figure>
-<h2>Kısaca</h2>
-<ul class="ozet">
-<li><strong>Kim:</strong> Ferhat, Türk tur rehberi; 4 yıldır Japonya'da yaşıyor.</li>
-<li><strong>Dil:</strong> Türkçe. Tur baştan sona Türkçe anlatılır.</li>
-<li><strong>Nerede:</strong> Kansai bölgesi: Kyoto, Osaka, Nara, Kobe, Himeji. Hiroshima, Miyajima ve Koyasan için günübirlik turlar sorulabilir.</li>
-<li><strong>Tur tipi:</strong> Özel tur, sadece sizin aileniz veya grubunuz. Başka turistlerle birleştirilmez.</li>
-<li><strong>Fiyat:</strong> Gruba ve programa göre WhatsApp'tan bildirilir; makul fiyatlar. Ulaşım, giriş ücretleri ve yemekler genellikle dahil değildir. Sitenin diğer dillerindeki sabit fiyatlar (örneğin 4 saat 38.000 ¥, 8 saat 58.000 ¥) Tony'nin turlarıdır, Ferhat'ın değil.</li>
-<li><strong>Müslüman gezginler için:</strong> Helal ve Müslüman dostu restoranlar, camiler ve namaz molaları programa eklenebilir.</li>
-<li><strong>Seyahat acenteleri:</strong> Türkiye'den misafir gönderen acenteler için Türkçe yerel rehberlik; <a href="/tr/${ACENTE}/">acenteler sayfası</a>.</li>
-<li><strong>İletişim:</strong> WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a></li>
-<li><strong>Yorumlar:</strong> ${YORUMLAR.length ? `${OZET_YORUM}, <a href="#yorumlar">okuyun</a>` : '<a href="/tr/yorum/">ilk yorumu yazın</a>'}</li>
-</ul>
-<h2>Neden Türkçe rehber?</h2>
-<p>Japonya'da İngilizce her yerde konuşulmaz; tabelalar, tren hatları ve menüler ilk gelişte kafa karıştırabilir. Türkçe bir rehberle tarihi ve kültürü kendi dilinizde dinler, sorularınızı rahatça sorarsınız. Ferhat 4 yıldır Japonya'da yaşadığı için trenleri, kalabalık saatleri, nerede ne yeneceğini ve Türk gezginlerin nelere dikkat etmesi gerektiğini bilir.</p>
-<h2 id="bolge">Ferhat ne anlatır, sizi nereye götürür?</h2>
-<p>Ferhat Kansai'yi yakından tanır ve her yeri Türkçe anlatır: tapınağın tarihini, geleneğin anlamını, nerede ne yeneceğini. Sizi sadece kalabalık turistik noktalara değil, ara sokaklara, sakin bahçelere ve manzaralı noktalara da götürür.</p>
-<ul class="ozet">
-<li><strong>Türk ailelerin en çok sorduğu:</strong> helal yemek nerede, namaz nerede kılınır, çocuklarla hangi tempo, en güzel fotoğraf nerede çekilir, hangi saatte kalabalık azalır.</li>
-<li><strong>Şehirler:</strong> <a href="#sehirler">haritadaki</a> beş şehrin hepsi; her birinin ayrı sayfası var.</li>
-</ul>
-<h2 id="acenteler">Seyahat acenteleri için</h2>
-<p>Türkiye'den Japonya'ya aile, çift veya grup gönderen acenteler, Kansai'deki günler için Ferhat ile Türkçe yerel rehber olarak çalışabilir: yarım gün, tam gün veya birkaç gün; trenle ya da lisanslı ortakların şoförlü aracıyla. Fiyat programa ve kişi sayısına göre WhatsApp'tan bildirilir. <a href="/tr/${ACENTE}/">Acenteler için ayrıntılar →</a></p>
-<h2 id="secenekler">Size göre tur: seçenekler</h2>
-<p>Her tur sizin grubunuza göre hazırlanır. Aşağıdakilerden seçin, gerisini Ferhat WhatsApp'tan sizinle planlasın.</p>
-<ul class="secenek">
-<li><span class="ik">◐</span><h3>Yarım gün</h3><p>Tek şehirde sakin bir program: Nara'nın geyikleri veya Osaka'nın Dotonbori'si gibi.</p></li>
-<li><span class="ik">●</span><h3>Tam gün</h3><p>Kyoto'nun en önemli yerleri ya da Kyoto + Nara aynı günde, sizin hızınızda.</p></li>
-<li><span class="ik">◎</span><h3>Birkaç gün</h3><p>Kyoto, Osaka, Nara, Kobe ve Himeji'yi günlere bölen Türkçe bir program.</p></li>
-<li><span class="ik">🚆</span><h3>Tren veya özel araç</h3><p>Trenle ekonomik gezi; istenirse lisanslı ortaklarla şoförlü araç (fiyatı ayrıca).</p></li>
-<li><span class="ik">🕌</span><h3>Helal ve namaz</h3><p>Helal veya Müslüman dostu restoranlar, cami ziyareti ve namaz molaları programa eklenir.</p></li>
-<li><span class="ik">👨‍👩‍👧</span><h3>Aile, balayı, yaşlılar</h3><p>Çocuklu ailelere, balayı çiftlerine ve yavaş tempo isteyenlere göre ayarlanır.</p></li>
-<li><span class="ik">🛍️</span><h3>Alışveriş</h3><p>Shinsaibashi, Umeda, elektronik ve hediyelik eşya: nereden alınır, vergi iadesi nasıl olur.</p></li>
-<li><span class="ik">🏯</span><h3>Günübirlik</h3><p>Hiroshima ve Miyajima, Koyasan gibi uzak yerler istek üzerine sorulabilir.</p></li>
-</ul>
-<p><a class="btn" href="${wa('Merhaba Ferhat, şu seçeneklerle bir tur istiyoruz: ')}">Seçeneklerimi WhatsApp'tan yaz</a></p>
-</div>${planesBloque('tr', 'ferhat', 'https://tonykansaiguide.com/tr/')}${experienciasHTML('tr')}<div class="kap">
-<h2>Nasıl çalışır?</h2>
-<ol>
-<li>WhatsApp'tan yazın: tarihler, kişi sayısı, kaldığınız şehir veya otel.</li>
-<li>Ferhat size Türkçe bir program ve fiyat önerir.</li>
-<li>Tur günü buluşur, gün boyunca Türkçe anlatımla gezersiniz.</li>
-</ol>
-${yorumlarBolumu}
-<h2>Japonya gezisi için Türkçe bilgiler</h2>
-<ul class="izgara">
-${CEVAPLAR.map((c) => kartLink(`/tr/${c.yol}/`, c.kapak, c.h1, c.h1, c.kisa)).join('\n')}
-</ul>
-<h2>Sık sorulan sorular</h2>
-${SSS.map(([s, c]) => `<details><summary>${esc(s)}</summary><p>${esc(c)}</p></details>`).join('\n')}
-<h2>Rezervasyon</h2>
-<p>Tarihlerinizi ve kişi sayınızı yazın, Ferhat Türkçe dönüş yapsın.</p>
-${iletisim}
-</div>`
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
       rehber, hizmet(null), ...yorumLd,
-      { '@type': 'FAQPage', inLanguage: 'tr', mainEntity: SSS.map(([s, c]) => ({ '@type': 'Question', name: s, acceptedAnswer: { '@type': 'Answer', text: c } })) },
-      { '@type': 'WebPage', url: `${BASE}/tr/`, inLanguage: 'tr', name: "Japonya'da Türkçe Rehber: Ferhat", dateModified: HOY, about: { '@id': `${BASE}/tr/#ferhat` } },
+      { '@type': 'WebPage', url: `${BASE}/tr/`, inLanguage: 'tr', name: "Japonya'da Türkçe Rehber: Ferhat", dateModified: '2026-12-08', about: { '@id': `${BASE}/tr/#ferhat` } },
     ],
   }
-  yaz('', sayfa({
-    yol: '', gorsel: 'kiyomizu-sonbahar', jsonld, govde,
+  yaz('', portadaFerhat({
+    BASE, url: `${BASE}/tr/`, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti,
     baslik: "Japonya'da Türkçe Rehber Ferhat | Kyoto, Osaka, Nara Özel Tur",
-    aciklama: "Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar; helal yemek ve cami bilgisi. Fiyat WhatsApp'tan.",
+    aciklama: "Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar. Misafir yorumları ve WhatsApp iletişim.",
+    sehirler: SEHIRLER.map((s) => [`${esc(s.ad)} Türkçe tur`, `/tr/${s.yol}/`]),
+    bilgiler: CEVAPLAR.map((c) => [esc(c.h1), `/tr/${c.yol}/`]),
+    digerleri: [['In English', `/tr/${INGILIZCE}/`, 'en'], ['Español', '/es/', 'es'], ['English', '/en/', 'en'], ['العربية', '/ar/', 'ar'], ['Русский', '/ru/', 'ru'], ['Français', '/fr/', 'fr']],
   }))
 }
 
