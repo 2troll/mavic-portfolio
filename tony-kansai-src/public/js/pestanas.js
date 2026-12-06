@@ -69,12 +69,14 @@
     if (!document.getElementById('pestanas-forma')) {
       var st = document.createElement('style')
       st.id = 'pestanas-forma'
-      st.textContent = '.pestanas-plegar{display:none}' +
+      st.textContent = 'main>[hidden]{display:none!important}' +
+        ':where(.pestanas-plegar){appearance:none;font:inherit;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:10px 16px}' +
+        '.pestanas-plegar{display:none}' +
         '.pestanas.plegado .pestanas-plegar{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 32px);max-width:560px;margin:10px auto;box-sizing:border-box;cursor:pointer}' +
         '.pestanas.plegado{text-align:center}' +
         '.pestanas.plegado .pestanas-lista{display:none!important}' +
         '.pestanas.plegado.abierto .pestanas-lista{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;overflow:visible;max-width:720px;margin:0 auto;padding:4px 16px 16px;text-align:start}' +
-        '.pestanas.plegado.abierto .pestana{white-space:normal;text-align:center;justify-content:center}' +
+        '.pestanas.plegado.abierto .pestanas-lista .pestana{white-space:normal;text-align:center;justify-content:center}' +
         '.pestanas-plegar .flecha{transition:transform .2s}.pestanas.abierto .pestanas-plegar .flecha{transform:rotate(180deg)}'
       document.head.appendChild(st)
     }

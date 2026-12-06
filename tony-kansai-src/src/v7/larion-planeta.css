@@ -31,6 +31,8 @@
   --boton-hover: #ffd998;
   --boton-tinta: #0b0d14;
   --sello: #f5c97a;
+  --sakura-hondo: #f5c97a;
+  --sakura-tinta: #f1ebe1;
   --estrella: #f5c97a;
   --inverso: #070910;
   --inverso-tinta: #f1ebe1;
@@ -95,6 +97,8 @@ html body .v7.v7-larion.v7-pagina.v7-larion :is(.v7-boton, .v7-tg):hover { backg
 /* ── Cabecera: una sola fila. Los enlaces de la página pasan al menú de botones. ── */
 .v7-larion .v7-cabecera .v7-anclas { display: none !important; }
 .v7-larion .v7-logo-torii { display: none !important; }
+/* Sin anclas, idiomas y botón se iban a la izquierda y dejaban media cápsula vacía: van al extremo derecho. */
+.v7-larion .v7-cabecera .v7-idiomas { margin-inline-start: auto; }
 .v7-larion .v7-logo::before {
   content: '';
   display: inline-block;
@@ -137,6 +141,15 @@ html body .v7.v7-larion.v7-pagina .pestana[aria-current='true'] { background: va
 .v7.v7-larion.v7-pagina .v7-pie .v7-pie-col { border: 0 !important; background: none !important; padding: 0 !important; }
 .v7.v7-larion.v7-pagina .v7-pie .v7-logo-texto { font: 600 20px/1.2 'Unbounded', sans-serif !important; color: var(--tinta); }
 .v7.v7-larion.v7-pagina .v7-pie .v7-pie-wa a { font: 600 17px/1.3 'Onest', sans-serif !important; color: var(--oro) !important; }
+/* El pie tiene marca + 4 columnas (Ещё, Другие языки, Правовая информация, HBH Group): con 3 columnas
+   la cuarta caía sola bajo la marca. En pantallas medias, la marca ocupa su propia fila. */
+@media (min-width: 1100px) {
+  .v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila { grid-template-columns: 1.5fr repeat(4, 1fr); }
+}
+@media (min-width: 901px) and (max-width: 1099px) {
+  .v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila { grid-template-columns: repeat(4, 1fr); }
+  .v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila > :first-child { grid-column: 1 / -1; }
+}
 @media (max-width: 900px) {
   .v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila { grid-template-columns: 1fr 1fr; }
   .v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila > :first-child { grid-column: 1 / -1; }
@@ -144,5 +157,75 @@ html body .v7.v7-larion.v7-pagina .pestana[aria-current='true'] { background: va
 body:has(.v7-larion) section.eq { --eq-fondo: #070910 !important; --eq-texto: #f1ebe1 !important; --eq-tenue: #b9b3c4 !important; --eq-acento: #f5c97a !important; --eq-linea: rgba(241, 235, 225, 0.12) !important; background: #070910 !important; color: #f1ebe1 !important; }
 body:has(.v7-larion) section.eq :is(a, summary, strong, span) { color: #f1ebe1 !important; }
 /* Tabla de temporadas: la fila de sakura traía un degradado rosa claro que dejaba el texto ilegible. */
-.v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura) { background: linear-gradient(90deg, rgba(245, 201, 122, 0.16), transparent) !important; }
-.v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura) * { color: var(--tinta) !important; -webkit-text-fill-color: currentColor; }
+html body .v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura, tr.v7-tp-sakura) { background: linear-gradient(90deg, rgba(245, 201, 122, 0.16), transparent) !important; }
+html body .v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura, tr.v7-tp-sakura) * { color: var(--tinta) !important; -webkit-text-fill-color: currentColor; }
+
+/* Menú de botones: las partes cerradas (atributo hidden) se quedaban ocupando sitio en blanco porque
+   reglas comunes como .v7-seccion{display:grid} ganan al [hidden] del navegador. */
+.v7.v7-larion.v7-pagina main > [hidden] { display: none !important; }
+
+/* Botón «Разделы ▾» y su rejilla con el mismo ancho, para que el menú abierto quede cuadrado. */
+html body .v7.v7-larion.v7-pagina .pestanas.plegado .pestanas-plegar {
+  display: flex !important; justify-content: space-between; align-items: center;
+  width: calc(100% - 32px); max-width: 688px; margin: 10px auto; padding: 12px 20px;
+  border-color: var(--oro);
+}
+html body .v7.v7-larion.v7-pagina .pestanas-plegar .flecha { font-size: 18px; line-height: 1; color: var(--oro); }
+html body .v7.v7-larion.v7-pagina .pestanas.plegado.abierto .pestanas-lista { max-width: 720px; padding: 4px 16px 16px; }
+html body .v7.v7-larion.v7-pagina .pestanas.plegado.abierto .pestana { padding: 12px 10px; line-height: 1.2 !important; }
+
+/* Letra pequeña legible: nada de 11-13 px en datos, notas, chips y cabeceras de tabla. */
+.v7.v7-larion.v7-pagina .v7-hero-datos li { font-size: 15px; }
+.v7.v7-larion.v7-pagina .v7-nota-tg { font-size: 15px; opacity: 1; color: var(--tenue); }
+.v7.v7-larion.v7-pagina .v9-guia-idiomas li { font-size: 14px; }
+.v7.v7-larion.v7-pagina .v9-fila-nombre p { font-size: 15px; }
+.v7.v7-larion.v7-pagina .v7-temporadas-tabla thead th { font-size: 14px; text-wrap: balance; }
+.v7.v7-larion.v7-pagina .pl-x { font-size: 14px; }
+.v7.v7-larion.v7-pagina .pl-x p { font-size: 14px; }
+
+/* Tabla de temporadas en móvil: en 3 columnas las etiquetas rusas se partían («Целый день (8 / ч)»)
+   a 11 px. Una fila por precio: etiqueta a la izquierda, cifra a la derecha. */
+@media (max-width: 640px) {
+  html body .v7.v7-larion.v7-pagina .v7-temporadas-tabla tr { grid-template-columns: 1fr; padding-bottom: 6px; }
+  html body .v7.v7-larion.v7-pagina .v7-temporadas-tabla tbody th { padding: 16px 18px 8px; font-size: 16px; }
+  html body .v7.v7-larion.v7-pagina .v7-temporadas-tabla tbody th small { font-size: 14px; margin-top: 4px; }
+  html body .v7.v7-larion.v7-pagina .v7-temporadas-tabla td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 18px; border-top: 1px solid var(--linea); font-size: 17px; }
+  html body .v7.v7-larion.v7-pagina .v7-temporadas-tabla td::before { display: inline; font-size: 15px; margin: 0; }
+}
+/* Datos de la portada: la primera raya tenía menos aire que las otras. */
+.v7.v7-larion.v7-pagina .v7-hero-datos li:first-child { padding-inline-start: var(--e-2); }
+
+/* Corea del Norte: «Смотреть туры» salía con letra crema sobre oro (ilegible) y el de Telegram en
+   azul ajeno a la paleta. Principal en oro con letra oscura; Telegram como botón de contorno dorado. */
+html body .v7.v7-larion.v7-pagina .kv-boton { color: #0b0d14 !important; font-weight: 700; box-shadow: none; }
+html body .v7.v7-larion.v7-pagina .kv-boton.kv-boton-tg { background: transparent !important; color: var(--oro) !important; border: 1.5px solid var(--oro) !important; }
+html body .v7.v7-larion.v7-pagina .kv-boton.kv-boton-tg:hover { background: rgba(245, 201, 122, 0.12) !important; }
+html body .v7.v7-larion.v7-pagina .kv-boton.kv-boton-tg svg { fill: currentColor; }
+
+/* Preguntas: el «+» venía en rosa; en oro de luna, y el círculo abierto en oro suave (no rosa claro). */
+html body .v7.v7-larion.v7-pagina .v7-faq summary::after {
+  background: rgba(245, 201, 122, 0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%23f5c97a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+html body .v7.v7-larion.v7-pagina .v7-faq details[open] summary::after { background-color: rgba(245, 201, 122, 0.22); }
+
+/* Tarjeta «Киото уже видели?»: el título se abría en cuatro renglones muy separados. */
+.v7.v7-larion.v7-pagina .v7-puerta-montana strong { line-height: 1.3; font-size: clamp(18px, 2vw, 21px); text-wrap: balance; }
+.v7.v7-larion.v7-pagina .v7-puerta-montana small { line-height: 1.45; }
+/* Teléfono entero en un renglón. */
+.v7.v7-larion.v7-pagina :is(.v7-nota-tg, .v7-pie) a[href^='https://wa.me'], .v7.v7-larion.v7-pagina .v7-nota-tg a { white-space: nowrap; }
+/* Notas bajo la tabla y el billete de Corea: 15 px y con aire. */
+.v7.v7-larion.v7-pagina .v7-temporadas-nota { font-size: 15px; line-height: 1.55; }
+.v7.v7-larion.v7-pagina .kv-nota { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--tenue); }
+/* Programas: «Организуем дополнительно» en 11 px mayúsculas; ahora legible y sin forzar mayúsculas. */
+html body .v7.v7-larion.v7-pagina .pl-x p { font-size: 14px; text-transform: none; letter-spacing: 0; opacity: 1; color: var(--tenue); }
+html body .v7.v7-larion.v7-pagina .pl-x span { font-size: 14px; padding: 5px 10px; }
+/* Chips de ciudades de «Загляните внутрь». */
+.v7.v7-larion.v7-pagina .v9-dentro-pestanas button { font-size: 15px; padding: 9px 16px; }
+.v7.v7-larion.v7-pagina .v9-dentro-pestanas button[aria-selected='true'] { background: var(--oro); border-color: var(--oro); color: #0b0d14; }
+.v7.v7-larion.v7-pagina .v9-dentro-pista { font-size: 15px; }
+
+/* Programas: en 4 columnas las tarjetas quedaban estrechas y «Запросить программу →» se partía en dos. */
+@media (min-width: 701px) {
+  html body .v7.v7-larion.v7-pagina .pl-l { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+}
+html body .v7.v7-larion.v7-pagina .pl-b { background: var(--oro); color: #0b0d14; }

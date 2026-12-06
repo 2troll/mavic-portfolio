@@ -163,7 +163,7 @@ tbody td{font:400 21px/1 var(--serif)}
  .alt-bar{display:flex;position:fixed;z-index:9;inset:auto 12px 12px;transform:translateY(140%);transition:transform .3s}
  .alt-bar.acik{transform:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.belir{opacity:1;transform:none;transition:none}.btn,.alt-bar{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.belir,.js .belir{opacity:1;transform:none;transition:none}.btn,.alt-bar{transition:none}}
 `
 
 export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti, sehirler, digerleri, PRECIOS, sehirKartlari }) {
@@ -210,18 +210,18 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
 :root{--papel:#171310;--blanco:#201a15;--tinta:#fbe9cf;--gris:#cdb79a;--linea:rgba(255,200,120,.2);--beni:#ff9a3c;--sakura:#231b14;--sans:'Tilt Neon',Geist,system-ui,sans-serif;--serif:'Tilt Warp',Geist,serif;--relieve:1px 1px 0 #ff9a3c,2px 2px 0 #f2762e,3px 3px 0 #e0592a,4px 4px 0 #c43f27,5px 5px 0 #9e2c22,6px 6px 0 #6e1f1b;color-scheme:dark}
 body{background:var(--papel);color:var(--tinta);font-family:'Tilt Neon',Geist,sans-serif}
 body *:not(svg):not(svg *){font-family:'Tilt Neon',Geist,sans-serif}
-h1,h2,.puan b,.puan strong,.ertugrul .yil,.tablo td b,.sehir h3,.pie-marka,.pie-rotulo{font-family:Nabla,'Tilt Warp',serif!important;font-weight:400!important;letter-spacing:0!important}
+h1,.puan b,.puan strong,.ertugrul .yil,.tablo td b{font-family:Nabla,'Tilt Warp',serif!important;font-weight:400!important;letter-spacing:0!important}
 h1{font-size:clamp(46px,6.4vw,92px)!important;line-height:1.02!important}
 h2{font-size:clamp(36px,4.6vw,64px)!important;line-height:1.05!important}
 h3,.btn,.cab nav a,.not-bas,.bolum-bas p,th,small,.sure{font-family:'Tilt Warp',Geist,sans-serif!important;font-weight:400!important}
 .hanko{font-size:0!important;background:none!important;width:auto!important;height:auto!important}
-.hanko::before{content:'TK';font:400 30px/1 Nabla,serif}
+.hanko::before{content:'TK';font:400 28px/1 'Tilt Warp',sans-serif;color:#ffd36b;text-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22}
 .cab{background:rgba(23,19,16,.86)!important;border-color:var(--linea)!important}
 a{color:#ffc278}
 .btn{background:#ffd36b!important;color:#2a1608!important;border-radius:10px!important;box-shadow:var(--relieve)!important;transform:translate(-3px,-3px);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22!important}
 .ozet p{color:var(--tinta)!important}.ozet strong{color:#ffd36b!important}
-.yorumlar>*,.tablo,.bilgi>div,.sehir a,.foto,.rehber img,.dahil{background:var(--blanco)!important;border:2px solid #ff9a3c!important;border-radius:12px!important;box-shadow:var(--relieve)!important;transform:translate(-3px,-3px)}
+.yorumlar>*,.tablo,.bilgi>div,.foto,.rehber img,.dahil{background:var(--blanco)!important;border:2px solid #ff9a3c!important;border-radius:12px!important;box-shadow:var(--relieve)!important;transform:translate(-3px,-3px)}
 .yorumlar>*,.bilgi>div,.dahil{padding:18px!important}
 .yorumlar{gap:28px!important}
 .tablo{padding:6px 10px}
@@ -229,14 +229,13 @@ a{color:#ffc278}
 .hoy{color:#ffd36b!important}.hoy::before{color:#ffd36b!important}
 .ertugrul{background:radial-gradient(80% 70% at 80% 0%,rgba(255,154,60,.16),transparent 60%),#1d1712!important}
 .sehir-foto,.foto img{border-radius:10px!important}
-.sehir a{display:block;padding:10px 10px 14px}
 .kanji{text-shadow:var(--relieve)!important}
 .tate{color:#ffd36b!important}
 .alt-bar{background:#ffd36b!important;color:#2a1608!important}
 .pestanas{position:sticky;top:0;z-index:40;background:rgba(23,19,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
-.pestanas-lista{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:0 auto;padding:16px 20px 20px}
+.pestanas-lista{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;box-sizing:content-box;width:min(1180px,100% - 2*clamp(20px,5vw,56px) - 8px);margin:0 auto;padding:16px 2px 20px 6px}
 .pestanas-lista::-webkit-scrollbar{display:none}
-.pestana{flex:none;padding:11px 18px;border-radius:10px;background:#2a2019;border:2px solid #ff9a3c;color:#ffd36b!important;text-decoration:none;font:400 16px/1 'Tilt Warp',sans-serif!important;box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22;transform:translate(-2px,-2px);transition:transform .15s,box-shadow .15s}
+.pestana{flex:none;padding:11px 16px;border-radius:10px;background:#2a2019;border:2px solid #ff9a3c;color:#ffd36b!important;text-decoration:none;font:400 16px/1 'Tilt Warp',sans-serif!important;box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22;transform:translate(-2px,-2px);transition:transform .15s,box-shadow .15s}
 .pestana:hover,.pestana[aria-current=true]{background:#ffd36b;color:#2a1608!important;transform:none;box-shadow:none}
 main p,main dd,main li,main blockquote{color:var(--tinta)}
 .not,.not-bas,small,.sure,.bolum-bas p{color:var(--gris)!important}
@@ -244,9 +243,43 @@ main p,main dd,main li,main blockquote{color:var(--tinta)}
 main dd,main dt,.giris p,.giris-metin p,.sehir p,.rehber p{color:var(--tinta)!important;opacity:1!important}
 main dd,.sehir p{color:var(--gris)!important}
 .pie-logo{width:auto;height:auto}
-.pie-logo::before{content:'TK';display:block;font:400 clamp(110px,15vw,180px)/1 Nabla,var(--serif)}
+.pie-logo::before{content:'TK';display:block;font:400 clamp(96px,13vw,160px)/1 'Tilt Warp',sans-serif;color:#ffd36b;text-shadow:var(--relieve),7px 7px 0 #4a1512,8px 8px 0 #4a1512}
 .pie-rotulo{color:inherit;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:clamp(38px,8.6vw,140px);line-height:1;margin-bottom:0;padding-bottom:clamp(24px,4vw,48px)}
 .pie-rotulo::after{display:none}
+/* Revisión 7-12 («todo colapsado»): en Nabla la K se lee como H («Hansai», «Hyoto») y la ı/i se
+   confunden, así que Nabla queda solo para h1, cifras y logo TK; el resto de titulares va en
+   Tilt Warp con el mismo relieve escalonado. Cajas con aire entre ellas para que el relieve no
+   pise a la siguiente, y nada de letra de lectura por debajo de 15 px. */
+h2,.sehir h3,.pie-marka,.pie-rotulo{font-family:'Tilt Warp',Geist,sans-serif!important;font-weight:400!important;letter-spacing:0!important;color:#ffd36b!important;text-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #f2762e,3px 3px 0 #c43f27,4px 4px 0 #6e1f1b}
+h2{font-size:clamp(32px,4vw,54px)!important;line-height:1.12!important}
+.son h2{font-size:clamp(36px,5vw,68px)!important}
+.sehir h3{font-size:clamp(26px,2.4vw,32px)!important;margin:16px 4px 8px!important}
+.pie-marka{font-size:clamp(26px,3vw,38px)!important}
+.pie-rotulo{-webkit-text-fill-color:#ffd36b;text-shadow:2px 2px 0 #ff9a3c,4px 4px 0 #e0592a,6px 6px 0 #9e2c22;font-size:clamp(34px,8vw,124px)!important;white-space:normal;line-height:1.05!important;padding-inline:16px}
+.foto{padding:10px}
+.foto .tate{padding-top:4px}
+.sehir>a{display:block;padding:10px 10px 16px;background:var(--blanco)!important;border:2px solid #ff9a3c!important;border-radius:12px!important;box-shadow:var(--relieve)!important;transform:translate(-3px,-3px)}
+.sehir small a{all:unset;display:inline;color:var(--gris);text-decoration:underline;cursor:pointer}
+.sehir small{font-size:13px;margin-top:14px;padding-inline:4px;line-height:1.5}
+.sehir p{padding-inline:4px}
+.serit{padding-top:6px;padding-bottom:20px}
+.bilgi{row-gap:22px!important;column-gap:clamp(24px,4vw,48px)!important}
+.bilgi>div{border-top:2px solid #ff9a3c!important}
+.yorumlar{row-gap:30px!important}
+.ertugrul li{color:var(--gris)!important;border-top-color:var(--linea)!important;line-height:1.6}
+.ertugrul li strong{color:var(--tinta)!important}
+.not,.yorumlar .kaynak,.sehir .sure,.yaz,.dahil,figcaption,.son .tel,.pie-imza p{font-size:15px!important}
+thead small,tbody small{font-size:14px!important}
+.pie-imza p{color:var(--gris)!important}
+.dahil{line-height:1.6}
+@media (max-width:860px){tbody td::before{font-size:14px!important}.bilgi{row-gap:18px!important}}
+.pestanas.plegado .pestanas-plegar{width:min(560px,100% - 2*clamp(20px,5vw,56px))!important;margin:12px auto!important;padding:13px 18px!important;font-size:17px!important}
+.pestanas.abierto .pestanas-plegar{justify-content:space-between!important;background:#ffd36b;color:#2a1608!important;transform:none;box-shadow:none}
+.pestanas.plegado.abierto .pestanas-lista{width:min(560px,100% - 2*clamp(20px,5vw,56px))!important;max-width:none!important;box-sizing:border-box!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;gap:14px 12px!important;padding:6px 0 20px 3px!important}
+.pestanas.plegado.abierto .pestana{padding:13px 10px!important}
+.pestanas.plegado.abierto .pestana-todo{grid-column:1/-1}
+.pie-rotulo{margin-bottom:0!important;padding-bottom:clamp(32px,4vw,56px)!important}
+@media (max-width:420px){.cab{gap:10px}.marca{gap:8px}.cab nav a[href="#yorumlar"]{display:none}}
 </style>
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>

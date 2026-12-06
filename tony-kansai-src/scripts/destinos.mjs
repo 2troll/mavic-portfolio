@@ -52,6 +52,32 @@ html[dir=rtl] .pestana{font-family:'IBM Plex Sans Arabic',sans-serif!important;f
 .pestana:nth-child(4n+1){background:#ffe7c9}.pestana:nth-child(4n+2){background:#f2d4dc}.pestana:nth-child(4n+3){background:#d6e6ff}.pestana:nth-child(4n+4){background:#e9dcff}
 .pestana:hover,.pestana[aria-current=true]{background:#171513!important;color:#ffe7c9!important}
 
+.pestanas-lista{max-width:1120px;padding:12px 28px;gap:8px!important}
+.pestanas-lista .pestana{padding:10px 14px}
+@media (max-width:719px){.pestanas-lista{padding:12px 16px}}
+html body .pestanas.plegado .pestanas-plegar{width:calc(100% - 32px);max-width:1064px;min-height:48px;padding:10px 18px;font-size:15px!important}
+.pestanas-plegar span{font:inherit}
+.pestanas-plegar .flecha{font-size:20px;line-height:1}
+html body .pestanas.plegado.abierto .pestanas-lista{max-width:1096px;padding:4px 16px 16px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.pestanas.plegado.abierto .pestanas-lista .pestana{min-height:48px;display:flex;align-items:center;line-height:1.15}
+html body .pestanas.plegado.abierto .pestanas-plegar{justify-content:space-between}
+html body ol.tf{border-top:0}
+html body .tf-f{margin-bottom:14px}
+.kap.estrecho{max-width:1120px}.kap.estrecho>*{max-width:780px}
+html body :is(.regla,.cierre){background:#fffaf2;color:#171513}
+html body .regla{border-bottom:3px solid #171513}html body .cierre{border-top:3px solid #171513;border-bottom:3px solid #171513}
+footer .mn-col a[href^=mailto]{overflow-wrap:anywhere}
+@media (min-width:720px) and (max-width:1023px){html body footer .mn-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body :is(.regla,.cierre) p{color:#4a453f}
+html body .regla-k>div+div{border-color:rgba(23,21,19,.18)}
+.kap.estrecho>h2{margin-bottom:14px}
+html:not([lang=es]) .tf-l{color:#8f2a16}
+html body #preguntas details{padding:4px 18px;margin-bottom:12px}
+html body #preguntas details p{padding-bottom:16px}
+.resumen span{font-size:14px;line-height:1.35}
+.ceja{font-size:13px}
+@media (max-width:719px){html body :is(.tf-x,.tf-d,.nota){font-size:15px}.resumen span{font-size:15px}html body .resumen{gap:10px}}
+@media (max-width:519px){html body .resumen{grid-template-columns:1fr;gap:8px}html body .resumen a{flex-direction:row;align-items:center;gap:14px;padding:12px 14px}.resumen a>span{flex:1;min-width:0}.resumen a>b{flex:none;white-space:nowrap;text-align:end}}
 main img{border:3px solid #171513;border-radius:14px}
 main section+section{border-top:3px solid #171513}
 main a.btn,main .btn,main a[class*=cta]{background:#171513!important;color:#ffe7c9!important;border-radius:999px!important;border:3px solid #171513!important}

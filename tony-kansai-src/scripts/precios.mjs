@@ -647,6 +647,50 @@ html section.eq strong,html section.eq summary{color:#f6e9f0!important}
 .pestana{flex:none;padding:9px 16px;border-radius:999px;border:2px solid #ff6fae;color:#ffe3f0!important;text-decoration:none;font:400 15px/1 'Tilt Neon',sans-serif!important;box-shadow:0 0 8px rgba(255,61,139,.5),inset 0 0 8px rgba(255,61,139,.3);text-shadow:0 0 6px #ff6fae}
 html[dir=rtl] .pestana{font-family:'IBM Plex Sans Arabic',sans-serif!important}
 .pestana:hover,.pestana[aria-current=true]{background:#ff6fae;color:#14080f!important;text-shadow:none}
+/* Revisión 7-12: el borde de neón se pintaba en cajas que no tenían relleno lateral (texto pegado al
+   tubo, «por grupo» cortado), y también en el plegable que ya envuelve otras tarjetas (caja dentro de caja). */
+main :is(.regla-k>div,.tf-f){padding:20px 18px!important}
+@media (min-width:720px){main :is(.regla-k>div,.tf-f){padding:24px 26px!important}main .regla-k>div+div{border:0!important}}
+main .regla-k{padding-block:18px}
+main .tf{border-top:0;display:grid;gap:14px}main .tf-f{border-bottom:0}
+main .tf-dest::before{inset-inline-start:0;inset-block:18px;border-radius:0 3px 3px 0}
+main #preguntas details{padding:2px 18px;margin-top:10px;border:0}
+main #preguntas details>p{padding:0 0 16px}
+main .regla-k{gap:12px}
+/* La tabla de temporadas solo tenía hoja en español: en EN/AR salía sin formato y apretada. */
+.temporadas{margin:28px 0 8px}.temporadas h3{margin:0 0 12px;font-size:1.3rem}
+.temporadas-tabla{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.temporadas-tabla table{width:100%;min-width:560px;border-collapse:collapse;font-size:.95rem}
+.temporadas-tabla th,.temporadas-tabla td{padding:14px 16px;text-align:start;border-bottom:1px solid var(--linea);vertical-align:middle}
+.temporadas-tabla thead th{font-size:.82rem;font-weight:600}
+.temporadas-tabla tbody th small{display:block;margin-top:2px;font-weight:400;font-size:.82rem}
+.temporadas-tabla td{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.temporadas-tabla tr:last-child th,.temporadas-tabla tr:last-child td{border-bottom:0}
+.temporadas-tabla tr.tp-sakura td{color:#ff9cc8}
+.temporadas-nota{margin:10px 2px 0;font-size:.9rem}
+@media (max-width:640px){html .temporadas-tabla{overflow:visible;background:none!important;box-shadow:none!important;border-radius:0}
+.temporadas-tabla table,.temporadas-tabla tbody,.temporadas-tabla tr{display:block;min-width:0}.temporadas-tabla thead{display:none}
+html .temporadas-tabla tr{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,111,174,.45)!important;overflow:hidden}
+.temporadas-tabla tbody th{grid-column:1/-1;padding:14px 14px 6px;border:0}
+.temporadas-tabla td{align-self:end;padding:6px 14px 14px;border:0;font-size:1rem;white-space:normal}
+.temporadas-tabla td::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:500;color:#d9c8d2;margin-bottom:2px}}
+.pestanas:not(.plegado) .pestanas-lista>.pestana:first-child{margin-inline-start:auto}.pestanas:not(.plegado) .pestanas-lista>.pestana:last-child{margin-inline-end:auto}
+html .cab-en.cab-en{--cn-barra:rgba(14,11,18,.9);--cn-panel:#1b1520;--cn-banda:#16111b;--cn-tinta:#f6e9f0;--cn-tenue:#bcaeb8;--cn-ai:#ff6fae;--cn-ai-hondo:#ff8fbd;--cn-oro:#ff6fae;--cn-oro-tinta:#ff9cc8;--cn-linea:rgba(246,233,240,.13);--logo-flor:#ff9cc8}
+html .pie-en.pie-en{--pn-banda:#0a080d;--pn-tinta:#f6e9f0;--pn-tenue:#bcaeb8;--pn-rosa:#ff9cc8;--pn-vino:#ff9cc8;--pn-verde:#ff6fae;--pn-linea:rgba(246,233,240,.14);--logo-flor:#ff9cc8;border-top-color:#ff6fae}
+.top .marca>span[aria-hidden]{display:none}
+footer details li,.pie-en details li{overflow-wrap:anywhere}
+main .cierre{background:var(--papel2)!important;color:var(--tinta)}main .cierre p{color:var(--gris)!important}
+main details.plegado{border-radius:0!important;box-shadow:none!important;border-block:1px solid rgba(255,111,174,.35)}
+main details.plegado>summary{color:#ffe3f0}
+main details.plegado>summary::after{border-color:#ff9cc8}
+main figure{overflow:hidden}main figure figcaption{margin:0;padding:7px 12px 9px;font-size:12px;color:#d9c8d2}
+main figure img{border-radius:0!important;filter:saturate(.95)}
+main .cd-c figure{box-shadow:none!important;border-radius:12px}
+.resumen{grid-template-columns:repeat(2,minmax(0,1fr))!important}.resumen li{grid-column:auto!important}
+.resumen a{border-color:rgba(255,111,174,.35)}
+.pestanas-plegar{background:transparent;font:inherit;text-align:start}
+.pestanas.plegado .pestanas-plegar{margin:10px auto}
+.pestanas.plegado.abierto .pestanas-plegar{background:#ff6fae;color:#14080f!important;text-shadow:none}
 @keyframes neon-parpadeo{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.heroe-t::before{animation:none}}
 `
