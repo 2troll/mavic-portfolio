@@ -1,195 +1,333 @@
-/* Menú de botones arriba y primera pantalla limpia (Tony, 6-12-2026).
-   Las partes de la página siguen en el HTML, en el mismo sitio: Google y las IA las leen igual.
-   Este script solo las agrupa tras botones para la persona que mira: la portada (hero) queda
-   sola y cada botón abre su parte. Sin JavaScript, la página se ve entera como siempre.
+/* Menú único y pie «créditos de película» (Tony, 7-12-2026: «un solo menú que tenga todo, formato
+   profesional, fácil de navegar»; «el final, como los créditos de una peli, sin repetir todo»).
 
-   Atributos de la etiqueta <script> (todos opcionales):
-     data-tras       selector del bloque tras el que va el menú (por defecto, el primer hijo de <main>)
-     data-siempre    selectores que no se ocultan nunca (resumen, llamada final…)
-     data-etiquetas  JSON {id: "texto del botón"} para acortar títulos largos
-     data-todo       texto del botón que enseña todo
-     data-sin-ocultar  si está, el menú solo salta a cada parte (páginas cortas) */
+   · La página se ve entera y se recorre bajando, con desplazamiento suave. Nada se esconde.
+   · Una barra fina se queda arriba al bajar: «☰ Menú» y la parte en la que estás, con su progreso.
+   · El menú (panel lateral en PC, pantalla completa en móvil) tiene: «En esta página» (cada parte
+     numerada), los enlaces del pie agrupados («Más») y el contacto. Los enlaces se COPIAN del pie al
+     abrir: en el HTML siguen una sola vez, así Google y las IA leen lo mismo que antes.
+   · El pie de la página se presenta como los créditos de una película: una columna centrada, el
+     papel en pequeño y el nombre en grande, las líneas aparecen una tras otra.
+   · Accesible: botón con aria-expanded, Esc cierra, el foco queda dentro del menú y vuelve al botón.
+   Colores y letras: variables --m-* que pone la hoja de cada página (ver «Variables» abajo).
+
+   Atributos de la etiqueta <script> (opcionales):
+     data-tras        bloque tras el que aparece la barra (por defecto, el primer hijo de <main>)
+     data-siempre     partes que no van en la lista «En esta página»
+     data-etiquetas   JSON {id | "^comienzo del título": "nombre corto"} para la lista
+     data-pie         selector del pie que se presenta como créditos (por defecto, el último <footer>)
+     data-sin-creditos  si está, el pie se deja como está */
 (function () {
   var yo = document.currentScript || document.querySelector('script[src*="pestanas.js"]')
   var cfg = (yo && yo.dataset) || {}
-  var vigente = null, abierta = null
-  function arrancar() {
-    var main = document.querySelector('main')
-    if (!main || main.querySelector('.pestanas')) return
-    var hijos = [].slice.call(main.children).filter(function (e) { return !/^(SCRIPT|STYLE|TEMPLATE)$/.test(e.tagName) })
+  var L = (document.documentElement.lang || 'es').slice(0, 2)
+  var T = {
+    es: { menu: 'Menú', pagina: 'En esta página', mas: 'Más', contacto: 'Contacto', cerrar: 'Cerrar', inicio: 'Inicio' },
+    en: { menu: 'Menu', pagina: 'On this page', mas: 'More', contacto: 'Contact', cerrar: 'Close', inicio: 'Top' },
+    ru: { menu: 'Меню', pagina: 'На этой странице', mas: 'Ещё', contacto: 'Связаться', cerrar: 'Закрыть', inicio: 'Наверх' },
+    tr: { menu: 'Menü', pagina: 'Bu sayfada', mas: 'Daha fazla', contacto: 'İletişim', cerrar: 'Kapat', inicio: 'Başa dön' },
+    ar: { menu: 'القائمة', pagina: 'في هذه الصفحة', mas: 'المزيد', contacto: 'تواصل', cerrar: 'إغلاق', inicio: 'إلى الأعلى' },
+  }[L] || null
+  if (!T) T = { menu: 'Menú', pagina: 'En esta página', mas: 'Más', contacto: 'Contacto', cerrar: 'Cerrar', inicio: 'Inicio' }
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  /* ── Variables (cada página las pone en su hoja; estos son los valores de reserva) ──
+     --m-fondo, --m-superficie, --m-tinta, --m-tenue, --m-acento, --m-acento-tinta, --m-linea,
+     --m-letra (lectura), --m-letra-titulo (titulares) */
+  var CSS =
+    'html{scroll-behavior:' + (quieto ? 'auto' : 'smooth') + '}' +
+    'main>[hidden]{display:none!important}' +
+    '.mu-barra{position:sticky;z-index:60;display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding:10px clamp(12px,3vw,24px);box-sizing:border-box;' +
+      'font-family:var(--m-letra,system-ui,sans-serif);color:var(--m-tinta,#111)}' +
+    '.mu-fondo-barra{position:sticky;z-index:59;background:color-mix(in srgb,var(--m-fondo,#fff) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--m-linea,rgba(0,0,0,.12))}' +
+    '.mu-abrir{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font:600 16px/1 var(--m-letra,system-ui,sans-serif);background:var(--m-acento,#111);color:var(--m-acento-tinta,#fff)}' +
+    '.mu-abrir:focus-visible,.mu-panel a:focus-visible,.mu-cerrar:focus-visible{outline:3px solid var(--m-acento,#111);outline-offset:3px}' +
+    '.mu-ico{display:inline-grid;gap:3px}.mu-ico i{display:block;width:16px;height:2px;border-radius:2px;background:currentColor}' +
+    '.mu-donde{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}' +
+    '.mu-donde b{font:600 15px/1.2 var(--m-letra,system-ui,sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.mu-donde b small{font-weight:500;opacity:.65;margin-inline-end:8px}' +
+    '.mu-progreso{height:3px;border-radius:3px;background:var(--m-linea,rgba(0,0,0,.12));overflow:hidden}.mu-progreso i{display:block;height:100%;width:0;background:var(--m-acento,#111);transition:width .2s}' +
+    '.mu-velo{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s}' +
+    '.mu-panel{position:fixed;z-index:1001;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:20px 22px 40px;' +
+      'background:var(--m-superficie,#fff);color:var(--m-tinta,#111);font-family:var(--m-letra,system-ui,sans-serif);transform:translateX(' + (document.dir === 'rtl' || document.documentElement.dir === 'rtl' ? '-' : '') + '100%);transition:transform ' + (quieto ? '0s' : '.3s cubic-bezier(.2,.8,.2,1)') + ';box-shadow:0 0 60px rgba(0,0,0,.35)}' +
+    '.mu-abierto .mu-velo{opacity:1}.mu-abierto .mu-panel{transform:none}' +
+    '.mu-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}' +
+    '.mu-cab strong{font:600 20px/1.2 var(--m-letra-titulo,var(--m-letra,system-ui,sans-serif))}' +
+    '.mu-cerrar{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--m-linea,rgba(0,0,0,.15));background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}' +
+    '.mu-grupo{margin:22px 0 0}.mu-grupo>h2{margin:0 0 8px;font:600 13px/1.3 var(--m-letra,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--m-tenue,#666)}' +
+    '.mu-lista{list-style:none;margin:0;padding:0;display:grid;gap:2px}' +
+    '.mu-lista a{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:10px 12px;border-radius:12px;text-decoration:none;color:inherit;font-size:17px;line-height:1.35;box-sizing:border-box}' +
+    '.mu-lista a:hover{background:var(--m-linea,rgba(0,0,0,.06))}' +
+    '.mu-lista a[aria-current=true]{background:var(--m-acento,#111);color:var(--m-acento-tinta,#fff)}' +
+    '.mu-lista a span{font-variant-numeric:tabular-nums;opacity:.6;font-size:14px;min-width:22px}' +
+    '.mu-mas{display:grid;gap:0 18px;grid-template-columns:1fr}' +
+    '.mu-mas a{font-size:16px;min-height:40px;padding:8px 12px}' +
+    '.mu-contacto{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}' +
+    '.mu-contacto a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;background:var(--m-acento,#111);color:var(--m-acento-tinta,#fff)}' +
+    '.mu-contacto a+a{background:transparent;color:inherit;border:1px solid var(--m-linea,rgba(0,0,0,.2))}' +
+    'body.mu-bloqueo{overflow:hidden}' +
+    /* Pie como créditos de película: todo en una columna centrada. */
+    'footer.creditos,.creditos-pie{text-align:center}' +
+    '.creditos :where(div,nav,ul,ol,section,details,dl){display:block!important;grid-template-columns:none!important;columns:auto!important;float:none!important;max-width:640px;margin-inline:auto!important}' +
+    '.creditos :where(ul,ol){list-style:none!important;padding:0!important}' +
+    '.creditos :where(li){margin:0!important;padding:3px 0!important;border:0!important}' +
+    '.creditos :where(h2,h3,h4,h5,summary,.cr-papel){display:block!important;margin:44px auto 12px!important;font-size:12px!important;letter-spacing:.32em!important;text-transform:uppercase!important;font-weight:600!important;opacity:.75;list-style:none;cursor:default;pointer-events:none}' +
+    '.creditos summary::-webkit-details-marker{display:none}.creditos summary::marker{content:""}' +
+    '.creditos :where(a){display:inline-block;font-size:clamp(17px,1.6vw,20px)!important;line-height:1.6!important;padding:2px 6px;text-decoration:none!important}' +
+    '.creditos :where(a):hover{text-decoration:underline!important;text-underline-offset:4px}' +
+    '.creditos :where(p){max-width:560px;margin:10px auto!important;font-size:15px!important;line-height:1.6!important}' +
+    '.cr-linea{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}' +
+    '.cr-linea.cr-visto{opacity:1;transform:none}' +
+    '@media (prefers-reduced-motion:reduce){.cr-linea{opacity:1;transform:none;transition:none}}'
+
+  function estilo() {
+    if (document.getElementById('mu-estilo')) return
+    var st = document.createElement('style')
+    st.id = 'mu-estilo'
+    st.textContent = CSS
+    document.head.appendChild(st)
+  }
+
+  var estado = { barra: null, fondo: null, panel: null, velo: null, partes: [], vigilante: null }
+
+  function partesDePagina(main) {
+    var hijos = [].slice.call(main.children).filter(function (e) { return !/^(SCRIPT|STYLE|TEMPLATE|NAV)$/.test(e.tagName) && !e.classList.contains('mu-fondo-barra') })
     var tras = (cfg.tras && main.querySelector(cfg.tras)) || hijos[0]
-    if (!tras) return
     var siempre = cfg.siempre ? [].slice.call(main.querySelectorAll(cfg.siempre)) : []
     var etiquetas = {}
     try { etiquetas = JSON.parse(cfg.etiquetas || '{}') } catch (e) {}
-    // Si la página ya trae un índice de saltos (nav.indice), sus textos son las etiquetas.
-    var indice = main.querySelector('nav.indice')
-    if (indice) [].slice.call(indice.querySelectorAll('a[href^="#"]')).forEach(function (a) { etiquetas[a.getAttribute('href').slice(1)] = etiquetas[a.getAttribute('href').slice(1)] || a.textContent.trim() })
-    var despues = false, partes = []
+    var lista = [], despues = false
     hijos.forEach(function (e) {
       if (e === tras) { despues = true; return }
-      if (!despues || e === indice || siempre.some(function (s) { return s === e || s.contains(e) })) return
+      if (!despues || siempre.some(function (s) { return s === e || s.contains(e) })) return
+      // Fuera lo que no ocupa sitio en la página (ventanas flotantes, cajones, bloques ocultos).
+      var cs = getComputedStyle(e)
+      if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'absolute' || e.offsetHeight < 40) return
       var h = e.querySelector('h2')
-      // Sin título todavía (p. ej. reseñas que cargan después): vale si tiene etiqueta propia.
-      if (!h && !(e.id && etiquetas[e.id])) return
-      if (!e.id) e.id = 'parte-' + (partes.length + 1)
       var titulo = h ? h.textContent.replace(/\s+/g, ' ').trim() : ''
-      // Etiquetas por comienzo del título ("^Если вы летите": "Из России") para partes sin id.
       var porTitulo = Object.keys(etiquetas).filter(function (k) { return k.charAt(0) === '^' && titulo.indexOf(k.slice(1)) === 0 })[0]
-      var txt = etiquetas[e.id] || (porTitulo && etiquetas[porTitulo]) || (h ? h.textContent : '').replace(/\s+/g, ' ').trim().split(/[:—–(]/)[0].split(' ').slice(0, 4).join(' ')
-      partes.push({ el: e, id: e.id, txt: txt })
+      var txt = etiquetas[e.id] || (porTitulo && etiquetas[porTitulo]) || titulo
+      if (!txt) return
+      if (!e.id) e.id = 'parte-' + (lista.length + 1)
+      lista.push({ el: e, id: e.id, txt: txt.split(/[:—–(]/)[0].trim() })
     })
-    if (partes.length < 2) return
-    var ocultar = !('sinOcultar' in cfg)
-    var nav = document.createElement('nav')
-    vigente = nav
-    nav.className = 'pestanas'
-    nav.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'الأقسام' : document.documentElement.lang === 'ru' ? 'Разделы' : document.documentElement.lang === 'tr' ? 'Bölümler' : document.documentElement.lang === 'en' ? 'Sections' : 'Secciones')
-    var lista = document.createElement('div')
-    lista.className = 'pestanas-lista'
-    nav.appendChild(lista)
-    function boton(txt, id) {
-      var b = document.createElement('a')
-      b.href = '#' + id
-      b.className = 'pestana'
-      b.textContent = txt
-      b.dataset.parte = id
-      lista.appendChild(b)
-      return b
-    }
-    partes.forEach(function (p) { boton(p.txt, p.id) })
-    var L = document.documentElement.lang
-    var todoTxt = cfg.todo || (L === 'ar' ? 'الكل' : L === 'ru' ? 'Всё' : document.documentElement.lang === 'tr' ? 'Hepsi' : document.documentElement.lang === 'en' ? 'All' : 'Todo')
-    if (ocultar) boton(todoTxt, 'todo').classList.add('pestana-todo')
-    tras.insertAdjacentElement('afterend', nav)
+    return { tras: tras, lista: lista }
+  }
 
-    // Plegado según el ancho (Tony, 7-12): si los botones caben, en una fila; si no caben, un solo
-    // botón «Разделы ▾» que abre todos los botones en una rejilla ordenada. Se recalcula al cambiar
-    // el tamaño de la ventana. Los colores los pone la hoja de cada página; aquí solo la forma.
-    if (!document.getElementById('pestanas-forma')) {
-      var st = document.createElement('style')
-      st.id = 'pestanas-forma'
-      st.textContent = 'main>[hidden]{display:none!important}' +
-        ':where(.pestanas-plegar){appearance:none;font:inherit;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:10px 16px}' +
-        '.pestanas-plegar{display:none}' +
-        '.pestanas.plegado .pestanas-plegar{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 32px);max-width:560px;margin:10px auto;box-sizing:border-box;cursor:pointer}' +
-        '.pestanas.plegado{text-align:center}' +
-        '.pestanas.plegado .pestanas-lista{display:none!important}' +
-        '.pestanas.plegado.abierto .pestanas-lista{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;overflow:visible;max-width:720px;margin:0 auto;padding:4px 16px 16px;text-align:start}' +
-        '.pestanas.plegado.abierto .pestanas-lista .pestana{white-space:normal;text-align:center;justify-content:center}' +
-        '.pestanas-plegar .flecha{transition:transform .2s}.pestanas.abierto .pestanas-plegar .flecha{transform:rotate(180deg)}'
-      document.head.appendChild(st)
-    }
-    var plegar = document.createElement('button')
-    plegar.type = 'button'
-    plegar.className = 'pestana pestanas-plegar'
-    plegar.setAttribute('aria-expanded', 'false')
-    var plegarTxt = document.createElement('span')
-    plegar.appendChild(plegarTxt)
-    var flecha = document.createElement('span')
-    flecha.className = 'flecha'
-    flecha.setAttribute('aria-hidden', 'true')
-    flecha.textContent = '▾'
-    plegar.appendChild(flecha)
-    nav.insertBefore(plegar, lista)
-    function rotulo() {
-      var actual = [].slice.call(lista.children).filter(function (b) { return b.getAttribute('aria-current') === 'true' })[0]
-      plegarTxt.textContent = actual ? actual.textContent : nav.getAttribute('aria-label')
-    }
-    plegar.addEventListener('click', function () {
-      var a = !nav.classList.contains('abierto')
-      nav.classList.toggle('abierto', a)
-      plegar.setAttribute('aria-expanded', a ? 'true' : 'false')
+  function piePrincipal() {
+    if (cfg.pie) return document.querySelector(cfg.pie)
+    var f = document.querySelectorAll('footer')
+    return f.length ? f[f.length - 1] : null
+  }
+
+  // Enlaces del pie agrupados por su título más cercano (h2-h4, summary o elemento «título»).
+  function gruposDelPie(pie) {
+    var grupos = [], porNombre = {}, vistos = {}
+    if (!pie) return grupos
+    ;[].slice.call(pie.querySelectorAll('a[href]')).forEach(function (a) {
+      var href = a.getAttribute('href')
+      if (!href || href.charAt(0) === '#' || vistos[a.href]) return
+      var txt = a.textContent.replace(/\s+/g, ' ').trim()
+      if (!txt) return
+      vistos[a.href] = 1
+      var titulo = '', x = a.parentElement
+      while (x && x !== pie.parentElement && !titulo) {
+        var h = x.querySelector(':scope > :is(h2,h3,h4,h5,summary,p,span,strong)[class*="titul"], :scope > :is(h2,h3,h4,h5,summary), :scope > [class*="baslik"], :scope > [class*="titulo"]')
+        if (h && !h.contains(a)) titulo = h.textContent.replace(/\s+/g, ' ').trim()
+        x = x.parentElement
+      }
+      var contacto = /^(https:\/\/(wa\.me|t\.me|api\.whatsapp)|mailto:|tel:)/.test(href)
+      var clave = contacto ? '__contacto' : (titulo || T.mas)
+      if (!porNombre[clave]) { porNombre[clave] = { titulo: contacto ? T.contacto : clave, enlaces: [] }; grupos.push(porNombre[clave]) }
+      porNombre[clave].enlaces.push({ href: a.href, txt: txt, lang: a.getAttribute('lang'), hreflang: a.getAttribute('hreflang') })
     })
-    function medir() {
-      nav.classList.remove('plegado', 'abierto')
-      plegar.setAttribute('aria-expanded', 'false')
-      var sobra = lista.scrollWidth > lista.clientWidth + 2
-      nav.classList.toggle('plegado', sobra)
-      rotulo()
+    return grupos
+  }
+
+  // Contacto principal: el primer enlace de WhatsApp o Telegram de la página.
+  function contactoPrincipal() {
+    var a = document.querySelector('main a[href*="wa.me"], main a[href*="t.me/"], a.wa-fijo, a[href*="wa.me"], a[href*="t.me/"]')
+    return a ? { href: a.href, txt: (a.textContent.replace(/\s+/g, ' ').trim() || T.contacto).slice(0, 40) } : null
+  }
+
+  function construir() {
+    var main = document.querySelector('main')
+    if (!main) return
+    estilo()
+    deshacer()
+    var p = partesDePagina(main)
+    estado.partes = p.lista
+    if (!p.tras) return
+
+    // Barra
+    var fondo = document.createElement('div')
+    fondo.className = 'mu-fondo-barra'
+    var barra = document.createElement('div')
+    barra.className = 'mu-barra'
+    var abrir = document.createElement('button')
+    abrir.type = 'button'
+    abrir.className = 'mu-abrir'
+    abrir.setAttribute('aria-expanded', 'false')
+    abrir.setAttribute('aria-controls', 'mu-panel')
+    abrir.innerHTML = '<span class="mu-ico" aria-hidden="true"><i></i><i></i><i></i></span>'
+    abrir.appendChild(document.createTextNode(T.menu))
+    var donde = document.createElement('div')
+    donde.className = 'mu-donde'
+    donde.setAttribute('aria-hidden', 'true')
+    donde.innerHTML = '<b></b><span class="mu-progreso"><i></i></span>'
+    barra.appendChild(abrir)
+    barra.appendChild(donde)
+    fondo.appendChild(barra)
+    p.tras.insertAdjacentElement('afterend', fondo)
+    estado.fondo = fondo
+    estado.barra = barra
+
+    // Panel
+    var velo = document.createElement('div')
+    velo.className = 'mu-velo'
+    velo.hidden = true
+    var panel = document.createElement('div')
+    panel.className = 'mu-panel'
+    panel.id = 'mu-panel'
+    panel.setAttribute('role', 'dialog')
+    panel.setAttribute('aria-modal', 'true')
+    panel.setAttribute('aria-label', T.menu)
+    panel.hidden = true
+    var html = '<div class="mu-cab"><strong>' + T.menu + '</strong><button type="button" class="mu-cerrar" aria-label="' + T.cerrar + '">×</button></div>'
+    var c = contactoPrincipal()
+    if (c) html += '<div class="mu-contacto"><a href="' + c.href + '" target="_blank" rel="noopener">' + c.txt.replace(/</g, '&lt;') + '</a></div>'
+    if (p.lista.length) {
+      html += '<section class="mu-grupo"><h2>' + T.pagina + '</h2><ol class="mu-lista">' +
+        p.lista.map(function (x, i) { return '<li><a href="#' + x.id + '" data-parte="' + x.id + '"><span>' + String(i + 1).padStart(2, '0') + '</span>' + x.txt.replace(/</g, '&lt;') + '</a></li>' }).join('') +
+        '</ol></section>'
     }
-    medir()
-    var tm = 0
-    addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(medir, 120) })
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir)
-    // Si la cabecera de la web se queda fija arriba, el menú se pega justo debajo y no queda tapado.
+    gruposDelPie(piePrincipal()).forEach(function (g) {
+      html += '<section class="mu-grupo"><h2>' + g.titulo.replace(/</g, '&lt;') + '</h2><ul class="mu-lista mu-mas">' +
+        g.enlaces.map(function (e) { return '<li><a href="' + e.href + '"' + (e.lang ? ' lang="' + e.lang + '"' : '') + '>' + e.txt.replace(/</g, '&lt;') + '</a></li>' }).join('') + '</ul></section>'
+    })
+    panel.innerHTML = html
+    document.body.appendChild(velo)
+    document.body.appendChild(panel)
+    estado.panel = panel
+    estado.velo = velo
+
+    var ultimoFoco = null
+    function cerrar() {
+      document.documentElement.classList.remove('mu-abierto')
+      document.body.classList.remove('mu-bloqueo')
+      abrir.setAttribute('aria-expanded', 'false')
+      setTimeout(function () { panel.hidden = true; velo.hidden = true }, quieto ? 0 : 280)
+      if (ultimoFoco) ultimoFoco.focus()
+    }
+    function mostrar() {
+      ultimoFoco = document.activeElement
+      panel.hidden = false
+      velo.hidden = false
+      requestAnimationFrame(function () { document.documentElement.classList.add('mu-abierto') })
+      document.body.classList.add('mu-bloqueo')
+      abrir.setAttribute('aria-expanded', 'true')
+      var actual = panel.querySelector('a[aria-current=true]') || panel.querySelector('a')
+      setTimeout(function () { (panel.querySelector('.mu-cerrar')).focus(); if (actual) actual.scrollIntoView({ block: 'nearest' }) }, 60)
+    }
+    abrir.addEventListener('click', mostrar)
+    velo.addEventListener('click', cerrar)
+    panel.querySelector('.mu-cerrar').addEventListener('click', cerrar)
+    panel.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { ev.preventDefault(); cerrar(); return }
+      if (ev.key !== 'Tab') return
+      var f = [].slice.call(panel.querySelectorAll('a,button'))
+      if (!f.length) return
+      if (ev.shiftKey && document.activeElement === f[0]) { ev.preventDefault(); f[f.length - 1].focus() }
+      else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus() }
+    })
+    panel.addEventListener('click', function (ev) {
+      var a = ev.target.closest('a[data-parte]')
+      if (!a) return
+      ev.preventDefault()
+      ultimoFoco = null
+      cerrar()
+      var destino = document.getElementById(a.dataset.parte)
+      if (destino) {
+        history.replaceState(null, '', '#' + a.dataset.parte)
+        setTimeout(function () { destino.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); destino.setAttribute('tabindex', '-1'); destino.focus({ preventScroll: true }) }, quieto ? 0 : 120)
+      }
+    })
+
+    // Debajo de la cabecera fija, si la hay
     function bajoCabecera() {
       var t = 0
       ;[].slice.call(document.querySelectorAll('header, .cab-es, .cab-en, .v7-cabecera, .cab')).forEach(function (h) {
         var cs = getComputedStyle(h)
-        if ((cs.position === 'sticky' || cs.position === 'fixed') && h.offsetHeight < 160) t = Math.max(t, h.getBoundingClientRect().bottom > 0 ? h.offsetHeight + (parseFloat(cs.top) || 0) : 0)
+        if ((cs.position === 'sticky' || cs.position === 'fixed') && h.offsetHeight < 160 && h.getBoundingClientRect().top < 40) t = Math.max(t, h.offsetHeight + (parseFloat(cs.top) || 0))
       })
-      nav.style.top = t + 'px'
-      nav.style.scrollMarginTop = t + 'px'
+      fondo.style.top = t + 'px'
+      p.lista.forEach(function (x) { x.el.style.scrollMarginTop = (t + fondo.offsetHeight + 12) + 'px' })
     }
     bajoCabecera()
-    addEventListener('resize', bajoCabecera)
-    if (indice && ocultar) indice.hidden = true
-    if (ocultar) document.documentElement.classList.add('con-pestanas')
 
-    function abrir(id, saltar) {
-      if (!ocultar) return
-      abierta = id
-      partes.forEach(function (p) { p.el.hidden = !(id === 'todo' || p.id === id) })
-      ;[].slice.call(lista.children).forEach(function (b) { b.setAttribute('aria-current', b.dataset.parte === id ? 'true' : 'false') })
-      nav.classList.remove('abierto')
-      plegar.setAttribute('aria-expanded', 'false')
-      rotulo()
-      if (saltar) nav.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
-      // Los efectos que esperan a verse (aparecer al bajar) se enteran del cambio.
-      window.dispatchEvent(new Event('resize'))
+    // Parte actual y progreso
+    var b = donde.querySelector('b'), barraProgreso = donde.querySelector('.mu-progreso i')
+    function actualizar() {
+      var y = (fondo.getBoundingClientRect().bottom || 0) + 40, actual = null, n = 0
+      p.lista.forEach(function (x, i) { if (x.el.getBoundingClientRect().top <= y) { actual = x; n = i } })
+      b.innerHTML = actual ? '<small>' + String(n + 1).padStart(2, '0') + '/' + String(p.lista.length).padStart(2, '0') + '</small>' + actual.txt.replace(/</g, '&lt;') : ''
+      ;[].slice.call(panel.querySelectorAll('a[data-parte]')).forEach(function (a) { a.setAttribute('aria-current', actual && a.dataset.parte === actual.id ? 'true' : 'false') })
+      var h = document.documentElement.scrollHeight - innerHeight
+      barraProgreso.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%'
     }
-    function parteDe(id) {
-      if (!id) return null
-      var el = document.getElementById(id)
-      if (!el) return null
-      for (var i = 0; i < partes.length; i++) if (partes[i].el === el || partes[i].el.contains(el)) return partes[i]
-      return null
-    }
-    // Todos los enlaces internos (cabecera, pie, textos) abren la parte donde está su destino.
-    document.addEventListener('click', function (ev) {
-      if (nav !== vigente) return
-      var a = ev.target.closest && ev.target.closest('a[href*="#"]')
-      if (!a || a.origin !== location.origin || a.pathname !== location.pathname) return
-      var id = decodeURIComponent(a.hash.slice(1))
-      if (id === 'todo') { ev.preventDefault(); abrir('todo', true); return }
-      var p = parteDe(id)
-      if (!p) return
-      ev.preventDefault()
-      abrir(p.id, false)
-      var destino = document.getElementById(id)
-      history.replaceState(null, '', '#' + id)
-      ;(id === p.id ? nav : destino).scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
-    var inicial = parteDe(decodeURIComponent(location.hash.slice(1)))
-    if (abierta && (abierta === 'todo' || partes.some(function (p) { return p.id === abierta }))) abrir(abierta, false)
-    else if (inicial) { abrir(inicial.id, false); document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView() }
-    else if (ocultar) {
-      partes.forEach(function (p) { p.el.hidden = true })
-    }
+    var pend = 0
+    function alMover() { if (!pend) pend = requestAnimationFrame(function () { pend = 0; actualizar() }) }
+    addEventListener('scroll', alMover, { passive: true })
+    addEventListener('resize', function () { bajoCabecera(); alMover() })
+    estado.quitar = function () { removeEventListener('scroll', alMover) }
+    actualizar()
+
+    // Enlaces internos de la página: desplazamiento suave con el hueco de la barra
+    var h0 = decodeURIComponent(location.hash.slice(1))
+    if (h0 && document.getElementById(h0)) setTimeout(function () { document.getElementById(h0).scrollIntoView() }, 50)
+
+    creditos()
   }
-  // En páginas de React algunas partes llegan después (p. ej. las reseñas): si cambian las partes
-  // de <main>, se rehace el menú conservando la parte abierta.
-  function rehacer() {
-    var main = document.querySelector('main')
-    if (!main) return
-    var n = main.querySelector(':scope > .pestanas')
-    if (n) n.remove()
-    ;[].slice.call(main.children).forEach(function (e) { if (!e.matches('nav.indice')) e.hidden = false })
-    arrancar()
+
+  function creditos() {
+    if ('sinCreditos' in cfg) return
+    var pie = piePrincipal()
+    if (!pie || pie.classList.contains('creditos')) return
+    pie.classList.add('creditos')
+    ;[].slice.call(pie.querySelectorAll('details')).forEach(function (d) { if (!/credit|autor|foto/i.test(d.className + ' ' + (d.querySelector('summary') || {}).textContent)) d.open = true })
+    // Las líneas aparecen una tras otra, como cuando suben los créditos.
+    var lineas = [].slice.call(pie.querySelectorAll('h2,h3,h4,h5,summary,li,p,a:not(li a):not(p a)'))
+    if (!('IntersectionObserver' in window) || quieto) return
+    lineas.forEach(function (el, i) { el.classList.add('cr-linea'); el.style.transitionDelay = Math.min(i % 12, 11) * 60 + 'ms' })
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('cr-visto'); io.unobserve(e.target) } })
+    }, { rootMargin: '0px 0px -6% 0px' })
+    lineas.forEach(function (el) { io.observe(el) })
   }
+
+  function deshacer() {
+    if (estado.fondo) estado.fondo.remove()
+    if (estado.panel) estado.panel.remove()
+    if (estado.velo) estado.velo.remove()
+    if (estado.quitar) estado.quitar()
+    document.documentElement.classList.remove('mu-abierto')
+    document.body && document.body.classList.remove('mu-bloqueo')
+    estado.fondo = estado.panel = estado.velo = null
+  }
+
+  // En páginas de React algunas partes llegan después: se rehace el menú si cambian las partes de <main>.
   function vigilar() {
     var main = document.querySelector('main')
     if (!main || !window.MutationObserver) return
     var t = 0
     new MutationObserver(function (lista) {
-      var cambia = lista.some(function (m) { return [].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes)).some(function (x) { return x.nodeType === 1 && !(x.classList && x.classList.contains('pestanas')) }) })
-      if (!cambia) return
-      clearTimeout(t); t = setTimeout(rehacer, 250)
+      var cambia = lista.some(function (m) { return [].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes)).some(function (x) { return x.nodeType === 1 && !(x.classList && x.classList.contains('mu-fondo-barra')) }) })
+      if (cambia) { clearTimeout(t); t = setTimeout(construir, 250) }
     }).observe(main, { childList: true })
   }
-  function empezar() { arrancar(); vigilar() }
+  function empezar() { construir(); vigilar() }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', empezar)
   else empezar()
-  window.tkPestanas = rehacer
+  window.tkPestanas = construir
+  window.tkPestanasQuitar = function () { deshacer(); var p = piePrincipal(); if (p) p.classList.remove('creditos') }
 })()

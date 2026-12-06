@@ -1283,8 +1283,8 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
   // Foto de portada sin «.jpg»: base de sus variantes webp (-600, -900, -1200, -retrato…).
   const baseHero = p.hero.foto.replace(/\.jpg$/, '')
   const principal = useRef<HTMLElement>(null)
-  // Larion (Tony, 6-12-2026): primera pantalla limpia y un menú de botones arriba que abre cada
-  // parte. El texto sigue en la página (lo leen Google y las IA); solo se agrupa tras botones.
+  // Larion (Tony, 7-12-2026): menú único (☰) con las partes de la página y los enlaces del pie,
+  // y el pie presentado como créditos de película. Nada se esconde: Google y las IA leen igual.
   useEffect(() => {
     if (p.guia !== 'larion') return
     const ru = p.lang === 'ru'
@@ -1299,9 +1299,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
     document.body.appendChild(s)
     return () => {
       s.remove()
-      document.querySelector('main .pestanas')?.remove()
-      document.querySelectorAll('main > [hidden]').forEach((e) => e.removeAttribute('hidden'))
-      document.documentElement.classList.remove('con-pestanas')
+      ;(window as unknown as { tkPestanasQuitar?: () => void }).tkPestanasQuitar?.()
     }
   }, [p.guia, p.lang])
   useAparicion(principal, troncal)

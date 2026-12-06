@@ -229,3 +229,21 @@ html body .v7.v7-larion.v7-pagina .pl-x span { font-size: 14px; padding: 5px 10p
   html body .v7.v7-larion.v7-pagina .pl-l { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
 }
 html body .v7.v7-larion.v7-pagina .pl-b { background: var(--oro); color: #0b0d14; }
+
+/* ── Menú único y créditos (public/js/pestanas.js, 7-12): variables del tema planeta ── */
+body:has(.v7-larion) {
+  --m-fondo: #0b0d14; --m-superficie: #10131e; --m-tinta: #f1ebe1; --m-tenue: #b9b3c4;
+  --m-acento: #f5c97a; --m-acento-tinta: #0b0d14; --m-linea: rgba(241, 235, 225, 0.14);
+  --m-letra: 'Onest', system-ui, sans-serif; --m-letra-titulo: 'Unbounded', 'Onest', sans-serif;
+}
+/* Créditos: el papel en oro, los nombres en crema; la marca al final como título de cierre. */
+.v7.v7-larion.v7-pagina footer.creditos { padding-block: 90px 60px !important; }
+.v7.v7-larion.v7-pagina footer.creditos :is(h2, h3, h4, summary, .v7-pie-titulo) { color: var(--oro) !important; opacity: 1; }
+.v7.v7-larion.v7-pagina footer.creditos a { color: var(--tinta) !important; font-family: 'Onest', sans-serif !important; }
+.v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila > :first-child { order: 99; margin-top: 60px !important; }
+.v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila { display: flex !important; flex-direction: column; align-items: center; }
+.v7.v7-larion.v7-pagina footer.creditos .v7-logo { justify-content: center; }
+.v7.v7-larion.v7-pagina footer.creditos .v7-logo-texto { font-size: clamp(28px, 4vw, 44px) !important; }
+/* Un solo menú: la barra inferior del móvil repetía Туры/Цены/Отзывы; se queda solo el botón de Telegram/WhatsApp. */
+.v7-larion .v7-barra-movil a:not([href*="t.me"]):not([href*="wa.me"]) { display: none !important; }
+.v7-larion .v7-barra-movil { justify-content: flex-end !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
