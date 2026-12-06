@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import {
   LiquidMetal, GemSmoke, PulsingBorder, DotOrbit, MeshGradient, GrainGradient, Warp, Voronoi, Metaballs,
   Spiral, NeuroNoise, Waves, SmokeRing, ColorPanels, GodRays, ImageDithering, FlutedGlass, Swirl,
-  Dithering, StaticRadialGradient,
+  Dithering, StaticRadialGradient, Water,
 } from '@paper-design/shaders-react'
 import CircularText from '../v7/reactbits/CircularText'
 import SplitFlapText from '../v7/reactbits/SplitFlapText'
@@ -95,6 +95,7 @@ function App() {
       ['playI', ['Kansai', "italic 700 $ 'Playfair Display'", 300, { color: '#fff' }]],
       ['gloock', ['Tony\nKansai', "400 $ 'Gloock'", 260]],
       ['yuji', ['関西', "400 $ 'Yuji Syuku'", 560]],
+      ['agua', ['Kansai', "600 $ 'Lora'", 300, { color: '#fff' }]],
       ['monoton', ['TK', "400 $ 'Monoton'", 520]],
     ]
     Promise.all(L.map(([, a]) => letras(...a))).then((v) => setI(Object.fromEntries(L.map(([k], n) => [k, v[n]]))))
@@ -168,6 +169,22 @@ function App() {
       ['Píldora con estrella que la recorre', 'StarBorder + Bricolage', <C><StarBorder color="#ffe7c9" duration={4} backgroundColor="#1f1c1a" textColor="#ece6dc"><span style={{ font: "700 22px 'Bricolage Grotesque'", padding: '6px 14px', display: 'inline-block' }}>Tony Kansai Guide</span></StarBorder></C>],
       ['Insignia redonda clásica con TK', 'CircularText + Abril Fatface', <C><CircularText text="PRIVATE TOURS ✦ KYOTO ✦ OSAKA ✦ NARA ✦ " size={230} fontSize={13} fontWeight={600} letterSpacing={2} spinDuration={40} onHover="slowDown" color="#ece6dc" ring ringColor="rgba(236,230,220,.25)"><T t="TK" f="400 72px 'Abril Fatface'" /></CircularText></C>],
     ]],
+    ['Más fuera de la caja', [
+      ['Cartel de estación japonesa', 'Formato de los carteles de andén + Dela Gothic', <C><div className="estacion"><div className="est-arriba"><T t="トニー関西" f="400 30px 'Dela Gothic One'" c="#171513" /><T t="Tony Kansai" f="700 15px Geist" c="#171513" st={{ letterSpacing: '.12em' }} /></div><div className="est-linea"><span>← Kyoto</span><span>Nara →</span></div></div></C>],
+      ['Tarjeta de embarque KIX → TK', 'Billete de avión + Space Mono', <C><div className="billete"><div><small>FROM</small><b>KIX</b></div><span className="avion">✈</span><div><small>TO</small><b>TK</b></div><div className="b-pie">TONY KANSAI GUIDE · GATE 01 · PRIVATE</div></div></C>],
+      ['Etiqueta de maleta', 'Etiqueta de equipaje + Bricolage', <C><div className="etiqueta"><span className="ojal" /><T t="TONY KANSAI" f="800 30px 'Bricolage Grotesque'" c="#171513" st={{ letterSpacing: '-.02em' }} /><T t="OSAKA · EST. 2026 · HANDLE WITH CARE" f="500 9px Geist" c="#171513" st={{ letterSpacing: '.18em' }} /></div></C>],
+      ['KAN / SAI gigante y cortado', 'Recorte editorial + Fraunces', <div className="cortado"><span>KAN</span><span>SAI</span><small>Tony Kansai Guide</small></div>],
+      ['関 enorme detrás del nombre', 'Kanji de fondo + Gloock', <C><span className="kanji-fondo">関</span><T t={<>Tony<br />Kansai</>} f="400 60px/0.92 Gloock" st={{ position: 'relative' }} /></C>],
+      ['Luna granulada sobre el nombre', 'GrainGradient esfera + Fraunces', <C st={{ flexDirection: 'column', gap: 10 }}><div style={{ width: 150, height: 150 }}><GrainGradient style={s} colorBack="#00000000" colors={['#ffe7c9', '#f2b8c6', '#8f887d']} softness={0.5} intensity={0.3} noise={0.5} shape="sphere" speed={0.4} /></div><T t="Tony Kansai" f="italic 600 36px Fraunces" /></C>],
+      ['Kansai bajo el agua', 'Lora + Water', <Water style={s} image={i.agua} colorBack="#0d1b24" colorHighlight="#ffffff" highlights={0.1} layering={0.4} edges={0.6} caustic={0.03} waves={0.4} size={0.8} speed={0.8} fit="contain" scale={1.05} />],
+      ['TK de gotas que se juntan', 'Metaballs dentro de las letras', <Mascara img={i.bagel}><Metaballs style={s} colorBack="#e2775f" colors={['#ffe7c9', '#ffd29d', '#f2b8c6']} count={14} size={0.9} speed={1.2} /></Mascara>],
+      ['Nombre en 3D extruido', 'Climate Crisis + sombras apiladas', <C><T t={<>TONY<br />KANSAI</>} f="400 46px/1 'Climate Crisis'" c="#ffe7c9" st={{ textShadow: Array.from({ length: 10 }, (_, k) => `${k + 1}px ${k + 1}px 0 ${k < 9 ? '#e2775f' : '#7a2147'}`).join(','), textAlign: 'center' }} /></C>],
+      ['Solo contorno con luz que corre', 'Fraunces en trazo SVG', <C><svg viewBox="0 0 320 120" style={{ width: '92%' }}><defs><linearGradient id="corre" x1="0" x2="1"><stop offset="0" stopColor="#f2b8c6" /><stop offset=".5" stopColor="#ffe7c9" /><stop offset="1" stopColor="#7aa7ff" /><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;-1 0" dur="5s" repeatCount="indefinite" /></linearGradient></defs><text x="160" y="80" textAnchor="middle" fontFamily="Fraunces" fontWeight="900" fontSize="66" fill="none" stroke="url(#corre)" strokeWidth="1.6">Kansai</text></svg></C>],
+      ['Cubo que gira con las 5 ciudades', 'CSS 3D + Syncopate', <C st={{ flexDirection: 'column', gap: 26 }}><div className="cubo">{['TONY', 'KYOTO', 'OSAKA', 'NARA'].map((c, k) => <span key={c} style={{ transform: `rotateX(${k * 90}deg) translateZ(28px)` }}>{c}</span>)}</div><T t="KANSAI GUIDE" f="700 14px Syncopate" c="#8f887d" st={{ letterSpacing: '.4em' }} /></C>],
+      ['トニー vertical en katakana', 'Dela Gothic vertical + nombre', <C st={{ gap: 20 }}><T t="トニー" f="400 64px 'Dela Gothic One'" st={{ writingMode: 'vertical-rl', textOrientation: 'upright' }} c="#ffe7c9" /><div style={{ display: 'grid', textAlign: 'left' }}><T t="Tony" f="900 40px/1 Fraunces" /><T t="Kansai" f="900 40px/1 Fraunces" c="#f2b8c6" /><Sub t="GUIDE · OSAKA" st={{ marginTop: 8 }} /></div></C>],
+      ['Letras que respiran solas', 'Roboto Flex animada', <C><T t="Tony Kansai" f="400 54px 'Roboto Flex'" st={{ animation: 'respira 3s ease-in-out infinite alternate' }} /></C>],
+      ['TK de plasma de puntos', 'Dithering dentro de las letras', <Mascara img={i.rubikTK}><Dithering style={s} colorBack="#22304d" colorFront="#ffe7c9" shape="warp" type="4x4" size={2} speed={0.8} /></Mascara>],
+    ]],
   ]
   let n = 0
   return (
@@ -175,11 +192,50 @@ function App() {
       {grupos.map(([g, ops]) => (
         <section key={g}><h2>{g}</h2><div className="rejilla">
           {ops.map(([t, como, el]) => { n += 1; return (
-            <figure key={n}><Perezoso>{el}</Perezoso><figcaption><b>{n}</b> {t}<small>{como}</small></figcaption></figure>
+            <figure key={n}><Perezoso>{el}</Perezoso><figcaption><b>{n}</b> {t}<small>{como}</small></figcaption><Voto id={n} titulo={t} como={como} /></figure>
           ) })}
         </div></section>
       ))}
+      <Barra />
     </>
+  )
+}
+
+/* ───── Votación: nota del 1 al 10 y «quiero este ambiente en una página», guardado en el navegador ───── */
+type V = { nota?: number; ambiente?: boolean; pagina?: string; t: string; como: string }
+const CLAVE = 'votos-logos-tk'
+const leer = (): Record<string, V> => JSON.parse(localStorage.getItem(CLAVE) || '{}')
+const avisar = () => window.dispatchEvent(new Event('votos'))
+
+function Voto({ id, titulo, como }: { id: number; titulo: string; como: string }) {
+  const [v, setV] = useState<V>(() => leer()[id] || { t: titulo, como })
+  const guardar = (nv: V) => { const todo = leer(); todo[id] = { ...nv, t: titulo, como }; localStorage.setItem(CLAVE, JSON.stringify(todo)); setV(nv); avisar() }
+  return (
+    <div className="voto">
+      <div className="notas" role="group" aria-label={`Nota del ${id}`}>
+        {Array.from({ length: 10 }, (_, k) => k + 1).map((x) => (
+          <button key={x} type="button" aria-pressed={v.nota === x} className={v.nota && x <= v.nota ? 'llena' : ''} onClick={() => guardar({ ...v, nota: v.nota === x ? undefined : x })}>{x}</button>
+        ))}
+      </div>
+      <label className="amb"><input type="checkbox" checked={!!v.ambiente} onChange={(e) => guardar({ ...v, ambiente: e.target.checked })} /> Quiero este ambiente (letra y fondo) en una página</label>
+      {v.ambiente && <input className="pag" placeholder="¿En qué página? (portada, Ferhat, precios…)" value={v.pagina || ''} onChange={(e) => guardar({ ...v, pagina: e.target.value })} />}
+    </div>
+  )
+}
+
+function Barra() {
+  const [todo, setTodo] = useState(leer)
+  const [copiado, setCopiado] = useState(false)
+  useEffect(() => { const f = () => setTodo(leer()); window.addEventListener('votos', f); return () => window.removeEventListener('votos', f) }, [])
+  const filas = Object.entries(todo).filter(([, v]) => v.nota || v.ambiente).sort((a, b) => (b[1].nota || 0) - (a[1].nota || 0))
+  const texto = () => ['Mis votos de logos (página de 67 propuestas):', ...filas.map(([n, v]) => `#${n} ${v.t} (${v.como}): ${v.nota ? `${v.nota}/10` : 'sin nota'}${v.ambiente ? ` · AMBIENTE PARA PÁGINA${v.pagina ? `: ${v.pagina}` : ''}` : ''}`)].join('\n')
+  const copiar = async () => { await navigator.clipboard.writeText(texto()); setCopiado(true); setTimeout(() => setCopiado(false), 1800) }
+  const top = filas.slice(0, 3).map(([n, v]) => `#${n} (${v.nota ?? '–'})`).join(' · ')
+  return (
+    <div className="barra">
+      <span>{filas.length ? `${filas.length} votados · mejores: ${top}` : 'Vota del 1 al 10 en cada logo'}</span>
+      <button type="button" onClick={copiar} disabled={!filas.length}>{copiado ? '✓ Copiado' : 'Copiar para Claude'}</button>
+    </div>
   )
 }
 
