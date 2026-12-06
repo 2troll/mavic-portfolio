@@ -66,6 +66,8 @@ import { FAQ_LD_PORTADA } from './faqLdPortada'
 import { planesLD, type LangPlan } from './datosPlanes'
 import { useBilletes } from './Cocina'
 import './kndr-vip.css'
+import './larion-planeta.css'
+const PlanetaLarion = lazy(() => import('./PlanetaLarion'))
 const KndrVip = lazy(() => import('./KndrVip'))
 import { enlacesHreflang } from '../seo/hreflang'
 import { RESPUESTAS_PROPIAS } from './datosRespuestas'
@@ -1411,7 +1413,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
   )
 
   return (
-    <div className={`v7 v7-pagina lang-${p.lang}${troncal ? ' v7-troncal' : ''}`} lang={p.lang} dir={p.dir}>
+    <div className={`v7 v7-pagina lang-${p.lang}${troncal ? ' v7-troncal' : ''}${p.guia === 'larion' ? ' v7-larion' : ''}`} lang={p.lang} dir={p.dir}>
       <Helmet>
         <html lang={p.lang} dir={p.dir} />
         <title>{p.seo.titulo}</title>
@@ -1461,7 +1463,8 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         <section className="v9-portada">
           <div className="v9-portada-texto">
             {/* El único rojo de la página. 日本 y no 関西 en la de Tony: guías por todo Japón. */}
-            {!simple && <span className="v9-sello" lang="ja" aria-hidden="true">{troncal ? '日本' : '関西'}</span>}
+            {p.guia === 'larion' ? <Suspense fallback={<span className="larion-planeta" aria-hidden="true"><span className="larion-planeta-esfera" /></span>}><PlanetaLarion /></Suspense>
+              : !simple && <span className="v9-sello" lang="ja" aria-hidden="true">{troncal ? '日本' : '関西'}</span>}
             <h1>{p.hero.titulo}</h1>
             <p>{p.hero.sub}</p>
             <div className="v7-acciones">

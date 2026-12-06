@@ -1118,7 +1118,7 @@ ${navFamilias(lang, t)}
 <main>
 ${corps}
 </main>
-<footer><div class="kap marca-carga"><span class="logo-carga" data-ambiente="carga" data-texto="TONY|KANSAI" role="img" aria-label="Tony Kansai Guide"><span class="txt" aria-hidden="true">TONY<br>KANSAI</span></span></div>${pieFamilias(lang, t)}</footer>
+<footer><div class="kap marca-carga"><span class="logo-carga" data-ambiente="carga" data-texto="TONY|KANSAI" aria-hidden="true"><span class="txt" aria-hidden="true"></span></span></div>${pieFamilias(lang, t)}</footer>
 <a class="wa-fijo" href="${lang === 'en' ? wa(`Hello ${NOMBRE}, we are a family/group of __ people and would like to travel to Japan. Dates: `) : WA_GENERAL}">${ICO_WA}<span>${esc(t.escribir)}</span></a>
 <script src="${SECCION}familias.js" defer></script>
 <script src="/rb/rb.js" defer></script>
@@ -1161,7 +1161,7 @@ body .pl{--pl-acento:#ff7a59}.pl-b{color:#171513}
 .marca-carga{display:block;padding-top:clamp(48px,7vw,88px)}
 .logo-carga{display:block;position:relative;width:100%;aspect-ratio:2.6/1;max-height:440px}
 .logo-carga>.txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(64px,16vw,230px)/.82 'Big Shoulders Stencil Display',Impact,sans-serif;color:#ff7a59;transition:opacity .6s}
-.logo-carga.ambiente-vivo>.txt{opacity:0}
+.logo-carga>.txt::before{content:'TONY\\A KANSAI';white-space:pre}.logo-carga.ambiente-vivo>.txt{opacity:0}
 `.replace(/\s*\n\s*/g, '')
 
 function pieFamilias(lang, t) {
