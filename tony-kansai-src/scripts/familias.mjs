@@ -1180,6 +1180,7 @@ h1 .pal-mask,h2 .pal-mask{padding-top:.16em;margin-top:-.16em}
 .mapa .nucleo{fill:#ffd29d}.mapa .halo{fill:rgba(255,122,89,.2)}
 .mapa text{fill:#efe7da;font-family:'Big Shoulders Display',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 a{color:#ffb08f}
+.xp-m>a,.xp-m a{color:#ffb08f!important}dd[data-pase],.cfg-pase dd{color:#efe7da!important}
 body .pl{--pl-acento:#ff7a59}
 section.eq{--eq-fondo:#1b1815!important;--eq-texto:#efe7da!important;--eq-tenue:#c2b8a9!important;--eq-acento:#ff7a59!important;--eq-linea:rgba(255,160,110,.22)!important}
 footer{background:#0e0c0b;border-top:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 14px,#0e0c0b 14px 28px) 10}

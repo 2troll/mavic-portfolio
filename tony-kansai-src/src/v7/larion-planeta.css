@@ -117,3 +117,9 @@
 .v7.v7-larion.v7-pagina [class*='kv-'] :is(h2, h3, .kv-titulo) { color: #ece6dc !important; -webkit-text-fill-color: currentColor; background: none !important; }
 .v7.v7-larion.v7-pagina .kv-sello-pie, .v7.v7-larion.v7-pagina .kv-sello-pie * { color: #ece6dc !important; }
 .v7.v7-larion.v7-pagina .kv-pase-talon { background: #ffe7c9 !important; color: #0c0d11 !important; }
+
+/* El texto de los botones heredaba blanco de otras hojas: tinta oscura sobre crema (contraste AA). */
+html body .v7.v7-larion.v7-pagina.v7-larion.v7-pagina :is(.v7-boton, .v7-tg, .v7-solo-ancho, [class*='boton']), html body .v7.v7-larion.v7-pagina.v7-larion.v7-pagina :is(.v7-boton, .v7-tg, .v7-solo-ancho, [class*='boton']) * { color: #0c0d11 !important; }
+.v7-larion .cab-boton, .v7-larion header a.v7-solo-ancho { background: #ffe7c9 !important; }
+/* La letra ancha no cabía en columnas estrechas (p. ej. «Вопросы» en la de preguntas). */
+.v7.v7-larion.v7-pagina h2 { font-size: clamp(24px, 2.9vw, 42px) !important; overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
