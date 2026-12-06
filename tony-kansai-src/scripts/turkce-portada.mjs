@@ -200,15 +200,47 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
 <link rel="preload" as="image" href="/tr/foto/heian-sakura-900.webp" imagesrcset="/tr/foto/heian-sakura-600.webp 600w, /tr/foto/heian-sakura-900.webp 900w, /tr/foto/heian-sakura-1800.webp 1800w" imagesizes="(max-width:860px) 100vw, 54vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nabla&family=Newsreader:opsz,wght@6..72,400&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nabla&family=Tilt+Neon&family=Tilt+Warp&family=Newsreader:opsz,wght@6..72,400&family=Geist:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap&text=${encodeURIComponent('京都大阪奈良神戸姫路・桜')}" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}
-/* Ambiente Nabla (Tony, 6-12-2026: voto 8/10 «TK en 3D de color», «ferhat»): la fuente de color
-   en 3D isométrico para el sello del pie, y el rótulo grande. En los titulares se leía mal sobre el papel claro. Solo aspecto. */
+/* Tema Nabla completo (Tony, 6-12-2026: «TK en 3D de color», «ferhat»; luego «todo de ese mismo
+   theme, total»). Noche cálida, titulares y cifras en Nabla (3D isométrico), el resto en Tilt Neon,
+   y cajas y botones con el mismo relieve que las letras. Solo aspecto: el texto no cambia. */
+:root{--papel:#171310;--blanco:#201a15;--tinta:#fbe9cf;--gris:#cdb79a;--linea:rgba(255,200,120,.2);--beni:#ff9a3c;--sakura:#231b14;--sans:'Tilt Neon',Geist,system-ui,sans-serif;--serif:'Tilt Warp',Geist,serif;--relieve:1px 1px 0 #ff9a3c,2px 2px 0 #f2762e,3px 3px 0 #e0592a,4px 4px 0 #c43f27,5px 5px 0 #9e2c22,6px 6px 0 #6e1f1b;color-scheme:dark}
+body{background:var(--papel);color:var(--tinta);font-family:'Tilt Neon',Geist,sans-serif}
+body *:not(svg):not(svg *){font-family:'Tilt Neon',Geist,sans-serif}
+h1,h2,.puan b,.puan strong,.ertugrul .yil,.tablo td b,.sehir h3,.pie-marka,.pie-rotulo{font-family:Nabla,'Tilt Warp',serif!important;font-weight:400!important;letter-spacing:0!important}
+h1{font-size:clamp(46px,6.4vw,92px)!important;line-height:1.02!important}
+h2{font-size:clamp(36px,4.6vw,64px)!important;line-height:1.05!important}
+h3,.btn,.cab nav a,.not-bas,.bolum-bas p,th,small,.sure{font-family:'Tilt Warp',Geist,sans-serif!important;font-weight:400!important}
+.hanko{font-size:0!important;background:none!important;width:auto!important;height:auto!important}
+.hanko::before{content:'TK';font:400 30px/1 Nabla,serif}
+.cab{background:rgba(23,19,16,.86)!important;border-color:var(--linea)!important}
+a{color:#ffc278}
+.btn{background:#ffd36b!important;color:#2a1608!important;border-radius:10px!important;box-shadow:var(--relieve)!important;transform:translate(-3px,-3px);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22!important}
+.ozet p{color:var(--tinta)!important}.ozet strong{color:#ffd36b!important}
+.yorumlar>*,.tablo,.bilgi>div,.sehir a,.foto,.rehber img,.dahil{background:var(--blanco)!important;border:2px solid #ff9a3c!important;border-radius:12px!important;box-shadow:var(--relieve)!important;transform:translate(-3px,-3px)}
+.yorumlar>*,.bilgi>div,.dahil{padding:18px!important}
+.yorumlar{gap:28px!important}
+.tablo{padding:6px 10px}
+.tablo th,.tablo td{border-color:var(--linea)!important}
+.hoy{color:#ffd36b!important}.hoy::before{color:#ffd36b!important}
+.ertugrul{background:radial-gradient(80% 70% at 80% 0%,rgba(255,154,60,.16),transparent 60%),#1d1712!important}
+.sehir-foto,.foto img{border-radius:10px!important}
+.sehir a{display:block;padding:10px 10px 14px}
+.kanji{text-shadow:var(--relieve)!important}
+.tate{color:#ffd36b!important}
+.alt-bar{background:#ffd36b!important;color:#2a1608!important}
+main p,main dd,main li,main blockquote{color:var(--tinta)}
+.not,.not-bas,small,.sure,.bolum-bas p{color:var(--gris)!important}
+.ozet p{font-family:'Tilt Warp',sans-serif!important}
+main dd,main dt,.giris p,.giris-metin p,.sehir p,.rehber p{color:var(--tinta)!important;opacity:1!important}
+main dd,.sehir p{color:var(--gris)!important}
 .pie-logo{width:auto;height:auto}
 .pie-logo::before{content:'TK';display:block;font:400 clamp(110px,15vw,180px)/1 Nabla,var(--serif)}
-.pie-rotulo{font-family:Nabla,var(--serif);letter-spacing:0;color:inherit;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:clamp(38px,8.6vw,140px);line-height:1;margin-bottom:0;padding-bottom:clamp(24px,4vw,48px)}
+.pie-rotulo{color:inherit;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:clamp(38px,8.6vw,140px);line-height:1;margin-bottom:0;padding-bottom:clamp(24px,4vw,48px)}
 .pie-rotulo::after{display:none}
 </style>
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
