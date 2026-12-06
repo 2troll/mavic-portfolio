@@ -66,23 +66,17 @@ h2{margin:0;font:400 clamp(34px,4.4vw,60px)/1.05 var(--serif);letter-spacing:-.0
 .pie{background:#171513;color:#bdb6aa;padding-top:clamp(64px,8vw,104px);font-size:15px;overflow:clip}
 .pie a{color:#ece6dc;text-decoration:none;transition:color .2s}
 .pie a:hover,.pie a[aria-current]{color:#f2b8c6}
-.pie-kolonlar{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:40px clamp(24px,3vw,48px)}
-.pie-marka{font:400 clamp(28px,2.4vw,34px)/1.1 var(--serif);letter-spacing:-.02em}
-.pie-sirket p{margin:18px 0 0;max-width:34ch;line-height:1.65}
-.pie-sirket strong{color:#ece6dc;font-weight:600}
-.pie-ince{font-size:13.5px;color:#8f887d}
-.pie-baslik{margin:0 0 16px;font-size:13px;color:#8f887d}
-.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.pie li small{display:block;font-size:12.5px;color:#8f887d;margin-top:1px}
-.pie-taban{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid rgba(236,230,220,.12);font-size:13px;color:#8f887d}
-.pie-taban p{margin:0}
+.pie-imza{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.pie-hanko{display:grid;place-items:center;width:64px;height:64px;border-radius:10px;background:var(--beni);color:#fff;font:600 34px/1 var(--mincho);box-shadow:0 0 0 6px rgba(179,38,47,.14)}
+.pie-marka{font:400 clamp(30px,3vw,42px)/1.1 var(--serif);letter-spacing:-.02em}
+.pie-imza p{margin:0;font-size:14px;color:#8f887d;letter-spacing:.02em}
 .pie-rotulo{position:relative;margin:clamp(20px,3vw,36px) 0 calc(-1 * clamp(18px,3.4vw,52px));font:400 clamp(44px,10.4vw,168px)/.86 var(--serif);letter-spacing:-.045em;text-align:center;white-space:nowrap;color:transparent;background:linear-gradient(to bottom,rgba(236,230,220,.2),rgba(236,230,220,.03) 80%);-webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:none}
 .pie-rotulo::after{content:attr(data-texto);position:absolute;inset:0;color:transparent;background:linear-gradient(100deg,#f2b8c6,#ffe7c9 42%,#e2775f 76%,#f2b8c6);-webkit-background-clip:text;background-clip:text;-webkit-mask-image:radial-gradient(clamp(160px,24vw,340px) circle at var(--rx,50%) var(--ry,50%),#000 0%,#000 25%,rgba(0,0,0,.45) 55%,transparent 80%);mask-image:radial-gradient(clamp(160px,24vw,340px) circle at var(--rx,50%) var(--ry,50%),#000 0%,#000 25%,rgba(0,0,0,.45) 55%,transparent 80%);opacity:0;transition:opacity .6s}
 @media (prefers-reduced-motion:no-preference){
  .pie-rotulo[data-foco]::after{opacity:1}
  @media (hover:none),(pointer:coarse){.pie[data-visto="si"] .pie-rotulo::after{opacity:.8;animation:pie-foco 9s ease-in-out infinite alternate}}
- .js .pie[data-visto="no"] :is(.pie-sirket,.pie-baslik,.pie li){opacity:0;transform:translateY(14px)}
- .pie[data-visto="si"] :is(.pie-sirket,.pie-baslik,.pie li){transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*25ms)}
+ .js .pie[data-visto="no"] .pie-imza>*{opacity:0;transform:translateY(14px)}
+ .pie[data-visto="si"] .pie-imza>*{transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*120ms)}
 }
 @keyframes pie-foco{0%{--rx:15%;--ry:40%}50%{--rx:60%;--ry:70%}100%{--rx:88%;--ry:35%}}
 @property --rx{syntax:'<percentage>';inherits:true;initial-value:50%}
@@ -157,10 +151,6 @@ tbody td{font:400 21px/1 var(--serif)}
  .oklar{display:none}
  .puan strong{font-size:64px}
  .rehber img{max-width:none;aspect-ratio:4/3;object-position:50% 25%}
- .pie-kolonlar{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pie-sirket{grid-column:1/-1}
- .pie .pie-kolonlar nav[aria-label="Ekip"]{grid-column:1/-1}
- .pie li a{display:inline-flex;align-items:center;min-height:32px}
  .alt-bar{display:flex;position:fixed;z-index:9;inset:auto 12px 12px;transform:translateY(140%);transition:transform .3s}
  .alt-bar.acik{transform:none}
 }
@@ -332,30 +322,10 @@ ${btn()}
 </div></section>
 </main>
 <footer class="pie" data-visto="no">
-<div class="kap pie-kolonlar">
-<div class="pie-sirket">
+<div class="kap pie-imza">
+<span class="pie-hanko" lang="ja" aria-hidden="true">桜</span>
 <a class="pie-marka" href="/en/">Tony Kansai Guide</a>
-<p>Kansai'de özel rehberli turlar. Ekibi Osaka'da yaşayan <strong>Tony Hanma</strong> kurdu ve yönetir; Ferhat ekibin Türkçe rehberidir.</p>
-<p class="pie-ince">Osaka, Japonya · <a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>
-</div>
-<nav aria-label="Ferhat"><p class="pie-baslik">Ferhat</p><ul>
-<li><a href="#yorumlar">Yorumlar</a></li><li><a href="#fiyatlar">Fiyatlar</a></li><li><a href="#ertugrul">Ertuğrul</a></li><li><a href="#bilgiler">Bilgiler</a></li><li><a href="${WA_GENEL}">WhatsApp</a></li>
-</ul></nav>
-<nav aria-label="Şehirler"><p class="pie-baslik">Şehirler</p><ul>${sehirler.map(([t, h]) => `<li><a href="${h}">${t.replace(' Türkçe tur', '')}</a></li>`).join('')}</ul></nav>
-<nav aria-label="Ekip"><p class="pie-baslik">Ekip</p><ul>
-<li><a href="/en/">Tony Hanma</a><small>kurucu · İspanyolca, İngilizce, Arapça</small></li>
-<li><a href="/tr/" aria-current="true">Ferhat</a><small>Türkçe</small></li>
-<li><a href="/fr/guide-marocain-kansai/">Josef</a><small>Arapça, Fransızca, İngilizce</small></li>
-<li><a href="/ru/">Larion</a><small>Rusça</small></li>
-<li><a href="/en/tokyo-anime-guide/">Iheb</a><small>Fransızca · Tokyo</small></li>
-<li><a href="/familias/">Antonio</a><small>aileler · tüm Japonya</small></li>
-<li><a href="/private/">Mario</a><small>İngilizce · tüm Japonya</small></li>
-</ul></nav>
-<nav aria-label="Diller"><p class="pie-baslik">Diller</p><ul>${digerleri.map(([t, h, lang]) => `<li><a href="${h}" lang="${lang}" hreflang="${lang}">${t}</a></li>`).join('')}</ul></nav>
-</div>
-<div class="kap pie-taban">
-<p>© 2026 Tony Kansai Guide · Tony Hanma, Osaka</p>
-<p>Son güncelleme: 8 Aralık 2026</p>
+<p>Tony Hanma · Osaka, Japonya · © 2026</p>
 </div>
 <p class="pie-rotulo" aria-hidden="true" data-texto="Tony Kansai Guide">Tony Kansai Guide</p>
 </footer>
@@ -369,7 +339,7 @@ var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>
 document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('hoy')});
 var sr=document.querySelector('.serit');document.querySelectorAll('[data-ok]').forEach(function(b){b.addEventListener('click',function(){var k=sr.querySelector('.sehir');sr.scrollBy({left:(+b.dataset.ok)*(k?k.offsetWidth+24:400),behavior:'smooth'})})});
 var pie=document.querySelector('.pie');
-if(pie){pie.querySelectorAll('.pie-sirket,.pie-baslik,.pie li').forEach(function(el,i){el.style.setProperty('--i',i)});
+if(pie){pie.querySelectorAll('.pie-imza>*').forEach(function(el,i){el.style.setProperty('--i',i)});
 if(io)new IntersectionObserver(function(x,o){if(x[0].isIntersecting){pie.dataset.visto='si';o.disconnect()}},{threshold:.15}).observe(pie);else pie.dataset.visto='si';
 var ro=pie.querySelector('.pie-rotulo');
 if(ro&&matchMedia('(hover:hover) and (pointer:fine)').matches){var X=50,Y=50,ax=50,ay=50,raf=0;
