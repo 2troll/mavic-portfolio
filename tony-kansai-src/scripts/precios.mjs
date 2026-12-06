@@ -488,7 +488,7 @@ ${extras.length ? `<div class="pn-x"><p>${esc(t.extrasT)}</p><div>${extras.map((
   const secciones = Object.entries(t.secs)
   const fuentes = rtl
     ? 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700'
-    : 'family=Geist:wght@400;500;600;700&family=Monoton&family=Zen+Old+Mincho:wght@500'
+    : 'family=Geist:wght@400;500;600;700&family=Monoton&family=Tilt+Neon&family=Zen+Old+Mincho:wght@500'
 
   return `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}" data-estatica="precios">
@@ -626,6 +626,15 @@ html .pie-es.pie-es{--pe-banda:#0a080d;--pe-tinta:#f6e9f0;--pe-tenue:#bcaeb8;--p
 html .temporadas-tabla,html .temporadas-tabla tr{background:var(--tarjeta)!important;box-shadow:0 0 0 1px var(--linea)!important}
 html .temporadas-tabla thead th{background:#241a2a;color:var(--gris)}
 html .temporadas-tabla tr.tp-sakura{background:linear-gradient(90deg,#3a1d2c,transparent)!important}
+body,body *:not(svg):not(svg *){font-family:'Tilt Neon',Geist,system-ui,sans-serif}
+html[dir=rtl] body,html[dir=rtl] body *:not(svg):not(svg *){font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+h1,h2,h3{font-family:'Tilt Neon',Geist,sans-serif!important;font-weight:400!important;color:#ffe3f0!important;text-shadow:0 0 6px rgba(255,111,174,.8),0 0 20px rgba(255,61,139,.45)}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+.heroe-t::before,html .heroe-t::before{font-family:Monoton,var(--sans)!important}
+main section+section{border-top:1px solid rgba(255,111,174,.35);box-shadow:0 -1px 14px rgba(255,61,139,.25)}
+main :is(article,details,li[class],.regla-k>div,.tarifa,.temporadas-tabla,figure){border-radius:16px;box-shadow:0 0 0 1px rgba(255,111,174,.55),0 0 18px rgba(255,61,139,.18)!important}
+main a.btn,main .btn,.cab-es a[class*=cta],.wa{background:transparent!important;color:#ffe3f0!important;border:2px solid #ff6fae!important;border-radius:999px!important;box-shadow:0 0 10px #ff3d8b,inset 0 0 10px rgba(255,61,139,.5)!important;text-shadow:0 0 6px #ff6fae}
+main img{filter:saturate(.9) contrast(1.05) drop-shadow(0 0 18px rgba(255,61,139,.35))}
 @keyframes neon-parpadeo{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.heroe-t::before{animation:none}}
 `
