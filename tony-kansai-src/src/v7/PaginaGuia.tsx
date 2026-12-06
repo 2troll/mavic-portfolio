@@ -68,6 +68,8 @@ import { useBilletes } from './Cocina'
 import './kndr-vip.css'
 import './larion-planeta.css'
 const PlanetaLarion = lazy(() => import('./PlanetaLarion'))
+/** WhatsApp de Larion con el mensaje listo (Tony, 7-12-2026: «no solo Telegram, también su WhatsApp»). */
+const waLarion = (texto?: string) => `${WA_LARION_URL}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`
 const KndrVip = lazy(() => import('./KndrVip'))
 import { enlacesHreflang } from '../seo/hreflang'
 import { RESPUESTAS_PROPIAS } from './datosRespuestas'
@@ -483,6 +485,9 @@ function Cabecera({ p, troncal }: { p: Pagina; troncal: boolean }) {
       <a className={`v7-boton v7-boton-peq${g.tg ? ' v7-tg' : ''}`} href={enlaceGuia(p.guia, msg)} target="_blank" rel="noopener noreferrer" aria-label={`${p.nav.contacto} — ${canal(p)}`}>
         <IconoCanal tg={!!g.tg} /> <span className="v7-solo-ancho">{p.nav.contacto}</span>
       </a>
+      {g.tg && <a className="v7-boton v7-boton-peq v7-boton-wa" href={waLarion(msg)} target="_blank" rel="noopener noreferrer" aria-label={`${p.nav.contacto} — WhatsApp`}>
+        <IconoCanal tg={false} /> <span className="v7-solo-ancho">WhatsApp</span>
+      </a>}
     </header>
   )
 }
@@ -804,6 +809,7 @@ function Contacto({ p }: { p: Pagina }) {
         <label className="v7-ancho"><span>{p.contacto.notas}</span><textarea rows={2} value={d.notas} onChange={cambia('notas')} /></label>
         <div className="v7-acciones">
           <button type="submit" className={`v7-boton${g.tg ? ' v7-tg' : ''}`}><IconoCanal tg={!!g.tg} /> {p.contacto.wa}</button>
+          {g.tg && <a className="v7-boton v7-boton-wa" href={waLarion(msg)} target="_blank" rel="noopener noreferrer" onClick={() => avisaAnalytics('whatsapp')}><IconoCanal tg={false} /> WhatsApp</a>}
           <a className="v7-boton v7-boton-sec" href={`mailto:${CORREO}?subject=${encodeURIComponent(p.contacto.asuntoMail)}&body=${encodeURIComponent(msg)}`} onClick={() => avisaAnalytics('email')}>
             {p.contacto.mail}
           </a>
@@ -975,6 +981,7 @@ function BarraMovil({ p, href, conResenas, troncal }: { p: Pagina; href: string;
         {atajos.map(([id, t]) => <a key={id} href={`#${id}`} tabIndex={ver ? 0 : -1} aria-current={activa === id ? 'true' : undefined}>{t}</a>)}
       </nav>
       <a className={`v7-boton${GUIAS[p.guia].tg ? ' v7-tg' : ''}`} href={href} target="_blank" rel="noopener noreferrer" tabIndex={ver ? 0 : -1} aria-label={`${p.hero.cta} — ${canal(p)}`}><IconoCanal tg={!!GUIAS[p.guia].tg} /></a>
+      {GUIAS[p.guia].tg && <a className="v7-boton v7-boton-wa" href={waLarion()} target="_blank" rel="noopener noreferrer" tabIndex={ver ? 0 : -1} aria-label={`${p.hero.cta} — WhatsApp`}><IconoCanal tg={false} /></a>}
     </div>
   )
 }
@@ -1489,6 +1496,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             <div className="v7-acciones">
               {/* «Reservar» abre WhatsApp con el mensaje listo: es la reserva de verdad. */}
               <a className={`v7-boton${g.tg ? ' v7-tg' : ''}`} href={enlaceGuia(p.guia, msgCorto)} target="_blank" rel="noopener noreferrer" aria-label={`${p.hero.cta} — ${canal(p)}`}><IconoCanal tg={!!g.tg} /> {p.hero.cta}</a>
+              {g.tg && <a className="v7-boton v7-boton-wa" href={waLarion(msgCorto)} target="_blank" rel="noopener noreferrer" aria-label={`${p.hero.cta} — WhatsApp`}><IconoCanal tg={false} /> WhatsApp</a>}
               {!troncal && <a className="v9-enlace" href="#contacto">{p.hero.cta2}</a>}
             </div>
             {troncal && <p className="v7-hero-garantia"><a href="#precios">{temporadaCorta(p.lang) && `${temporadaCorta(p.lang)}: `}{desdeHero(p.lang)}</a> · {GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}</p>}
@@ -1623,6 +1631,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               </dl>
             )}
             <a className={`v7-boton${g.tg ? ' v7-tg' : ''}`} href={enlaceGuia(p.guia, msgCorto)} target="_blank" rel="noopener noreferrer"><IconoCanal tg={!!g.tg} /> {p.hero.cta}</a>
+            {g.tg && <a className="v7-boton v7-boton-wa" href={waLarion(msgCorto)} target="_blank" rel="noopener noreferrer"><IconoCanal tg={false} /> WhatsApp</a>}
             {g.tg && <p className="v7-nota-tg">{notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
             {/* 21-11-2026 (plan-equipo, paso 8): fuera el aviso «conoce a otro guía»;
                 cada guía está en la franja del equipo, al final de la página. */}

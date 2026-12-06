@@ -97,9 +97,22 @@ const FORMULARIOS = [
   {
     ruta: 'familias/opiniones', lang: 'es', guia: 'antonio', pagina: '/familias/opiniones-clientes/', serit: 'Antonio · Viajes a Japón para familias y grupos',
     ciudades: ['Kioto', 'Osaka', 'Tokio', 'Nara', 'Hakone y monte Fuji', 'Alpes japoneses', 'Hiroshima y Miyajima', 'Viaje completo por Japón'],
-    // Seigaiha: verde pino y oro sobre papel washi, los colores de /familias/.
-    tema: { fondo: '#f3f2ee', tinta: '#15211c', acento: '#1d5c45', acento2: '#c9861d', resalte: '#a8432c', kart: '#fbfbf8' },
-    patron: `<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'><g fill='none' stroke='%231d5c45' stroke-width='1.4'><path d='M0 40a20 20 0 0 1 40 0M8 40a12 12 0 0 1 24 0M16 40a4 4 0 0 1 8 0'/><path d='M40 40a20 20 0 0 1 40 0M48 40a12 12 0 0 1 24 0M56 40a4 4 0 0 1 8 0'/><path d='M-20 20a20 20 0 0 1 40 0M20 20a20 20 0 0 1 40 0M60 20a20 20 0 0 1 40 0' stroke='%23c9861d'/></g></svg>`,
+    // Tema «cajas de carga» de /familias/ (Tony, 7-12-2026): tinta, naranja atardecer y franjas de carga.
+    tema: { fondo: '#141210', tinta: '#efe7da', acento: '#ff7a59', acento2: '#ffd29d', resalte: '#e85d5d', kart: '#211d1a' },
+    patron: `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M-7 7l14-14M0 28L28 0M21 35l14-14' stroke='%23ff7a59' stroke-opacity='.045' stroke-width='6'/></svg>`,
+    cabeza: `<meta name="theme-color" content="#141210">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Big+Shoulders+Stencil+Display:wght@800&display=swap">`,
+    css: `body{color-scheme:dark}
+h1,h2{font-family:'Big Shoulders Stencil Display','Big Shoulders Display',sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.01em;color:#ffd29d!important;line-height:1}
+h3,legend,label>span:first-child{font-family:'Big Shoulders Display',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+form,.kart,.kutu{background:#211d1a!important;border:1px dashed rgba(255,160,110,.35)!important;border-radius:3px!important;box-shadow:none!important}
+input,select,textarea{background:#1b1815!important;color:#efe7da!important;border:1px solid rgba(255,160,110,.35)!important;border-radius:3px!important}
+input::placeholder,textarea::placeholder{color:#a89f93!important}
+button[type=submit],.gonder{background:linear-gradient(100deg,#ffd29d,#ff7a59 45%,#f0646a 75%,#e85d5d)!important;color:#141210!important;border:0!important;border-radius:3px!important;font-family:'Big Shoulders Display',sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.08em}
+a{color:#ffb08f}
+.serit,.giris,small,.suave{color:#d9cfc2!important}
+.serit{background:#211d1a!important;border-color:rgba(255,160,110,.35)!important}
+main,.kap{padding-inline:16px}`,
     t: {
       titulo: '¿Qué tal el viaje con Antonio?',
       baslik: 'Dejar una opinión a Antonio | Viajes a Japón para familias y grupos',

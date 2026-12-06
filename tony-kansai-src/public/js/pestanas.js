@@ -166,9 +166,14 @@
   }
 
   // Contacto principal: el primer enlace de WhatsApp o Telegram de la página.
+  // Si la página tiene Telegram y WhatsApp (Larion), salen los dos.
   function contactoPrincipal() {
     var a = document.querySelector('main a[href*="wa.me"], main a[href*="t.me/"], a.wa-fijo, a[href*="wa.me"], a[href*="t.me/"]')
-    return a ? { href: a.href, txt: (a.textContent.replace(/\s+/g, ' ').trim() || T.contacto).slice(0, 40) } : null
+    if (!a) return []
+    var lista = [{ href: a.href, txt: (a.textContent.replace(/\s+/g, ' ').trim() || T.contacto).slice(0, 40) }]
+    var otro = /t\.me\//.test(a.href) ? document.querySelector('main a[href*="wa.me"], a[href*="wa.me"]') : document.querySelector('main a[href*="t.me/"]')
+    if (otro) lista.push({ href: otro.href, txt: /t\.me\//.test(otro.href) ? 'Telegram' : 'WhatsApp' })
+    return lista
   }
 
   function construir() {
@@ -217,7 +222,7 @@
     panel.hidden = true
     var html = '<div class="mu-cab"><strong>' + T.menu + '</strong><button type="button" class="mu-cerrar" aria-label="' + T.cerrar + '">×</button></div>'
     var c = contactoPrincipal()
-    if (c) html += '<div class="mu-contacto"><a href="' + c.href + '" target="_blank" rel="noopener">' + c.txt.replace(/</g, '&lt;') + '</a></div>'
+    if (c.length) html += '<div class="mu-contacto">' + c.map(function (x) { return '<a href="' + x.href + '" target="_blank" rel="noopener">' + x.txt.replace(/</g, '&lt;') + '</a>' }).join('') + '</div>'
     if (p.lista.length) {
       html += '<section class="mu-grupo"><h2>' + T.pagina + '</h2><ol class="mu-lista">' +
         p.lista.map(function (x, i) { return '<li><a href="#' + x.id + '" data-parte="' + x.id + '"><span>' + String(i + 1).padStart(2, '0') + '</span>' + x.txt.replace(/</g, '&lt;') + '</a></li>' }).join('') +
