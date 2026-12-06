@@ -1,7 +1,18 @@
-/* Firma que se dibuja (Tony, 6-12-2026: voto 6/10 «Firma de Tony Hanma que se dibuja», «cookies»).
-   Fuente Mrs Saint Delafield (Google Fonts, OFL). Decorativa: aria-hidden. */
-@import url('https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap');
+/* Tema «firma» en la página de cookies (Tony, 6-12-2026: voto 6/10 «Firma de Tony Hanma que se
+   dibuja», «cookies»; luego «todo de ese mismo theme»). Toda la página como una carta firmada:
+   titulares a pluma (Mrs Saint Delafield / Pinyon Script), texto en Cormorant Garamond y tinta
+   color vino. Solo esta página (body:has(.firma-cookies)). Fuentes de Google Fonts (OFL). */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap');
+body:has(.firma-cookies) main, body:has(.firma-cookies) main *:not(svg):not(svg *) { font-family: 'Cormorant Garamond', Georgia, serif !important; }
+body:has(.firma-cookies) main { font-size: 19px; color: #3a2430; }
+body:has(.firma-cookies) main p, body:has(.firma-cookies) main li, body:has(.firma-cookies) main td { color: #3a2430 !important; font-size: 1.08em; line-height: 1.6; }
+html body:has(.firma-cookies) main h1.font-serif:not(svg):not(svg *), html body:has(.firma-cookies) h1.font-serif:not(svg) { font-family: 'Mrs Saint Delafield', cursive !important; font-weight: 400 !important; font-size: clamp(64px, 9vw, 110px) !important; line-height: 1.05 !important; color: #9d4569 !important; letter-spacing: 0 !important; }
+html body:has(.firma-cookies) main h2:not(svg):not(svg *) { font-family: 'Pinyon Script', cursive !important; font-weight: 400 !important; font-size: clamp(32px, 3.6vw, 42px) !important; color: #9d4569 !important; letter-spacing: 0 !important; }
+body:has(.firma-cookies) main table { border-color: rgba(157, 69, 105, 0.25) !important; }
+body:has(.firma-cookies) main th { font-style: italic; color: #9d4569 !important; }
+body:has(.firma-cookies) main a { color: #9d4569 !important; text-decoration: underline; text-decoration-style: wavy; text-underline-offset: 4px; }
+body:has(.firma-cookies) main > * { background-image: linear-gradient(transparent 31px, rgba(157, 69, 105, 0.07) 32px); background-size: 100% 32px; }
 .firma-cookies { display: block; width: min(520px, 92%); margin: 48px auto 8px; }
-.firma-cookies text { font-family: 'Mrs Saint Delafield', cursive; font-size: 96px; fill: transparent; stroke: #9d4569; stroke-width: 1.1; stroke-dasharray: 1100; stroke-dashoffset: 1100; animation: firma-trazo 4.5s ease forwards 0.4s; }
+.firma-cookies text { font-family: 'Mrs Saint Delafield', cursive !important; font-size: 96px; fill: transparent; stroke: #9d4569; stroke-width: 1.1; stroke-dasharray: 1100; stroke-dashoffset: 1100; animation: firma-trazo 4.5s ease forwards 0.4s; }
 @keyframes firma-trazo { 80% { fill: transparent; } to { stroke-dashoffset: 0; fill: #9d4569; } }
 @media (prefers-reduced-motion: reduce) { .firma-cookies text { animation: none; stroke-dashoffset: 0; fill: #9d4569; } }
