@@ -54,13 +54,14 @@
 import { PRECIO_GUIA } from './datosGuias'
 import { yenLocal } from './formato'
 import { NUEVAS_RESPUESTAS } from './datosRespuestasNuevas'
+import { RESPUESTA_NINOS } from './datosRespuestasNinos'
 
 export type RespuestaId = 'coste-es' | 'coste-en' | 'mezquitas-ar' | 'halal-ar' | 'halal-en'
   | 'kansai-es' | 'privado-es' | 'arabe-es' | 'kansai-en' | 'arabe-en' | 'mezquitas-en'
-  | 'corto-es' | 'corto-en' | 'corto-ar' | 'bici-es' | 'bici-en' | 'bici-ar' | 'familia-en' | 'recogida-en'
+  | 'corto-es' | 'corto-en' | 'corto-ar' | 'bici-es' | 'bici-en' | 'bici-ar' | 'familia-en' | 'familia-es' | 'bebes-es' | 'verano-es' | 'movilidad-es' | 'recogida-en'
   | 'nara-en' | 'nara-es' | 'hiroshima-es' | 'hiroshima-ar' | 'koyasan-en' | 'kobe-en'
 // Las de un mismo grupo son traducciones entre sí (hreflang y selector de idioma).
-export type GrupoRespuesta = 'coste' | 'mezquitas' | 'halal' | 'kansai' | 'privado' | 'arabe' | 'corto' | 'bici' | 'familia' | 'recogida' | 'naradia' | 'hiroshimadia' | 'koyasan' | 'kobedia'
+export type GrupoRespuesta = 'coste' | 'mezquitas' | 'halal' | 'kansai' | 'privado' | 'arabe' | 'corto' | 'bici' | 'familia' | 'bebes' | 'verano' | 'movilidad' | 'recogida' | 'naradia' | 'hiroshimadia' | 'koyasan' | 'kobedia'
 export type LangRespuesta = 'es' | 'en' | 'ar'
 
 /** Fecha de la última revisión: la ven el visitante, el JSON-LD y el sitemap. */
@@ -883,6 +884,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
   },
   // Tour de 2 horas y tour en bici por Kioto (11-11-2026): datosRespuestasNuevas.ts
   ...NUEVAS_RESPUESTAS,
+  ...RESPUESTA_NINOS,
 }
 
 /** «Para seguir leyendo» (25-11-2026): enlaces en el cuerpo de cada respuesta a sus
@@ -956,6 +958,10 @@ export const SEGUIR: Partial<Record<RespuestaId, Seguir>> = {
   'halal-en': en(E.mezquitasEn, E.musulmanaEn, E.arabeEn, E.naraEn, E.muslimahId),
   'corto-en': en(E.familiaEn, E.recogidaEn, E.tiktokEn, E.internacional),
   'bici-en': en(E.familiaEn, E.naraEn),
+  'familia-es': es({ texto: 'Japón con bebés', ruta: '/es/japon-con-bebes/' }, { texto: 'Japón en verano con niños', ruta: '/es/japon-con-ninos-en-verano/' }, { texto: 'Japón con abuelos o movilidad reducida', ruta: '/es/japon-abuelos-movilidad-reducida/' }, { texto: 'Kioto con guía privado', ruta: '/es/kyoto/' }, E.naraEs, E.privadoGrupo),
+  'bebes-es': es({ texto: 'Japón con niños', ruta: '/es/japon-con-ninos/' }, { texto: 'Japón en verano con niños', ruta: '/es/japon-con-ninos-en-verano/' }, E.naraEs, { texto: 'Osaka con guía privado', ruta: '/es/osaka/' }),
+  'verano-es': es({ texto: 'Japón con niños', ruta: '/es/japon-con-ninos/' }, { texto: 'Japón con bebés', ruta: '/es/japon-con-bebes/' }, E.naraEs, { texto: 'Kioto con guía privado', ruta: '/es/kyoto/' }),
+  'movilidad-es': es({ texto: 'Japón con niños', ruta: '/es/japon-con-ninos/' }, { texto: 'Kioto con guía privado', ruta: '/es/kyoto/' }, E.naraEs, E.privadoGrupo),
   'familia-en': en({ texto: 'Kyoto with a private guide', ruta: '/en/kyoto/' }, E.naraEn, E.recogidaEn, E.kobeEn, E.cocheKioto),
   'recogida-en': en({ texto: 'Osaka with a private guide', ruta: '/en/osaka/' }, E.naraEn, E.kobeEn, E.koyasanEn, E.viajarEn, E.primeraVez, E.tiktokEn),
   'nara-en': en({ texto: 'Nara with a private guide', ruta: '/en/nara/' }, E.recogidaEn, E.familiaEn, E.kobeEn, E.koyasanEn, E.dosSemanas),
