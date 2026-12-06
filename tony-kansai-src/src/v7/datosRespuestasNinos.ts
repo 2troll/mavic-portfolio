@@ -15,7 +15,7 @@ import { yenLocal } from './formato'
 
 const es = (n: number) => yenLocal(n, 'es')
 
-export const RESPUESTA_NINOS: Record<'familia-es', PaginaRespuesta> = {
+export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | 'movilidad-es', PaginaRespuesta> = {
   'familia-es': {
     lang: 'es', ruta: '/es/japon-con-ninos/', inicio: '/es/', grupo: 'familia',
     foto: { clave: 'nara-parque', lugar: 'Parque de Nara' }, og: '/v8/og/nara.jpg',
@@ -55,6 +55,15 @@ export const RESPUESTA_NINOS: Record<'familia-es', PaginaRespuesta> = {
         parrafos: [
           'En los trenes JR, los niños de 6 a 11 años pagan media tarifa y los menores de 6 suelen viajar gratis, según la web de JR Central. Cada compañía tiene sus condiciones y cambian con el tipo de billete, así que antes de cada trayecto os digo qué toca pagar.',
         ],
+      },
+      {
+        titulo: 'Lo que dicen las familias',
+        parrafos: ['Dos opiniones de familias que hicieron el tour, tal como las escribieron en esta web (5 de 5 estrellas las dos).'],
+        opiniones: [
+          { texto: 'Tony hizo que nuestra experiencia en familia fuera increible y su calidez humana es maravillosa.', nombre: 'Lau Perdomo', lugar: 'Kioto · Colombia' },
+          { texto: 'Una experiencia de 10. Su cercanía y acompañamiento hicieron que nuestro día por Japón fuera increíble. ¡Un abrazo de toda la familia!', nombre: 'Josefina', lugar: 'Minoh · Girona' },
+        ],
+        cierre: 'Todas las reseñas, con su texto original, están en la sección de opiniones de la página principal.',
       },
       {
         titulo: 'Cómo reservar',
@@ -110,6 +119,252 @@ export const RESPUESTA_NINOS: Record<'familia-es', PaginaRespuesta> = {
     final: { titulo: '¿Cuándo viajáis y cuántos sois?', texto: 'Dime la fecha, cuántos adultos y niños sois, qué edades tienen y dónde os alojáis.', boton: 'Escríbeme por WhatsApp' },
     altFoto: 'Ciervos en el parque de Nara',
     saludo: 'Hola Tony, escribo desde la página de Japón con niños.\n\nFecha:\nPersonas (y edades de los niños):\nHotel:',
+    volver: '← Volver a la página de Tony',
+  },
+  'bebes-es': {
+    lang: 'es', ruta: '/es/japon-con-bebes/', inicio: '/es/', grupo: 'bebes',
+    foto: { clave: 'nara-parque', lugar: 'Parque de Nara' }, og: '/v8/og/nara.jpg',
+    seo: {
+      titulo: `Japón con bebés: guía privado en español, ${es(PRECIO_GUIA.medio)} por grupo | Tony Kansai Guide`,
+      descripcion: `Viajar a Japón con un bebé: trenes, cambiadores, salas de lactancia y comida. Guía privado en español en Kioto, Osaka y Nara, ${es(PRECIO_GUIA.medio)} medio día por grupo.`,
+    },
+    antetitulo: 'Kansai · Bebés',
+    titulo: '¿Se puede viajar a Japón con un bebé? ¿Hay guía privado en español?',
+    respuesta: `Sí. Japón es un destino fácil y seguro para ir con niños, también con bebés, según Japan Guide: hay cambiadores en muchos baños públicos y salas para dar el pecho en grandes almacenes y parques temáticos. Tony, un guía español que vive en Osaka, hace tours privados en español con recogida en el hotel y ritmo adaptado. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas.`,
+    actualizado: 'Actualizado: dic. 2026',
+    cta: 'Escríbeme por WhatsApp',
+    secciones: [
+      {
+        titulo: 'Trenes y estaciones con un bebé',
+        lista: [
+          'Los menores de 1 año viajan gratis en tren si no ocupan asiento reservado; de 1 a 5 años, hasta dos niños por adulto viajan gratis.',
+          'La mayoría de las grandes estaciones tienen ascensores, aunque no siempre están en el sitio más cómodo: contad con tiempo extra para los transbordos, sobre todo con cochecito.',
+          'Evitad las horas punta (de 7:00 a 9:00 y de 17:00 a 19:00 entre semana): los andenes se llenan y es fácil separarse. En Osaka y Tokio se nota más.',
+          'Muchos trenes locales tienen asientos prioritarios para quien viaja con niños pequeños.',
+        ],
+      },
+      {
+        titulo: 'Cambiar, dar de mamar y comer',
+        lista: [
+          'Cada vez hay más cambiadores en los baños públicos, tanto de mujeres como de hombres. Los baños públicos son gratuitos y abundan en estaciones, centros comerciales y tiendas de conveniencia.',
+          'Los grandes almacenes, los centros comerciales y los parques temáticos suelen tener salas con cabinas privadas para dar el pecho y cambiadores.',
+          'Dar el pecho en público está permitido, pero conviene ser discreta.',
+          'Los restaurantes familiares y los de sushi en cinta suelen ser los más cómodos con niños; los puestos pequeños de comida son estrechos y con barra, y mejor evitarlos.',
+        ],
+      },
+      {
+        titulo: 'Qué cambia en el tour',
+        lista: [
+          'Hacemos el día alrededor de las siestas y las comidas del bebé, con paradas largas y sin prisa.',
+          'Elijo recorridos con poco camino: Nara (los ciervos y el Gran Buda de Tōdai-ji, a unos 45 minutos de Osaka) o una mañana tranquila en Osaka.',
+          'En templos con escaleras, cuestas o grava suele ir mejor una mochila portabebés que un cochecito.',
+        ],
+      },
+      {
+        titulo: 'Lo que paga un grupo',
+        tabla: {
+          cabecera: ['Duración', 'Precio por grupo'],
+          filas: [
+            ['4 horas (medio día)', es(PRECIO_GUIA.medio)],
+            ['8 horas (día completo)', es(PRECIO_GUIA.completo)],
+          ],
+          nota: 'Precio por grupo de hasta 6 personas, no por persona. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
+        },
+      },
+      {
+        titulo: 'Cómo reservar',
+        parrafos: [
+          'Escríbeme por WhatsApp con la fecha, cuántos sois y dónde os alojáis. Contesto yo, no una agencia.',
+          'Se paga en efectivo, en yenes, el día del tour, o por adelantado. La cancelación es gratuita hasta 72 horas antes.',
+        ],
+      },
+    ],
+    precios: {
+      titulo: 'El mismo precio para 2 que para 6',
+      texto: 'Solo vuestra familia, a vuestro ritmo. Recogida en el hotel en Osaka, Kioto, Nara o Kobe.',
+      medio: 'Medio día · 4 horas', completo: 'Día completo · 8 horas', porGrupo: 'por grupo, hasta 6 personas',
+      notas: [
+        'Trenes, entradas y comidas no están incluidos.',
+        'Cancelación gratuita hasta 72 horas antes.',
+      ],
+    },
+    faqTitulo: 'Preguntas frecuentes',
+    faq: [
+      { p: '¿Es seguro viajar a Japón con un bebé?', r: 'Japan Guide lo describe como un destino fácil y seguro de recorrer con niños. Con un bebé, lo que más pesa es no llenar el día: dos o tres cosas bien hechas y tiempo para dormir y comer.' },
+      { p: '¿Pagan los bebés el tren?', r: 'Los menores de 1 año viajan gratis salvo que ocupen un asiento reservado, y entonces se les aplica la tarifa infantil. De 1 a 5 años, hasta dos niños por adulto viajan gratis; del tercero en adelante se paga la tarifa infantil (50 %). Cada compañía puede tener sus propias condiciones, y antes de cada trayecto os digo qué toca pagar.' },
+      { p: '¿Hay cambiadores y salas de lactancia?', r: 'Sí: cada vez hay más cambiadores en los baños públicos, y los grandes almacenes, los centros comerciales y los parques temáticos suelen tener salas de lactancia con cabinas privadas.' },
+      { p: '¿Es mejor cochecito o mochila portabebés?', r: 'Depende de la ruta. Las estaciones grandes tienen ascensores, pero no siempre bien situados; los templos tienen escaleras y grava. Con bebés suele ir mejor la mochila; con niños de 2 a 4 años, un cochecito ligero y plegable.' },
+      { p: '¿Se puede dar el pecho en público en Japón?', r: 'Está permitido, pero conviene ser discreta. Hay salas de lactancia con cabinas en grandes almacenes, centros comerciales y parques temáticos.' },
+      { p: '¿Dónde dormir con un bebé en Japón?', r: 'Los hoteles occidentales cobran por habitación y limitan cuántas personas caben; los menores de 12 años suelen poder dormir con un adulto. Las cunas y camas supletorias están disponibles en muchos hoteles por un suplemento. Cada hotel tiene su política, así que conviene preguntarla antes de reservar.' },
+      { p: '¿Cuánto cuesta el tour para una familia con un bebé?', r: 'El precio es por grupo, no por persona: medio día (4 horas) 38.000 ¥ y día completo (8 horas) 58.000 ¥, hasta 6 personas. No se cobra aparte por los niños ni por el bebé.' },
+      { p: '¿Qué hacemos si el bebé se duerme o se pone nervioso?', r: 'El plan se adapta: se hace una parada, se acorta o se cambia el recorrido. Para eso es un tour privado y no una excursión con horario cerrado.' },
+    ],
+    fuentesTitulo: 'Fuentes (comprobadas el 7-12-2026)',
+    fuentes: [
+      { texto: 'Japan Guide: viajar con niños en Japón', url: 'https://www.japan-guide.com/e/e2460.html' },
+    ],
+    final: { titulo: 'Japón con un bebé: ¿cuándo y cuántos?', texto: 'Dime la fecha, cuántos sois, la edad del bebé y dónde os alojáis.', boton: 'Escríbeme por WhatsApp' },
+    altFoto: 'Ciervos en el parque de Nara',
+    saludo: 'Hola Tony, escribo desde la página de Japón con bebés.\n\nFecha:\nPersonas (y edad del bebé):\nHotel:',
+    volver: '← Volver a la página de Tony',
+  },
+  'verano-es': {
+    lang: 'es', ruta: '/es/japon-con-ninos-en-verano/', inicio: '/es/', grupo: 'verano',
+    foto: { clave: 'kioto-arashiyama', lugar: 'Arashiyama' }, og: '/v8/og/kyoto.jpg',
+    seo: {
+      titulo: `Japón en verano con niños: calor, golpe de calor y guía privado | Tony Kansai Guide`,
+      descripcion: `Julio y agosto en Kioto y Osaka con niños: cómo evitar el golpe de calor, qué hacer por la mañana y con aire acondicionado. Guía privado en español, ${es(PRECIO_GUIA.medio)} por grupo.`,
+    },
+    antetitulo: 'Kansai · Verano',
+    titulo: '¿Se puede viajar a Japón en verano con niños? ¿Cómo se lleva el calor?',
+    respuesta: `Sí, pero hay que organizar el día en torno al calor. La guía oficial de turismo de Kioto avisa de que los turistas están especialmente expuestos al golpe de calor porque pasan mucho tiempo al aire libre. Con niños, lo que funciona es salir temprano, hacer pausas con aire acondicionado y beber con frecuencia. Tony, un guía español que vive en Osaka, adapta el tour privado a la hora del día y al calor. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas.`,
+    actualizado: 'Actualizado: dic. 2026',
+    cta: 'Escríbeme por WhatsApp',
+    secciones: [
+      {
+        titulo: 'Cómo organizar un día de calor con niños',
+        lista: [
+          'Salid temprano: lo que está al aire libre, como Fushimi Inari, Arashiyama o el parque de Nara, por la mañana.',
+          'En las horas centrales, sitios cubiertos o con aire acondicionado: museos, el acuario Kaiyukan, centros comerciales.',
+          'Mirad cada día la previsión y el índice de calor (WBGT): según la guía de Kioto, cuando se prevé un WBGT de 33 o más se emite un aviso de golpe de calor el día antes y el mismo día.',
+          'Llevad agua y bebidas con electrolitos, sombrilla o abanico, gorra y ropa ligera. Kioto tiene puntos gratuitos para rellenar botellas.',
+          'Si algún niño se encuentra mal, paramos: la prioridad es su bienestar, no el plan.',
+        ],
+      },
+      {
+        titulo: 'Qué hace distinto el tour privado en verano',
+        lista: [
+          'La hora de salida se ajusta al calor: podemos empezar antes y acabar antes.',
+          'Elijo tramos cortos entre una pausa y otra y paradas con sombra o aire acondicionado.',
+          'Si el día amanece con aviso de calor, cambiamos el recorrido por uno más cubierto.',
+        ],
+      },
+      {
+        titulo: 'Lo que paga un grupo',
+        tabla: {
+          cabecera: ['Duración', 'Precio por grupo'],
+          filas: [
+            ['4 horas (medio día)', es(PRECIO_GUIA.medio)],
+            ['8 horas (día completo)', es(PRECIO_GUIA.completo)],
+          ],
+          nota: 'Precio por grupo de hasta 6 personas, no por persona. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
+        },
+      },
+      {
+        titulo: 'Cómo reservar',
+        parrafos: [
+          'Escríbeme por WhatsApp con la fecha, cuántos sois y dónde os alojáis. Contesto yo, no una agencia.',
+          'Se paga en efectivo, en yenes, el día del tour, o por adelantado. La cancelación es gratuita hasta 72 horas antes.',
+        ],
+      },
+    ],
+    precios: {
+      titulo: 'El mismo precio para 2 que para 6',
+      texto: 'Solo vuestra familia, a vuestro ritmo. Recogida en el hotel en Osaka, Kioto, Nara o Kobe.',
+      medio: 'Medio día · 4 horas', completo: 'Día completo · 8 horas', porGrupo: 'por grupo, hasta 6 personas',
+      notas: [
+        'Trenes, entradas y comidas no están incluidos.',
+        'Cancelación gratuita hasta 72 horas antes.',
+      ],
+    },
+    faqTitulo: 'Preguntas frecuentes',
+    faq: [
+      { p: '¿Hace mucho calor en Japón en verano?', r: 'Sí. Kioto y Osaka son calurosas y húmedas en verano, y la guía oficial de turismo de Kioto avisa del riesgo de golpe de calor, sobre todo para quien pasa muchas horas al aire libre.' },
+      { p: '¿Cómo evito el golpe de calor con niños?', r: 'Salid pronto, haced pausas a la sombra o con aire acondicionado, bebed con frecuencia (mejor con electrolitos), y usad gorra, ropa ligera y sombrilla. Mirad la previsión del índice de calor cada día.' },
+      { p: '¿Qué es el WBGT?', r: 'Es el índice de calor que usa Japón. Según la guía de turismo de Kioto, cuando se prevé un WBGT de 33 o más se emite una alerta de golpe de calor, a las 17:00 del día anterior y a las 5:00 del mismo día. En esos días conviene quedarse en sitios cubiertos.' },
+      { p: '¿Hay dónde rellenar agua en Kioto?', r: 'Sí: Kioto tiene puntos gratuitos para rellenar botellas, que se ven en el mapa Kyoto Smart Navi, según su guía oficial de turismo.' },
+      { p: '¿Qué plan es bueno con niños en un día muy caluroso?', r: 'Por la mañana, sitios abiertos como Nara o Arashiyama; al mediodía, el acuario Kaiyukan de Osaka, un museo o un centro comercial. El día se reparte según el tiempo.' },
+      { p: '¿Cuánto cuesta el tour en familia en verano?', r: 'El mismo precio que el resto del año, por grupo y no por persona: medio día (4 horas) 38.000 ¥ y día completo (8 horas) 58.000 ¥, hasta 6 personas.' },
+      { p: '¿Qué pasa si hay un aviso de calor el día del tour?', r: 'Se cambia el plan por uno más cubierto o se mueve la fecha. La cancelación es gratuita hasta 72 horas antes.' },
+    ],
+    fuentesTitulo: 'Fuentes (comprobadas el 7-12-2026)',
+    fuentes: [
+      { texto: 'Kyoto Travel: prevención del golpe de calor', url: 'https://kyoto.travel/es/travel-inspiration/heatstroke-prevention/' },
+      { texto: 'Kyoto Travel: cómo evitar el golpe de calor al viajar por Japón', url: 'https://kyoto.travel/en/news/avoid-heatstroke-while-traveling-in-japan/' },
+      { texto: 'Acuario Kaiyukan de Osaka (web oficial)', url: 'https://www.kaiyukan.com/' },
+    ],
+    final: { titulo: '¿Verano en Japón con niños?', texto: 'Dime la fecha, cuántos sois, qué edades tienen y dónde os alojáis.', boton: 'Escríbeme por WhatsApp' },
+    altFoto: 'Bosque de bambú de Arashiyama, Kioto',
+    saludo: 'Hola Tony, escribo desde la página de Japón en verano con niños.\n\nFecha:\nPersonas (y edades):\nHotel:',
+    volver: '← Volver a la página de Tony',
+  },
+  'movilidad-es': {
+    lang: 'es', ruta: '/es/japon-abuelos-movilidad-reducida/', inicio: '/es/', grupo: 'movilidad',
+    foto: { clave: 'osaka-castillo', lugar: 'Castillo de Osaka' }, og: '/v8/og/osaka.jpg',
+    seo: {
+      titulo: `Japón con abuelos o movilidad reducida: guía privado en español | Tony Kansai Guide`,
+      descripcion: `Viajar a Kioto y Osaka con abuelos, silla de ruedas o poca movilidad: recursos oficiales y un guía privado en español que adapta el ritmo. ${es(PRECIO_GUIA.medio)} medio día por grupo.`,
+    },
+    antetitulo: 'Kansai · Movilidad reducida',
+    titulo: '¿Se puede viajar a Japón con abuelos o con movilidad reducida?',
+    respuesta: `Sí, con preparación. Kioto tiene una guía oficial de turismo accesible (Universal Sightseeing) con información de instalaciones sin barreras, baños, restaurantes y alquiler de sillas de ruedas, y un conserje de turismo universal que atiende consultas gratis. Tony, un guía español que vive en Osaka, hace tours privados en español para viajeros con movilidad limitada, con recogida en el hotel y ritmo adaptado. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas.`,
+    actualizado: 'Actualizado: dic. 2026',
+    cta: 'Escríbeme por WhatsApp',
+    secciones: [
+      {
+        titulo: 'Qué dicen los recursos oficiales de Kioto',
+        lista: [
+          'La guía Universal Sightseeing de la ciudad reúne los lugares con instalaciones sin barreras, baños y restaurantes accesibles, y dónde alquilar sillas de ruedas.',
+          'Hay un conserje de turismo universal al que se puede consultar gratis antes del viaje.',
+          'En el Centro de Información Turística de Kioto (Kyo Navi) hay sillas de ruedas gratuitas, pero no se pueden reservar.',
+          'Conviene confirmar en la web oficial el estado de cada lugar antes de ir: los accesos de templos y santuarios pueden cambiar.',
+        ],
+      },
+      {
+        titulo: 'Qué cambia en el tour con abuelos',
+        lista: [
+          'Recogida en el vestíbulo del hotel: no hay que encontrarnos en un sitio concurrido.',
+          'La ruta se hace a medida: menos escaleras y cuestas, más paradas para sentarse y para comer.',
+          'Si unos quieren seguir y otros descansar, se organiza el día en dos tramos.',
+          'En trenes, elegimos horas fuera de la punta y usamos los ascensores de las estaciones; los asientos prioritarios existen en muchos trenes locales.',
+        ],
+      },
+      {
+        titulo: 'Lo que paga un grupo',
+        tabla: {
+          cabecera: ['Duración', 'Precio por grupo'],
+          filas: [
+            ['4 horas (medio día)', es(PRECIO_GUIA.medio)],
+            ['8 horas (día completo)', es(PRECIO_GUIA.completo)],
+          ],
+          nota: 'Precio por grupo de hasta 6 personas, no por persona. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
+        },
+      },
+      {
+        titulo: 'Cómo reservar',
+        parrafos: [
+          'Escríbeme por WhatsApp con la fecha, cuántos sois y dónde os alojáis. Contesto yo, no una agencia.',
+          'Se paga en efectivo, en yenes, el día del tour, o por adelantado. La cancelación es gratuita hasta 72 horas antes.',
+        ],
+      },
+    ],
+    precios: {
+      titulo: 'El mismo precio para 2 que para 6',
+      texto: 'Solo vuestro grupo, a vuestro ritmo. Recogida en el hotel en Osaka, Kioto, Nara o Kobe.',
+      medio: 'Medio día · 4 horas', completo: 'Día completo · 8 horas', porGrupo: 'por grupo, hasta 6 personas',
+      notas: [
+        'Trenes, entradas y comidas no están incluidos.',
+        'Cancelación gratuita hasta 72 horas antes.',
+      ],
+    },
+    faqTitulo: 'Preguntas frecuentes',
+    faq: [
+      { p: '¿Hay guía privado en español para personas con movilidad reducida?', r: 'Sí. Tony hace tours privados en español para viajeros con movilidad limitada: recogida en el hotel, ritmo propio y ruta a medida. Antes del tour me cuentas qué necesita cada persona (bastón, andador, silla de ruedas) y preparo el recorrido.' },
+      { p: '¿Se puede alquilar una silla de ruedas en Kioto?', r: 'Según la guía oficial de turismo de Kioto, en el Centro de Información Turística (Kyo Navi) hay sillas de ruedas gratuitas, pero no se aceptan reservas. La misma guía indica dónde alquilar otras.' },
+      { p: '¿Dónde consultar la accesibilidad de un templo o un museo?', r: 'En la guía Universal Sightseeing de Kioto, que reúne información de instalaciones sin barreras, baños y restaurantes, y en su conserje de turismo universal, que atiende consultas gratis.' },
+      { p: '¿Son accesibles las estaciones de tren?', r: 'La mayoría de las grandes estaciones tienen ascensores, aunque no siempre están en el sitio más cómodo, según Japan Guide. Por eso conviene dejar tiempo extra en los transbordos.' },
+      { p: '¿Qué lugares elegís para abuelos?', r: 'Los que tienen poco desnivel y sitios donde sentarse: depende de cada persona, y el recorrido se decide con vosotros antes del tour. Si hay lugares con escaleras que queréis ver, buscamos alternativas.' },
+      { p: '¿Cuánto cuesta el tour?', r: 'Por grupo, no por persona: medio día (4 horas) 38.000 ¥ y día completo (8 horas) 58.000 ¥, hasta 6 personas. Trenes, entradas y comidas aparte.' },
+      { p: '¿Y si alguien se cansa a mitad de día?', r: 'Se acorta o se cambia el plan: el tour es privado, y la salud y el cansancio mandan sobre el itinerario. La cancelación es gratuita hasta 72 horas antes.' },
+    ],
+    fuentesTitulo: 'Fuentes (comprobadas el 7-12-2026)',
+    fuentes: [
+      { texto: 'Kyoto Travel: Universal Sightseeing (turismo accesible)', url: 'https://kyoto.travel/en/universal-sightseeing' },
+      { texto: 'Japan Guide: viajar con niños en Japón', url: 'https://www.japan-guide.com/e/e2460.html' },
+    ],
+    final: { titulo: '¿Viajáis con abuelos?', texto: 'Dime la fecha, cuántos sois, qué necesita cada persona y dónde os alojáis.', boton: 'Escríbeme por WhatsApp' },
+    altFoto: 'Castillo de Osaka',
+    saludo: 'Hola Tony, escribo desde la página de Japón con abuelos o movilidad reducida.\n\nFecha:\nPersonas (y necesidades):\nHotel:',
     volver: '← Volver a la página de Tony',
   },
 }

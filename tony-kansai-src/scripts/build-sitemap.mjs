@@ -161,6 +161,9 @@ const paginas = [
   // Familia en Kioto y recogida en el hotel de Osaka, en inglés (21-11-2026).
   { loc: '/en/kyoto-private-guide-family', priority: '0.8', changefreq: 'monthly', v7: 'familia' },
   { loc: '/es/japon-con-ninos', priority: '0.9', changefreq: 'monthly', v7: 'familia' },
+  { loc: '/es/japon-con-bebes', priority: '0.8', changefreq: 'monthly', v7: 'bebes' },
+  { loc: '/es/japon-con-ninos-en-verano', priority: '0.8', changefreq: 'monthly', v7: 'verano' },
+  { loc: '/es/japon-abuelos-movilidad-reducida', priority: '0.8', changefreq: 'monthly', v7: 'movilidad' },
   { loc: '/en/osaka-private-guide-hotel-pickup', priority: '0.8', changefreq: 'monthly', v7: 'recogida' },
   // Excursiones de un día (21-11-2026, ronda de descubrimiento en ChatGPT).
   { loc: '/en/nara-day-trip-from-osaka', priority: '0.8', changefreq: 'monthly', v7: 'naradia' },
@@ -242,6 +245,9 @@ const V7 = {
   corto: [['es', '/es/guia-privado-kioto-2-horas/'], ['en', '/en/kyoto-private-guide-2-hours/'], ['ar', '/ar/kyoto-private-guide-2-hours/']],
   bici: [['es', '/es/tour-privado-bici-kioto/'], ['en', '/en/kyoto-private-bike-tour/'], ['ar', '/ar/kyoto-private-bike-tour/']],
   familia: [['en', '/en/kyoto-private-guide-family/'], ['es', '/es/japon-con-ninos/']],
+  bebes: [['es', '/es/japon-con-bebes/']],
+  verano: [['es', '/es/japon-con-ninos-en-verano/']],
+  movilidad: [['es', '/es/japon-abuelos-movilidad-reducida/']],
   recogida: [['en', '/en/osaka-private-guide-hotel-pickup/']],
   naradia: [['en', '/en/nara-day-trip-from-osaka/'], ['es', '/es/excursion-nara-desde-osaka/']],
   hiroshimadia: [['es', '/es/excursion-hiroshima-miyajima-desde-osaka/'], ['ar', '/ar/hiroshima-miyajima-day-trip/']],
