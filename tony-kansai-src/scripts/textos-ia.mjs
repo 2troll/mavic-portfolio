@@ -100,6 +100,7 @@ const CLAVE = [
   '/es/tour-privado-o-en-grupo-japon/', '/es/guia-espanol-kansai/', '/es/guia-musulmana-japon/',
   '/es/excursion-hiroshima-miyajima-desde-osaka/', '/es/excursion-nara-desde-osaka/', '/es/viajar-a-japon-desde-espana-y-latinoamerica/',
   '/ar/from-gulf/',
+  '/tr/turkish-speaking-guide-japan/', '/tr/seyahat-acenteleri-icin-turkce-rehber-japonya/', '/tr/turkce-rehber-japonya/',
   '/en/airport-to-hotel-escort-japan/', '/es/acompanante-aeropuerto-hotel-japon/', '/ar/airport-to-hotel-escort-japan/',
   '/en/kansai-airport-to-kyoto-with-kids-and-luggage/', '/en/arriving-late-at-night-kansai-airport/', '/en/airport-assistance-japan-elderly-parents/',
 ]
