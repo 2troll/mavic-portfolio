@@ -488,7 +488,7 @@ ${extras.length ? `<div class="pn-x"><p>${esc(t.extrasT)}</p><div>${extras.map((
   const secciones = Object.entries(t.secs)
   const fuentes = rtl
     ? 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700'
-    : 'family=Geist:wght@400;500;600;700&family=Zen+Old+Mincho:wght@500'
+    : 'family=Geist:wght@400;500;600;700&family=Monoton&family=Zen+Old+Mincho:wght@500'
 
   return `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}" data-estatica="precios">
@@ -514,7 +514,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fuentes}&display=swap">
 <link rel="preload" as="image" href="/v7/fotos/portada-900.webp" imagesrcset="/v7/fotos/portada-600.webp 600w, /v7/fotos/portada-900.webp 900w" imagesizes="(min-width:960px) 44vw, 100vw">
-<style>${lang === 'es' ? CSS_ES : CSS}${menuCSS}${equipoCSS}${lang === 'es' ? cabeceraEsCSS + pieEsCSS : lang === 'en' ? cabeceraEnCSS + pieEnCSS : ''}</style>
+<style>${lang === 'es' ? CSS_ES : CSS}${menuCSS}${equipoCSS}${lang === 'es' ? cabeceraEsCSS + pieEsCSS : lang === 'en' ? cabeceraEnCSS + pieEnCSS : ''}${AMBIENTE_NEON}</style>
 </head>
 <body>
 <a class="saltar" href="#tarifas">${esc(t.secs.tarifas)}</a>
@@ -609,6 +609,26 @@ ${lang === 'es' ? '<script src="/caida.js" defer></script>\n' : ''}</body>
 // Zen Old Mincho y el verde solo para la acción (antes papel crema y bermellón de
 // torii, que Antonio llama «Japón barato»). Precios en cifras tabulares.
 // 24-11-2026: la paleta «sakura empolvado» solo va en español; EN/AR siguen con la hoja de siempre.
+// Ambiente «tubos de neón» (Tony, 6-12-2026: voto 7/10 «TONY KANSAI de tubos de neón», «precios»):
+// noche, rosa neón y la fuente Monoton en un letrero decorativo. El letrero va en CSS (::before),
+// así el texto de la página no cambia. Solo aspecto.
+const AMBIENTE_NEON = `
+:root{--papel:#0e0b12;--papel2:#16111b;--tarjeta:#1b1520;--tinta:#f6e9f0;--gris:#bcaeb8;--linea:rgba(246,233,240,.13);--acento:#ff6fae;--acento-t:#14080f;
+--mn-tarjeta:#1b1520;--mn-texto:#f6e9f0;--mn-linea:rgba(246,233,240,.14);--mn-suave:#241a2a;--mn-acento:#ff6fae;color-scheme:dark}
+body{background:var(--papel);color:var(--tinta)}
+html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#16111b;--eq-tenue:#bcaeb8;--eq-acento:#ff6fae}
+.heroe-t::before{display:block;margin:0 0 18px;font:400 clamp(44px,7vw,92px)/1 Monoton,var(--sans);color:#ffd1e6;text-shadow:0 0 6px #ff6fae,0 0 18px #ff3d8b,0 0 42px #ff3d8b;animation:neon-parpadeo 6s infinite}
+html[lang=es] .heroe-t::before{content:'PRECIOS'}html[lang=en] .heroe-t::before{content:'PRICES'}
+h1{text-shadow:0 0 24px rgba(255,111,174,.25)}
+.resumen b,.tarifa .precio,.precio b{color:#ffd1e6;text-shadow:0 0 10px rgba(255,61,139,.55)}
+html .cab-es.cab-es{--ce-barra:rgba(14,11,18,.88);--ce-panel:#1b1520;--ce-banda:#16111b;--ce-tinta:#f6e9f0;--ce-tenue:#bcaeb8;--ce-vino:#ff9cc8;--ce-velo:#241a2a;--ce-activo:#2c1f33;--ce-verde:#ff6fae;--ce-verde-hondo:#ff8fbd;--ce-linea:rgba(246,233,240,.13)}
+html .pie-es.pie-es{--pe-banda:#0a080d;--pe-tinta:#f6e9f0;--pe-tenue:#bcaeb8;--pe-vino:#ff9cc8;--pe-verde:#ff6fae;--pe-linea:rgba(246,233,240,.14)}
+html .temporadas-tabla,html .temporadas-tabla tr{background:var(--tarjeta)!important;box-shadow:0 0 0 1px var(--linea)!important}
+html .temporadas-tabla thead th{background:#241a2a;color:var(--gris)}
+html .temporadas-tabla tr.tp-sakura{background:linear-gradient(90deg,#3a1d2c,transparent)!important}
+@keyframes neon-parpadeo{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.heroe-t::before{animation:none}}
+`
 const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#f9e4e9;--eq-tenue:#515b67;--eq-acento:#2d684c}
 
 :root{--papel:#fdeff2;--papel2:#f9e4e9;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--acento:#2d684c;--acento-t:#fff;
