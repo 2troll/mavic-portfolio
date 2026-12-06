@@ -200,10 +200,17 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
 <link rel="preload" as="image" href="/tr/foto/heian-sakura-900.webp" imagesrcset="/tr/foto/heian-sakura-600.webp 600w, /tr/foto/heian-sakura-900.webp 900w, /tr/foto/heian-sakura-1800.webp 1800w" imagesizes="(max-width:860px) 100vw, 54vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nabla&family=Newsreader:opsz,wght@6..72,400&family=Geist:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap&text=${encodeURIComponent('京都大阪奈良神戸姫路・桜')}" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<style>${CSS}</style>
+<style>${CSS}
+/* Ambiente Nabla (Tony, 6-12-2026: voto 8/10 «TK en 3D de color», «ferhat»): la fuente de color
+   en 3D isométrico para el sello del pie, y el rótulo grande. En los titulares se leía mal sobre el papel claro. Solo aspecto. */
+.pie-logo{width:auto;height:auto}
+.pie-logo::before{content:'TK';display:block;font:400 clamp(110px,15vw,180px)/1 Nabla,var(--serif)}
+.pie-rotulo{font-family:Nabla,var(--serif);letter-spacing:0;color:inherit;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:clamp(38px,8.6vw,140px);line-height:1;margin-bottom:0;padding-bottom:clamp(24px,4vw,48px)}
+.pie-rotulo::after{display:none}
+</style>
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body>
@@ -332,7 +339,7 @@ ${btn()}
 </main>
 <footer class="pie" data-visto="no">
 <div class="kap pie-imza">
-<div class="pie-logo" id="pie-marca" aria-hidden="true"><div class="circular-text__center"><img src="/tr/js/torii.svg" width="64" height="64" alt="" style="filter:invert(.92)"></div></div>
+<div class="pie-logo" aria-hidden="true"></div>
 <a class="pie-marka" href="/en/">Tony Kansai Guide</a>
 <p>Tony Hanma · Osaka, Japonya · © 2026</p>
 </div>
@@ -348,8 +355,6 @@ var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>
 document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('hoy')});
 var sr=document.querySelector('.serit');document.querySelectorAll('[data-ok]').forEach(function(b){b.addEventListener('click',function(){var k=sr.querySelector('.sehir');sr.scrollBy({left:(+b.dataset.ok)*(k?k.offsetWidth+24:400),behavior:'smooth'})})});
 var pie=document.querySelector('.pie');
-var pm=document.getElementById('pie-marca');
-if(pm&&io){new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();var sc=document.createElement('script');sc.src='/tr/js/pie-marca.js';sc.async=true;document.body.appendChild(sc)}},{rootMargin:'600px'}).observe(pm)}
 if(pie){pie.querySelectorAll('.pie-imza>*').forEach(function(el,i){el.style.setProperty('--i',i)});
 if(io)new IntersectionObserver(function(x,o){if(x[0].isIntersecting){pie.dataset.visto='si';o.disconnect()}},{threshold:.15}).observe(pie);else pie.dataset.visto='si';
 var ro=pie.querySelector('.pie-rotulo');
