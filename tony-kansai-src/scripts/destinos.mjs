@@ -29,7 +29,24 @@ const BASE = 'https://tonykansaiguide.com'
 // Sorpresa de Tony (6-12-2026: «TK de vidriera… alguna página que merezca la pena, sorpréndeme»):
 // la palabra VIAJES (TRIPS) hecha de cristal de colores (Voronoi de Paper Shaders) encima del titular
 // de destinos, los viajes fuera de Japón: un mosaico de países. Decorativa: aria-hidden y sin texto en el HTML.
-const VIDRIERA_CSS = `.vidriera{position:relative;display:block;width:min(100%,640px);aspect-ratio:3.6/1;margin:0 0 22px;border-radius:10px;overflow:hidden}`
+const VIDRIERA_CSS = `.vidriera{position:relative;display:block;width:min(100%,640px);aspect-ratio:3.6/1;margin:0 0 22px;border-radius:10px;overflow:hidden}
+body{background:#f4efe6 radial-gradient(circle at 20% 10%,rgba(158,197,255,.25),transparent 40%),radial-gradient(circle at 85% 30%,rgba(242,184,198,.3),transparent 40%),radial-gradient(circle at 40% 90%,rgba(255,231,201,.5),transparent 45%) fixed}
+body *:not(svg):not(svg *){font-family:'Bricolage Grotesque',Geist,system-ui,sans-serif}
+html[dir=rtl] body *:not(svg):not(svg *){font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+h1,h2,h3{font-family:Bungee,'Bricolage Grotesque',sans-serif!important;font-weight:400!important;letter-spacing:.01em;color:#171513!important}
+html[dir=rtl] :is(h1,h2,h3){font-family:'IBM Plex Sans Arabic',sans-serif!important;font-weight:700!important}
+main :is(article,li[class],.resumen li a,details,figure,section>.kap>div[class]){border:3px solid #171513!important;border-radius:14px!important;box-shadow:none!important}
+main :is(article,.resumen li a,details):nth-of-type(4n+1){background:#ffe7c9!important}
+main :is(article,.resumen li a,details):nth-of-type(4n+2){background:#f2d4dc!important}
+main :is(article,.resumen li a,details):nth-of-type(4n+3){background:#d6e6ff!important}
+main :is(article,.resumen li a,details):nth-of-type(4n+4){background:#e9dcff!important}
+html body .resumen li:nth-child(4n+1) a{background:#ffe7c9!important}html body .resumen li:nth-child(4n+2) a{background:#f2d4dc!important}html body .resumen li:nth-child(4n+3) a{background:#d6e6ff!important}html body .resumen li:nth-child(4n+4) a{background:#e9dcff!important}
+html body .tf-f:nth-child(4n+1),html body .tf-f:nth-child(4n+1) *{background-color:#ffe7c9!important}html body .tf-f:nth-child(4n+2),html body .tf-f:nth-child(4n+2) *{background-color:#f2d4dc!important}html body .tf-f:nth-child(4n+3),html body .tf-f:nth-child(4n+3) *{background-color:#d6e6ff!important}html body .tf-f:nth-child(4n+4),html body .tf-f:nth-child(4n+4) *{background-color:#e9dcff!important}html body .tf-f{border:3px solid #171513!important;border-radius:14px!important;padding:14px!important;margin-bottom:10px}
+html body .heroe .vidriera{border:0!important;outline:0}
+main img{border:3px solid #171513;border-radius:14px}
+main section+section{border-top:3px solid #171513}
+main a.btn,main .btn,main a[class*=cta]{background:#171513!important;color:#ffe7c9!important;border-radius:999px!important;border:3px solid #171513!important}
+`
 
 const LANGS = ['es', 'en', 'ar']
 const RUTA = { es: '/es/destinos/', en: '/en/destinations/', ar: '/ar/destinations/' }
@@ -300,7 +317,7 @@ function pagina(lang) {
 
   const fuentes = rtl
     ? 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700'
-    : 'family=Bungee&family=Geist:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600'
+    : 'family=Bricolage+Grotesque:wght@400;600;800&family=Bungee&family=Geist:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600'
   const idiomas = LANGS.filter((l) => l !== lang).map((l) => ({ t: l === 'ar' ? 'العربية' : l === 'es' ? 'Español' : 'English', h: RUTA[l], hreflang: l, lang: l }))
 
   return `<!doctype html>
