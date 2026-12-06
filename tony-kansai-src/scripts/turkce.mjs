@@ -739,7 +739,7 @@ const SEHIR_KARTLARI = [['kyoto', 'fushimi-tunel', "Fushimi Inari'nin kırmızı
     aciklama: "Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber: Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel tur. Grup başına sabit fiyat, yarım gün 38.000 ¥'den. Yorumlar, helal yemek, Ertuğrul.",
     sehirler: SEHIRLER.map((s) => [`${esc(s.ad)} Türkçe tur`, `/tr/${s.yol}/`]),
     PRECIOS, sehirKartlari: SEHIR_KARTLARI,
-    digerleri: [['In English', `/tr/${INGILIZCE}/`, 'en'], ['Español', '/es/', 'es'], ['English', '/en/', 'en'], ['العربية', '/ar/', 'ar'], ['Русский', '/ru/', 'ru'], ['Français', '/fr/', 'fr']],
+    digerleri: [['Ferhat in English', `/tr/${INGILIZCE}/`, 'en'], ['Español', '/es/', 'es'], ['English', '/en/', 'en'], ['العربية', '/ar/', 'ar'], ['Русский', '/ru/', 'ru'], ['Français', '/fr/', 'fr']],
   }))
 }
 

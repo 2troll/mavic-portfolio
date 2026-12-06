@@ -77,10 +77,31 @@ h2{margin:0;font:400 clamp(34px,4.4vw,60px)/1.05 var(--serif);letter-spacing:-.0
 .son h2{font-size:clamp(40px,6vw,84px);margin-bottom:20px}
 .son p{margin:0 auto 32px;color:var(--gris);max-width:28em}
 .son .tel{display:block;margin-top:18px;font-size:15px;color:var(--gris);text-decoration:none;font-variant-numeric:tabular-nums}
-footer{padding-block:48px 120px;border-top:1px solid var(--linea);font-size:14px;color:var(--gris);display:grid;gap:14px}
-footer nav{line-height:1.9;overflow-wrap:anywhere}
-footer strong{color:var(--tinta);font-weight:600}
-footer a{color:#45413d}
+/* Pie en el estilo del de NAWA: tinta, columnas y la marca grabada al final. */
+.pie{background:#171513;color:#bdb6aa;padding-top:clamp(64px,8vw,104px);font-size:15px;overflow:clip}
+.pie a{color:#ece6dc;text-decoration:none;transition:color .2s}
+.pie a:hover,.pie a[aria-current]{color:#f2b8c6}
+.pie-kolonlar{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:40px clamp(24px,3vw,48px)}
+.pie-marka{font:400 clamp(28px,2.4vw,34px)/1.1 var(--serif);letter-spacing:-.02em}
+.pie-sirket p{margin:18px 0 0;max-width:34ch;line-height:1.65}
+.pie-sirket strong{color:#ece6dc;font-weight:600}
+.pie-ince{font-size:13.5px;color:#8f887d}
+.pie-baslik{margin:0 0 16px;font-size:13px;color:#8f887d}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pie li small{display:block;font-size:12.5px;color:#8f887d;margin-top:1px}
+.pie-taban{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid rgba(236,230,220,.12);font-size:13px;color:#8f887d}
+.pie-taban p{margin:0}
+.pie-rotulo{position:relative;margin:clamp(20px,3vw,36px) 0 calc(-1 * clamp(18px,3.4vw,52px));font:400 clamp(44px,10.4vw,168px)/.86 var(--serif);letter-spacing:-.045em;text-align:center;white-space:nowrap;color:transparent;background:linear-gradient(to bottom,rgba(236,230,220,.2),rgba(236,230,220,.03) 80%);-webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:none}
+.pie-rotulo::after{content:attr(data-texto);position:absolute;inset:0;color:transparent;background:linear-gradient(100deg,#f2b8c6,#ffe7c9 42%,#e2775f 76%,#f2b8c6);-webkit-background-clip:text;background-clip:text;-webkit-mask-image:radial-gradient(clamp(160px,24vw,340px) circle at var(--rx,50%) var(--ry,50%),#000 0%,#000 25%,rgba(0,0,0,.45) 55%,transparent 80%);mask-image:radial-gradient(clamp(160px,24vw,340px) circle at var(--rx,50%) var(--ry,50%),#000 0%,#000 25%,rgba(0,0,0,.45) 55%,transparent 80%);opacity:0;transition:opacity .6s}
+@media (prefers-reduced-motion:no-preference){
+ .pie-rotulo[data-foco]::after{opacity:1}
+ @media (hover:none),(pointer:coarse){.pie[data-visto="si"] .pie-rotulo::after{opacity:.8;animation:pie-foco 9s ease-in-out infinite alternate}}
+ .js .pie[data-visto="no"] :is(.pie-sirket,.pie-baslik,.pie li){opacity:0;transform:translateY(14px)}
+ .pie[data-visto="si"] :is(.pie-sirket,.pie-baslik,.pie li){transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*25ms)}
+}
+@keyframes pie-foco{0%{--rx:15%;--ry:40%}50%{--rx:60%;--ry:70%}100%{--rx:88%;--ry:35%}}
+@property --rx{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --ry{syntax:'<percentage>';inherits:true;initial-value:50%}
 .alt-bar{display:none}
 .ozet{padding-bottom:clamp(56px,8vw,110px)}
 .ozet p{margin:0;max-width:30em;font:400 clamp(22px,2.3vw,32px)/1.4 var(--serif);letter-spacing:-.015em;color:#2b2825;text-wrap:pretty}
@@ -151,6 +172,10 @@ tbody td{font:400 21px/1 var(--serif)}
  .oklar{display:none}
  .puan strong{font-size:64px}
  .rehber img{max-width:none;aspect-ratio:4/3;object-position:50% 25%}
+ .pie-kolonlar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pie-sirket{grid-column:1/-1}
+ .pie .pie-kolonlar nav[aria-label="Ekip"]{grid-column:1/-1}
+ .pie li a{display:inline-flex;align-items:center;min-height:32px}
  .alt-bar{display:flex;position:fixed;z-index:9;inset:auto 12px 12px;transform:translateY(140%);transition:transform .3s}
  .alt-bar.acik{transform:none}
 }
@@ -310,9 +335,33 @@ fetch('/api/resenas/publicas?guia=ferhat',{cache:'no-cache'}).then(r=>r.ok?r.jso
 <a class="tel" href="https://wa.me/818024786402?text=Merhaba%20Ferhat%2C%20Japonya%20i%C3%A7in%20T%C3%BCrk%C3%A7e%20rehber%20ar%C4%B1yorum.%20Tarihler%3A%20" dir="ltr">WhatsApp +81 80 2478 6402</a>
 </div></section>
 </main>
-<footer class="kap">
-<nav aria-label="Diğer diller"><a href="/en/">Tony Kansai Guide</a> · <a href="/tr/turkish-speaking-guide-japan/" lang="en" hreflang="en">In English</a> · <a href="/es/" lang="es" hreflang="es">Español</a> · <a href="/en/" lang="en" hreflang="en">English</a> · <a href="/ar/" lang="ar" hreflang="ar">العربية</a> · <a href="/ru/" lang="ru" hreflang="ru">Русский</a> · <a href="/fr/" lang="fr" hreflang="fr">Français</a></nav>
-<span>© Tony Kansai Guide · <a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a> · Son güncelleme: 2026-12-08</span>
+<footer class="pie" data-visto="no">
+<div class="kap pie-kolonlar">
+<div class="pie-sirket">
+<a class="pie-marka" href="/en/">Tony Kansai Guide</a>
+<p>Kansai'de özel rehberli turlar. Ekibi Osaka'da yaşayan <strong>Tony Hanma</strong> kurdu ve yönetir; Ferhat ekibin Türkçe rehberidir.</p>
+<p class="pie-ince">Osaka, Japonya · <a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>
+</div>
+<nav aria-label="Ferhat"><p class="pie-baslik">Ferhat</p><ul>
+<li><a href="#yorumlar">Yorumlar</a></li><li><a href="#fiyatlar">Fiyatlar</a></li><li><a href="#ertugrul">Ertuğrul</a></li><li><a href="#bilgiler">Bilgiler</a></li><li><a href="https://wa.me/818024786402?text=Merhaba%20Ferhat%2C%20Japonya%20i%C3%A7in%20T%C3%BCrk%C3%A7e%20rehber%20ar%C4%B1yorum.%20Tarihler%3A%20">WhatsApp</a></li>
+</ul></nav>
+<nav aria-label="Şehirler"><p class="pie-baslik">Şehirler</p><ul><li><a href="/tr/kyoto/">Kyoto</a></li><li><a href="/tr/osaka/">Osaka</a></li><li><a href="/tr/nara/">Nara</a></li><li><a href="/tr/kobe/">Kobe</a></li><li><a href="/tr/himeji/">Himeji</a></li></ul></nav>
+<nav aria-label="Ekip"><p class="pie-baslik">Ekip</p><ul>
+<li><a href="/en/">Tony Hanma</a><small>kurucu · İspanyolca, İngilizce, Arapça</small></li>
+<li><a href="/tr/" aria-current="true">Ferhat</a><small>Türkçe</small></li>
+<li><a href="/fr/guide-marocain-kansai/">Josef</a><small>Arapça, Fransızca, İngilizce</small></li>
+<li><a href="/ru/">Larion</a><small>Rusça</small></li>
+<li><a href="/en/tokyo-anime-guide/">Iheb</a><small>Fransızca · Tokyo</small></li>
+<li><a href="/familias/">Antonio</a><small>aileler · tüm Japonya</small></li>
+<li><a href="/private/">Mario</a><small>İngilizce · tüm Japonya</small></li>
+</ul></nav>
+<nav aria-label="Diller"><p class="pie-baslik">Diller</p><ul><li><a href="/tr/turkish-speaking-guide-japan/" lang="en" hreflang="en">Ferhat in English</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
+</div>
+<div class="kap pie-taban">
+<p>© 2026 Tony Kansai Guide · Tony Hanma, Osaka</p>
+<p>Son güncelleme: 8 Aralık 2026</p>
+</div>
+<p class="pie-rotulo" aria-hidden="true" data-texto="Tony Kansai Guide">Tony Kansai Guide</p>
 </footer>
 <a class="btn alt-bar" href="https://wa.me/818024786402?text=Merhaba%20Ferhat%2C%20Japonya%20i%C3%A7in%20T%C3%BCrk%C3%A7e%20rehber%20ar%C4%B1yorum.%20Tarihler%3A%20"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.5 4.43c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg>WhatsApp'tan Ferhat'a yaz</a>
 <script>
@@ -323,8 +372,16 @@ new IntersectionObserver(function(x,o){if(x[0].isIntersecting){el.classList.add(
 var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=228)?'invierno':'normal';
 document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('hoy')});
 var sr=document.querySelector('.serit');document.querySelectorAll('[data-ok]').forEach(function(b){b.addEventListener('click',function(){var k=sr.querySelector('.sehir');sr.scrollBy({left:(+b.dataset.ok)*(k?k.offsetWidth+24:400),behavior:'smooth'})})});
+var pie=document.querySelector('.pie');
+if(pie){pie.querySelectorAll('.pie-sirket,.pie-baslik,.pie li').forEach(function(el,i){el.style.setProperty('--i',i)});
+if(io)new IntersectionObserver(function(x,o){if(x[0].isIntersecting){pie.dataset.visto='si';o.disconnect()}},{threshold:.15}).observe(pie);else pie.dataset.visto='si';
+var ro=pie.querySelector('.pie-rotulo');
+if(ro&&matchMedia('(hover:hover) and (pointer:fine)').matches){var X=50,Y=50,ax=50,ay=50,raf=0;
+var adim=function(){ax+=(X-ax)*.12;ay+=(Y-ay)*.12;ro.style.setProperty('--rx',ax.toFixed(2)+'%');ro.style.setProperty('--ry',ay.toFixed(2)+'%');raf=Math.abs(X-ax)+Math.abs(Y-ay)>.05?requestAnimationFrame(adim):0};
+pie.addEventListener('pointermove',function(e){var b=ro.getBoundingClientRect();X=(e.clientX-b.left)/b.width*100;Y=(e.clientY-b.top)/b.height*100;ro.dataset.foco='1';if(!raf)raf=requestAnimationFrame(adim)});
+pie.addEventListener('pointerleave',function(){delete ro.dataset.foco})}}
 var g=document.querySelector('.giris'),b=document.querySelector('.alt-bar');
-if(io&&g&&b)new IntersectionObserver(function(x){b.classList.toggle('acik',!x[0].isIntersecting)}).observe(g)})()
+if(io&&g&&b){var gGor=true,pGor=false,yenile=function(){b.classList.toggle('acik',!gGor&&!pGor)};new IntersectionObserver(function(x){gGor=x[0].isIntersecting;yenile()}).observe(g);if(pie)new IntersectionObserver(function(x){pGor=x[0].isIntersecting;yenile()}).observe(pie)}})()
 </script>
 </body>
 </html>
