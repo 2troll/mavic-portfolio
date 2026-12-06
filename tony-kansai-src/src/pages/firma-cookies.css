@@ -1,0 +1,7 @@
+/* Firma que se dibuja (Tony, 6-12-2026: voto 6/10 «Firma de Tony Hanma que se dibuja», «cookies»).
+   Fuente Mrs Saint Delafield (Google Fonts, OFL). Decorativa: aria-hidden. */
+@import url('https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap');
+.firma-cookies { display: block; width: min(520px, 92%); margin: 48px auto 8px; }
+.firma-cookies text { font-family: 'Mrs Saint Delafield', cursive; font-size: 96px; fill: transparent; stroke: #9d4569; stroke-width: 1.1; stroke-dasharray: 1100; stroke-dashoffset: 1100; animation: firma-trazo 4.5s ease forwards 0.4s; }
+@keyframes firma-trazo { 80% { fill: transparent; } to { stroke-dashoffset: 0; fill: #9d4569; } }
+@media (prefers-reduced-motion: reduce) { .firma-cookies text { animation: none; stroke-dashoffset: 0; fill: #9d4569; } }

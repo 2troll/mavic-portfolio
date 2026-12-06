@@ -1,6 +1,7 @@
 import { Cookie } from 'lucide-react'
 import { LegalPage, Section, Li } from '../components/LegalPage'
 import { useLanguage } from '../contexts/LanguageContext'
+import './firma-cookies.css'
 
 const UPDATED = 'September 2026'
 
@@ -81,6 +82,8 @@ export default function Cookies() {
       <Section title={tc('5. Changes to this policy')}>
         <p>{tc('If a new tool is added, it will be listed in the table above before it is switched on, and the date at the top of this page will change.')}</p>
       </Section>
+      {/* Firma decorativa: el nombre se escribe en el navegador, no en el HTML que leen buscadores e IA. */}
+      <svg className="firma-cookies" viewBox="0 0 420 140" aria-hidden="true" focusable="false"><text x="210" y="100" textAnchor="middle" ref={(t) => { if (t) t.textContent = 'Tony Hanma' }} /></svg>
     </LegalPage>
   )
 }
