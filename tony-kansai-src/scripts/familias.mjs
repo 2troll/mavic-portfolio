@@ -1105,7 +1105,7 @@ ${alt.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">`).join
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 ${HEAD_JS}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=Big+Shoulders+Display:wght@800&family=Zen+Old+Mincho:wght@400;500;700&family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=Big+Shoulders+Display:wght@800&family=Big+Shoulders+Text:wght@400;600;800&family=Zen+Old+Mincho:wght@400;500;700&family=Geist:wght@400;500;600;700&display=swap">
 ${equipoFuente}
 <style>${CSS}${equipoCSS}${menuCSS}${EXPERIENCIAS_CSS}.indice{border-bottom:1px solid var(--linea);padding:12px 0}.indice summary{cursor:pointer;font-weight:600;font-size:18px;display:flex;justify-content:space-between}.indice summary span{opacity:.6;font-size:14px}.indice ul{margin:10px 0 4px;padding-left:18px;columns:2 260px;gap:24px}.indice li{margin:4px 0}.xp{--xp-acento:#2f5d50}${planesCSS}.pl{--pl-acento:#2f5d50}</style>
 <link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#2a7352;--rb-acento2:#2a7352}${SERENO_FAMILIAS}${AMBIENTE_CARGA}</style>
@@ -1146,22 +1146,48 @@ function navFamilias(lang, t) {
 // tinta oscura, titulares de plantilla Big Shoulders Stencil rellenos de un degradado naranja de
 // atardecer y el logo TONY KANSAI con GrainGradient de Paper Shaders (isla /js/ambientes.js).
 const AMBIENTE_CARGA = `
-:root{--bg:#171513;--bg2:#1e1b19;--kart:#24211e;--tinta:#ece6dc;--suave:#bdb6aa;--linea:rgba(236,230,220,.13);--acento:#ff7a59;--acento-2:#3a2a24;--ambar:#bdb6aa;--oro:#ffd29d;--noche:#0f0e0d;--sobre:#171513;--sombra:0 0 0;--rb-acento:#ff7a59;--rb-acento2:#ff7a59;color-scheme:dark}
-body{background:var(--bg);color:var(--tinta)}
-h1,h2,.serif{font-family:'Big Shoulders Stencil Display','Big Shoulders Display',Impact,sans-serif;font-weight:800;letter-spacing:.005em;text-transform:uppercase;line-height:.95}
-h3,h4{font-family:'Big Shoulders Display',Geist,sans-serif;font-weight:800;letter-spacing:.01em;line-height:1.05}
-h3{font-size:24px}
-h2{font-size:clamp(44px,7vw,96px);background:linear-gradient(100deg,#ffd29d 0%,#ff7a59 45%,#e2775f 70%,#b3262f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1{font-size:clamp(46px,8.4vw,120px);max-width:13ch;line-height:1;color:#ffd29d}h1 .pal-mask,h2 .pal-mask{padding-top:.16em;margin-top:-.16em}h2{line-height:1}.gancho{font-family:Geist,system-ui,sans-serif;font-style:normal;font-weight:600;color:#ffd29d}
-.ceja-o{color:#ff7a59}
-.btn{color:#171513;font-weight:700}.btn.claro{background:#ece6dc;color:#171513}
-.seccion.alt{background:var(--bg2)}
+:root{--bg:#141210;--bg2:#1b1815;--kart:#211d1a;--tinta:#efe7da;--suave:#c2b8a9;--linea:rgba(255,160,110,.22);--acento:#ff7a59;--acento-2:#3a2a24;--ambar:#c2b8a9;--oro:#ffd29d;--noche:#0e0c0b;--sobre:#141210;--sombra:0 0 0;--rb-acento:#ff7a59;--rb-acento2:#ff7a59;--naranja:linear-gradient(100deg,#ffd29d 0%,#ff7a59 45%,#e2775f 70%,#b3262f 100%);--grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .8 0 0 0 0 .6 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");color-scheme:dark}
+body{background:var(--bg);color:var(--tinta);font-family:'Big Shoulders Text','Big Shoulders Display',Geist,sans-serif;font-size:19px;letter-spacing:.01em}
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:var(--grano);opacity:.09;mix-blend-mode:overlay}
+main *:not(svg):not(svg *),.cab *,footer *,.wa-fijo{font-family:'Big Shoulders Text','Big Shoulders Display',Geist,sans-serif!important}
+h1,h2,.serif,main h1,main h2,footer h2,.datos strong,.op-n,.b-num,.pasos li::before{font-family:'Big Shoulders Stencil Display','Big Shoulders Display',Impact,sans-serif!important;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+h3,h4,main h3,main h4,.marca span{font-family:'Big Shoulders Display',sans-serif!important;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.05}
+h3{font-size:25px}
+h2{font-size:clamp(46px,7.4vw,104px);background:var(--naranja);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(46px,8.4vw,120px);max-width:13ch;line-height:1;color:#ffd29d}
+h1 .pal-mask,h2 .pal-mask{padding-top:.16em;margin-top:-.16em}
+.hero::after{background:linear-gradient(180deg,rgba(20,18,16,.7) 0,rgba(20,18,16,.15) 28%,rgba(20,18,16,.45) 55%,#141210 100%)}
+.hero .fondo img{filter:sepia(.35) saturate(1.1) contrast(1.05)}
+.gancho{font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#ffd29d}
+.lead,p{letter-spacing:.012em}
+.ceja,.ceja-o{display:inline-flex;gap:10px;padding:6px 12px;border:2px solid currentColor;border-radius:2px;font-family:'Big Shoulders Stencil Display',sans-serif!important;font-weight:800;letter-spacing:.2em;color:#ff7a59}
+.ceja::before,.ceja-o::before{content:"▮▮";width:auto;height:auto;background:none;letter-spacing:-.1em;font-size:.9em}
+.seccion{position:relative}
+.seccion.alt{background:radial-gradient(90% 70% at 85% 0%,rgba(255,122,89,.16),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(179,38,47,.14),transparent 60%),var(--bg2)}
+.seccion+.seccion::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(-45deg,#ff7a59 0 14px,#141210 14px 28px);opacity:.55}
+.btn,.btn-sec,.pl-b,.xp-b,.wa-fijo,.siempre,.mn-cta{border-radius:2px!important;text-transform:uppercase;letter-spacing:.08em;font-weight:800!important}
+.btn,.pl-b,.wa-fijo{background:var(--naranja)!important;color:#141210!important}
+.btn.claro{background:#efe7da!important}.btn.fantasma{background:transparent!important;color:#ffd29d!important;box-shadow:inset 0 0 0 2px #ffd29d}
+.btn-sec{border:2px solid var(--linea)}
+.aviso,.billete,.caja,.cfg-caja,.cfg-pase,.cfg-barra,.ficha,.op,.op-vacio,.ruta-fig,.si,.tj,.pl-i,.pl-t,.pl-kit,.xp-i,.mn-panel,.mn-grupos,.retrato,.dias-linea,.pildora,.indice{border-radius:2px!important;border:1px dashed rgba(255,160,110,.35)!important;background-color:var(--kart)!important;box-shadow:none!important}
+.caja,.ficha,.tj,.op,.billete,.servicios li{position:relative}main li[class],main article,main details,.servicios li,.pl>*,.xp>*{border-radius:2px!important}
+.caja::after,.ficha::after,.tj::after,.op::after,.servicios li::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:5px;background:repeating-linear-gradient(-45deg,#ff7a59 0 8px,transparent 8px 16px);pointer-events:none}
+.ico-c,.ok{border-radius:2px!important;background:#3a2a24!important;color:#ff7a59!important}
+.pasos li::before{border-radius:2px;background:var(--naranja);color:#141210;border:0}
+.mapa-s{background:radial-gradient(80% 70% at 70% 30%,rgba(255,122,89,.14),transparent 60%),#0e0c0b}
+.mapa .tierra{fill:#2a201b;stroke:rgba(255,160,110,.45)}
+.mapa .seg{stroke:#ff7a59;filter:drop-shadow(0 0 6px rgba(255,122,89,.6))}
+.mapa .nucleo{fill:#ffd29d}.mapa .halo{fill:rgba(255,122,89,.2)}
+.mapa text{fill:#efe7da;font-family:'Big Shoulders Display',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 a{color:#ffb08f}
-body .pl{--pl-acento:#ff7a59}.pl-b{color:#171513}
+body .pl{--pl-acento:#ff7a59}
+section.eq{--eq-fondo:#1b1815!important;--eq-texto:#efe7da!important;--eq-tenue:#c2b8a9!important;--eq-acento:#ff7a59!important;--eq-linea:rgba(255,160,110,.22)!important}
+footer{background:#0e0c0b;border-top:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 14px,#0e0c0b 14px 28px) 10}
 .marca-carga{display:block;padding-top:clamp(48px,7vw,88px)}
 .logo-carga{display:block;position:relative;width:100%;aspect-ratio:2.6/1;max-height:440px}
 .logo-carga>.txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(64px,16vw,230px)/.82 'Big Shoulders Stencil Display',Impact,sans-serif;color:#ff7a59;transition:opacity .6s}
-.logo-carga>.txt::before{content:'TONY\\A KANSAI';white-space:pre}.logo-carga.ambiente-vivo>.txt{opacity:0}
+.logo-carga>.txt::before{content:'TONY\\A KANSAI';white-space:pre}
+.logo-carga.ambiente-vivo>.txt{opacity:0}
 `.replace(/\s*\n\s*/g, '')
 
 function pieFamilias(lang, t) {
