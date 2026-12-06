@@ -287,6 +287,7 @@ const es: Pagina = {
     tuHora: 'Tu hora',
     divisas: ['EUR', 'MXN', 'USD'],
     enlaces: [
+      { texto: 'Japón con niños: guía privado para familias', ruta: '/es/japon-con-ninos/' },
       { texto: 'Guía práctica desde España y Latinoamérica', ruta: '/es/viajar-a-japon-desde-espana-y-latinoamerica/' },
     ],
   },
