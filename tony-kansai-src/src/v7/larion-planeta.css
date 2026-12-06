@@ -50,3 +50,70 @@
 @media (max-width: 900px) {
   .larion-planeta { display: none; }
 }
+
+/* ── Tema completo (Tony, 6-12: «que todo sea de ese mismo theme, ese mismo font, total») ──
+   Toda la página en el mundo del planeta: letra ancha (Unbounded con cirílico; Michroma en las
+   etiquetas latinas), puntos crema sobre negro, fotos en blanco y negro cálido, formas redondas. */
+.v7.v7-larion.v7-pagina,
+.v7.v7-larion.v7-pagina *:not(svg):not(svg *) {
+  font-family: 'Unbounded', 'Geist Variable', sans-serif !important;
+}
+.v7.v7-larion.v7-pagina { font-weight: 300; font-size: 15.5px; letter-spacing: 0.01em; }
+.v7.v7-larion.v7-pagina p, .v7.v7-larion.v7-pagina li { font-weight: 300; }
+.v7.v7-larion.v7-pagina :is(nav a, button, .v7-boton, .v9-enlace, small, figcaption, th, .v7-ceja, [class*='ceja'], [class*='kicker'], [class*='etiqueta']) {
+  font-family: 'Michroma', 'Unbounded', sans-serif !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78em;
+}
+/* Cielo de puntos: la trama del planeta en todo el fondo, muy suave. */
+.v7.v7-larion.v7-pagina {
+  background-image: radial-gradient(rgba(255, 231, 201, 0.09) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+}
+.v7.v7-larion.v7-pagina main section { background-color: transparent !important; background-image: none !important; }
+.v7.v7-larion.v7-pagina main section + section { border-top: 1px dotted rgba(255, 231, 201, 0.25); }
+/* Titulares con un planetita de puntos delante. */
+.v7.v7-larion.v7-pagina main h2::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em; height: 0.62em;
+  margin-inline-end: 0.45em;
+  vertical-align: 0.04em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe7c9 0 1.2px, transparent 1.6px) 0 0 / 5px 5px, radial-gradient(circle at 30% 30%, rgba(255,231,201,.55), rgba(255,231,201,.08) 70%);
+}
+/* Tarjetas: cristal oscuro con borde de puntos, todas iguales. */
+.v7.v7-larion.v7-pagina :is(article, [class*='tarjeta'], [class*='card'], [class*='plan'], details, blockquote, .ck-billete) {
+  background: rgba(21, 23, 29, 0.82) !important;
+  border: 1px dotted rgba(255, 231, 201, 0.32) !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+  color: var(--tinta) !important;
+}
+/* Botones: píldora crema, también los de Telegram y WhatsApp. */
+.v7.v7-larion.v7-pagina :is(.v7-boton, .v7-tg, button[type='submit'], [class*='boton']) {
+  background: #ffe7c9 !important;
+  color: #0c0d11 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 4px rgba(255, 231, 201, 0.12) !important;
+}
+.v7.v7-larion.v7-pagina :is(.v7-boton, .v7-tg) svg { color: #0c0d11; fill: currentColor; }
+/* Fotos en blanco y negro cálido; recuperan el color al pasar el ratón. */
+.v7.v7-larion.v7-pagina main img { filter: grayscale(0.9) sepia(0.25) contrast(1.05) brightness(0.92); transition: filter 0.6s; border-radius: 18px; }
+.v7.v7-larion.v7-pagina main img:hover { filter: none; }
+.v7.v7-larion.v7-pagina :is(a:not([class])) { color: #ffe7c9; text-decoration-style: dotted; }
+.v7.v7-larion.v7-pagina :is([class*='estrella'], .v7-hero-nota span) { color: #ffd29d !important; }
+.v7.v7-larion.v7-pagina footer, .v7.v7-larion.v7-pagina [class*='pie'] { background-color: #08090c !important; color: var(--tinta) !important; }
+/* Bloque de Corea del Norte con Maks (kndr-vip.css) dentro de la página de Larion: del azul marino
+   y oro al negro y crema del planeta. */
+.v7.v7-larion.v7-pagina .kv, .v7.v7-larion.v7-pagina [class*='kv-'] {
+  --kv-noche: #0c0d11; --kv-noche-2: #15171d; --kv-oro: #ffe7c9; --kv-oro-2: #d9c4a6; --kv-papel: #ece6dc; --kv-tinta: #ece6dc;
+}
+.v7.v7-larion.v7-pagina :is(.kv-bandeja li, .kv-datos, .kv-ruta) { background: rgba(21, 23, 29, 0.82) !important; border: 1px dotted rgba(255, 231, 201, 0.32) !important; }
+.v7.v7-larion.v7-pagina .kv-bandeja li:hover { background: #1b1e26 !important; }
+.v7.v7-larion.v7-pagina :is(.kv-boton, .kv-boton-tg, .kv-banner-vip) { background: #ffe7c9 !important; color: #0c0d11 !important; border-color: #ffe7c9 !important; }
+.v7.v7-larion.v7-pagina [class*='kv-'] :is(h2, h3, .kv-titulo) { color: #ece6dc !important; -webkit-text-fill-color: currentColor; background: none !important; }
+.v7.v7-larion.v7-pagina .kv-sello-pie, .v7.v7-larion.v7-pagina .kv-sello-pie * { color: #ece6dc !important; }
+.v7.v7-larion.v7-pagina .kv-pase-talon { background: #ffe7c9 !important; color: #0c0d11 !important; }
