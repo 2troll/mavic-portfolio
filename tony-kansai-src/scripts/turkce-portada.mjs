@@ -67,6 +67,36 @@ footer nav{line-height:1.9;overflow-wrap:anywhere}
 footer strong{color:var(--tinta);font-weight:600}
 footer a{color:#45413d}
 .alt-bar{display:none}
+.not-bas{margin:14px 0 0;color:var(--gris);max-width:40em}
+.tablo{border-top:1px solid var(--tinta);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:18px 10px;text-align:end;border-bottom:1px solid var(--linea);white-space:nowrap}
+th:first-child{text-align:start;padding-inline-start:0;white-space:normal}
+thead th{font-weight:400;font-size:14px;color:var(--gris);vertical-align:bottom}
+thead small,tbody small{display:block;font-size:13px;color:var(--gris);font-weight:400;margin-top:2px}
+tbody th{font-weight:600}
+tbody td{font:400 21px/1 var(--serif)}
+.hoy{color:var(--beni)}
+.dahil{margin:22px 0 0;max-width:62em;font-size:15px;color:var(--gris)}
+.bilgi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,80px);margin:0}
+.bilgi div{padding-block:22px;border-top:1px solid var(--linea)}
+.bilgi dt{font-weight:600;margin-bottom:6px}
+.bilgi dd{margin:0;color:#45413d}
+.ertugrul{background:var(--sakura)}
+.ertugrul .bolum-bas p{margin:0 0 1em;max-width:36em;color:#3a3633;font-size:clamp(17px,1.35vw,19px)}
+.ertugrul .bolum-bas .yil{font:400 clamp(64px,9vw,128px)/.9 var(--serif);letter-spacing:-.04em;color:var(--beni);margin:0 0 18px}
+.ertugrul ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.ertugrul li{border-top:1px solid rgba(29,27,25,.18);padding-top:16px;color:#3a3633}
+.ertugrul li strong{display:block;color:var(--tinta);margin-bottom:6px}
+.sorular details{border-bottom:1px solid var(--linea)}
+.sorular details:first-child{border-top:1px solid var(--linea)}
+.sorular summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding-block:22px;font:400 clamp(19px,1.6vw,23px)/1.35 var(--serif)}
+.sorular summary::-webkit-details-marker{display:none}
+.sorular summary::after{content:'+';font:300 26px/1 var(--sans);color:var(--gris)}
+.sorular details[open] summary::after{content:'−'}
+.sorular details>div{padding:0 0 26px;max-width:48em;color:#45413d}
+.sorular details p{margin:0 0 10px}
+.sehirler{margin-top:26px;color:var(--gris);font-size:15px}
 .js .belir{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*80ms)}
 .js .belir.gorundu{opacity:1;transform:none}
 @media (max-width:860px){
@@ -80,7 +110,9 @@ footer a{color:#45413d}
  .giris p{margin-bottom:24px}
  .btn{width:100%}
  .giris figure img{aspect-ratio:4/3}
- .bolum-bas,.rehber,.yorumlar{grid-template-columns:1fr}
+ .bolum-bas,.rehber,.yorumlar,.bilgi,.ertugrul ul{grid-template-columns:1fr}
+ th,td{padding:14px 8px}
+ table{min-width:540px}
  .rehber img{max-width:none;aspect-ratio:4/3;object-position:50% 25%}
  .alt-bar{display:flex;position:fixed;z-index:9;inset:auto 12px 12px;transform:translateY(140%);transition:transform .3s}
  .alt-bar.acik{transform:none}
@@ -88,9 +120,16 @@ footer a{color:#45413d}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.belir{opacity:1;transform:none;transition:none}.btn,.alt-bar{transition:none}}
 `
 
-export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti, sehirler, bilgiler, digerleri }) {
+export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti, sehirler, digerleri, PRECIOS, sss }) {
   const btn = (sinif = 'btn') => `<a class="${sinif}" href="${WA_GENEL}">${ICONO_WA}WhatsApp'tan Ferhat'a yaz</a>`
   const enlaces = (lista) => lista.map(([t, h, lang]) => `<a href="${h}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ''}>${t}</a>`).join(' · ')
+  const yen = (n) => `${n.toLocaleString('tr-TR')} ¥`
+  const ORDEN = ['otono', 'invierno', 'sakura', 'normal']
+  const SEZON = { otono: ['Sonbahar', '20 Eki – 12 Ara'], invierno: ['Kış', '13 Ara – 28 Şub'], sakura: ['Sakura', '1 Mar – 25 Nis'], normal: ['Yılın geri kalanı', 'Nis sonu – Eki ortası'] }
+  const sezon = (id) => PRECIOS.seasons.find((x) => x.id === id) ?? (() => { throw new Error(`turkce-portada: falta la temporada ${id} en prices.json`) })()
+  const fiyat = (id, k) => sezon(id).prices_jpy[k] ?? PRECIOS.base_prices_jpy[k]
+  const enAz = (k) => Math.min(...ORDEN.map((id) => fiyat(id, k)))
+  const satir = (k, ad, alt, den = false) => `<tr><th scope="row">${ad}<small>${alt}</small></th>${ORDEN.map((id) => `<td data-t="${id}">${yen(fiyat(id, k))}${den ? "'den" : ''}</td>`).join('')}</tr>`
   const sirali = [...YORUMLAR].sort((a, b) => b.stars - a.stars)
   return `<!doctype html>
 <html lang="tr" data-estatica="turkce">
@@ -124,7 +163,7 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
 <body>
 <header class="kap cab">
 <a class="marca" href="/tr/"><span class="hanko" lang="ja" aria-hidden="true">桜</span>Ferhat · Türkçe Rehber</a>
-<nav aria-label="Ana menü"><a href="#yorumlar">Yorumlar</a><a class="ikincil" href="#ferhat">Ferhat</a><a href="${WA_GENEL}">WhatsApp</a></nav>
+<nav aria-label="Ana menü"><a href="#yorumlar">Yorumlar</a><a href="#fiyatlar">Fiyatlar</a><a class="ikincil" href="#bilgiler">Bilgiler</a><a href="${WA_GENEL}">WhatsApp</a></nav>
 </header>
 <main>
 <section class="kap giris">
@@ -132,7 +171,7 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
 <h1>Japonya'da Türkçe rehber: Ferhat</h1>
 <p>Kyoto, Osaka, Nara, Kobe ve Himeji'de özel tur. Sadece sizin aileniz veya grubunuz için, baştan sona Türkçe.</p>
 ${btn()}
-<p class="not">Tarihlerinizi yazın; program ve fiyat WhatsApp'tan gelir.</p>
+<p class="not">Grup başına sabit fiyat: Kyoto'da 2 saatlik tur ${yen(PRECIOS.base_prices_jpy.kyoto_short_tour_2h)}, yarım gün ${yen(enAz('half_day_4h'))}'den. <a href="#fiyatlar">Fiyatlar</a></p>
 </div>
 <figure>
 <div class="foto"><p class="tate" lang="ja" aria-hidden="true">京都・大阪・奈良・神戸・姫路</p><img src="/tr/foto/heian-sakura-900.webp" srcset="/tr/foto/heian-sakura-600.webp 600w, /tr/foto/heian-sakura-900.webp 900w, /tr/foto/heian-sakura-1800.webp 1800w" sizes="(max-width:860px) 100vw, 54vw" alt="Kyoto'da Heian Tapınağı bahçesinde açmış sarkık kiraz çiçekleri" width="1800" height="1200" fetchpriority="high"></div>
@@ -160,6 +199,54 @@ fetch('/api/resenas/publicas?guia=ferhat',{cache:'no-cache'}).then(r=>r.ok?r.jso
 </script>
 </div></section>
 
+<section class="bolum" id="fiyatlar"><div class="kap">
+<div class="bolum-bas belir">
+<h2>Fiyatlar</h2>
+<div><p class="puan"><strong>${yen(enAz('half_day_4h'))}</strong><span>yarım günden başlar; kişi başı değil, grup başı</span></p>
+<p class="not-bas">6 kişiye kadar özel grup için, yen olarak. Hangi sezonun fiyatının geçerli olduğunu tur tarihi belirler. Ekibin bütün rehberleri aynı fiyatı uygular.</p></div>
+</div>
+<div class="tablo belir"><table>
+<thead><tr><th scope="col">Tur</th>${ORDEN.map((id) => `<th scope="col" data-t="${id}">${SEZON[id][0]}<small>${SEZON[id][1]}</small></th>`).join('')}</tr></thead>
+<tbody>
+${satir('kyoto_short_tour_2h', "Kyoto'da kısa tur", '2 saat')}
+${satir('half_day_4h', 'Yarım gün', '4 saat')}
+${satir('full_day_8h', 'Tam gün', '8 saat')}
+${satir('long_day_trip_from', 'Uzun günübirlik', 'Koyasan, Amanohashidate, Kumano', true)}
+</tbody></table></div>
+<p class="dahil">Fiyata dahil: planlanmış rota, otel lobisinde buluşma, tren, otobüs ve IC kart konusunda yardım, helal veya vejetaryen restoran önerileri. Dahil değil: tren biletleri, giriş ücretleri, yemekler ve aktiviteler. 6 kişiden büyük gruplar (14 kişiye kadar) WhatsApp'tan sorulabilir.</p>
+</div></section>
+
+<section class="bolum ertugrul" id="ertugrul"><div class="kap">
+<div class="bolum-bas belir">
+<div><p class="yil">1890</p><h2>Ertuğrul: Kansai'deki Türk hikâyesi</h2></div>
+<div>
+<p>16 Eylül 1890'da Osmanlı fırkateyni Ertuğrul, Japonya dönüşünde Wakayama'nın Kushimoto kıyısında, Kashinozaki fenerinin önünde fırtınaya yakalanıp battı. 500'den fazla denizci hayatını kaybetti; 69 denizciyi Oshima adasının köylüleri kurtardı ve ellerindeki son yiyeceği onlarla paylaştı. Sağ kalanlar Japon savaş gemileriyle İstanbul'a götürüldü.</p>
+<p>Türkiye ile Japonya arasındaki dostluk bu geceden doğdu. 1985'te İran-Irak savaşı sırasında Tahran'da kalan Japon vatandaşlarını Türk Hava Yolları tahliye etti; Japonya'da bu olay Ertuğrul'un karşılığı olarak anlatılır.</p>
+</div>
+</div>
+<ul class="belir">
+<li><strong>Nerede</strong>Kushimoto, Wakayama ili: Kansai bölgesinin güney ucu.</li>
+<li><strong>Ne görülür</strong>Ertuğrul Şehitliği ve anıtı, Kashinozaki feneri ve Kushimoto Türk Müzesi.</li>
+<li><strong>Nasıl gidilir</strong>Shin-Osaka'dan JR Kuroshio ekspres treniyle Kushimoto'ya yaklaşık 3,5 saat. Ferhat ile uzun günübirlik ya da bir gece konaklamalı gezi olarak sorulabilir.</li>
+</ul>
+</div></section>
+
+<section class="bolum" id="bilgiler"><div class="kap">
+<div class="bolum-bas belir"><h2>Türkiye'den Kansai'ye: kısaca</h2><p class="not-bas">Türk gezginlerin en çok sorduğu ve kolay kolay değişmeyen bilgiler.</p></div>
+<dl class="bilgi belir">
+<div><dt>Vize</dt><dd>Umuma mahsus (bordo) pasaportlu Türk vatandaşları turistik amaçla 90 güne kadar vizesiz girer.</dd></div>
+<div><dt>Uçuş</dt><dd>Türk Hava Yolları İstanbul'dan Osaka Kansai Havalimanı'na (KIX) direkt uçar; yaklaşık 11 saat.</dd></div>
+<div><dt>Saat farkı</dt><dd>Japonya, Türkiye'den 6 saat ileridedir.</dd></div>
+<div><dt>Para</dt><dd>Japon yeni. Kart çoğu yerde geçer, ama küçük tapınak ve dükkânlar için biraz nakit taşıyın.</dd></div>
+<div><dt>Priz</dt><dd>A tipi priz, 100 volt. Türkiye'deki fişler için adaptör gerekir.</dd></div>
+<div><dt>Ulaşım</dt><dd>Trenler için IC kart (Kansai'de ICOCA). Osaka ile Kyoto arası trenle yaklaşık 30 dakika.</dd></div>
+<div><dt>Cami ve namaz</dt><dd>Kobe Camii (1935, Japonya'nın en eski camisi), Osaka İbaraki Camii ve Kyoto Camii. Kansai Havalimanı'nda namaz odası var.</dd></div>
+<div><dt>Helal yemek</dt><dd>Kyoto şehrinin resmi turizm sitesinde helal ve Müslüman dostu restoran listesi var; Osaka'da helal restoranlar çoğunlukla Namba ve Dotonbori'de.</dd></div>
+<div><dt>Ne zaman</dt><dd>En güzeli ilkbahar (kiraz çiçekleri, mart sonu ile nisan başı) ve sonbahar (kızıl yapraklar, kasım ortası ile aralık başı).</dd></div>
+<div><dt>Kaç gün</dt><dd>Kansai için en az 3 gün: Kyoto, Nara ve Osaka. 5 günle Kobe ve Himeji de eklenir.</dd></div>
+</dl>
+</div></section>
+
 <section class="bolum" id="ferhat"><div class="kap rehber">
 <img class="belir" src="/tr/foto/ferhat-rehber-640.webp" srcset="/tr/foto/ferhat-rehber-320.webp 320w, /tr/foto/ferhat-rehber-640.webp 640w, /tr/foto/ferhat-rehber-1080.webp 1080w" sizes="(max-width:860px) 100vw, 440px" alt="Ferhat, Japonya'da Türkçe tur rehberi" width="640" height="640" loading="lazy">
 <div class="belir" style="--i:1">
@@ -167,7 +254,13 @@ fetch('/api/resenas/publicas?guia=ferhat',{cache:'no-cache'}).then(r=>r.ok?r.jso
 <p>Türk, 4 yıldır Japonya'da yaşıyor. Turu baştan sona Türkçe anlatır.</p>
 <p>Hangi gün hangi şehir, hangi tren, nerede helal yemek ve nerede namaz: programı sizinle birlikte hazırlar.</p>
 <p>WhatsApp'tan doğrudan Ferhat'a yazarsınız; cevabı o verir, tur günü de sizinle o gezer.</p>
+<p class="sehirler">Şehir sayfaları: ${enlaces(sehirler)}</p>
 </div>
+</div></section>
+
+<section class="bolum sorular" id="sorular"><div class="kap">
+<div class="bolum-bas belir"><h2>Sık sorulan sorular</h2><p class="not-bas">Kısa cevaplar; her birinin ayrıntılı Türkçe sayfası var.</p></div>
+<div class="belir">${sss.map((q) => `<details><summary>${esc(q.soru)}</summary><div><p>${esc(q.cevap)}</p>${q.yol ? `<p><a href="${q.yol}">Ayrıntılı sayfa</a></p>` : ''}</div></details>`).join('\n')}</div>
 </div></section>
 
 <section class="bolum son"><div class="kap belir">
@@ -178,10 +271,8 @@ ${btn()}
 </div></section>
 </main>
 <footer class="kap">
-<nav aria-label="Şehirler"><strong>Şehirler:</strong> ${enlaces(sehirler)}</nav>
-<nav aria-label="Türkçe bilgiler"><strong>Japonya gezisi için Türkçe bilgiler:</strong> ${enlaces(bilgiler)}</nav>
-<nav aria-label="Diğer"><a href="/en/">Tony Kansai Guide</a> · ${enlaces(digerleri)}</nav>
-<span>© Tony Kansai Guide · <a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></span>
+<nav aria-label="Diğer diller"><a href="/en/">Tony Kansai Guide</a> · ${enlaces(digerleri)}</nav>
+<span>© Tony Kansai Guide · <a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a> · Son güncelleme: 2026-12-08</span>
 </footer>
 ${btn('btn alt-bar')}
 <script>
@@ -189,6 +280,8 @@ ${btn('btn alt-bar')}
 (function(){var io='IntersectionObserver'in window;
 document.querySelectorAll('.belir').forEach(function(el){if(!io){el.classList.add('gorundu');return}
 new IntersectionObserver(function(x,o){if(x[0].isIntersecting){el.classList.add('gorundu');o.disconnect()}},{rootMargin:'0px 0px -8% 0px'}).observe(el)});
+var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=228)?'invierno':'normal';
+document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('hoy')});
 var g=document.querySelector('.giris'),b=document.querySelector('.alt-bar');
 if(io&&g&&b)new IntersectionObserver(function(x){b.classList.toggle('acik',!x[0].isIntersecting)}).observe(g)})()
 </script>

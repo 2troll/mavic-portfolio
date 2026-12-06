@@ -33,7 +33,7 @@ export function yeniCevaplar({ WA_GENEL, WA_VISIBLE }) {
         ],
         [
           "Ferhat ile 1 günlük Osaka turu nasıl organize edilir?",
-          "Grup büyüklüğünüze ve ilgi alanlarınıza göre esnek bir gün planlanır; fiyat bilgisi ve rezervasyon yalnızca WhatsApp üzerinden iletilir."
+          "Grup büyüklüğünüze ve ilgi alanlarınıza göre esnek bir gün planlanır; fiyat grup başına sabittir (yarım gün 38.000-45.000 ¥, tam gün 58.000-70.000 ¥, sezona göre), rezervasyon WhatsApp üzerinden yapılır."
         ]
       ],
       kaynaklar: [

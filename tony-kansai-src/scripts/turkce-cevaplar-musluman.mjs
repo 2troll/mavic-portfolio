@@ -278,14 +278,14 @@ export function musulmanCevaplar({ WA_GENEL, WA_VISIBLE }) {
 <li>Musluk suyu içilebilir; şişe su almak zorunda değilsiniz.</li>
 <li>Fushimi Inari, Nara Parkı ve Arashiyama bambu ormanı ücretsizdir.</li>
 </ul>`],
-        ['Ferhat\'ın fiyatı', `<p>Ferhat'ın fiyatı sabit değildir; kişi sayısına, tur süresine ve gidilecek yerlere göre değişir ve sadece WhatsApp'tan bildirilir: ${ferhat}. Sitenin diğer dillerindeki sabit fiyatlar (örneğin 4 saat 38.000 ¥, 8 saat 58.000 ¥) Tony'nin turlarıdır, Ferhat'ın değil. Tren biletleri, giriş ücretleri ve yemekler genellikle tura dahil değildir.</p>`],
+        ['Ferhat\'ın fiyatı', `<p>Ferhat'ın fiyatı grup başına sabittir ve sezona göre değişir (6 kişiye kadar): yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥ (<a href="/tr/#fiyatlar">fiyat tablosu</a>). Rezervasyon WhatsApp'tan: ${ferhat}. Tren biletleri, giriş ücretleri ve yemekler genellikle tura dahil değildir.</p>`],
       ],
       sss: [
         ["Japonya'da günlük ne kadar para harcanır?", "Kansai'de konaklama hariç kişi başı orta seviyede günlük yaklaşık 6.000-10.000 ¥. Helal wagyu gibi özel yemekler bunu artırır."],
         ["Japonya'ya ne kadar nakit götürmeliyim?", "Kart yaygın, ama günlük 10.000-20.000 ¥ nakit bulundurun. 7-Eleven ATM'lerinden yabancı kartla yen çekilebilir."],
         ["Japonya pahalı mı?", "Otel ve şehirler arası tren pahalı; günlük yemek ve şehir içi ulaşım Avrupa'ya göre makul. En büyük kalem genellikle uçak ve otel."],
         ["JR Pass almaya değer mi?", "Sadece Kansai'de kalacaksanız çoğu zaman hayır. Tokyo-Kyoto gidiş dönüş ve uzun yolculuklar varsa hesaplayın; 7 günlük pas 50.000 ¥."],
-        ["Ferhat'ın tur fiyatı ne kadar?", "Fiyat gruba ve programa göre WhatsApp'tan verilir. Sitedeki 38.000 ¥ ve 58.000 ¥ gibi fiyatlar Tony'nin turlarıdır."],
+        ["Ferhat'ın tur fiyatı ne kadar?", "Grup başına sabit fiyat, sezona göre: yarım gün 38.000-45.000 ¥, tam gün 58.000-70.000 ¥, 6 kişiye kadar."],
       ],
       kaynaklar: [['Kyoto konaklama vergisi', 'https://kyoto.travel/en/news/tax-change/'], ['Japonya çıkış vergisi 3.000 ¥', 'https://www.japan.travel/en/ca/news/japans-international-tourist-tax-is-increasing/'], ['Himeji Kalesi ücreti (Japan Times)', 'https://www.japantimes.co.jp/news/2025/02/16/japan/himeji-castle-fee-rise'], ['Tax-free iade sistemi', 'https://www.japan-guide.com/news/tax-free-shopping.html'], ['JR Pass resmi sitesi', 'https://japanrailpass.net/en/']],
     },

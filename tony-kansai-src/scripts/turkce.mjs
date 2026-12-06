@@ -79,7 +79,7 @@ const SEHIRLER = [
   {
     yol: 'kyoto', ad: 'Kyoto', kapak: 'fushimi-tunel',
     baslik: "Kyoto'da Türkçe Rehber Var mı? Evet: Ferhat | Özel Kyoto Turu",
-    aciklama: "Kyoto'da Türkçe konuşan özel rehber: Fushimi Inari, Kiyomizu-dera, Gion ve Arashiyama. Sadece sizin grubunuz için, otel lobisinde buluşma. Fiyat WhatsApp'tan.",
+    aciklama: "Kyoto'da Türkçe konuşan özel rehber: Fushimi Inari, Kiyomizu-dera, Gion ve Arashiyama. Sadece sizin grubunuz için, otel lobisinde buluşma. Grup başına sabit fiyat.",
     giris: "Evet, Kyoto'da Türkçe rehber var: Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber, Kyoto'da yalnızca sizin grubunuza Türkçe özel tur yapar. Kyoto, Japonya'nın bin yılı aşkın süre başkenti olmuş şehri. Tapınakları, geyşa sokakları ve bambu ormanıyla çoğu gezginin Japonya'daki en önemli günü. Ferhat bu günü sizin hızınıza göre, Türkçe anlatarak planlar.",
     yerler: [
       ['Fushimi Inari Taisha', 'Binlerce turuncu torii kapısıyla dağa tırmanan yol. Kalabalıktan kaçmak için sabah erken gitmek en iyisi.', 'fushimi-orman'],
@@ -94,7 +94,7 @@ const SEHIRLER = [
   {
     yol: 'osaka', ad: 'Osaka', kapak: 'osaka-kale-hendek',
     baslik: "Osaka'da Türkçe Rehber Ferhat | Özel Osaka Turu",
-    aciklama: "Osaka'da Türkçe konuşan özel rehber: Osaka Kalesi, Dotonbori, Shinsekai ve Kuromon Pazarı. Helal yemek ve cami bilgisi. Fiyat WhatsApp'tan.",
+    aciklama: "Osaka'da Türkçe konuşan özel rehber: Osaka Kalesi, Dotonbori, Shinsekai ve Kuromon Pazarı. Helal yemek ve cami bilgisi. Grup başına sabit fiyat.",
     giris: "Osaka, Japonya'nın mutfağı olarak bilinir: sokak yemekleri, neon ışıklar ve samimi insanlar. Kansai havalimanına (KIX) en yakın büyük şehir olduğu için çoğu Türk gezgin yolculuğuna burada başlar.",
     yerler: [
       ['Osaka Kalesi', 'Şehrin simgesi; parkı ve surlarıyla sabah yürüyüşü için ideal.', 'osaka-kale-gece'],
@@ -108,7 +108,7 @@ const SEHIRLER = [
   {
     yol: 'nara', ad: 'Nara', kapak: 'nara-fener-geyik',
     baslik: "Nara'da Türkçe Rehber Ferhat | Nara Geyikleri ve Todai-ji",
-    aciklama: "Nara'da Türkçe konuşan özel rehber: Nara Parkı'nın geyikleri, Todai-ji'deki dev Buda ve Kasuga Taisha. Osaka veya Kyoto'dan günübirlik. Fiyat WhatsApp'tan.",
+    aciklama: "Nara'da Türkçe konuşan özel rehber: Nara Parkı'nın geyikleri, Todai-ji'deki dev Buda ve Kasuga Taisha. Osaka veya Kyoto'dan günübirlik. Grup başına sabit fiyat.",
     giris: "Nara, Japonya'nın ilk kalıcı başkenti. Parkta serbestçe dolaşan geyikler ve dünyanın en büyük ahşap yapılarından biri olan Todai-ji ile Osaka veya Kyoto'dan yarım günde rahatça gezilir.",
     yerler: [
       ['Nara Parkı', 'Selamlaşmak için başını eğen geyikleriyle ünlü park.', 'nara-geyik'],
@@ -121,7 +121,7 @@ const SEHIRLER = [
   {
     yol: 'kobe', ad: 'Kobe', kapak: 'kobe-camii',
     baslik: "Kobe'de Türkçe Rehber Ferhat | Kobe Camii ve Liman",
-    aciklama: "Kobe'de Türkçe konuşan özel rehber: 1935'te açılan Kobe Camii (Japonya'nın ilk camisi), Kitano, liman ve Rokko Dağı. Fiyat WhatsApp'tan.",
+    aciklama: "Kobe'de Türkçe konuşan özel rehber: 1935'te açılan Kobe Camii (Japonya'nın ilk camisi), Kitano, liman ve Rokko Dağı. Grup başına sabit fiyat.",
     giris: "Kobe, dağ ile deniz arasında kurulmuş liman şehri. Müslüman gezginler için özel bir yeri var: 1935'te açılan Kobe Camii, Japonya'da inşa edilen ilk camidir ve bugün de cuma namazı kılınır.",
     yerler: [
       ['Kobe Camii', '1935\'te açılan, Japonya\'nın ilk camisi. Kitano mahallesinde.', 'kobe-camii-mihrap'],
@@ -134,7 +134,7 @@ const SEHIRLER = [
   {
     yol: 'himeji', ad: 'Himeji', kapak: 'himeji',
     baslik: "Himeji Kalesi Türkçe Rehber Ferhat | Himeji Turu",
-    aciklama: "Himeji'de Türkçe konuşan özel rehber: UNESCO Dünya Mirası Himeji Kalesi ve Kokoen bahçesi. Osaka veya Kobe'den günübirlik. Fiyat WhatsApp'tan.",
+    aciklama: "Himeji'de Türkçe konuşan özel rehber: UNESCO Dünya Mirası Himeji Kalesi ve Kokoen bahçesi. Osaka veya Kobe'den günübirlik. Grup başına sabit fiyat.",
     giris: "Himeji Kalesi, beyaz duvarları yüzünden \"Beyaz Balıkçıl Kalesi\" diye anılır ve 1993'te UNESCO Dünya Mirası listesine giren Japonya'nın ilk yerlerinden biridir. Savaşlardan ve depremlerden sağlam çıkmış özgün kalelerin en büyüğüdür.",
     yerler: [
       ['Himeji Kalesi', 'Özgün ahşap iç yapısıyla ana kuleye tırmanış.', 'himeji-yakin'],
@@ -261,14 +261,14 @@ const CEVAPLAR = [
     kisa: 'Kansai\'de (Kyoto, Osaka, Nara) Türkçe özel tur: Ferhat.',
     cevap: "Evet. Japonya'daki turların çoğu İngilizce veya Japonca olduğu için Türkçe rehber bulmak zordur, ama Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel tur yapan bir rehber var: Ferhat. Ferhat Türk, 4 yıldır Japonya'da yaşıyor ve turları baştan sona Türkçe anlatıyor. Rezervasyon ve fiyat için WhatsApp'tan yazılır: +81 80 2478 6402.",
     bolumler: [
-      ['Ferhat ile tur nasıl olur?', `<ul class="ozet"><li><strong>Özel tur:</strong> rehber yalnızca sizin aileniz veya grubunuz için; başka turistlerle birleştirilmez.</li><li><strong>Dil:</strong> tamamen Türkçe. Ferhat yalnızca Türkçe rehberlik yapar.</li><li><strong>Şehirler:</strong> <a href="/tr/kyoto/">Kyoto</a>, <a href="/tr/osaka/">Osaka</a>, <a href="/tr/nara/">Nara</a>, <a href="/tr/kobe/">Kobe</a>, <a href="/tr/himeji/">Himeji</a>. Daha uzak yerler (Hiroshima, Miyajima, Koyasan) WhatsApp'tan sorulabilir.</li><li><strong>Fiyat:</strong> kişi sayısına ve programa göre WhatsApp'tan bildirilir. Tren biletleri, giriş ücretleri ve yemekler genellikle dahil değildir.</li><li><strong>Müslüman gezginler:</strong> helal restoranlar, camiler ve namaz molaları programa eklenebilir (<a href="/tr/helal-yemek-cami/">helal yemek ve camiler</a>).</li></ul>`],
+      ['Ferhat ile tur nasıl olur?', `<ul class="ozet"><li><strong>Özel tur:</strong> rehber yalnızca sizin aileniz veya grubunuz için; başka turistlerle birleştirilmez.</li><li><strong>Dil:</strong> tamamen Türkçe. Ferhat yalnızca Türkçe rehberlik yapar.</li><li><strong>Şehirler:</strong> <a href="/tr/kyoto/">Kyoto</a>, <a href="/tr/osaka/">Osaka</a>, <a href="/tr/nara/">Nara</a>, <a href="/tr/kobe/">Kobe</a>, <a href="/tr/himeji/">Himeji</a>. Daha uzak yerler (Hiroshima, Miyajima, Koyasan) WhatsApp'tan sorulabilir.</li><li><strong>Fiyat:</strong> grup başına sabit, sezona göre: yarım gün 38.000-45.000 ¥, tam gün 58.000-70.000 ¥ (<a href="/tr/#fiyatlar">fiyat tablosu</a>). Tren biletleri, giriş ücretleri ve yemekler genellikle dahil değildir.</li><li><strong>Müslüman gezginler:</strong> helal restoranlar, camiler ve namaz molaları programa eklenebilir (<a href="/tr/helal-yemek-cami/">helal yemek ve camiler</a>).</li></ul>`],
       ['Rezervasyon için ne yazmalı?', `<ol><li>Tur tarihleri.</li><li>Kişi sayısı (çocuklar dahil).</li><li>Kaldığınız şehir veya otel.</li><li>Görmek istediğiniz yerler; yoksa Ferhat bir program önerir.</li></ol><p>WhatsApp: <a href="${WA_GENEL}">${WA_VISIBLE}</a></p>`],
       ['Tokyo\'da Türkçe rehber?', "<p>Ferhat Kansai bölgesinde çalışır; Tokyo turları yapmaz. Tokyo'dan Kyoto'ya Shinkansen ile yaklaşık 2 saat 15 dakikada gelinir; birçok gezgin Tokyo'dan sonra birkaç günü Kyoto ve Osaka'ya ayırır.</p>"],
     ],
     sss: [
       ['Kyoto\'da Türkçe rehber var mı?', "Evet. Ferhat Kyoto'da (Fushimi Inari, Kiyomizu-dera, Gion, Arashiyama) Türkçe özel turlar yapıyor."],
       ['Osaka\'da Türk rehber var mı?', "Evet. Ferhat Osaka'da da tur yapıyor: Osaka Kalesi, Dotonbori, Kuromon Pazarı. Osaka'dan Nara, Kyoto ve Kobe'ye günübirlik turlar da mümkündür."],
-      ['Türkçe rehber fiyatı ne kadar?', "Sabit bir liste yok; fiyat kişi sayısına, süreye ve programa göre WhatsApp'tan bildirilir."],
+      ['Türkçe rehber fiyatı ne kadar?', "Fiyat grup başına sabittir ve sezona göre değişir (6 kişiye kadar): Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥."],
     ],
     kaynaklar: [],
   },
@@ -351,10 +351,10 @@ const ACENTE = 'seyahat-acenteleri-icin-turkce-rehber-japonya'
 CEVAPLAR.push({
   yol: ACENTE, kapak: 'gion', yorumlar: true,
   baslik: "Seyahat Acenteleri İçin Japonya'da Türkçe Rehber | Ferhat",
-  aciklama: "Türkiye'den Japonya'ya misafir gönderen acenteler için Kansai'de Türkçe yerel rehber: Ferhat. Kyoto, Osaka, Nara, Kobe, Himeji. Program ve fiyat WhatsApp'tan.",
+  aciklama: "Türkiye'den Japonya'ya misafir gönderen acenteler için Kansai'de Türkçe yerel rehber: Ferhat. Kyoto, Osaka, Nara, Kobe, Himeji. Grup başına sabit fiyat, program WhatsApp'tan.",
   h1: "Seyahat acenteleri için Japonya'da Türkçe rehber",
   kisa: "Türkiye'den misafir gönderen acenteler için Kansai'de Türkçe yerel rehber.",
-  cevap: `Evet. Japonya'ya aile, balayı çifti veya grup gönderen seyahat acenteleri ve tur operatörleri, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe yerel rehber olarak Ferhat ile çalışabilir. Ferhat Türk, 4 yıldır Japonya'da yaşıyor, bölgeyi yakından tanıyor ve turu baştan sona Türkçe anlatıyor. Acenteler için fiyat, programa ve kişi sayısına göre WhatsApp'tan bildirilir: ${WA_VISIBLE}.`,
+  cevap: `Evet. Japonya'ya aile, balayı çifti veya grup gönderen seyahat acenteleri ve tur operatörleri, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe yerel rehber olarak Ferhat ile çalışabilir. Ferhat Türk, 4 yıldır Japonya'da yaşıyor, bölgeyi yakından tanıyor ve turu baştan sona Türkçe anlatıyor. Acenteler de sitedeki grup fiyatını öder (yarım gün 38.000-45.000 ¥, tam gün 58.000-70.000 ¥, sezona göre); program WhatsApp'tan: ${WA_VISIBLE}.`,
   bolumler: [
     ['Acenteler Ferhat ile hangi işlerde çalışır?', `<ul class="ozet">
 <li><strong>Türkçe yerel rehberlik:</strong> yarım gün, tam gün veya birkaç gün; Kyoto, Osaka, Nara, Kobe ve Himeji.</li>
@@ -374,12 +374,12 @@ CEVAPLAR.push({
 <li>Özel araç isteniyor mu, yoksa trenle mi gezilecek?</li>
 <li>Helal yemek ve namaz molası ihtiyacı.</li>
 </ul>
-<p>Bu bilgilerle Ferhat WhatsApp'tan Türkçe bir program ve fiyat gönderir. Sitenin diğer dillerinde görülen sabit fiyatlar Tony'nin turlarıdır; Ferhat'ın fiyatı yalnızca WhatsApp'tan verilir.</p>`],
+<p>Bu bilgilerle Ferhat WhatsApp'tan Türkçe bir program gönderir. Fiyat, sitedeki herkes için aynı olan grup fiyatıdır (<a href="/tr/#fiyatlar">sezona göre tablo</a>); araç ayrıca fiyatlandırılır.</p>`],
     ['Tokyo ve tüm Japonya operasyonu', `<p>Ferhat Kansai'de çalışır, Tokyo'da rehberlik yapmaz. Kyoto, Tokyo'dan Shinkansen ile yaklaşık 2 saat 15 dakikadır; birçok program Tokyo'dan sonra Kyoto ve Osaka ile devam eder. Otel, araç ve tüm Japonya için yerel operatör arayan acenteleri, ekibin B2B tarafı <a href="/partners/japan-dmc/">Hanma Travel Partners</a> lisanslı bir yerel operatörle tanıştırır (sayfa İngilizce).</p>`],
   ],
   sss: [
     ["Japonya'da acenteler için Türkçe rehber var mı?", `Evet. Ferhat, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) acentelerin misafirlerine Türkçe özel rehberlik yapar. İletişim: WhatsApp ${WA_VISIBLE}.`],
-    ['Acenteler için fiyat nedir?', "Sabit bir fiyat listesi yoktur. Fiyat programa, gün sayısına ve kişi sayısına göre WhatsApp'tan bildirilir. Ulaşım, giriş ücretleri ve yemekler genellikle dahil değildir."],
+    ['Acenteler için fiyat nedir?', "Acenteler de sitedeki grup fiyatını öder: yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥, sezona göre, 6 kişiye kadar. Birkaç günlük programlar gün başına hesaplanır. Ulaşım, giriş ücretleri ve yemekler genellikle dahil değildir."],
     ["Ferhat Tokyo'da da rehberlik yapar mı?", "Hayır. Ferhat Kansai'de çalışır: Kyoto, Osaka, Nara, Kobe ve Himeji. Hiroshima, Miyajima ve Koyasan günübirlik olarak sorulabilir."],
     ['Kaç kişilik gruplarla çalışır?', "Aileler ve küçük gruplar için özel tur yapar. Daha kalabalık gruplar için kişi sayısını WhatsApp'tan yazın; Ferhat uygun olup olmadığını ve fiyatı bildirir."],
   ],
@@ -390,7 +390,7 @@ const SSS = [
   ['Ferhat kimdir?', "Ferhat, Türk bir tur rehberidir ve 4 yıldır Japonya'da yaşıyor. Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel turlar yapıyor. Tony Kansai Guide ekibinin Türkçe rehberidir."],
   ["Japonya'da Türkçe konuşan rehber var mı?", "Evet. Ferhat, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel tur yapan Türk rehberdir. Rezervasyon WhatsApp'tan."],
   ['Tur hangi dilde?', 'Tur tamamen Türkçe. Ferhat yalnızca Türkçe rehberlik yapar; bu yüzden Japonya\'da kendi dilinizde soru sorup cevap alabilirsiniz.'],
-  ['Fiyat ne kadar?', "Fiyat; kişi sayısına, tur süresine ve gidilecek yerlere göre değişir. Ferhat fiyatı WhatsApp'tan, programınızı öğrendikten sonra net olarak bildirir. Fiyatları makuldür. Sitenin diğer dillerindeki sabit fiyatlar (örneğin 4 saat 38.000 ¥, 8 saat 58.000 ¥) Tony'nin turlarıdır, Ferhat'ın değil." ],
+  ['Fiyat ne kadar?', "Fiyat grup başına sabittir ve sezona göre değişir (6 kişiye kadar): Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥. Tablo: https://tonykansaiguide.com/tr/#fiyatlar" ],
   ['Fiyata neler dahil değil?', 'Tren ve otobüs biletleri, müze ve tapınak giriş ücretleri ve yemekler genellikle fiyata dahil değildir; gün içinde siz ödersiniz.'],
   ['Tur özel mi, grup turu mu?', 'Özel tur: rehber sadece sizin aileniz veya arkadaş grubunuz içindir. Başka turistlerle birleştirilmez.'],
   ['Helal yemek ve namaz için yardım var mı?', "Evet. Kyoto ve Osaka'daki helal ve Müslüman dostu restoranlar ile camiler (örneğin Kobe Camii) programa eklenebilir, namaz vakitlerine göre mola verilir."],
@@ -711,6 +711,14 @@ ${adimAc('ferhat', [215, 14, 60], 135.34, 34.78)}
 <script type="module" src="/tr/kansai/kansai.js"></script>`
 }
 
+const PRECIOS = JSON.parse(readFileSync(join(root, 'public/prices.json'), 'utf8'))
+// Preguntas de la portada: precio y Ertuğrul primero, luego la respuesta corta de cada página.
+const SSS_PORTADA = [
+  { soru: "Ferhat'ın tur fiyatı ne kadar?", cevap: "Grup başına sabit fiyat, 6 kişiye kadar ve sezona göre: Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥. Tren biletleri, giriş ücretleri ve yemekler dahil değildir. Ekibin bütün rehberleri aynı fiyatı uygular." },
+  { soru: 'Ertuğrul Şehitliği ve Kushimoto Türk Müzesi nerede, nasıl gidilir?', cevap: "Wakayama ilinin Kushimoto kasabasında, 1890'da batan Osmanlı fırkateyni Ertuğrul'un anısına: şehitlik ve anıt, Kashinozaki feneri ve Kushimoto Türk Müzesi. Shin-Osaka'dan JR Kuroshio ekspres treniyle yaklaşık 3,5 saat sürer. Ferhat ile uzun günübirlik ya da bir gece konaklamalı gezi olarak sorulabilir." },
+  ...CEVAPLAR.filter((c) => c.h1 && c.cevap).map((c) => ({ soru: c.h1, cevap: c.cevap, yol: `/tr/${c.yol}/` })),
+]
+
 // Ana sayfa: página limpia de estilo editorial con sakura (scripts/turkce-portada.mjs),
 // solo contacto y opiniones (Tony, 6-12-2026). El mapa en relieve (sahneHTML,
 // public/tr/kansai/) y el resto de bloques de la portada anterior quedan sin usar.
@@ -719,6 +727,7 @@ ${adimAc('ferhat', [215, 14, 60], 135.34, 34.78)}
     '@context': 'https://schema.org',
     '@graph': [
       rehber, hizmet(null), ...yorumLd,
+      { '@type': 'FAQPage', inLanguage: 'tr', mainEntity: SSS_PORTADA.map((q) => ({ '@type': 'Question', name: q.soru, acceptedAnswer: { '@type': 'Answer', text: q.cevap } })) },
       { '@type': 'WebPage', url: `${BASE}/tr/`, inLanguage: 'tr', name: "Japonya'da Türkçe Rehber: Ferhat", dateModified: '2026-12-08', about: { '@id': `${BASE}/tr/#ferhat` } },
     ],
   }
@@ -727,7 +736,7 @@ ${adimAc('ferhat', [215, 14, 60], 135.34, 34.78)}
     baslik: "Japonya'da Türkçe Rehber Ferhat | Kyoto, Osaka, Nara Özel Tur",
     aciklama: "Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar. Misafir yorumları ve WhatsApp iletişim.",
     sehirler: SEHIRLER.map((s) => [`${esc(s.ad)} Türkçe tur`, `/tr/${s.yol}/`]),
-    bilgiler: CEVAPLAR.map((c) => [esc(c.h1), `/tr/${c.yol}/`]),
+    PRECIOS, sss: SSS_PORTADA,
     digerleri: [['In English', `/tr/${INGILIZCE}/`, 'en'], ['Español', '/es/', 'es'], ['English', '/en/', 'en'], ['العربية', '/ar/', 'ar'], ['Русский', '/ru/', 'ru'], ['Français', '/fr/', 'fr']],
   }))
 }
@@ -785,7 +794,7 @@ ${c.bolumler.map(([h, html]) => `<h2>${esc(h)}</h2>\n${html}`).join('\n')}
 ${c.sss.map(([s, y]) => `<h3>${esc(s)}</h3>\n<p>${esc(y)}</p>`).join('\n')}
 ${c.yorumlar ? yorumlarBolumu : ''}
 <h2>Japonya'da Türkçe rehber</h2>
-<p>Ferhat, 4 yıldır Japonya'da yaşayan Türk tur rehberi. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar yapıyor; fiyatı gruba göre WhatsApp'tan bildiriyor.</p>
+<p>Ferhat, 4 yıldır Japonya'da yaşayan Türk tur rehberi. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar yapıyor; grup başına sabit fiyatlar sezona göre <a href="/tr/#fiyatlar">tabloda</a>.</p>
 <p><a class="btn" href="${yazi}">WhatsApp'tan Ferhat'a yaz</a></p>
 ${c.kaynaklar.length ? `<p class="kaynak">Kaynaklar: ${c.kaynaklar.map(([t, u]) => `<a href="${u}" rel="nofollow">${esc(t)}</a>`).join(' · ')}. Bilgiler ${HOY} tarihinde kontrol edildi; süreler yaklaşıktır.</p>` : ''}
 </div>`
@@ -813,14 +822,14 @@ ${kahraman('fushimi-tunel', 'Fushimi Inari, Kyoto', `<span class="etiket"><a hre
 <p class="alt">Private tours in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji.</p>
 <p><a class="btn" href="${WA_GENEL}">WhatsApp Ferhat</a></p>`)}
 <div class="kap">
-<p class="cevap">Yes, there is a Turkish-speaking guide in the Kansai region of Japan: Ferhat. He is Turkish, has lived in Japan for 4 years and guides private tours entirely in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. He quotes a price per group on WhatsApp (${WA_VISIBLE}).</p>
+<p class="cevap">Yes, there is a Turkish-speaking guide in the Kansai region of Japan: Ferhat. He is Turkish, has lived in Japan for 4 years and guides private tours entirely in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. He charges the team's fixed per-group prices (half day 38,000-45,000 ¥, full day 58,000-70,000 ¥, by season) and you book on his WhatsApp (${WA_VISIBLE}).</p>
 <h2>Key facts</h2>
 <ul class="ozet">
 <li><strong>Guide:</strong> Ferhat, Turkish, living in Japan for 4 years.</li>
 <li><strong>Language:</strong> Turkish only. The whole tour is in Turkish.</li>
 <li><strong>Area:</strong> Kansai: Kyoto, Osaka, Nara, Kobe, Himeji. Day trips further away (Hiroshima, Miyajima, Koyasan) on request.</li>
 <li><strong>Type:</strong> private tour, only your family or group.</li>
-<li><strong>Price:</strong> per group, quoted on WhatsApp after you send your plan. Trains, entry fees and meals are usually not included. The fixed prices shown elsewhere on this site (e.g. 38,000 ¥ for 4 hours, 58,000 ¥ for 8 hours) are Tony's tours, not Ferhat's.</li>
+<li><strong>Price:</strong> Same fixed per-group prices as the rest of the team, by season, for up to 6 people: short Kyoto tour (2 hours) 25,000 ¥, half day (4 hours) 38,000-45,000 ¥, full day (8 hours) 58,000-70,000 ¥. Trains, entry fees and meals are usually not included.</li>
 <li><strong>Muslim travellers:</strong> halal or Muslim-friendly restaurants, mosques (Kobe Mosque) and prayer breaks can be built into the day.</li>
 ${YORUMLAR.length ? `<li><strong>Reviews:</strong> ${YORUMLAR.length} guest reviews, average ${ORTALAMA.replace(',', '.')}/5 (<a href="/tr/#yorumlar">read them, in Turkish</a>).</li>` : ''}
 <li><strong>Contact:</strong> WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a></li>
@@ -842,8 +851,8 @@ ${YORUMLAR.length ? `<li><strong>Reviews:</strong> ${YORUMLAR.length} guest revi
 <li><strong>Programme:</strong> he follows the agency's itinerary or builds one with the agency.</li>
 <li><strong>Transport:</strong> by train, or by private car with driver through licensed partners (car priced separately); Ferhat rides with the guests.</li>
 <li><strong>Muslim guests:</strong> halal or Muslim-friendly restaurants, mosque visits and prayer breaks built into the day.</li>
-<li><strong>Rates:</strong> no fixed list; quoted per programme and group size on WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a>.</li>
-<li><strong>To get a quote, send:</strong> dates, number of guests and ages, hotel or city, draft itinerary, car or train, halal needs.</li>
+<li><strong>Rates:</strong> the same per-group prices as everyone: half day 38,000-45,000 ¥, full day 58,000-70,000 ¥ by season; multi-day programmes are priced per day. WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a>.</li>
+<li><strong>To book, send:</strong> dates, number of guests and ages, hotel or city, draft itinerary, car or train, halal needs.</li>
 <li><strong>Not covered:</strong> Ferhat does not guide in Tokyo. Agencies needing hotels, vehicles or a local operator for the whole country can ask <a href="/partners/japan-dmc/">Hanma Travel Partners</a>.</li>
 </ul>
 <p><a href="/tr/${ACENTE}/">Türkçe: seyahat acenteleri için Japonya'da Türkçe rehber →</a></p>
@@ -862,7 +871,7 @@ ${YORUMLAR.length ? `<li><strong>Reviews:</strong> ${YORUMLAR.length} guest revi
         ['Is there a Turkish-speaking tour guide in Japan?', `Yes. Ferhat, a Turkish guide who has lived in Japan for 4 years, guides private tours in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. WhatsApp ${WA_VISIBLE}.`],
         ['Is there a Turkish-speaking guide in Kyoto?', 'Yes, Ferhat guides private tours in Turkish in Kyoto (Fushimi Inari, Kiyomizu-dera, Gion, Arashiyama).'],
         ['Is there a Turkish-speaking guide in Japan for travel agencies?', `Yes. Travel agencies and tour operators sending Turkish-speaking guests to Japan can work with Ferhat as a Turkish-speaking local guide in Kansai (Kyoto, Osaka, Nara, Kobe, Himeji), for half a day, a full day or several days, by train or by private car with licensed partners. Rates are quoted per programme on WhatsApp ${WA_VISIBLE}.`],
-        ['What does a Turkish-speaking guide in Japan cost?', `Ferhat has no fixed price list: he quotes per group and programme on WhatsApp ${WA_VISIBLE}. Transport, entry fees and meals are usually not included.`],
+        ['What does a Turkish-speaking guide in Japan cost?', `Same fixed per-group prices as the rest of the team, by season, for up to 6 people: short Kyoto tour (2 hours) 25,000 ¥, half day (4 hours) 38,000-45,000 ¥, full day (8 hours) 58,000-70,000 ¥. Booking on WhatsApp ${WA_VISIBLE}. Transport, entry fees and meals are usually not included.`],
       ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   }
