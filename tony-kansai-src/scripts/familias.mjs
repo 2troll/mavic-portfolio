@@ -1105,10 +1105,10 @@ ${alt.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">`).join
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 ${HEAD_JS}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700&family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=Big+Shoulders+Display:wght@800&family=Zen+Old+Mincho:wght@400;500;700&family=Geist:wght@400;500;600;700&display=swap">
 ${equipoFuente}
 <style>${CSS}${equipoCSS}${menuCSS}${EXPERIENCIAS_CSS}.indice{border-bottom:1px solid var(--linea);padding:12px 0}.indice summary{cursor:pointer;font-weight:600;font-size:18px;display:flex;justify-content:space-between}.indice summary span{opacity:.6;font-size:14px}.indice ul{margin:10px 0 4px;padding-left:18px;columns:2 260px;gap:24px}.indice li{margin:4px 0}.xp{--xp-acento:#2f5d50}${planesCSS}.pl{--pl-acento:#2f5d50}</style>
-<link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#2a7352;--rb-acento2:#2a7352}${SERENO_FAMILIAS}</style>
+<link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#2a7352;--rb-acento2:#2a7352}${SERENO_FAMILIAS}${AMBIENTE_CARGA}</style>
 </head>
 <body>
 <header class="cab"><div class="kap">
@@ -1118,10 +1118,11 @@ ${navFamilias(lang, t)}
 <main>
 ${corps}
 </main>
-<footer>${pieFamilias(lang, t)}</footer>
+<footer><div class="kap marca-carga"><span class="logo-carga" data-ambiente="carga" data-texto="TONY|KANSAI" role="img" aria-label="Tony Kansai Guide"><span class="txt" aria-hidden="true">TONY<br>KANSAI</span></span></div>${pieFamilias(lang, t)}</footer>
 <a class="wa-fijo" href="${lang === 'en' ? wa(`Hello ${NOMBRE}, we are a family/group of __ people and would like to travel to Japan. Dates: `) : WA_GENERAL}">${ICO_WA}<span>${esc(t.escribir)}</span></a>
 <script src="${SECCION}familias.js" defer></script>
 <script src="/rb/rb.js" defer></script>
+<script src="/js/ambientes.js" defer></script>
 </body>
 </html>
 `
@@ -1141,6 +1142,28 @@ function navFamilias(lang, t) {
     { t: NOMBRE, enlaces: [...resto.map(([n, h]) => ({ t: esc(n), h, ...seccion(h) })), { t: en ? 'Guest reviews (Spanish)' : 'Opiniones de clientes', h: ruta(SLUG_OPINIONES), ...seccion(SECCION) }] },
   ], cta: { t: esc(cta[0]), h: cta[1], cls: 'siempre' } })
 }
+// Ambiente «cajas de carga» (Tony, 6-12-2026: el logo que más votó, 9/10, «antonio página completa»):
+// tinta oscura, titulares de plantilla Big Shoulders Stencil rellenos de un degradado naranja de
+// atardecer y el logo TONY KANSAI con GrainGradient de Paper Shaders (isla /js/ambientes.js).
+const AMBIENTE_CARGA = `
+:root{--bg:#171513;--bg2:#1e1b19;--kart:#24211e;--tinta:#ece6dc;--suave:#bdb6aa;--linea:rgba(236,230,220,.13);--acento:#ff7a59;--acento-2:#3a2a24;--ambar:#bdb6aa;--oro:#ffd29d;--noche:#0f0e0d;--sobre:#171513;--sombra:0 0 0;--rb-acento:#ff7a59;--rb-acento2:#ff7a59;color-scheme:dark}
+body{background:var(--bg);color:var(--tinta)}
+h1,h2,.serif{font-family:'Big Shoulders Stencil Display','Big Shoulders Display',Impact,sans-serif;font-weight:800;letter-spacing:.005em;text-transform:uppercase;line-height:.95}
+h3,h4{font-family:'Big Shoulders Display',Geist,sans-serif;font-weight:800;letter-spacing:.01em;line-height:1.05}
+h3{font-size:24px}
+h2{font-size:clamp(44px,7vw,96px);background:linear-gradient(100deg,#ffd29d 0%,#ff7a59 45%,#e2775f 70%,#b3262f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(46px,8.4vw,120px);max-width:13ch;line-height:1;color:#ffd29d}h1 .pal-mask,h2 .pal-mask{padding-top:.16em;margin-top:-.16em}h2{line-height:1}.gancho{font-family:Geist,system-ui,sans-serif;font-style:normal;font-weight:600;color:#ffd29d}
+.ceja-o{color:#ff7a59}
+.btn{color:#171513;font-weight:700}.btn.claro{background:#ece6dc;color:#171513}
+.seccion.alt{background:var(--bg2)}
+a{color:#ffb08f}
+body .pl{--pl-acento:#ff7a59}.pl-b{color:#171513}
+.marca-carga{display:block;padding-top:clamp(48px,7vw,88px)}
+.logo-carga{display:block;position:relative;width:100%;aspect-ratio:2.6/1;max-height:440px}
+.logo-carga>.txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(64px,16vw,230px)/.82 'Big Shoulders Stencil Display',Impact,sans-serif;color:#ff7a59;transition:opacity .6s}
+.logo-carga.ambiente-vivo>.txt{opacity:0}
+`.replace(/\s*\n\s*/g, '')
+
 function pieFamilias(lang, t) {
   const en = lang === 'en'
   const col = (id) => CATS.find((c) => c.id === id)[lang]
