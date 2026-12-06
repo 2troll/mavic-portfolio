@@ -723,14 +723,20 @@ const SEHIR_KARTLARI = [['kyoto', 'fushimi-tunel', "Fushimi Inari'nin kırmızı
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      rehber, hizmet(null), ...yorumLd,
+      rehber,
+      { ...hizmet(null), offers: [['kyoto_short_tour_2h', "Kyoto'da kısa tur (2 saat)"], ['half_day_4h', 'Yarım gün (4 saat)'], ['full_day_8h', 'Tam gün (8 saat)']].map(([k, ad]) => {
+        const hepsi = PRECIOS.seasons.map((x) => x.prices_jpy[k] ?? PRECIOS.base_prices_jpy[k])
+        return { '@type': 'AggregateOffer', name: ad, priceCurrency: 'JPY', lowPrice: Math.min(...hepsi), highPrice: Math.max(...hepsi), description: '6 kişiye kadar özel grup başına, sezona göre' }
+      }) },
+      { '@type': 'TouristAttraction', name: 'Ertuğrul Şehitliği ve Kushimoto Türk Müzesi', alternateName: ['Ertuğrul Fırkateyni Anıtı', 'Kushimoto Turkish Memorial and Museum'], description: "1890'da Kushimoto açıklarında batan Osmanlı fırkateyni Ertuğrul'un anıtı ve müzesi; Türkiye-Japonya dostluğunun başlangıcı.", address: { '@type': 'PostalAddress', addressLocality: 'Kushimoto', addressRegion: 'Wakayama', addressCountry: 'JP' }, url: `${BASE}/tr/#ertugrul` },
+      ...yorumLd,
       { '@type': 'WebPage', url: `${BASE}/tr/`, inLanguage: 'tr', name: "Japonya'da Türkçe Rehber: Ferhat", dateModified: '2026-12-08', about: { '@id': `${BASE}/tr/#ferhat` } },
     ],
   }
   yaz('', portadaFerhat({
     BASE, url: `${BASE}/tr/`, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti,
     baslik: "Japonya'da Türkçe Rehber Ferhat | Kyoto, Osaka, Nara Özel Tur",
-    aciklama: "Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar. Misafir yorumları ve WhatsApp iletişim.",
+    aciklama: "Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber: Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel tur. Grup başına sabit fiyat, yarım gün 38.000 ¥'den. Yorumlar, helal yemek, Ertuğrul.",
     sehirler: SEHIRLER.map((s) => [`${esc(s.ad)} Türkçe tur`, `/tr/${s.yol}/`]),
     PRECIOS, sehirKartlari: SEHIR_KARTLARI,
     digerleri: [['In English', `/tr/${INGILIZCE}/`, 'en'], ['Español', '/es/', 'es'], ['English', '/en/', 'en'], ['العربية', '/ar/', 'ar'], ['Русский', '/ru/', 'ru'], ['Français', '/fr/', 'fr']],

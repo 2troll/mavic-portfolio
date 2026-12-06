@@ -67,6 +67,9 @@ footer nav{line-height:1.9;overflow-wrap:anywhere}
 footer strong{color:var(--tinta);font-weight:600}
 footer a{color:#45413d}
 .alt-bar{display:none}
+.ozet{padding-bottom:clamp(56px,8vw,110px)}
+.ozet p{margin:0;max-width:30em;font:400 clamp(22px,2.3vw,32px)/1.4 var(--serif);letter-spacing:-.015em;color:#2b2825;text-wrap:pretty}
+.ozet strong{font-weight:400;color:var(--beni)}
 .not-bas{margin:14px 0 0;color:var(--gris);max-width:40em}
 .tablo{border-top:1px solid var(--tinta);overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -142,7 +145,7 @@ tbody td{font:400 21px/1 var(--serif)}
 export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti, sehirler, digerleri, PRECIOS, sehirKartlari }) {
   const btn = (sinif = 'btn') => `<a class="${sinif}" href="${WA_GENEL}">${ICONO_WA}WhatsApp'tan Ferhat'a yaz</a>`
   const enlaces = (lista) => lista.map(([t, h, lang]) => `<a href="${h}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ''}>${t}</a>`).join(' · ')
-  const yen = (n) => `${n.toLocaleString('tr-TR')} ¥`
+  const yen = (n) => `${n.toLocaleString('tr-TR')}\u00a0¥`
   const ORDEN = ['otono', 'invierno', 'sakura', 'normal']
   const SEZON = { otono: ['Sonbahar', '20 Eki – 12 Ara'], invierno: ['Kış', '13 Ara – 28 Şub'], sakura: ['Sakura', '1 Mar – 25 Nis'], normal: ['Yılın geri kalanı', 'Nis sonu – Eki ortası'] }
   const sezon = (id) => PRECIOS.seasons.find((x) => x.id === id) ?? (() => { throw new Error(`turkce-portada: falta la temporada ${id} en prices.json`) })()
@@ -196,6 +199,10 @@ ${btn()}
 <div class="foto"><p class="tate" lang="ja" aria-hidden="true">京都・大阪・奈良・神戸・姫路</p><img src="/tr/foto/heian-sakura-900.webp" srcset="/tr/foto/heian-sakura-600.webp 600w, /tr/foto/heian-sakura-900.webp 900w, /tr/foto/heian-sakura-1800.webp 1800w" sizes="(max-width:860px) 100vw, 54vw" alt="Kyoto'da Heian Tapınağı bahçesinde açmış sarkık kiraz çiçekleri" width="1800" height="1200" fetchpriority="high"></div>
 <figcaption>Heian Tapınağı, Kyoto. Fotoğraf: KimonBerlin, CC BY-SA 2.0</figcaption>
 </figure>
+</section>
+
+<section class="kap ozet belir" aria-label="Kısa cevap">
+<p>Japonya'da Türkçe rehber arıyorsanız: <strong>Ferhat</strong>, 4 yıldır Japonya'da yaşayan Türk bir rehber. Kyoto, Osaka, Nara, Kobe ve Himeji'de, sadece sizin aileniz veya grubunuz için, baştan sona Türkçe özel tur yapar. Fiyat kişi başı değil grup başıdır ve sabittir: yarım gün ${yen(enAz('half_day_4h'))}'den, tam gün ${yen(enAz('full_day_8h'))}'den. Helal yemek ve namaz molaları programa eklenir. Rezervasyon doğrudan Ferhat'ın WhatsApp'ından: ${WA_VISIBLE}.</p>
 </section>
 
 <section class="bolum" id="yorumlar"><div class="kap">
@@ -262,6 +269,8 @@ ${satir('long_day_trip_from', 'Uzun günübirlik', 'Koyasan, Amanohashidate, Kum
 <div><dt>Cami ve namaz</dt><dd>Kobe Camii (1935, Japonya'nın en eski camisi), Osaka İbaraki Camii ve Kyoto Camii. Kansai Havalimanı'nda namaz odası var.</dd></div>
 <div><dt>Helal yemek</dt><dd>Kyoto şehrinin resmi turizm sitesinde helal ve Müslüman dostu restoran listesi var; Osaka'da helal restoranlar çoğunlukla Namba ve Dotonbori'de.</dd></div>
 <div><dt>Ne zaman</dt><dd>En güzeli ilkbahar (kiraz çiçekleri, mart sonu ile nisan başı) ve sonbahar (kızıl yapraklar, kasım ortası ile aralık başı).</dd></div>
+<div><dt>Günlük bütçe</dt><dd>Konaklama hariç kişi başı günde yaklaşık 6.000-10.000 ¥: yemek, şehir içi ulaşım ve giriş ücretleri.</dd></div>
+<div><dt>Dil</dt><dd>İngilizce her yerde konuşulmaz; tabela, tren ve menüler ilk gelişte zor gelebilir. Ferhat bütün gün Türkçe anlatır ve tercüme eder.</dd></div>
 <div><dt>Kaç gün</dt><dd>Kansai için en az 3 gün: Kyoto, Nara ve Osaka. 5 günle Kobe ve Himeji de eklenir.</dd></div>
 </dl>
 </div></section>
