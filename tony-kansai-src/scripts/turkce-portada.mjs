@@ -88,14 +88,24 @@ tbody td{font:400 21px/1 var(--serif)}
 .ertugrul ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .ertugrul li{border-top:1px solid rgba(29,27,25,.18);padding-top:16px;color:#3a3633}
 .ertugrul li strong{display:block;color:var(--tinta);margin-bottom:6px}
-.sorular details{border-bottom:1px solid var(--linea)}
-.sorular details:first-child{border-top:1px solid var(--linea)}
-.sorular summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding-block:22px;font:400 clamp(19px,1.6vw,23px)/1.35 var(--serif)}
-.sorular summary::-webkit-details-marker{display:none}
-.sorular summary::after{content:'+';font:300 26px/1 var(--sans);color:var(--gris)}
-.sorular details[open] summary::after{content:'−'}
-.sorular details>div{padding:0 0 26px;max-width:48em;color:#45413d}
-.sorular details p{margin:0 0 10px}
+.sehir-bol{padding-bottom:clamp(56px,8vw,100px)}
+.serit{list-style:none;margin:0;padding:0 max(clamp(20px,5vw,56px),calc((100vw - 1180px)/2)) 12px;display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(clamp(20px,5vw,56px),calc((100vw - 1180px)/2));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.serit::-webkit-scrollbar{display:none}
+.sehir{flex:0 0 clamp(270px,30vw,400px);scroll-snap-align:start}
+.sehir a{display:block;text-decoration:none}
+.sehir-foto{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--linea)}
+.sehir-foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.sehir a:hover .sehir-foto img{transform:scale(1.04)}
+.kanji{position:absolute;top:16px;right:14px;left:auto;writing-mode:vertical-rl;font:600 clamp(26px,2.6vw,34px)/1 var(--mincho);letter-spacing:.12em;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.sehir h3{margin:18px 0 6px;font:400 clamp(28px,2.6vw,36px)/1.05 var(--serif);letter-spacing:-.02em}
+.sehir p{margin:0 0 8px;color:#45413d;font-size:16px}
+.sehir .sure{font-size:14px;color:var(--gris)}
+.oklar{display:flex;gap:10px;margin-top:22px}
+.oklar button{width:48px;height:48px;border:1px solid var(--linea);border-radius:6px;background:var(--blanco);color:var(--tinta);font:400 20px/1 var(--sans);cursor:pointer;transition:background .2s}
+.oklar button:hover{background:#fff}
+.oklar button:active{transform:scale(.97)}
+.sehir small{display:block;margin-top:8px;font-size:11.5px;color:var(--gris)}
+.sehir small a{color:inherit}
 .sehirler{margin-top:26px;color:var(--gris);font-size:15px}
 .js .belir{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*80ms)}
 .js .belir.gorundu{opacity:1;transform:none}
@@ -111,8 +121,17 @@ tbody td{font:400 21px/1 var(--serif)}
  .btn{width:100%}
  .giris figure img{aspect-ratio:4/3}
  .bolum-bas,.rehber,.yorumlar,.bilgi,.ertugrul ul{grid-template-columns:1fr}
- th,td{padding:14px 8px}
- table{min-width:540px}
+ .tablo{overflow:visible}
+ table,tbody,tr,th,td{display:block}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:20px 0;border-bottom:1px solid var(--linea)}
+ tbody th{grid-column:1/-1;border:0;padding:0 0 10px;font-size:17px}
+ tbody td{border:0;padding:8px 0;text-align:start;font-size:22px}
+ tbody td::before{content:attr(data-l);display:block;font:400 13px/1.4 var(--sans);color:var(--gris);margin-bottom:4px}
+ .hoy::before{color:var(--beni)!important}
+ .sehir{flex-basis:82vw}
+ .oklar{display:none}
+ .puan strong{font-size:64px}
  .rehber img{max-width:none;aspect-ratio:4/3;object-position:50% 25%}
  .alt-bar{display:flex;position:fixed;z-index:9;inset:auto 12px 12px;transform:translateY(140%);transition:transform .3s}
  .alt-bar.acik{transform:none}
@@ -120,7 +139,7 @@ tbody td{font:400 21px/1 var(--serif)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.belir{opacity:1;transform:none;transition:none}.btn,.alt-bar{transition:none}}
 `
 
-export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti, sehirler, digerleri, PRECIOS, sss }) {
+export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, WA_VISIBLE, YORUMLAR, ORTALAMA, yorumKarti, sehirler, digerleri, PRECIOS, sehirKartlari }) {
   const btn = (sinif = 'btn') => `<a class="${sinif}" href="${WA_GENEL}">${ICONO_WA}WhatsApp'tan Ferhat'a yaz</a>`
   const enlaces = (lista) => lista.map(([t, h, lang]) => `<a href="${h}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ''}>${t}</a>`).join(' · ')
   const yen = (n) => `${n.toLocaleString('tr-TR')} ¥`
@@ -129,7 +148,7 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
   const sezon = (id) => PRECIOS.seasons.find((x) => x.id === id) ?? (() => { throw new Error(`turkce-portada: falta la temporada ${id} en prices.json`) })()
   const fiyat = (id, k) => sezon(id).prices_jpy[k] ?? PRECIOS.base_prices_jpy[k]
   const enAz = (k) => Math.min(...ORDEN.map((id) => fiyat(id, k)))
-  const satir = (k, ad, alt, den = false) => `<tr><th scope="row">${ad}<small>${alt}</small></th>${ORDEN.map((id) => `<td data-t="${id}">${yen(fiyat(id, k))}${den ? "'den" : ''}</td>`).join('')}</tr>`
+  const satir = (k, ad, alt, den = false) => `<tr><th scope="row">${ad}<small>${alt}</small></th>${ORDEN.map((id) => `<td data-t="${id}" data-l="${SEZON[id][0]}">${yen(fiyat(id, k))}${den ? "'den" : ''}</td>`).join('')}</tr>`
   const sirali = [...YORUMLAR].sort((a, b) => b.stars - a.stars)
   return `<!doctype html>
 <html lang="tr" data-estatica="turkce">
@@ -163,7 +182,7 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
 <body>
 <header class="kap cab">
 <a class="marca" href="/tr/"><span class="hanko" lang="ja" aria-hidden="true">桜</span>Ferhat · Türkçe Rehber</a>
-<nav aria-label="Ana menü"><a href="#yorumlar">Yorumlar</a><a href="#fiyatlar">Fiyatlar</a><a class="ikincil" href="#bilgiler">Bilgiler</a><a href="${WA_GENEL}">WhatsApp</a></nav>
+<nav aria-label="Ana menü"><a href="#yorumlar">Yorumlar</a><a href="#fiyatlar">Fiyatlar</a><a class="ikincil" href="#sehirler">Şehirler</a><a href="${WA_GENEL}">WhatsApp</a></nav>
 </header>
 <main>
 <section class="kap giris">
@@ -254,14 +273,22 @@ ${satir('long_day_trip_from', 'Uzun günübirlik', 'Koyasan, Amanohashidate, Kum
 <p>Türk, 4 yıldır Japonya'da yaşıyor. Turu baştan sona Türkçe anlatır.</p>
 <p>Hangi gün hangi şehir, hangi tren, nerede helal yemek ve nerede namaz: programı sizinle birlikte hazırlar.</p>
 <p>WhatsApp'tan doğrudan Ferhat'a yazarsınız; cevabı o verir, tur günü de sizinle o gezer.</p>
-<p class="sehirler">Şehir sayfaları: ${enlaces(sehirler)}</p>
 </div>
 </div></section>
 
-<section class="bolum sorular" id="sorular"><div class="kap">
-<div class="bolum-bas belir"><h2>Sık sorulan sorular</h2><p class="not-bas">Kısa cevaplar; her birinin ayrıntılı Türkçe sayfası var.</p></div>
-<div class="belir">${sss.map((q) => `<details><summary>${esc(q.soru)}</summary><div><p>${esc(q.cevap)}</p>${q.yol ? `<p><a href="${q.yol}">Ayrıntılı sayfa</a></p>` : ''}</div></details>`).join('\n')}</div>
-</div></section>
+<section class="bolum sehir-bol" id="sehirler"><div class="kap">
+<div class="bolum-bas belir"><h2>Ferhat'ın Kansai'si</h2><div><p class="not-bas">Beş şehir, her biri trenle birkaç dakikadan bir saate kadar. Kaydırarak gezin.</p><div class="oklar"><button type="button" data-ok="-1" aria-label="Önceki şehir">&larr;</button><button type="button" data-ok="1" aria-label="Sonraki şehir">&rarr;</button></div></div></div>
+</div>
+<ol class="serit" aria-label="Şehirler">
+${sehirKartlari.map((k, i) => `<li class="sehir belir" style="--i:${i}">
+<a href="${k.yol}"><div class="sehir-foto"><img src="${k.src}" srcset="${k.srcset}" sizes="(max-width:860px) 82vw, 420px" alt="${esc(k.alt)}" width="${k.w}" height="${k.h}" loading="lazy" decoding="async"><span class="kanji" lang="ja" aria-hidden="true">${k.kanji}</span></div>
+<h3>${esc(k.ad)}</h3>
+<p>${esc(k.metin)}</p>
+<p class="sure">${esc(k.sure)}</p></a>
+<small>${k.kredi}</small>
+</li>`).join('\n')}
+</ol>
+</section>
 
 <section class="bolum son"><div class="kap belir">
 <h2>Tarihlerinizi yazın.</h2>
@@ -282,6 +309,7 @@ document.querySelectorAll('.belir').forEach(function(el){if(!io){el.classList.ad
 new IntersectionObserver(function(x,o){if(x[0].isIntersecting){el.classList.add('gorundu');o.disconnect()}},{rootMargin:'0px 0px -8% 0px'}).observe(el)});
 var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=228)?'invierno':'normal';
 document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('hoy')});
+var sr=document.querySelector('.serit');document.querySelectorAll('[data-ok]').forEach(function(b){b.addEventListener('click',function(){var k=sr.querySelector('.sehir');sr.scrollBy({left:(+b.dataset.ok)*(k?k.offsetWidth+24:400),behavior:'smooth'})})});
 var g=document.querySelector('.giris'),b=document.querySelector('.alt-bar');
 if(io&&g&&b)new IntersectionObserver(function(x){b.classList.toggle('acik',!x[0].isIntersecting)}).observe(g)})()
 </script>

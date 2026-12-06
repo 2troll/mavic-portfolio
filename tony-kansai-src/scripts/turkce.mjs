@@ -712,12 +712,9 @@ ${adimAc('ferhat', [215, 14, 60], 135.34, 34.78)}
 }
 
 const PRECIOS = JSON.parse(readFileSync(join(root, 'public/prices.json'), 'utf8'))
-// Preguntas de la portada: precio y Ertuğrul primero, luego la respuesta corta de cada página.
-const SSS_PORTADA = [
-  { soru: "Ferhat'ın tur fiyatı ne kadar?", cevap: "Grup başına sabit fiyat, 6 kişiye kadar ve sezona göre: Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥. Tren biletleri, giriş ücretleri ve yemekler dahil değildir. Ekibin bütün rehberleri aynı fiyatı uygular." },
-  { soru: 'Ertuğrul Şehitliği ve Kushimoto Türk Müzesi nerede, nasıl gidilir?', cevap: "Wakayama ilinin Kushimoto kasabasında, 1890'da batan Osmanlı fırkateyni Ertuğrul'un anısına: şehitlik ve anıt, Kashinozaki feneri ve Kushimoto Türk Müzesi. Shin-Osaka'dan JR Kuroshio ekspres treniyle yaklaşık 3,5 saat sürer. Ferhat ile uzun günübirlik ya da bir gece konaklamalı gezi olarak sorulabilir." },
-  ...CEVAPLAR.filter((c) => c.h1 && c.cevap).map((c) => ({ soru: c.h1, cevap: c.cevap, yol: `/tr/${c.yol}/` })),
-]
+// Tarjetas de ciudad de la portada: foto con licencia, kanji y una línea útil.
+const SEHIR_KARTLARI = [['kyoto', 'fushimi-tunel', "Fushimi Inari'nin kırmızı torii kapıları"], ['osaka', 'dotonbori', "Osaka'da Dotonbori'nin ışıkları"], ['nara', 'nara-fener-geyik', "Nara'da Kasuga Taisha'nın taş fenerleri ve geyikler"], ['kobe', 'kobe-camii', "Kobe Camii'nin namaz salonu"], ['himeji', 'himeji', 'Himeji Kalesi']]
+  .map(([yol, k, alt]) => ({ yol: `/tr/${yol}/`, ad: SEHIRLER.find((s) => s.yol === yol).ad, kanji: KANJI[yol], metin: DURAK_METIN[yol][0], sure: DURAK_METIN[yol][1], alt, src: `/tr/foto/${k}-${foto(k).anchos.at(-1)}.webp`, srcset: srcset(k), w: foto(k).w, h: foto(k).h, kredi: kredi(k) }))
 
 // Ana sayfa: página limpia de estilo editorial con sakura (scripts/turkce-portada.mjs),
 // solo contacto y opiniones (Tony, 6-12-2026). El mapa en relieve (sahneHTML,
@@ -727,7 +724,6 @@ const SSS_PORTADA = [
     '@context': 'https://schema.org',
     '@graph': [
       rehber, hizmet(null), ...yorumLd,
-      { '@type': 'FAQPage', inLanguage: 'tr', mainEntity: SSS_PORTADA.map((q) => ({ '@type': 'Question', name: q.soru, acceptedAnswer: { '@type': 'Answer', text: q.cevap } })) },
       { '@type': 'WebPage', url: `${BASE}/tr/`, inLanguage: 'tr', name: "Japonya'da Türkçe Rehber: Ferhat", dateModified: '2026-12-08', about: { '@id': `${BASE}/tr/#ferhat` } },
     ],
   }
@@ -736,7 +732,7 @@ const SSS_PORTADA = [
     baslik: "Japonya'da Türkçe Rehber Ferhat | Kyoto, Osaka, Nara Özel Tur",
     aciklama: "Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar. Misafir yorumları ve WhatsApp iletişim.",
     sehirler: SEHIRLER.map((s) => [`${esc(s.ad)} Türkçe tur`, `/tr/${s.yol}/`]),
-    PRECIOS, sss: SSS_PORTADA,
+    PRECIOS, sehirKartlari: SEHIR_KARTLARI,
     digerleri: [['In English', `/tr/${INGILIZCE}/`, 'en'], ['Español', '/es/', 'es'], ['English', '/en/', 'en'], ['العربية', '/ar/', 'ar'], ['Русский', '/ru/', 'ru'], ['Français', '/fr/', 'fr']],
   }))
 }
