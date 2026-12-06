@@ -62,6 +62,54 @@
     var todoTxt = cfg.todo || (L === 'ar' ? 'الكل' : L === 'ru' ? 'Всё' : document.documentElement.lang === 'tr' ? 'Hepsi' : document.documentElement.lang === 'en' ? 'All' : 'Todo')
     if (ocultar) boton(todoTxt, 'todo').classList.add('pestana-todo')
     tras.insertAdjacentElement('afterend', nav)
+
+    // Plegado según el ancho (Tony, 7-12): si los botones caben, en una fila; si no caben, un solo
+    // botón «Разделы ▾» que abre todos los botones en una rejilla ordenada. Se recalcula al cambiar
+    // el tamaño de la ventana. Los colores los pone la hoja de cada página; aquí solo la forma.
+    if (!document.getElementById('pestanas-forma')) {
+      var st = document.createElement('style')
+      st.id = 'pestanas-forma'
+      st.textContent = '.pestanas-plegar{display:none}' +
+        '.pestanas.plegado .pestanas-plegar{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 32px);max-width:560px;margin:10px auto;box-sizing:border-box;cursor:pointer}' +
+        '.pestanas.plegado{text-align:center}' +
+        '.pestanas.plegado .pestanas-lista{display:none!important}' +
+        '.pestanas.plegado.abierto .pestanas-lista{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;overflow:visible;max-width:720px;margin:0 auto;padding:4px 16px 16px;text-align:start}' +
+        '.pestanas.plegado.abierto .pestana{white-space:normal;text-align:center;justify-content:center}' +
+        '.pestanas-plegar .flecha{transition:transform .2s}.pestanas.abierto .pestanas-plegar .flecha{transform:rotate(180deg)}'
+      document.head.appendChild(st)
+    }
+    var plegar = document.createElement('button')
+    plegar.type = 'button'
+    plegar.className = 'pestana pestanas-plegar'
+    plegar.setAttribute('aria-expanded', 'false')
+    var plegarTxt = document.createElement('span')
+    plegar.appendChild(plegarTxt)
+    var flecha = document.createElement('span')
+    flecha.className = 'flecha'
+    flecha.setAttribute('aria-hidden', 'true')
+    flecha.textContent = '▾'
+    plegar.appendChild(flecha)
+    nav.insertBefore(plegar, lista)
+    function rotulo() {
+      var actual = [].slice.call(lista.children).filter(function (b) { return b.getAttribute('aria-current') === 'true' })[0]
+      plegarTxt.textContent = actual ? actual.textContent : nav.getAttribute('aria-label')
+    }
+    plegar.addEventListener('click', function () {
+      var a = !nav.classList.contains('abierto')
+      nav.classList.toggle('abierto', a)
+      plegar.setAttribute('aria-expanded', a ? 'true' : 'false')
+    })
+    function medir() {
+      nav.classList.remove('plegado', 'abierto')
+      plegar.setAttribute('aria-expanded', 'false')
+      var sobra = lista.scrollWidth > lista.clientWidth + 2
+      nav.classList.toggle('plegado', sobra)
+      rotulo()
+    }
+    medir()
+    var tm = 0
+    addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(medir, 120) })
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir)
     // Si la cabecera de la web se queda fija arriba, el menú se pega justo debajo y no queda tapado.
     function bajoCabecera() {
       var t = 0
@@ -82,6 +130,9 @@
       abierta = id
       partes.forEach(function (p) { p.el.hidden = !(id === 'todo' || p.id === id) })
       ;[].slice.call(lista.children).forEach(function (b) { b.setAttribute('aria-current', b.dataset.parte === id ? 'true' : 'false') })
+      nav.classList.remove('abierto')
+      plegar.setAttribute('aria-expanded', 'false')
+      rotulo()
       if (saltar) nav.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
       // Los efectos que esperan a verse (aparecer al bajar) se enteran del cambio.
       window.dispatchEvent(new Event('resize'))
