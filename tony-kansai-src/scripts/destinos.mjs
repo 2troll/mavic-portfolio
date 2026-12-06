@@ -26,6 +26,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { WA_TONY } = await import('../src/v7/contenido.ts')
 
 const BASE = 'https://tonykansaiguide.com'
+// Sorpresa de Tony (6-12-2026: «TK de vidriera… alguna página que merezca la pena, sorpréndeme»):
+// la palabra VIAJES (TRIPS) hecha de cristal de colores (Voronoi de Paper Shaders) encima del titular
+// de destinos, los viajes fuera de Japón: un mosaico de países. Decorativa: aria-hidden y sin texto en el HTML.
+const VIDRIERA_CSS = `.vidriera{position:relative;display:block;width:min(100%,640px);aspect-ratio:3.6/1;margin:0 0 22px;border-radius:10px;overflow:hidden}`
+
 const LANGS = ['es', 'en', 'ar']
 const RUTA = { es: '/es/destinos/', en: '/en/destinations/', ar: '/ar/destinations/' }
 const PRECIOS = { es: '/es/precios/', en: '/en/prices/', ar: '/ar/prices/' }
@@ -295,7 +300,7 @@ function pagina(lang) {
 
   const fuentes = rtl
     ? 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700'
-    : 'family=Geist:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600'
+    : 'family=Bungee&family=Geist:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600'
   const idiomas = LANGS.filter((l) => l !== lang).map((l) => ({ t: l === 'ar' ? 'العربية' : l === 'es' ? 'Español' : 'English', h: RUTA[l], hreflang: l, lang: l }))
 
   return `<!doctype html>
@@ -320,7 +325,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fuentes}&display=swap">
-<style>${lang === 'es' ? CSS_ES : CSS}${menuCSS}${equipoCSS}${lang === 'es' ? cabeceraEsCSS + pieEsCSS : lang === 'en' ? cabeceraEnCSS + pieEnCSS : ''}</style>
+<style>${lang === 'es' ? CSS_ES : CSS}${menuCSS}${equipoCSS}${lang === 'es' ? cabeceraEsCSS + pieEsCSS : lang === 'en' ? cabeceraEnCSS + pieEnCSS : ''}${VIDRIERA_CSS}</style>
 </head>
 <body>
 <a class="saltar" href="#${ORDEN_PAISES[0]}">${esc(t.indice)}</a>
@@ -332,6 +337,7 @@ ${navHTML({ etiqueta: t.nav.etiqueta, abrir: t.nav.abrir, grupos: [
 ], cta: { t: t.nav.cta, h: wa(t.msgGeneral) } })}</div></header>`}
 <main>
 <section class="heroe"><div class="kap">
+<div class="vidriera" data-ambiente="vidriera" data-texto="${lang === 'es' ? 'VIAJES' : 'TRIPS'}" aria-hidden="true"></div>
 <p class="ceja">${esc(t.ceja)}</p>
 <h1>${esc(t.h1)}</h1>
 <p class="respuesta">${esc(t.respuesta)}</p>
@@ -371,7 +377,8 @@ ${lang === 'es' ? pieEsHTML({ idiomas: LANGS.filter((l) => l !== 'es').map((l) =
   equipo: equipoHTML({ lang, actual: 'tony' }),
   fin: `<span>© Tony Kansai Guide</span><span>${esc(t.pie.act)}: <bdi dir="ltr">${HOY}</bdi></span>`,
 })}</footer>`}
-${lang === 'es' ? '<script src="/caida.js" defer></script>\n' : ''}</body>
+${lang === 'es' ? '<script src="/caida.js" defer></script>\n' : ''}<script src="/js/ambientes.js" defer></script>
+</body>
 </html>
 `
 }
