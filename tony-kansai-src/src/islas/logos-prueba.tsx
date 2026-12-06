@@ -171,7 +171,7 @@ function App() {
     ]],
     ['Más fuera de la caja', [
       ['Cartel de estación japonesa', 'Formato de los carteles de andén + Dela Gothic', <C><div className="estacion"><div className="est-arriba"><T t="トニー関西" f="400 30px 'Dela Gothic One'" c="#171513" /><T t="Tony Kansai" f="700 15px Geist" c="#171513" st={{ letterSpacing: '.12em' }} /></div><div className="est-linea"><span>← Kyoto</span><span>Nara →</span></div></div></C>],
-      ['Tarjeta de embarque KIX → TK', 'Billete de avión + Space Mono', <C><div className="billete"><div><small>FROM</small><b>KIX</b></div><span className="avion">✈</span><div><small>TO</small><b>TK</b></div><div className="b-pie">TONY KANSAI GUIDE · GATE 01 · PRIVATE</div></div></C>],
+      ['Tarjeta de embarque KIX → TK', 'Billete de avión + Space Mono', <C><div className="billete"><div><small>FROM</small><b>KIX</b></div><span className="avion">✈</span><div><small>TO</small><b>TK</b></div><div className="b-pie">{'TONY KANSAI GUIDE · GATE 01 · PRIVATE'}</div></div></C>],
       ['Etiqueta de maleta', 'Etiqueta de equipaje + Bricolage', <C><div className="etiqueta"><span className="ojal" /><T t="TONY KANSAI" f="800 30px 'Bricolage Grotesque'" c="#171513" st={{ letterSpacing: '-.02em' }} /><T t="OSAKA · EST. 2026 · HANDLE WITH CARE" f="500 9px Geist" c="#171513" st={{ letterSpacing: '.18em' }} /></div></C>],
       ['KAN / SAI gigante y cortado', 'Recorte editorial + Fraunces', <div className="cortado"><span>KAN</span><span>SAI</span><small>Tony Kansai Guide</small></div>],
       ['関 enorme detrás del nombre', 'Kanji de fondo + Gloock', <C><span className="kanji-fondo">関</span><T t={<>Tony<br />Kansai</>} f="400 60px/0.92 Gloock" st={{ position: 'relative' }} /></C>],
