@@ -67,7 +67,16 @@ h2{margin:0;font:400 clamp(34px,4.4vw,60px)/1.05 var(--serif);letter-spacing:-.0
 .pie a{color:#ece6dc;text-decoration:none;transition:color .2s}
 .pie a:hover,.pie a[aria-current]{color:#f2b8c6}
 .pie-imza{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
-.pie-hanko{display:grid;place-items:center;width:64px;height:64px;border-radius:10px;background:var(--beni);color:#fff;font:600 34px/1 var(--mincho);box-shadow:0 0 0 6px rgba(179,38,47,.14)}
+.pie-logo{position:relative;width:180px;height:180px}
+/* CircularText de React Bits (MIT + Commons Clause, David Haz): su CSS, para la isla de pie-marca.js */
+.circular-text{position:relative;margin:0 auto;border-radius:50%;text-align:center;cursor:grab;font-family:var(--sans)}
+.circular-text__tilt,.circular-text__plane,.circular-text__ring{position:absolute;inset:0}
+.circular-text__tilt{transform-style:preserve-3d}
+.circular-text__plane{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.circular-text__letter{position:absolute;inset:0;display:inline-block;white-space:pre}
+.circular-text[data-settled] .circular-text__letter{transition:transform .5s cubic-bezier(0,0,0,1)}
+.circular-text__line{position:absolute;inset:1.3em;border:0 solid currentColor;border-radius:50%;pointer-events:none;transition:opacity .4s ease}
+.circular-text__center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .pie-marka{font:400 clamp(30px,3vw,42px)/1.1 var(--serif);letter-spacing:-.02em}
 .pie-imza p{margin:0;font-size:14px;color:#8f887d;letter-spacing:.02em}
 .pie-rotulo{position:relative;margin:clamp(20px,3vw,36px) 0 calc(-1 * clamp(18px,3.4vw,52px));font:400 clamp(44px,10.4vw,168px)/.86 var(--serif);letter-spacing:-.045em;text-align:center;white-space:nowrap;color:transparent;background:linear-gradient(to bottom,rgba(236,230,220,.2),rgba(236,230,220,.03) 80%);-webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:none}
@@ -323,7 +332,7 @@ ${btn()}
 </main>
 <footer class="pie" data-visto="no">
 <div class="kap pie-imza">
-<span class="pie-hanko" lang="ja" aria-hidden="true">桜</span>
+<div class="pie-logo" id="pie-marca" aria-hidden="true"><div class="circular-text__center"><svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><defs><radialGradient id="tr-petalo0" cx="50%" cy="50%" r="58%"><stop offset="0" stop-color="#fbd3de"/><stop offset=".55" stop-color="#f2a9bd"/><stop offset="1" stop-color="#e4849f"/></radialGradient></defs><path fill="url(#tr-petalo0)" fill-rule="evenodd" d="M8.113 6.468q-.064-.026-.129-.05q-2.056-.771-4.049.151q-.057.027-.109.062q-.051.036-.097.079q-.045.044-.082.094t-.066.106t-.047.116t-.027.122t-.007.125t.015.124l.413 2.069l-1.416 1.215q-.048.041-.089.09t-.073.104t-.053.115q-.023.06-.034.122q-.012.063-.013.126q-.001.064.009.127t.03.123t.05.117q1.057 1.97 3.211 2.574l.069.018q-1.369 1.713-1.114 3.89q.008.068.028.134q.02.065.052.126q.031.06.073.114t.094.099t.109.081t.122.06t.131.037q.068.012.136.012h1.763l.802 1.805q.026.058.061.111t.079.1t.095.084t.108.068q.057.029.118.048t.124.027t.127.007q.064-.003.126-.016q2.104-.439 3.295-2.227q.027-.039.052-.079q.025.04.052.079q1.191 1.788 3.295 2.227q.062.013.126.016q.064.002.127-.007q.063-.008.124-.027t.118-.048t.108-.068t.095-.084q.044-.047.079-.1t.061-.111l.802-1.805h1.763q.068 0 .136-.012q.067-.013.131-.037t.122-.06q.058-.035.109-.081q.052-.045.094-.099t.073-.114q.032-.061.052-.126q.02-.066.028-.134q.255-2.177-1.114-3.89l.069-.018q2.154-.604 3.211-2.574q.03-.057.05-.117t.03-.123t.009-.127q-.001-.063-.013-.126q-.011-.062-.034-.122q-.022-.06-.053-.115q-.032-.055-.073-.104t-.089-.09l-1.416-1.215l.413-2.069q.013-.061.015-.124t-.007-.125q-.008-.062-.027-.122t-.047-.116t-.066-.106t-.082-.094q-.046-.043-.097-.079q-.052-.035-.109-.062q-1.993-.922-4.049-.151q-.065.024-.129.05l.001-.012q.085-2.121-1.328-3.705q-.044-.049-.096-.09t-.11-.072t-.12-.052q-.063-.02-.128-.029t-.131-.008q-.066.003-.13.016q-.065.014-.126.038q-.061.025-.116.06L12 3.616l-1.603-1.002q-.055-.035-.116-.06t-.126-.038t-.13-.016q-.066-.002-.131.008q-.065.009-.128.029q-.062.021-.12.052t-.11.072t-.096.09Q8.027 4.335 8.112 6.456zm3.897 4.782q.074 0 .146.014q.073.015.141.043t.13.069t.113.094q.053.052.094.113t.069.13t.043.141t.014.146t-.014.146q-.015.073-.043.141t-.069.13t-.094.113q-.052.053-.113.094t-.13.069t-.141.043t-.146.014H12q-.074 0-.146-.014q-.073-.015-.141-.043t-.13-.069t-.113-.094q-.053-.052-.094-.113t-.069-.13t-.043-.141T11.25 12t.014-.146q.015-.073.043-.141t.069-.13t.094-.113q.052-.053.113-.094t.13-.069t.141-.043t.146-.014z"/><circle cx="12" cy="12" r="1.9" fill="#c9577c"/></svg></div></div>
 <a class="pie-marka" href="/en/">Tony Kansai Guide</a>
 <p>Tony Hanma · Osaka, Japonya · © 2026</p>
 </div>
@@ -339,6 +348,8 @@ var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>
 document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('hoy')});
 var sr=document.querySelector('.serit');document.querySelectorAll('[data-ok]').forEach(function(b){b.addEventListener('click',function(){var k=sr.querySelector('.sehir');sr.scrollBy({left:(+b.dataset.ok)*(k?k.offsetWidth+24:400),behavior:'smooth'})})});
 var pie=document.querySelector('.pie');
+var pm=document.getElementById('pie-marca');
+if(pm&&io){new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();var sc=document.createElement('script');sc.src='/tr/js/pie-marca.js';sc.async=true;document.body.appendChild(sc)}},{rootMargin:'600px'}).observe(pm)}
 if(pie){pie.querySelectorAll('.pie-imza>*').forEach(function(el,i){el.style.setProperty('--i',i)});
 if(io)new IntersectionObserver(function(x,o){if(x[0].isIntersecting){pie.dataset.visto='si';o.disconnect()}},{threshold:.15}).observe(pie);else pie.dataset.visto='si';
 var ro=pie.querySelector('.pie-rotulo');
