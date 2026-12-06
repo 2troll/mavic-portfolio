@@ -33,7 +33,10 @@
       // Sin título todavía (p. ej. reseñas que cargan después): vale si tiene etiqueta propia.
       if (!h && !(e.id && etiquetas[e.id])) return
       if (!e.id) e.id = 'parte-' + (partes.length + 1)
-      var txt = etiquetas[e.id] || (h ? h.textContent : '').replace(/\s+/g, ' ').trim().split(/[:—–(]/)[0].split(' ').slice(0, 4).join(' ')
+      var titulo = h ? h.textContent.replace(/\s+/g, ' ').trim() : ''
+      // Etiquetas por comienzo del título ("^Если вы летите": "Из России") para partes sin id.
+      var porTitulo = Object.keys(etiquetas).filter(function (k) { return k.charAt(0) === '^' && titulo.indexOf(k.slice(1)) === 0 })[0]
+      var txt = etiquetas[e.id] || (porTitulo && etiquetas[porTitulo]) || (h ? h.textContent : '').replace(/\s+/g, ' ').trim().split(/[:—–(]/)[0].split(' ').slice(0, 4).join(' ')
       partes.push({ el: e, id: e.id, txt: txt })
     })
     if (partes.length < 2) return

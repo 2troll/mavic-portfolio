@@ -1289,8 +1289,8 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
     if (p.guia !== 'larion') return
     const ru = p.lang === 'ru'
     const etiquetas = ru
-      ? { ciudades: 'Туры', precios: 'Цены', kndr: 'КНДР', resenas: 'Отзывы', porque: 'Почему я', guia: 'Ларион', como: 'Как это работает', rutas: 'Внутри' }
-      : { ciudades: 'Tours', precios: 'Prices', kndr: 'North Korea', resenas: 'Reviews', porque: 'Why me', guia: 'Larion', como: 'How it works', rutas: 'Inside' }
+      ? { ciudades: 'Туры', precios: 'Цены', resenas: 'Отзывы', guia: 'Ларион', como: 'Как это работает', porque: 'Почему я', kndr: 'Северная Корея', rutas: 'Фото по городам', '^Если вы летите': 'Из России', '^Вопросы': 'Вопросы', '^Ваша книга': 'Книга печатей', '^Выберите, каким': 'Программы' }
+      : { ciudades: 'Tours', precios: 'Prices', resenas: 'Reviews', guia: 'Larion', como: 'How it works', porque: 'Why me', kndr: 'North Korea', rutas: 'City photos', '^Questions': 'Questions' }
     const s = document.createElement('script')
     s.src = '/js/pestanas.js'
     s.dataset.tras = '.v9-portada'

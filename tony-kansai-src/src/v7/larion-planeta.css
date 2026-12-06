@@ -1,135 +1,148 @@
-/* Ambiente «planeta de puntos» en la página de Larion (/ru/ y /larion/), 6-12-2026.
-   Noche de espacio, puntos crema, titulares anchos (Unbounded, con cirílico) y etiquetas
-   en Michroma. Cuatro clases en el selector para ganar a estilo-sereno.css. */
-@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Unbounded:wght@500;700&display=swap');
+/* Página de Larion (/ru/ y /larion/) — tema «planeta», rehecho el 7-12-2026.
+   Tony: «letras muy apretadas», «colores sin identidad», «el pie es un desastre», «hazlo para ruso».
+   Reglas de esta hoja:
+   · Letra de lectura en ruso: Onest (Google Fonts, cirílico completo), tamaño normal, sin mayúsculas
+     forzadas ni espaciado. Unbounded SOLO en titulares grandes (h1/h2), donde la anchura luce.
+   · Identidad: noche espacial azulada + crema lunar + UN acento, oro de luna (#f5c97a), en botones,
+     cifras y detalles. Fotos a todo color.
+   · El planeta de puntos (Dithering) en la portada y como icono de la cabecera.
+   Selectores con .v7.v7-larion.v7-pagina para ganar a estilo-sereno.css sin tocar a las demás páginas. */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap');
 
 .v7.v7-larion:not(.v7-expedicion):not(.v7-sin-pixel) {
-  --washi: #0c0d11;
-  --fondo: #0c0d11;
-  --superficie: #15171d;
-  --superficie-2: #111318;
-  --sakura-velo: #111318;
-  --cielo-velo: #111318;
-  --tinta: #ece6dc;
-  --tenue: #a9a397;
-  --linea: rgba(236, 230, 220, 0.12);
-  --linea-fuerte: rgba(236, 230, 220, 0.22);
-  --borde-control: #6e6a62;
-  --verde: #ffe7c9;
-  --verde-hondo: #fff3e2;
-  --verde-velo: #2a2620;
-  --acento: #ffe7c9;
-  --acento-tinta: #0c0d11;
-  --boton: #ffe7c9;
-  --boton-hover: #fff3e2;
-  --boton-tinta: #0c0d11;
-  --sello: #ffe7c9;
-  --estrella: #ffd29d;
-  --inverso: #08090c;
-  --inverso-tinta: #ece6dc;
-  --cristal: rgba(21, 23, 29, 0.94);
-  --cristal-fondo: #15171d;
+  --washi: #0b0d14;
+  --fondo: #0b0d14;
+  --superficie: #141826;
+  --superficie-2: #10131e;
+  --sakura-velo: #10131e;
+  --cielo-velo: #10131e;
+  --tinta: #f1ebe1;
+  --tenue: #b9b3c4;
+  --linea: rgba(241, 235, 225, 0.12);
+  --linea-fuerte: rgba(241, 235, 225, 0.22);
+  --borde-control: #6f7088;
+  --oro: #f5c97a;
+  --verde: #f5c97a;
+  --verde-hondo: #ffd998;
+  --verde-velo: #2a2417;
+  --acento: #f5c97a;
+  --acento-tinta: #0b0d14;
+  --boton: #f5c97a;
+  --boton-hover: #ffd998;
+  --boton-tinta: #0b0d14;
+  --sello: #f5c97a;
+  --estrella: #f5c97a;
+  --inverso: #070910;
+  --inverso-tinta: #f1ebe1;
+  --cristal: rgba(20, 24, 38, 0.9);
+  --cristal-fondo: #141826;
   color-scheme: dark;
-  background-color: var(--fondo);
+  background: radial-gradient(900px 600px at 85% -5%, rgba(245, 201, 122, 0.08), transparent 60%), var(--fondo);
   color: var(--tinta);
 }
-.v7.v7-larion.v7-pagina h1, .v7.v7-larion.v7-pagina h2, .v7.v7-larion.v7-pagina h3 {
-  font-family: 'Unbounded', 'Geist Variable', sans-serif !important;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.v7.v7-larion.v7-pagina h1 { line-height: 1.08; font-size: clamp(34px, 4.6vw, 60px); }
-.v7.v7-larion h2 { line-height: 1.12; }
-.v7.v7-larion .v9-portada { background: radial-gradient(120% 80% at 20% 0%, #191b24 0%, var(--fondo) 60%); }
 
-.larion-planeta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin: 0 0 26px; }
-.larion-planeta-esfera { display: block; width: 168px; height: 168px; border-radius: 50%; overflow: hidden; }
-.larion-planeta-nombre::before { content: 'LARION · KANSAI'; }
-.larion-planeta-nombre { font: 400 13px/1 'Michroma', 'Geist Variable', sans-serif; letter-spacing: 0.32em; color: var(--tenue); }
-/* En móvil la portada se reordena y el planeta caía entre el titular y el texto: fuera. */
-@media (max-width: 900px) {
-  .larion-planeta { display: none; }
-}
-
-/* ── Tema completo (Tony, 6-12: «que todo sea de ese mismo theme, ese mismo font, total») ──
-   Toda la página en el mundo del planeta: letra ancha (Unbounded con cirílico; Michroma en las
-   etiquetas latinas), puntos crema sobre negro, fotos en blanco y negro cálido, formas redondas. */
+/* ── Letra ─────────────────────────────────────────────────────────────── */
 .v7.v7-larion.v7-pagina,
-.v7.v7-larion.v7-pagina *:not(svg):not(svg *) {
-  font-family: 'Unbounded', 'Geist Variable', sans-serif !important;
+.v7.v7-larion.v7-pagina :is(p, li, a, span, small, button, input, select, textarea, label, td, th, dd, dt, summary, figcaption, strong, b, em) {
+  font-family: 'Onest', 'Geist Variable', system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.v7.v7-larion.v7-pagina { font-weight: 300; font-size: 15.5px; letter-spacing: 0.01em; }
-.v7.v7-larion.v7-pagina p, .v7.v7-larion.v7-pagina li { font-weight: 300; }
-.v7.v7-larion.v7-pagina :is(nav a, button, .v7-boton, .v9-enlace, small, figcaption, th, .v7-ceja, [class*='ceja'], [class*='kicker'], [class*='etiqueta']) {
-  font-family: 'Michroma', 'Unbounded', sans-serif !important;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 0.78em;
+.v7.v7-larion.v7-pagina { font-size: 17px; line-height: 1.6; }
+.v7.v7-larion.v7-pagina p { line-height: 1.6; }
+.v7.v7-larion.v7-pagina :is(h1, h2) {
+  font-family: 'Unbounded', 'Onest', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  overflow-wrap: normal;
+  hyphens: manual;
 }
-/* Cielo de puntos: la trama del planeta en todo el fondo, muy suave. */
-.v7.v7-larion.v7-pagina {
-  background-image: radial-gradient(rgba(255, 231, 201, 0.09) 1px, transparent 1.4px);
-  background-size: 14px 14px;
-}
-.v7.v7-larion.v7-pagina main section { background-color: transparent !important; background-image: none !important; }
-.v7.v7-larion.v7-pagina main section + section { border-top: 1px dotted rgba(255, 231, 201, 0.25); }
-/* Titulares con un planetita de puntos delante. */
-.v7.v7-larion.v7-pagina main h2::before {
-  content: '';
-  display: inline-block;
-  width: 0.62em; height: 0.62em;
-  margin-inline-end: 0.45em;
-  vertical-align: 0.04em;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffe7c9 0 1.2px, transparent 1.6px) 0 0 / 5px 5px, radial-gradient(circle at 30% 30%, rgba(255,231,201,.55), rgba(255,231,201,.08) 70%);
-}
-/* Tarjetas: cristal oscuro con borde de puntos, todas iguales. */
-.v7.v7-larion.v7-pagina :is(article, [class*='tarjeta'], [class*='card'], [class*='plan'], details, blockquote, .ck-billete) {
-  background: rgba(21, 23, 29, 0.82) !important;
-  border: 1px dotted rgba(255, 231, 201, 0.32) !important;
-  border-radius: 22px !important;
-  box-shadow: none !important;
-  color: var(--tinta) !important;
-}
-/* Botones: píldora crema, también los de Telegram y WhatsApp. */
-.v7.v7-larion.v7-pagina :is(.v7-boton, .v7-tg, button[type='submit'], [class*='boton']) {
-  background: #ffe7c9 !important;
-  color: #0c0d11 !important;
+.v7.v7-larion.v7-pagina h1 { font-size: clamp(34px, 4.4vw, 58px) !important; line-height: 1.1 !important; }
+.v7.v7-larion.v7-pagina h2 { font-size: clamp(28px, 3.2vw, 44px) !important; line-height: 1.15 !important; }
+.v7.v7-larion.v7-pagina :is(h3, h4) { font-family: 'Onest', sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; line-height: 1.3 !important; }
+.v7.v7-larion.v7-pagina :is([class*='ceja'], [class*='kicker'], [class*='etiqueta'], small) { font-size: 0.85rem; }
+
+/* ── Color ─────────────────────────────────────────────────────────────── */
+.v7.v7-larion.v7-pagina main section { background-color: transparent; }
+.v7.v7-larion.v7-pagina a:not([class]) { color: var(--oro); }
+.v7.v7-larion.v7-pagina main img { filter: none; }
+html body .v7.v7-larion.v7-pagina.v7-larion :is(.v7-boton, .v7-tg, a.v7-boton[href^='https://t.me/'], button[type='submit']) {
+  background: var(--oro) !important;
+  color: #0b0d14 !important;
   border: 0 !important;
   border-radius: 999px !important;
-  box-shadow: 0 0 0 4px rgba(255, 231, 201, 0.12) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
 }
-.v7.v7-larion.v7-pagina :is(.v7-boton, .v7-tg) svg { color: #0c0d11; fill: currentColor; }
-/* Fotos en blanco y negro cálido; recuperan el color al pasar el ratón. */
-.v7.v7-larion.v7-pagina main img { filter: grayscale(0.9) sepia(0.25) contrast(1.05) brightness(0.92); transition: filter 0.6s; border-radius: 18px; }
-.v7.v7-larion.v7-pagina main img:hover { filter: none; }
-.v7.v7-larion.v7-pagina :is(a:not([class])) { color: #ffe7c9; text-decoration-style: dotted; }
-.v7.v7-larion.v7-pagina :is([class*='estrella'], .v7-hero-nota span) { color: #ffd29d !important; }
-.v7.v7-larion.v7-pagina footer, .v7.v7-larion.v7-pagina [class*='pie'] { background-color: #08090c !important; color: var(--tinta) !important; }
-/* Bloque de Corea del Norte con Maks (kndr-vip.css) dentro de la página de Larion: del azul marino
-   y oro al negro y crema del planeta. */
-.v7.v7-larion.v7-pagina .kv, .v7.v7-larion.v7-pagina [class*='kv-'] {
-  --kv-noche: #0c0d11; --kv-noche-2: #15171d; --kv-oro: #ffe7c9; --kv-oro-2: #d9c4a6; --kv-papel: #ece6dc; --kv-tinta: #ece6dc;
+html body .v7.v7-larion.v7-pagina.v7-larion :is(.v7-boton, .v7-tg) * { color: #0b0d14 !important; fill: currentColor; }
+html body .v7.v7-larion.v7-pagina.v7-larion :is(.v7-boton, .v7-tg):hover { background: #ffd998 !important; }
+.v7.v7-larion.v7-pagina :is(.tarjeta, .v7-plan, details.v7-faq, .v9-fila, .v7-razon, .v7-mercado) {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 18px;
 }
-.v7.v7-larion.v7-pagina :is(.kv-bandeja li, .kv-datos, .kv-ruta) { background: rgba(21, 23, 29, 0.82) !important; border: 1px dotted rgba(255, 231, 201, 0.32) !important; }
-.v7.v7-larion.v7-pagina .kv-bandeja li:hover { background: #1b1e26 !important; }
-.v7.v7-larion.v7-pagina :is(.kv-boton, .kv-boton-tg, .kv-banner-vip) { background: #ffe7c9 !important; color: #0c0d11 !important; border-color: #ffe7c9 !important; }
-.v7.v7-larion.v7-pagina [class*='kv-'] :is(h2, h3, .kv-titulo) { color: #ece6dc !important; -webkit-text-fill-color: currentColor; background: none !important; }
-.v7.v7-larion.v7-pagina .kv-sello-pie, .v7.v7-larion.v7-pagina .kv-sello-pie * { color: #ece6dc !important; }
-.v7.v7-larion.v7-pagina .kv-pase-talon { background: #ffe7c9 !important; color: #0c0d11 !important; }
 
-/* El texto de los botones heredaba blanco de otras hojas: tinta oscura sobre crema (contraste AA). */
-html body .v7.v7-larion.v7-pagina.v7-larion.v7-pagina :is(.v7-boton, .v7-tg, .v7-solo-ancho, [class*='boton']), html body .v7.v7-larion.v7-pagina.v7-larion.v7-pagina :is(.v7-boton, .v7-tg, .v7-solo-ancho, [class*='boton']) * { color: #0c0d11 !important; }
-.v7-larion .cab-boton, .v7-larion header a.v7-solo-ancho { background: #ffe7c9 !important; }
-/* La letra ancha no cabía en columnas estrechas (p. ej. «Вопросы» en la de preguntas). */
-.v7.v7-larion.v7-pagina h2 { font-size: clamp(24px, 2.9vw, 42px) !important; overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
-/* Menú de botones (public/js/pestanas.js): píldoras de puntos, como el planeta. */
-.v7-larion .pestanas { position: sticky; top: 0; z-index: 40; background: rgba(12, 13, 17, 0.92); backdrop-filter: blur(10px); border-bottom: 1px dotted rgba(255, 231, 201, 0.3); }
-.v7-larion .pestanas-lista { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; max-width: 1180px; margin: 0 auto; padding: 14px 20px; }
-.v7-larion .pestanas-lista::-webkit-scrollbar { display: none; }
-html body .v7.v7-larion.v7-pagina .pestana { flex: none; padding: 10px 18px; border-radius: 999px; border: 1px dotted rgba(255, 231, 201, 0.6); color: #ffe7c9 !important; text-decoration: none; font: 400 12px/1 'Michroma', 'Unbounded', sans-serif !important; letter-spacing: 0.14em; text-transform: uppercase; background: transparent; }
-html body .v7.v7-larion.v7-pagina .pestana:hover, html body .v7.v7-larion.v7-pagina .pestana[aria-current='true'] { background: #ffe7c9; color: #0c0d11 !important; border-style: solid; }
-/* Cabecera: enlaces en una línea y, en vez del torii, un planetita de puntos (Tony no quiere toriis). */
-html body .v7.v7-larion.v7-pagina header nav a { text-transform: none; letter-spacing: 0.02em; font-size: 13px; white-space: nowrap; }
+/* ── Portada: el planeta ───────────────────────────────────────────────── */
+.v7.v7-larion .v9-portada { background: transparent; }
+.larion-planeta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 0 0 24px; }
+.larion-planeta-esfera { display: block; width: 150px; height: 150px; border-radius: 50%; overflow: hidden; filter: drop-shadow(0 0 30px rgba(245, 201, 122, 0.25)); }
+.larion-planeta-nombre::before { content: 'Ларион · Кансай'; }
+.lang-en .larion-planeta-nombre::before { content: 'Larion · Kansai'; }
+.larion-planeta-nombre { font: 500 14px/1 'Onest', sans-serif; letter-spacing: 0.08em; color: var(--oro); }
+@media (max-width: 900px) { .larion-planeta { display: none; } }
+
+/* ── Cabecera: una sola fila. Los enlaces de la página pasan al menú de botones. ── */
+.v7-larion .v7-cabecera .v7-anclas { display: none !important; }
 .v7-larion .v7-logo-torii { display: none !important; }
-.v7-larion .v7-logo::before { content: ''; display: inline-block; flex: none; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe7c9 0 1.1px, transparent 1.5px) 0 0 / 4px 4px, radial-gradient(circle at 30% 30%, rgba(255,231,201,.6), rgba(255,231,201,.1) 70%); }
+.v7-larion .v7-logo::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5c97a 0 1.1px, transparent 1.5px) 0 0 / 4px 4px, radial-gradient(circle at 30% 30%, rgba(245,201,122,.6), rgba(245,201,122,.1) 70%);
+}
+
+/* ── Menú de botones (public/js/pestanas.js) ── */
+.v7-larion .pestanas { position: sticky; top: 0; z-index: 40; background: rgba(11, 13, 20, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+.v7-larion .pestanas-lista { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; max-width: 1180px; margin: 0 auto; padding: 12px 20px; }
+.v7-larion .pestanas-lista::-webkit-scrollbar { display: none; }
+html body .v7.v7-larion.v7-pagina .pestana {
+  flex: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--tinta) !important;
+  text-decoration: none;
+  font: 500 15px/1 'Onest', sans-serif !important;
+  white-space: nowrap;
+}
+html body .v7.v7-larion.v7-pagina .pestana:hover { border-color: var(--oro); }
+html body .v7.v7-larion.v7-pagina .pestana[aria-current='true'] { background: var(--oro); border-color: var(--oro); color: #0b0d14 !important; }
+
+/* ── Bloque de Corea del Norte con Maks: del azul y oro propios al mismo cielo ── */
+.v7.v7-larion.v7-pagina .kv, .v7.v7-larion.v7-pagina [class*='kv-'] {
+  --kv-noche: #0b0d14; --kv-noche-2: #141826; --kv-oro: #f5c97a; --kv-oro-2: #d9ad5e; --kv-papel: #f1ebe1; --kv-tinta: #f1ebe1;
+}
+
+/* ── Pie: rejilla ordenada, títulos claros, nada en mayúsculas diminutas ── */
+.v7.v7-larion.v7-pagina .v7-pie { background: #070910 !important; color: var(--tenue) !important; border-top: 1px solid var(--linea); padding-block: 56px 28px; }
+.v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila { display: grid !important; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px 40px; align-items: start; }
+.v7.v7-larion.v7-pagina .v7-pie :is(a, p, summary, span, li) { text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; line-height: 1.5; }
+.v7.v7-larion.v7-pagina .v7-pie a { color: var(--tinta) !important; text-decoration: none; }
+.v7.v7-larion.v7-pagina .v7-pie a:hover { color: var(--oro) !important; }
+.v7.v7-larion.v7-pagina .v7-pie .v7-pie-titulo { font-weight: 600 !important; color: var(--oro) !important; font-size: 14px !important; margin-bottom: 10px; list-style: none; }
+.v7.v7-larion.v7-pagina .v7-pie .v7-pie-col { border: 0 !important; background: none !important; padding: 0 !important; }
+.v7.v7-larion.v7-pagina .v7-pie .v7-logo-texto { font: 600 20px/1.2 'Unbounded', sans-serif !important; color: var(--tinta); }
+.v7.v7-larion.v7-pagina .v7-pie .v7-pie-wa a { font: 600 17px/1.3 'Onest', sans-serif !important; color: var(--oro) !important; }
+@media (max-width: 900px) {
+  .v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila { grid-template-columns: 1fr 1fr; }
+  .v7.v7-larion.v7-pagina .v7-pie .v7-pie-fila > :first-child { grid-column: 1 / -1; }
+}
+body:has(.v7-larion) section.eq { --eq-fondo: #070910 !important; --eq-texto: #f1ebe1 !important; --eq-tenue: #b9b3c4 !important; --eq-acento: #f5c97a !important; --eq-linea: rgba(241, 235, 225, 0.12) !important; background: #070910 !important; color: #f1ebe1 !important; }
+body:has(.v7-larion) section.eq :is(a, summary, strong, span) { color: #f1ebe1 !important; }
+/* Tabla de temporadas: la fila de sakura traía un degradado rosa claro que dejaba el texto ilegible. */
+.v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura) { background: linear-gradient(90deg, rgba(245, 201, 122, 0.16), transparent) !important; }
+.v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura) * { color: var(--tinta) !important; -webkit-text-fill-color: currentColor; }
