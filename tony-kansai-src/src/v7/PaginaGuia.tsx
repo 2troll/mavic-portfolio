@@ -1283,6 +1283,27 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
   // Foto de portada sin «.jpg»: base de sus variantes webp (-600, -900, -1200, -retrato…).
   const baseHero = p.hero.foto.replace(/\.jpg$/, '')
   const principal = useRef<HTMLElement>(null)
+  // Larion (Tony, 6-12-2026): primera pantalla limpia y un menú de botones arriba que abre cada
+  // parte. El texto sigue en la página (lo leen Google y las IA); solo se agrupa tras botones.
+  useEffect(() => {
+    if (p.guia !== 'larion') return
+    const ru = p.lang === 'ru'
+    const etiquetas = ru
+      ? { ciudades: 'Туры', precios: 'Цены', kndr: 'КНДР', resenas: 'Отзывы', porque: 'Почему я', guia: 'Ларион', como: 'Как это работает', rutas: 'Внутри' }
+      : { ciudades: 'Tours', precios: 'Prices', kndr: 'North Korea', resenas: 'Reviews', porque: 'Why me', guia: 'Larion', como: 'How it works', rutas: 'Inside' }
+    const s = document.createElement('script')
+    s.src = '/js/pestanas.js'
+    s.dataset.tras = '.v9-portada'
+    s.dataset.siempre = '#contacto'
+    s.dataset.etiquetas = JSON.stringify(etiquetas)
+    document.body.appendChild(s)
+    return () => {
+      s.remove()
+      document.querySelector('main .pestanas')?.remove()
+      document.querySelectorAll('main > [hidden]').forEach((e) => e.removeAttribute('hidden'))
+      document.documentElement.classList.remove('con-pestanas')
+    }
+  }, [p.guia, p.lang])
   useAparicion(principal, troncal)
   // Troncal: todas las reseñas en una fila (así las 28 llegan al HTML que leen
   // las IAs) y las de foto primero (Antonio: «está genial»). sort es estable:

@@ -18,4 +18,4 @@ body:has(.firma-cookies) main > * { background-image: linear-gradient(transparen
 @media (prefers-reduced-motion: reduce) { .firma-cookies text { animation: none; stroke-dashoffset: 0; fill: #9d4569; } }
 
 /* Las hojas de temporada caían encima del texto de la carta: fuera en esta página. */
-body:has(.firma-cookies) :is(#tk-caida, .tk-caida, .caida, .caida-boton) { display: none !important; }
+body:has(.firma-cookies) :is(#caida, #caida-boton) { display: none !important; }

@@ -1123,7 +1123,7 @@ ${corps}
 <script src="${SECCION}familias.js" defer></script>
 <script src="/rb/rb.js" defer></script>
 <script src="/js/ambientes.js" defer></script>
-</body>
+${slug === '' && lang === 'es' ? `<script src="/js/pestanas.js" defer data-siempre=".cierre" data-etiquetas="{&quot;servicios&quot;: &quot;Qué hace&quot;, &quot;planes&quot;: &quot;Planes&quot;, &quot;disena&quot;: &quot;Diseña tu viaje&quot;, &quot;mapa&quot;: &quot;La ruta&quot;, &quot;guias&quot;: &quot;Guías&quot;, &quot;gestiona&quot;: &quot;Qué organiza&quot;, &quot;como&quot;: &quot;Cómo funciona&quot;, &quot;antonio&quot;: &quot;Antonio&quot;, &quot;preguntas&quot;: &quot;Preguntas&quot;}" data-todo="Ver todo"></script>\n` : ''}</body>
 </html>
 `
 }
@@ -1184,6 +1184,16 @@ a{color:#ffb08f}
 body .pl{--pl-acento:#ff7a59}
 section.eq{--eq-fondo:#1b1815!important;--eq-texto:#efe7da!important;--eq-tenue:#c2b8a9!important;--eq-acento:#ff7a59!important;--eq-linea:rgba(255,160,110,.22)!important}
 footer{background:#0e0c0b;border-top:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 14px,#0e0c0b 14px 28px) 10}
+/* Menú de botones (pestanas.js): etiquetas de caja de carga */
+.pestanas{position:sticky;top:0;z-index:40;background:#141210;border-bottom:4px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 10px,#141210 10px 20px) 4}
+.pestanas-lista{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto;padding:12px 16px}
+.pestanas-lista::-webkit-scrollbar{display:none}
+.pestana{flex:none;padding:10px 16px;border:2px solid #ff7a59;border-radius:2px;color:#ffd29d!important;text-decoration:none;font:800 15px/1 'Big Shoulders Stencil Display',sans-serif!important;text-transform:uppercase;letter-spacing:.08em;transition:background .2s,color .2s}
+.pestana:hover{background:#3a2a24}
+.pestana[aria-current=true]{background:var(--naranja);color:#141210!important;border-color:transparent}
+.pestana-todo{border-style:dashed}
+html.con-pestanas .seccion:not([hidden]){animation:sube .5s cubic-bezier(.16,1,.3,1)}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}}
 .marca-carga{display:block;padding-top:clamp(48px,7vw,88px)}
 .logo-carga{display:block;position:relative;width:100%;aspect-ratio:2.6/1;max-height:440px}
 .logo-carga>.txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(64px,16vw,230px)/.82 'Big Shoulders Stencil Display',Impact,sans-serif;color:#ff7a59;transition:opacity .6s}

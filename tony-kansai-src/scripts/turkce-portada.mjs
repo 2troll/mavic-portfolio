@@ -233,6 +233,11 @@ a{color:#ffc278}
 .kanji{text-shadow:var(--relieve)!important}
 .tate{color:#ffd36b!important}
 .alt-bar{background:#ffd36b!important;color:#2a1608!important}
+.pestanas{position:sticky;top:0;z-index:40;background:rgba(23,19,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.pestanas-lista{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:0 auto;padding:16px 20px 20px}
+.pestanas-lista::-webkit-scrollbar{display:none}
+.pestana{flex:none;padding:11px 18px;border-radius:10px;background:#2a2019;border:2px solid #ff9a3c;color:#ffd36b!important;text-decoration:none;font:400 16px/1 'Tilt Warp',sans-serif!important;box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22;transform:translate(-2px,-2px);transition:transform .15s,box-shadow .15s}
+.pestana:hover,.pestana[aria-current=true]{background:#ffd36b;color:#2a1608!important;transform:none;box-shadow:none}
 main p,main dd,main li,main blockquote{color:var(--tinta)}
 .not,.not-bas,small,.sure,.bolum-bas p{color:var(--gris)!important}
 .ozet p{font-family:'Tilt Warp',sans-serif!important}
@@ -397,6 +402,7 @@ pie.addEventListener('pointerleave',function(){delete ro.dataset.foco})}}
 var g=document.querySelector('.giris'),b=document.querySelector('.alt-bar');
 if(io&&g&&b){var gGor=true,pGor=false,yenile=function(){b.classList.toggle('acik',!gGor&&!pGor)};new IntersectionObserver(function(x){gGor=x[0].isIntersecting;yenile()}).observe(g);if(pie)new IntersectionObserver(function(x){pGor=x[0].isIntersecting;yenile()}).observe(pie)}})()
 </script>
+<script src="/js/pestanas.js" defer data-tras=".ozet" data-siempre=".son" data-etiquetas="{&quot;yorumlar&quot;: &quot;Yorumlar&quot;, &quot;fiyatlar&quot;: &quot;Fiyatlar&quot;, &quot;ertugrul&quot;: &quot;Ertuğrul&quot;, &quot;bilgiler&quot;: &quot;Bilgiler&quot;, &quot;ferhat&quot;: &quot;Ferhat&quot;, &quot;sehirler&quot;: &quot;Şehirler&quot;}"></script>
 </body>
 </html>
 `

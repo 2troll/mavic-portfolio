@@ -600,7 +600,8 @@ ${lang === 'es' ? pieEsHTML({ idiomas: LANGS.filter((l) => l !== 'es').map((l) =
   equipo: equipoHTML({ lang, actual: 'tony' }),
   fin: `<span>© Tony Kansai Guide</span><span>${esc(t.pie.act)}: <bdi dir="ltr">${HOY}</bdi></span>`,
 })}</footer>`}
-${lang === 'es' ? '<script src="/caida.js" defer></script>\n' : ''}</body>
+${lang === 'es' ? '<script src="/caida.js" defer></script>\n' : ''}<script src="/js/pestanas.js" defer data-tras=".heroe" data-siempre=".regla,.cierre"></script>
+</body>
 </html>
 `
 }
@@ -639,7 +640,13 @@ html .temporadas-tabla th small,html .temporadas-nota,html .temporadas-tabla td 
 html .pie-es .pie-es-nuevo{background:#ff6fae!important;color:#14080f!important}
 html section.eq,html section.eq:not([class*="eq--"]){--eq-fondo:#16111b!important;--eq-texto:#f6e9f0!important;--eq-tenue:#bcaeb8!important;--eq-acento:#ff6fae!important;--eq-linea:rgba(246,233,240,.14)!important;color:#f6e9f0}
 html section.eq strong,html section.eq summary{color:#f6e9f0!important}
-#tk-caida,.tk-caida,.caida,.caida-boton{display:none!important}
+#caida,#caida-boton{display:none!important}
+.pestanas{position:sticky;top:0;z-index:40;background:rgba(14,11,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,111,174,.4);box-shadow:0 6px 18px rgba(255,61,139,.15)}
+.pestanas-lista{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:0 auto;padding:14px 20px}
+.pestanas-lista::-webkit-scrollbar{display:none}
+.pestana{flex:none;padding:9px 16px;border-radius:999px;border:2px solid #ff6fae;color:#ffe3f0!important;text-decoration:none;font:400 15px/1 'Tilt Neon',sans-serif!important;box-shadow:0 0 8px rgba(255,61,139,.5),inset 0 0 8px rgba(255,61,139,.3);text-shadow:0 0 6px #ff6fae}
+html[dir=rtl] .pestana{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+.pestana:hover,.pestana[aria-current=true]{background:#ff6fae;color:#14080f!important;text-shadow:none}
 @keyframes neon-parpadeo{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.heroe-t::before{animation:none}}
 `
