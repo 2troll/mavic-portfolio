@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Cookie } from 'lucide-react'
 import { LegalPage, Section, Li } from '../components/LegalPage'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -21,7 +22,30 @@ const ALMACENAMIENTO = [
 ]
 
 export default function Cookies() {
-  const { tc } = useLanguage()
+  const { lang, tc } = useLanguage()
+
+  // Menú único (☰) con los apartados de la carta y pie como créditos (Tony, 7-12-2026), igual
+  // que en Larion. Solo añade la barra y el panel: el HTML que leen Google y las IA no cambia.
+  // Los nombres cortos salen de los mismos títulos (ya traducidos) sin el número: el menú numera.
+  useEffect(() => {
+    const titulos = ['1. What a cookie is', '2. What this site stores', '3. Consent, and how to change your mind', '4. If you block them', '5. Changes to this policy']
+    const etiquetas = Object.fromEntries(titulos.map((t) => {
+      const visto = tc(t)
+      return ['^' + visto, visto.replace(/^\s*\d+\.\s*/, '')]
+    }))
+    const s = document.createElement('script')
+    s.src = '/js/pestanas.js'
+    // La carta va dentro de un <section> anidado: la barra se pone tras el título y las partes
+    // son los apartados con <h2> (data-partes lo lee pestanas.js cuando admite partes anidadas).
+    s.dataset.tras = '.max-w-2xl > .items-center'
+    s.dataset.partes = '.prose-custom > div:has(> h2)'
+    s.dataset.etiquetas = JSON.stringify(etiquetas)
+    document.body.appendChild(s)
+    return () => {
+      s.remove()
+      ;(window as unknown as { tkPestanasQuitar?: () => void }).tkPestanasQuitar?.()
+    }
+  }, [lang, tc])
 
   return (
     <LegalPage
@@ -83,7 +107,7 @@ export default function Cookies() {
         <p>{tc('If a new tool is added, it will be listed in the table above before it is switched on, and the date at the top of this page will change.')}</p>
       </Section>
       {/* Firma decorativa: el nombre se escribe en el navegador, no en el HTML que leen buscadores e IA. */}
-      <svg className="firma-cookies" viewBox="0 0 420 140" aria-hidden="true" focusable="false"><text x="210" y="100" textAnchor="middle" ref={(t) => { if (t) t.textContent = 'Tony Hanma' }} /></svg>
+      <svg className="firma-carta" viewBox="0 0 420 140" aria-hidden="true" focusable="false"><text x="210" y="100" textAnchor="middle" ref={(t) => { if (t) t.textContent = 'Tony Hanma' }} /></svg>
     </LegalPage>
   )
 }

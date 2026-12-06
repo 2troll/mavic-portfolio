@@ -39,7 +39,7 @@
     'main>[hidden]{display:none!important}' +
     '.mu-barra{position:sticky;z-index:60;display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding:10px clamp(12px,3vw,24px);box-sizing:border-box;' +
       'font-family:var(--m-letra,system-ui,sans-serif);color:var(--m-tinta,#111)}' +
-    '.mu-fondo-barra{position:sticky;z-index:59;background:color-mix(in srgb,var(--m-fondo,#fff) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--m-linea,rgba(0,0,0,.12))}' +
+    '.mu-fondo-barra{position:sticky;z-index:45;background:color-mix(in srgb,var(--m-fondo,#fff) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--m-linea,rgba(0,0,0,.12))}' +
     '.mu-abrir{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font:600 16px/1 var(--m-letra,system-ui,sans-serif);background:var(--m-acento,#111);color:var(--m-acento-tinta,#fff)}' +
     '.mu-abrir:focus-visible,.mu-panel a:focus-visible,.mu-cerrar:focus-visible{outline:3px solid var(--m-acento,#111);outline-offset:3px}' +
     '.mu-ico{display:inline-grid;gap:3px}.mu-ico i{display:block;width:16px;height:2px;border-radius:2px;background:currentColor}' +
@@ -61,7 +61,7 @@
     '.mu-lista a[aria-current=true]{background:var(--m-acento,#111);color:var(--m-acento-tinta,#fff)}' +
     '.mu-lista a span{font-variant-numeric:tabular-nums;opacity:.6;font-size:14px;min-width:22px}' +
     '.mu-mas{display:grid;gap:0 18px;grid-template-columns:1fr}' +
-    '.mu-mas a{font-size:16px;min-height:40px;padding:8px 12px}' +
+    '.mu-mas a{font-size:16px;min-height:44px;padding:10px 12px}' +
     '.mu-contacto{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}' +
     '.mu-contacto a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;background:var(--m-acento,#111);color:var(--m-acento-tinta,#fff)}' +
     '.mu-contacto a+a{background:transparent;color:inherit;border:1px solid var(--m-linea,rgba(0,0,0,.2))}' +
@@ -73,6 +73,8 @@
     '.creditos :where(li){margin:0!important;padding:3px 0!important;border:0!important}' +
     '.creditos :where(h2,h3,h4,h5,summary,.cr-papel){display:block!important;margin:44px auto 12px!important;font-size:12px!important;letter-spacing:.32em!important;text-transform:uppercase!important;font-weight:600!important;opacity:.75;list-style:none;cursor:default;pointer-events:none}' +
     '.creditos summary::-webkit-details-marker{display:none}.creditos summary::marker{content:""}' +
+    '.creditos details:not([open])>summary{pointer-events:auto!important;cursor:pointer!important;text-decoration:underline;text-underline-offset:4px}' +
+    '[data-mu-destino]:focus{outline:none}' +
     '.creditos :where(a){display:inline-block;font-size:clamp(17px,1.6vw,20px)!important;line-height:1.6!important;padding:2px 6px;text-decoration:none!important}' +
     '.creditos :where(a):hover{text-decoration:underline!important;text-underline-offset:4px}' +
     '.creditos :where(p){max-width:560px;margin:10px auto!important;font-size:15px!important;line-height:1.6!important}' +
@@ -111,6 +113,19 @@
       if (!e.id) e.id = 'parte-' + (lista.length + 1)
       lista.push({ el: e, id: e.id, txt: txt.split(/[:—–(]/)[0].trim() })
     })
+    // Páginas con todo dentro de un solo bloque (p. ej. las legales): cada h2 es una parte.
+    if (lista.length < 2) {
+      lista = []
+      ;[].slice.call(main.querySelectorAll('h2')).forEach(function (h) {
+        if (tras && tras.contains(h) && tras !== main.firstElementChild) return
+        var txt = h.textContent.replace(/\s+/g, ' ').trim().replace(/^\d+\.\s*/, '')
+        if (!txt || h.closest('.mu-panel')) return
+        if (!h.id) h.id = 'parte-' + (lista.length + 1)
+        lista.push({ el: h, id: h.id, txt: txt.split(/[:—–(]/)[0].trim() })
+      })
+      if (lista.length < 2) lista = []
+      return { tras: tras, lista: lista, alInicio: true }
+    }
     return { tras: tras, lista: lista }
   }
 
@@ -130,15 +145,21 @@
       var txt = a.textContent.replace(/\s+/g, ' ').trim()
       if (!txt) return
       vistos[a.href] = 1
+      // Los créditos de fotos (autores) no son navegación: fuera del menú.
+      var det = a.closest('details')
+      if (det && /credit|autor|foto|fotoğraf|автор/i.test(det.className + ' ' + ((det.querySelector('summary') || {}).textContent || ''))) return
       var titulo = '', x = a.parentElement
       while (x && x !== pie.parentElement && !titulo) {
         var h = x.querySelector(':scope > :is(h2,h3,h4,h5,summary,p,span,strong)[class*="titul"], :scope > :is(h2,h3,h4,h5,summary), :scope > [class*="baslik"], :scope > [class*="titulo"]')
-        if (h && !h.contains(a)) titulo = h.textContent.replace(/\s+/g, ' ').trim()
+        // «Ver todo (15)» y similares son un plegable dentro de un grupo, no un grupo: se sigue subiendo.
+        var esVerTodo = h && h.tagName === 'SUMMARY' && (/mas|more/.test(h.parentElement.className) || /\(\d+\)\s*$/.test(h.textContent))
+        if (h && !h.contains(a) && !esVerTodo) titulo = h.textContent.replace(/\s+/g, ' ').trim().replace(/\s*\(\d+\)\s*$/, '')
         x = x.parentElement
       }
       var contacto = /^(https:\/\/(wa\.me|t\.me|api\.whatsapp)|mailto:|tel:)/.test(href)
-      var clave = contacto ? '__contacto' : (titulo || T.mas)
-      if (!porNombre[clave]) { porNombre[clave] = { titulo: contacto ? T.contacto : clave, enlaces: [] }; grupos.push(porNombre[clave]) }
+      if (!contacto && !titulo && a.closest('p')) return
+      var clave = contacto || titulo.toLowerCase() === T.contacto.toLowerCase() ? '__contacto' : (titulo || T.mas)
+      if (!porNombre[clave]) { porNombre[clave] = { titulo: clave === '__contacto' ? T.contacto : clave, enlaces: [] }; grupos.push(porNombre[clave]) }
       porNombre[clave].enlaces.push({ href: a.href, txt: txt, lang: a.getAttribute('lang'), hreflang: a.getAttribute('hreflang') })
     })
     return grupos
@@ -178,7 +199,8 @@
     barra.appendChild(abrir)
     barra.appendChild(donde)
     fondo.appendChild(barra)
-    p.tras.insertAdjacentElement('afterend', fondo)
+    if (p.alInicio) main.insertBefore(fondo, main.firstChild)
+    else p.tras.insertAdjacentElement('afterend', fondo)
     estado.fondo = fondo
     estado.barra = barra
 
@@ -249,10 +271,22 @@
       var destino = document.getElementById(a.dataset.parte)
       if (destino) {
         history.replaceState(null, '', '#' + a.dataset.parte)
-        setTimeout(function () { destino.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); destino.setAttribute('tabindex', '-1'); destino.focus({ preventScroll: true }) }, quieto ? 0 : 120)
+        setTimeout(function () { saltar(destino) }, quieto ? 0 : 120)
       }
     })
 
+    function hueco() {
+      var t = parseFloat(fondo.style.top) || 0
+      return t + fondo.offsetHeight + 12
+    }
+    function saltar(destino) {
+      var y = destino.getBoundingClientRect().top + scrollY - hueco()
+      if (window.lenis && typeof window.lenis.scrollTo === 'function') window.lenis.scrollTo(y, { immediate: quieto })
+      else scrollTo({ top: y, behavior: quieto ? 'auto' : 'smooth' })
+      destino.setAttribute('tabindex', '-1')
+      destino.setAttribute('data-mu-destino', '')
+      destino.focus({ preventScroll: true })
+    }
     // Debajo de la cabecera fija, si la hay
     function bajoCabecera() {
       var t = 0
@@ -268,7 +302,7 @@
     // Parte actual y progreso
     var b = donde.querySelector('b'), barraProgreso = donde.querySelector('.mu-progreso i')
     function actualizar() {
-      var y = (fondo.getBoundingClientRect().bottom || 0) + 40, actual = null, n = 0
+      var y = hueco() + 24, actual = null, n = 0
       p.lista.forEach(function (x, i) { if (x.el.getBoundingClientRect().top <= y) { actual = x; n = i } })
       b.innerHTML = actual ? '<small>' + String(n + 1).padStart(2, '0') + '/' + String(p.lista.length).padStart(2, '0') + '</small>' + actual.txt.replace(/</g, '&lt;') : ''
       ;[].slice.call(panel.querySelectorAll('a[data-parte]')).forEach(function (a) { a.setAttribute('aria-current', actual && a.dataset.parte === actual.id ? 'true' : 'false') })
@@ -284,7 +318,7 @@
 
     // Enlaces internos de la página: desplazamiento suave con el hueco de la barra
     var h0 = decodeURIComponent(location.hash.slice(1))
-    if (h0 && document.getElementById(h0)) setTimeout(function () { document.getElementById(h0).scrollIntoView() }, 50)
+    if (h0 && document.getElementById(h0)) setTimeout(function () { saltar(document.getElementById(h0)) }, 80)
 
     creditos()
   }
@@ -321,8 +355,9 @@
     if (!main || !window.MutationObserver) return
     var t = 0
     new MutationObserver(function (lista) {
-      var cambia = lista.some(function (m) { return [].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes)).some(function (x) { return x.nodeType === 1 && !(x.classList && x.classList.contains('mu-fondo-barra')) }) })
-      if (cambia) { clearTimeout(t); t = setTimeout(construir, 250) }
+      // Solo cuentan bloques con título (no avisos como el de cookies) y nunca con el menú abierto.
+      var cambia = lista.some(function (m) { return [].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes)).some(function (x) { return x.nodeType === 1 && !(x.classList && x.classList.contains('mu-fondo-barra')) && (x.tagName === 'H2' || (x.querySelector && x.querySelector('h2'))) }) })
+      if (cambia && !document.documentElement.classList.contains('mu-abierto')) { clearTimeout(t); t = setTimeout(construir, 250) }
     }).observe(main, { childList: true })
   }
   function empezar() { construir(); vigilar() }

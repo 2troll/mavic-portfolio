@@ -108,24 +108,6 @@ html body .v7.v7-larion.v7-pagina.v7-larion :is(.v7-boton, .v7-tg):hover { backg
   background: radial-gradient(circle at 35% 35%, #f5c97a 0 1.1px, transparent 1.5px) 0 0 / 4px 4px, radial-gradient(circle at 30% 30%, rgba(245,201,122,.6), rgba(245,201,122,.1) 70%);
 }
 
-/* ── Menú de botones (public/js/pestanas.js) ── */
-.v7-larion .pestanas { position: sticky; top: 0; z-index: 40; background: rgba(11, 13, 20, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
-.v7-larion .pestanas-lista { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; max-width: 1180px; margin: 0 auto; padding: 12px 20px; }
-.v7-larion .pestanas-lista::-webkit-scrollbar { display: none; }
-html body .v7.v7-larion.v7-pagina .pestana {
-  flex: none;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--linea-fuerte);
-  background: var(--superficie);
-  color: var(--tinta) !important;
-  text-decoration: none;
-  font: 500 15px/1 'Onest', sans-serif !important;
-  white-space: nowrap;
-}
-html body .v7.v7-larion.v7-pagina .pestana:hover { border-color: var(--oro); }
-html body .v7.v7-larion.v7-pagina .pestana[aria-current='true'] { background: var(--oro); border-color: var(--oro); color: #0b0d14 !important; }
-
 /* ── Bloque de Corea del Norte con Maks: del azul y oro propios al mismo cielo ── */
 .v7.v7-larion.v7-pagina .kv, .v7.v7-larion.v7-pagina [class*='kv-'] {
   --kv-noche: #0b0d14; --kv-noche-2: #141826; --kv-oro: #f5c97a; --kv-oro-2: #d9ad5e; --kv-papel: #f1ebe1; --kv-tinta: #f1ebe1;
@@ -159,20 +141,6 @@ body:has(.v7-larion) section.eq :is(a, summary, strong, span) { color: #f1ebe1 !
 /* Tabla de temporadas: la fila de sakura traía un degradado rosa claro que dejaba el texto ilegible. */
 html body .v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura, tr.v7-tp-sakura) { background: linear-gradient(90deg, rgba(245, 201, 122, 0.16), transparent) !important; }
 html body .v7.v7-larion.v7-pagina :is(tr.tp-sakura, .tp-sakura, tr.v7-tp-sakura) * { color: var(--tinta) !important; -webkit-text-fill-color: currentColor; }
-
-/* Menú de botones: las partes cerradas (atributo hidden) se quedaban ocupando sitio en blanco porque
-   reglas comunes como .v7-seccion{display:grid} ganan al [hidden] del navegador. */
-.v7.v7-larion.v7-pagina main > [hidden] { display: none !important; }
-
-/* Botón «Разделы ▾» y su rejilla con el mismo ancho, para que el menú abierto quede cuadrado. */
-html body .v7.v7-larion.v7-pagina .pestanas.plegado .pestanas-plegar {
-  display: flex !important; justify-content: space-between; align-items: center;
-  width: calc(100% - 32px); max-width: 688px; margin: 10px auto; padding: 12px 20px;
-  border-color: var(--oro);
-}
-html body .v7.v7-larion.v7-pagina .pestanas-plegar .flecha { font-size: 18px; line-height: 1; color: var(--oro); }
-html body .v7.v7-larion.v7-pagina .pestanas.plegado.abierto .pestanas-lista { max-width: 720px; padding: 4px 16px 16px; }
-html body .v7.v7-larion.v7-pagina .pestanas.plegado.abierto .pestana { padding: 12px 10px; line-height: 1.2 !important; }
 
 /* Letra pequeña legible: nada de 11-13 px en datos, notas, chips y cabeceras de tabla. */
 .v7.v7-larion.v7-pagina .v7-hero-datos li { font-size: 15px; }
@@ -236,14 +204,74 @@ body:has(.v7-larion) {
   --m-acento: #f5c97a; --m-acento-tinta: #0b0d14; --m-linea: rgba(241, 235, 225, 0.14);
   --m-letra: 'Onest', system-ui, sans-serif; --m-letra-titulo: 'Unbounded', 'Onest', sans-serif;
 }
-/* Créditos: el papel en oro, los nombres en crema; la marca al final como título de cierre. */
-.v7.v7-larion.v7-pagina footer.creditos { padding-block: 90px 60px !important; }
-.v7.v7-larion.v7-pagina footer.creditos :is(h2, h3, h4, summary, .v7-pie-titulo) { color: var(--oro) !important; opacity: 1; }
-.v7.v7-larion.v7-pagina footer.creditos a { color: var(--tinta) !important; font-family: 'Onest', sans-serif !important; }
-.v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila > :first-child { order: 99; margin-top: 60px !important; }
-.v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila { display: flex !important; flex-direction: column; align-items: center; }
-.v7.v7-larion.v7-pagina footer.creditos .v7-logo { justify-content: center; }
-.v7.v7-larion.v7-pagina footer.creditos .v7-logo-texto { font-size: clamp(28px, 4vw, 44px) !important; }
+/* Los enlaces «Ещё» del panel venían a 40 px de alto: 44 px para el dedo. */
+body:has(.v7-larion) .mu-mas a { min-height: 44px; }
+
+/* Créditos de película: el papel en oro pequeño y espaciado, los nombres en crema grandes, uno por
+   renglón; la marca al final como título de cierre, con un leve resplandor de luna debajo. */
+html body .v7.v7-larion.v7-pagina footer.creditos {
+  padding: 96px 20px 72px !important; background: #070910 !important;
+}
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila { display: flex !important; flex-direction: column; align-items: center; gap: 0 !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-col { margin: 0 auto !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos :is(.v7-pie-titulo, .v7-creditos > summary) {
+  margin: 64px auto 14px !important; color: var(--oro) !important; opacity: 1;
+  font: 600 14px/1.4 'Onest', sans-serif !important; letter-spacing: 0.22em !important; text-transform: uppercase !important;
+}
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-col:first-of-type > .v7-pie-titulo { margin-top: 0 !important; }
+/* En móvil el título de columna traía la flecha de plegar (parecía un cursor): en créditos todo va abierto. */
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-titulo::after,
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-mas > summary { display: none !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos nav a {
+  display: block; min-height: 44px; padding: 8px 12px !important; box-sizing: border-box;
+  color: var(--tinta) !important; font: 400 clamp(18px, 1.6vw, 21px)/1.4 'Onest', sans-serif !important; letter-spacing: 0 !important;
+}
+html body .v7.v7-larion.v7-pagina footer.creditos nav a:hover { color: var(--oro) !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-mas > div { margin: 0 auto !important; }
+/* Título de cierre: raya de oro, marca grande y el contacto debajo, como el último cartel. */
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila > :first-child {
+  order: 99; margin-top: 88px !important; padding: 56px 16px 8px; position: relative;
+  background: radial-gradient(closest-side, rgba(245, 201, 122, 0.08), transparent);
+}
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila > :first-child::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 56px; height: 1px; margin-left: -28px; background: var(--oro); opacity: 0.7;
+}
+/* Planeta encima y nombre debajo, como el cartel final; en 360 px ya no se parte con el punto a un lado. */
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-logo { flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-logo::before { width: 36px; height: 36px; background-size: 5px 5px, auto; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-logo-texto { font: 600 clamp(28px, 5.4vw, 60px)/1.15 'Unbounded', sans-serif !important; text-wrap: balance; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila > :first-child p { font-size: 16px !important; color: var(--tenue); }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-fila > :first-child a { font-size: 18px !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-pie-wa a { font: 600 clamp(19px, 1.8vw, 22px)/1.4 'Onest', sans-serif !important; color: var(--oro) !important; }
+/* Autores de fotos: plegados, pero el botón se puede pulsar (el sistema común quita el puntero a todos los summary). */
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos { margin-top: 48px !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos > summary { margin-top: 0 !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos > summary {
+  pointer-events: auto !important; cursor: pointer !important; display: inline-flex !important; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 20px; border: 1px solid rgba(245, 201, 122, 0.4); border-radius: 999px;
+  color: var(--tenue) !important; letter-spacing: 0.12em !important;
+}
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos > summary::after { content: '▾'; color: var(--oro); letter-spacing: 0; transition: transform 0.25s; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos[open] > summary::after { transform: rotate(180deg); }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos > summary:hover { border-color: var(--oro); color: var(--tinta) !important; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos li { font-size: 14px !important; color: var(--tenue); line-height: 1.5; }
+html body .v7.v7-larion.v7-pagina footer.creditos .v7-creditos li a { font-size: 14px !important; padding: 0 !important; display: inline; color: var(--tinta) !important; }
+/* Tras los créditos, la línea de la red de guías también centrada (no a la izquierda sola). */
+body:has(.v7-larion) section.eq .eq-kap { display: flex !important; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
 /* Un solo menú: la barra inferior del móvil repetía Туры/Цены/Отзывы; se queda solo el botón de Telegram/WhatsApp. */
 .v7-larion .v7-barra-movil a:not([href*="t.me"]):not([href*="wa.me"]) { display: none !important; }
 .v7-larion .v7-barra-movil { justify-content: flex-end !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* Corea del Norte (billete y sellos): el oro #8a6a1f y el gris #8a8f9c sobre papel crema no llegaban a AA
+   (4,25 y 2,72). Tinta más oscura del mismo tono y etiquetas algo mayores. */
+html body .v7.v7-larion.v7-pagina :is(.kv-pase-cab, .kv-sello-pie small) { color: #6b5115; }
+html body .v7.v7-larion.v7-pagina .kv-datos dt { color: #565b69; font-size: 12px; }
+html body .v7.v7-larion.v7-pagina .kv-pase-cab { font-size: 13px; }
+html body .v7.v7-larion.v7-pagina .kv-sello-pie small { font-size: 14px; }
+/* Portada en PC: la foto (min-height:100% + margen de 88 px) se salía 88 px por debajo de la portada y la
+   barra del menú la cortaba en dos. Sin altura mínima, el panel se estira a su fila y queda dentro. */
+@media (min-width: 901px) {
+  html body .v7.v7-larion.v7-pagina .v9-portada-foto { min-height: 0; align-self: stretch; }
+}
+/* Sellos de Corea girados con sombra: Chrome dejaba sin pintar el nombre y la fecha de algunos (p. ej. «Горы
+   Мёхян» en 390 px). Cada sello en su propia capa los pinta siempre. */
+html body .v7.v7-larion.v7-pagina .kv-sello { will-change: transform; }

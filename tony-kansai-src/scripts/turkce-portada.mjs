@@ -232,11 +232,6 @@ a{color:#ffc278}
 .kanji{text-shadow:var(--relieve)!important}
 .tate{color:#ffd36b!important}
 .alt-bar{background:#ffd36b!important;color:#2a1608!important}
-.pestanas{position:sticky;top:0;z-index:40;background:rgba(23,19,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
-.pestanas-lista{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;box-sizing:content-box;width:min(1180px,100% - 2*clamp(20px,5vw,56px) - 8px);margin:0 auto;padding:16px 2px 20px 6px}
-.pestanas-lista::-webkit-scrollbar{display:none}
-.pestana{flex:none;padding:11px 16px;border-radius:10px;background:#2a2019;border:2px solid #ff9a3c;color:#ffd36b!important;text-decoration:none;font:400 16px/1 'Tilt Warp',sans-serif!important;box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22;transform:translate(-2px,-2px);transition:transform .15s,box-shadow .15s}
-.pestana:hover,.pestana[aria-current=true]{background:#ffd36b;color:#2a1608!important;transform:none;box-shadow:none}
 main p,main dd,main li,main blockquote{color:var(--tinta)}
 .not,.not-bas,small,.sure,.bolum-bas p{color:var(--gris)!important}
 .ozet p{font-family:'Tilt Warp',sans-serif!important}
@@ -273,13 +268,42 @@ thead small,tbody small{font-size:14px!important}
 .pie-imza p{color:var(--gris)!important}
 .dahil{line-height:1.6}
 @media (max-width:860px){tbody td::before{font-size:14px!important}.bilgi{row-gap:18px!important}}
-.pestanas.plegado .pestanas-plegar{width:min(560px,100% - 2*clamp(20px,5vw,56px))!important;margin:12px auto!important;padding:13px 18px!important;font-size:17px!important}
-.pestanas.abierto .pestanas-plegar{justify-content:space-between!important;background:#ffd36b;color:#2a1608!important;transform:none;box-shadow:none}
-.pestanas.plegado.abierto .pestanas-lista{width:min(560px,100% - 2*clamp(20px,5vw,56px))!important;max-width:none!important;box-sizing:border-box!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;gap:14px 12px!important;padding:6px 0 20px 3px!important}
-.pestanas.plegado.abierto .pestana{padding:13px 10px!important}
-.pestanas.plegado.abierto .pestana-todo{grid-column:1/-1}
 .pie-rotulo{margin-bottom:0!important;padding-bottom:clamp(32px,4vw,56px)!important}
-@media (max-width:420px){.cab{gap:10px}.marca{gap:8px}.cab nav a[href="#yorumlar"]{display:none}}
+@media (max-width:420px){.cab{gap:10px}.marca{gap:8px}}
+/* La barra de WhatsApp del móvil se quedaba siempre a la vista: el translate del .btn 3D pisaba su
+   translateY(140%). Oculta mientras se ve la portada o el pie; aparece al bajar. */
+@media (max-width:860px){.btn.alt-bar:not(.acik){transform:translateY(160%);box-shadow:none!important}}
+/* ── Menú único y créditos (public/js/pestanas.js, 7-12): mismo tema cálido en 3D ── */
+body{--m-fondo:#171310;--m-superficie:#1d1712;--m-tinta:#fbe9cf;--m-tenue:#cdb79a;--m-acento:#ffd36b;--m-acento-tinta:#2a1608;--m-linea:rgba(255,200,120,.22);--m-letra:'Tilt Neon',Geist,sans-serif;--m-letra-titulo:'Tilt Warp',Geist,sans-serif}
+/* Un solo menú: la cabecera repetía Yorumlar/Fiyatlar/Şehirler; quedan la marca y WhatsApp. */
+.cab nav a[href^="#"]{display:none!important}
+.cab nav a[href^="https"]{display:inline-flex!important;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #ff9a3c;color:#ffd36b!important;font-size:16px}
+.cab nav a[href^="https"]:hover{background:#ffd36b;color:#2a1608!important}
+.mu-abrir{font-family:'Tilt Warp',Geist,sans-serif!important;font-weight:400!important;box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22;transform:translate(-2px,-2px);transition:transform .15s,box-shadow .15s}
+.mu-abrir:hover{transform:none;box-shadow:none}
+.mu-donde b small{opacity:1!important;color:var(--gris)}
+.mu-panel{border-inline-start:2px solid #ff9a3c}
+.mu-panel .mu-grupo>h2{font:400 14px/1.3 'Tilt Neon',Geist,sans-serif!important;letter-spacing:.14em!important;color:var(--gris)!important;text-shadow:none!important;margin:0 0 10px!important}
+.mu-panel .mu-cab strong{color:#ffd36b;text-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #c43f27;font-size:24px}
+.mu-panel .mu-contacto a{font-family:'Tilt Warp',Geist,sans-serif!important;font-weight:400!important;box-shadow:1px 1px 0 #ff9a3c,2px 2px 0 #e0592a,3px 3px 0 #9e2c22}
+.mu-panel .mu-lista a[aria-current=true] span{opacity:1}
+/* Créditos de película: el papel pequeño y espaciado, el nombre grande en 3D; al final TK y el
+   rótulo como título de cierre. Las líneas «Türkçe rehber / Ferhat / Yapım» son solo CSS. */
+footer.creditos.pie{display:flex;flex-direction:column;align-items:center;padding:clamp(72px,10vw,130px) 0 0!important}
+footer.creditos .pie-imza{display:contents!important}
+footer.creditos::before,footer.creditos .pie-imza::before{display:block;font:400 15px/1.3 'Tilt Neon',Geist,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);padding-inline:20px}
+footer.creditos::before{content:'Türkçe rehber';order:1}
+footer.creditos::after{content:'Ferhat';order:2;display:block;margin:14px 0 0;font:400 clamp(48px,8vw,96px)/1 'Tilt Warp',Geist,sans-serif;color:#ffd36b;text-shadow:var(--relieve)}
+footer.creditos .pie-imza::before{content:'Yapım';order:3;margin-top:clamp(56px,7vw,84px)}
+footer.creditos .pie-marka{order:4;margin-top:14px!important;font-size:clamp(28px,3.4vw,40px)!important;line-height:1.15!important;padding:4px 10px!important;color:#ffd36b!important}
+footer.creditos .pie-imza p{order:5;margin:12px auto 0!important;padding-inline:20px;font-size:16px!important;letter-spacing:.04em;color:var(--gris)!important}
+footer.creditos .pie-logo{order:6;margin-top:clamp(72px,9vw,120px)}
+footer.creditos .pie-logo::before{font-size:clamp(88px,11vw,140px)}
+footer.creditos .pie-rotulo{order:7;max-width:none!important;width:100%;margin:8px 0 0!important;font-size:clamp(34px,8vw,124px)!important;line-height:1.05!important;padding:0 16px clamp(36px,5vw,64px)!important}
+.js footer.creditos[data-visto="no"]::before,.js footer.creditos[data-visto="no"]::after,.js footer.creditos[data-visto="no"] .pie-imza::before{opacity:0;transform:translateY(16px)}
+footer.creditos::before,footer.creditos::after,footer.creditos .pie-imza::before{transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+footer.creditos::after{transition-delay:.15s}footer.creditos .pie-imza::before{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){footer.creditos::before,footer.creditos::after,footer.creditos .pie-imza::before{opacity:1!important;transform:none!important;transition:none}}
 </style>
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
@@ -435,7 +459,7 @@ pie.addEventListener('pointerleave',function(){delete ro.dataset.foco})}}
 var g=document.querySelector('.giris'),b=document.querySelector('.alt-bar');
 if(io&&g&&b){var gGor=true,pGor=false,yenile=function(){b.classList.toggle('acik',!gGor&&!pGor)};new IntersectionObserver(function(x){gGor=x[0].isIntersecting;yenile()}).observe(g);if(pie)new IntersectionObserver(function(x){pGor=x[0].isIntersecting;yenile()}).observe(pie)}})()
 </script>
-<script src="/js/pestanas.js" defer data-tras=".ozet" data-siempre=".son" data-etiquetas="{&quot;yorumlar&quot;: &quot;Yorumlar&quot;, &quot;fiyatlar&quot;: &quot;Fiyatlar&quot;, &quot;ertugrul&quot;: &quot;Ertuğrul&quot;, &quot;bilgiler&quot;: &quot;Bilgiler&quot;, &quot;ferhat&quot;: &quot;Ferhat&quot;, &quot;sehirler&quot;: &quot;Şehirler&quot;}"></script>
+<script src="/js/pestanas.js" defer data-tras=".ozet" data-siempre=".son" data-etiquetas="{&quot;yorumlar&quot;: &quot;Yorumlar&quot;, &quot;fiyatlar&quot;: &quot;Fiyatlar&quot;, &quot;ertugrul&quot;: &quot;Ertuğrul hikâyesi&quot;, &quot;bilgiler&quot;: &quot;Seyahat bilgileri&quot;, &quot;ferhat&quot;: &quot;Rehber Ferhat&quot;, &quot;sehirler&quot;: &quot;Şehirler&quot;}"></script>
 </body>
 </html>
 `

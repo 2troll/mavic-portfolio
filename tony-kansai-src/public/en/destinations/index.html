@@ -37,23 +37,110 @@ html body .resumen li:nth-child(4n+1) a{background:#ffe7c9!important}html body .
 html body .tf-f:nth-child(4n+1),html body .tf-f:nth-child(4n+1) *{background-color:#ffe7c9!important}html body .tf-f:nth-child(4n+2),html body .tf-f:nth-child(4n+2) *{background-color:#f2d4dc!important}html body .tf-f:nth-child(4n+3),html body .tf-f:nth-child(4n+3) *{background-color:#d6e6ff!important}html body .tf-f:nth-child(4n+4),html body .tf-f:nth-child(4n+4) *{background-color:#e9dcff!important}html body .tf-f{border:3px solid #171513!important;border-radius:14px!important;padding:14px!important;margin-bottom:10px}
 html body .heroe .vidriera{border:0!important;outline:0}
 #caida,#caida-boton{display:none!important}
-.pestanas{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.94);backdrop-filter:blur(8px);border-bottom:3px solid #171513}
-.pestanas-lista{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:0 auto;padding:12px 20px}
-.pestanas-lista::-webkit-scrollbar{display:none}
-.pestana{flex:none;padding:10px 16px;border-radius:12px;border:3px solid #171513;color:#171513!important;text-decoration:none;font:400 14px/1 Bungee,sans-serif!important}
-html[dir=rtl] .pestana{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-weight:700!important}
-.pestana:nth-child(4n+1){background:#ffe7c9}.pestana:nth-child(4n+2){background:#f2d4dc}.pestana:nth-child(4n+3){background:#d6e6ff}.pestana:nth-child(4n+4){background:#e9dcff}
-.pestana:hover,.pestana[aria-current=true]{background:#171513!important;color:#ffe7c9!important}
-
-.pestanas-lista{max-width:1120px;padding:12px 28px;gap:8px!important}
-.pestanas-lista .pestana{padding:10px 14px}
-@media (max-width:719px){.pestanas-lista{padding:12px 16px}}
-html body .pestanas.plegado .pestanas-plegar{width:calc(100% - 32px);max-width:1064px;min-height:48px;padding:10px 18px;font-size:15px!important}
-.pestanas-plegar span{font:inherit}
-.pestanas-plegar .flecha{font-size:20px;line-height:1}
-html body .pestanas.plegado.abierto .pestanas-lista{max-width:1096px;padding:4px 16px 16px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.pestanas.plegado.abierto .pestanas-lista .pestana{min-height:48px;display:flex;align-items:center;line-height:1.15}
-html body .pestanas.plegado.abierto .pestanas-plegar{justify-content:space-between}
+/* ── Menú único y créditos (public/js/pestanas.js, 7-12): tema vidriera, cristal de colores con plomo negro ── */
+body{--m-fondo:#f4efe6;--m-superficie:#fffaf2;--m-tinta:#171513;--m-tenue:#4a453f;--m-acento:#171513;--m-acento-tinta:#ffe7c9;--m-linea:rgba(23,21,19,.16);--m-letra:'Bricolage Grotesque',system-ui,sans-serif;--m-letra-titulo:Bungee,'Bricolage Grotesque',sans-serif}
+html[dir=rtl] body{--m-letra:'IBM Plex Sans Arabic',system-ui,sans-serif;--m-letra-titulo:'IBM Plex Sans Arabic',system-ui,sans-serif}
+/* Un solo menú a la vista: la cabecera se queda arriba (no se pega) y al bajar solo queda la barra vidriera. */
+html body :is(.cab-es,.cab-en,header.top){position:relative!important;top:auto!important;border-bottom:3px solid #171513!important;box-shadow:none!important}
+html body .cab-es{--ce-barra:#f4efe6}html body .cab-en::before{background:#f4efe6!important}html body header.top{background:#f4efe6!important}
+html body :is(.cab-es-boton,.cab-en-boton){border:3px solid #171513!important;background:#fffaf2!important;color:#171513!important}
+/* El menú de la web ya no repite «En esta página» (lo tiene la barra), ni el índice de países ni el desplegable de destinos en árabe. */
+.cab-es-arbol>details.cab-es-rama:not([class*=cab-es-rama-]),.cab-en-arbol>details.cab-en-rama:not([class*=cab-en-rama-]),header.top .mn-g:first-child,main>nav.indice{display:none!important}
+header.top .marca>span[aria-hidden]{display:none}
+/* Barra: papel crema con plomo negro; el progreso es una tira de vidriera que se va llenando. */
+html body .mu-fondo-barra{background:rgba(244,239,230,.96)!important;border-bottom:3px solid #171513!important}
+html body .mu-abrir{border:3px solid #171513;font:400 15px/1 Bungee,'Bricolage Grotesque',sans-serif;letter-spacing:.02em;padding:0 16px}
+html[dir=rtl] body .mu-abrir{font:700 16px/1 'IBM Plex Sans Arabic',sans-serif}
+html body .mu-abrir:hover{background:#2c2925}
+html body .mu-donde b{font-size:15px;color:#171513}
+html body .mu-progreso{height:10px;border:2px solid #171513;border-radius:6px;background:#fffaf2}
+html body .mu-progreso i{background:repeating-linear-gradient(90deg,#f6c58f 0 34px,#171513 34px 36px,#e7a3b5 36px 62px,#171513 62px 64px,#9ec5ff 64px 100px,#171513 100px 102px,#c9b2f2 102px 128px,#171513 128px 130px)}
+html body .mu-panel{border-inline-start:3px solid #171513}
+html body .mu-cab strong{font-weight:400;font-size:22px}
+html[dir=rtl] body .mu-cab strong{font-weight:700}
+html body .mu-cerrar{border:3px solid #171513;background:#fffaf2}
+html body .mu-panel .mu-grupo>h2{font:400 13px/1.3 Bungee,sans-serif!important;letter-spacing:.12em;color:#4a453f!important;text-transform:uppercase;margin-bottom:10px}
+html[dir=rtl] body .mu-panel .mu-grupo>h2{font:700 14px/1.3 'IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0}
+html body .mu-lista a{border:2px solid transparent}
+html body .mu-lista li:nth-child(4n+1) a:hover{background:#ffe7c9}html body .mu-lista li:nth-child(4n+2) a:hover{background:#f2d4dc}html body .mu-lista li:nth-child(4n+3) a:hover{background:#d6e6ff}html body .mu-lista li:nth-child(4n+4) a:hover{background:#e9dcff}
+html body .mu-lista a:hover{border-color:#171513}
+html body .mu-lista a[aria-current=true],html body .mu-lista a[aria-current=true]:hover{background:#171513;color:#ffe7c9;border-color:#171513}
+html body .mu-lista a span{opacity:.75}
+html body .mu-contacto a{border:3px solid #171513}
+/* Créditos: fondo de plomo negro bajo una tira de vidriera; papel en el color de cada cristal y nombres en crema.
+   Orden: secciones de la web, lo principal, el equipo, la marca como título de cierre y, debajo, la letra pequeña. */
+html body footer.creditos{position:relative;display:flex!important;flex-direction:column;align-items:center;margin:0!important;padding:104px 20px 64px!important;background:#171513!important;color:#f4efe6!important;border:0!important;box-shadow:none!important}
+html body footer.creditos::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-bottom:4px solid #171513;background:repeating-linear-gradient(90deg,#ffe7c9 0 70px,#171513 70px 74px,#f2d4dc 74px 118px,#171513 118px 122px,#d6e6ff 122px 196px,#171513 196px 200px,#e9dcff 200px 250px,#171513 250px 254px)}
+html body footer.creditos :is(.pie-es-in,.pie-en-in,.mn-pie){display:contents!important}
+html body footer.creditos>*,html body footer.creditos :is(.pie-es-in,.pie-en-in,.mn-pie)>*{width:100%;max-width:680px!important;margin-inline:auto!important;padding-inline:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body footer.creditos :is(.pie-es-cols,.pie-en-cols,.mn-cols){order:1}
+html body footer.creditos :is(.pie-es-primeros,.pie-en-primeros){order:2;margin-top:52px!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+html body footer.creditos .eq{order:3;margin-top:64px!important}
+html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza){order:4;margin-top:96px!important}
+html body footer.creditos :is(.pie-es-base,.pie-en-base,.mn-fin){order:5;margin-top:40px!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;padding-top:28px!important;border-top:1px solid rgba(244,239,230,.18)!important}
+/* Papel (títulos): Bungee pequeño, cada uno de un color de cristal. */
+html body footer.creditos :is(summary,h2,h3,h4){font:400 13px/1.4 Bungee,sans-serif!important;letter-spacing:.24em!important;color:#ffe7c9!important;opacity:1!important;margin:56px auto 14px!important;text-decoration:none!important}
+html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+2)>summary{color:#f2d4dc!important}
+html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+3)>summary{color:#d6e6ff!important}
+html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+4)>summary{color:#e9dcff!important}
+html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):first-of-type>summary,html body footer.creditos .mn-intro+.mn-col>summary{margin-top:0!important}
+html[dir=rtl] body footer.creditos :is(summary,h2,h3,h4){font:700 15px/1.5 'IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important}
+/* Todo centrado, sin las rayas ni flechas de los desplegables del pie (están abiertos). */
+html body footer.creditos :is(.mn-cols,.mn-col,.mn-col ul,.mn-intro,.eq,.eq-kap,.eq-guias,.eq-guias ul){text-align:center!important;border:0!important;justify-content:center}
+html body footer.creditos :is(.mn-col,.eq-guias)>summary{display:block!important;text-align:center!important;padding:0!important;min-height:0!important;border:0!important;background:none!important}
+html body footer.creditos :is(.mn-col,.eq-guias)>summary::after,html body footer.creditos :is(.mn-col,.eq-guias)>summary::before{display:none!important;content:none!important}
+html body footer.creditos .mn-intro{margin-bottom:56px!important}
+html body footer.creditos :is(.pie-es-col,.pie-en-col,.pie-es-mas,.pie-en-mas){border:0!important;box-shadow:none!important}
+html body footer.creditos :is(.pie-es-primeros,.pie-en-primeros) a{font-family:'Bricolage Grotesque',sans-serif!important;font-weight:600!important}
+html body footer.creditos .eq-guias>summary{margin-top:0!important}
+/* «Ver todo» ya está abierto: su rótulo sobra en mitad de la lista. */
+html body footer.creditos :is(.pie-es-mas,.pie-en-mas)>summary{display:none!important}
+/* Nombres: grandes y en crema. */
+html body footer.creditos a{color:#f4efe6!important;font-size:clamp(17px,1.7vw,21px)!important;line-height:1.5!important;padding:6px 8px!important;min-height:44px;display:inline-flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;text-align:center}
+html body footer.creditos a:hover{text-decoration:underline!important;text-decoration-color:#e7a3b5!important;text-underline-offset:5px}
+html body footer.creditos a:focus-visible{outline:3px solid #ffe7c9!important;outline-offset:2px;border-radius:8px}
+html body footer.creditos li{padding:0!important}
+html body footer.creditos :is(.pie-es-nuevo,.pie-en-nuevo){background:none!important;border:1.5px solid #f2d4dc;color:#f2d4dc!important;border-radius:999px;padding:1px 8px;font-size:11px!important;letter-spacing:.08em}
+html body footer.creditos p{color:#ddd5c8!important;font-size:15px!important}
+html body footer.creditos .mn-intro p{font-size:17px!important;line-height:1.7!important;max-width:520px}
+html body footer.creditos .mn-col p{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 6px}
+/* El equipo: el nombre del guía arriba en pequeño (como el papel) y su página debajo en grande. */
+html body footer.creditos .eq{color:#f4efe6}
+html body footer.creditos .eq-kap{display:flex!important;flex-direction:column;align-items:center;max-width:680px!important}
+html body footer.creditos .eq-marca{color:#ddd5c8!important;font-size:15px!important;order:1}
+html body footer.creditos .eq-marca strong{color:#f4efe6}
+html body footer.creditos .eq-guias{order:0;width:100%}
+html body footer.creditos .eq-guias>summary::after{display:none}
+html body footer.creditos .eq-guias ul{display:block!important;padding:0!important}
+html body footer.creditos .eq-guias li{display:flex!important;flex-direction:column-reverse;align-items:center;margin:0 0 18px!important;border:0!important;text-align:center}
+html body footer.creditos .eq-quien{font:400 11px/1.3 Bungee,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d6e6ff;margin-top:8px}
+html body footer.creditos .eq-guias li:nth-child(4n+1) .eq-quien{color:#ffe7c9}html body footer.creditos .eq-guias li:nth-child(4n+2) .eq-quien{color:#f2d4dc}html body footer.creditos .eq-guias li:nth-child(4n+4) .eq-quien{color:#e9dcff}
+html body footer.creditos .eq-guias a{min-height:40px}
+html body footer.creditos .eq-guias a[aria-current=page]{color:#ffe7c9!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
+html[dir=rtl] body footer.creditos .eq-quien{font:600 13px/1.3 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+/* Título de cierre: la marca grande en Bungee, con el lema y el contacto debajo. */
+html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza){display:flex!important;flex-direction:column;align-items:center;gap:6px}
+html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza)>*{flex:none!important}
+html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-sakura{display:none!important}
+html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-texto{font:400 clamp(30px,6vw,60px)/1.05 Bungee,sans-serif!important;color:#f4efe6!important;letter-spacing:.01em!important;text-transform:uppercase;white-space:normal!important;display:inline-block!important;border:0!important;padding:0!important;background:linear-gradient(90deg,#ffe7c9,#f2d4dc 35%,#d6e6ff 65%,#e9dcff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
+html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-guia{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;display:inline!important}
+html body footer.creditos :is(.pie-es-lema,.pie-en-lema){font-size:16px!important;color:#ddd5c8!important;margin:4px auto 10px!important}
+html body footer.creditos :is(.pie-es-contacto,.pie-en-contacto){display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+html body footer.creditos :is(.pie-es-contacto,.pie-en-contacto) a{font-weight:600}
+/* Árabe: no tiene marca propia en el pie; la línea de la marca del equipo cierra en grande. */
+html body footer.creditos .mn-pie .eq-marca{order:2;margin-top:72px!important;font-size:16px!important;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+html body footer.creditos .mn-pie .eq-marca strong{font:700 clamp(28px,6vw,52px)/1.1 'IBM Plex Sans Arabic',sans-serif;color:#ffe7c9}
+/* Letra pequeña. */
+html body footer.creditos :is(.pie-es-idiomas,.pie-en-idiomas,.pie-es-legal,.pie-en-legal){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;color:#ddd5c8}
+html body footer.creditos :is(.pie-es-legal,.pie-en-legal) a{font-size:15px!important;color:#ddd5c8!important}
+html body footer.creditos :is(.pie-es-extra,.pie-en-extra,.pie-es-copy,.pie-en-copy),html body footer.creditos .mn-fin>span{display:block;font-size:14px;color:#c9c1b3;text-align:center;margin-inline:auto!important}
+/* Créditos de las fotos: plegados, pero se pueden abrir con clic o teclado. */
+html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos)>summary{pointer-events:auto!important;cursor:pointer!important;display:inline-flex!important;align-items:center;min-height:44px;margin:18px auto 6px!important;padding:0 16px!important;font-size:12px!important;color:#ddd5c8!important;border:1.5px solid rgba(244,239,230,.3);border-radius:999px}
+html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos)>summary:hover{border-color:#ffe7c9;color:#ffe7c9!important}
+html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos) ul{list-style:none!important;padding:0!important;margin-top:10px!important;font-size:14px;line-height:1.6;color:#c9c1b3}
+html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos) li{padding:3px 0!important}
+html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos) a{display:inline!important;min-height:0;padding:0!important;font-size:14px!important;color:#ffe7c9!important;text-decoration:underline!important}
+@media (max-width:719px){html body footer.creditos{padding:88px 16px 56px!important}html body footer.creditos :is(summary,h2,h3,h4){margin-top:44px!important}}
 html body ol.tf{border-top:0}
 html body .tf-f{margin-bottom:14px}
 .kap.estrecho{max-width:1120px}.kap.estrecho>*{max-width:780px}

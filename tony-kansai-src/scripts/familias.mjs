@@ -1123,7 +1123,7 @@ ${corps}
 <script src="${SECCION}familias.js" defer></script>
 <script src="/rb/rb.js" defer></script>
 <script src="/js/ambientes.js" defer></script>
-${slug === '' && lang === 'es' ? `<script src="/js/pestanas.js" defer data-siempre=".cierre" data-etiquetas="{&quot;servicios&quot;: &quot;Qué hace&quot;, &quot;planes&quot;: &quot;Planes&quot;, &quot;disena&quot;: &quot;Diseña tu viaje&quot;, &quot;mapa&quot;: &quot;La ruta&quot;, &quot;guias&quot;: &quot;Guías&quot;, &quot;gestiona&quot;: &quot;Qué organiza&quot;, &quot;como&quot;: &quot;Cómo funciona&quot;, &quot;antonio&quot;: &quot;Antonio&quot;, &quot;preguntas&quot;: &quot;Preguntas&quot;}" data-todo="Ver todo"></script>\n` : ''}</body>
+${slug === '' && lang === 'es' ? `<script src="/js/pestanas.js" defer data-siempre=".cierre" data-etiquetas="{&quot;servicios&quot;: &quot;Qué hace&quot;, &quot;planes&quot;: &quot;Planes&quot;, &quot;disena&quot;: &quot;Diseña tu viaje&quot;, &quot;mapa&quot;: &quot;La ruta&quot;, &quot;guias&quot;: &quot;Guías&quot;, &quot;gestiona&quot;: &quot;Qué organiza&quot;, &quot;como&quot;: &quot;Cómo funciona&quot;, &quot;antonio&quot;: &quot;Antonio&quot;, &quot;preguntas&quot;: &quot;Preguntas&quot;}"></script>\n` : ''}</body>
 </html>
 `
 }
@@ -1154,7 +1154,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 main *:not(svg):not(svg *),.cab *,footer *,.wa-fijo{font-family:Geist,system-ui,-apple-system,sans-serif!important}
 html body :is(h1,h2,.serif,.datos strong,.op-n,.b-num),html body :is(h1,h2,.serif,.datos strong) *,html body .pasos li::before{font-family:'Big Shoulders Stencil Display','Big Shoulders Display',Impact,sans-serif!important;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1}
 html body :is(h3,h4,.marca span),html body :is(h3,h4) *{font-family:'Big Shoulders Display',sans-serif!important;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.05}
-html body :is(.ceja,.ceja-o,.gancho,.g-rot,.g-rot *,.btn,.btn *,.btn-sec,.btn-sec *,.pl-b,.pl-b *,.xp-b,.wa-fijo,.wa-fijo *,.siempre,.siempre *,.mn-cta,.pestana,.pestana *,.pl-ceja,.pl-x>p,.cfg-estado,.cfg-pase header,.cfg-pase header *,.cfg-pase dt,.mn-col>summary,.xp-t>small){font-family:'Big Shoulders Text','Big Shoulders Display',sans-serif!important}
+html body :is(.ceja,.ceja-o,.gancho,.g-rot,.g-rot *,.btn,.btn *,.btn-sec,.btn-sec *,.pl-b,.pl-b *,.xp-b,.wa-fijo,.wa-fijo *,.siempre,.siempre *,.mn-cta,.pl-ceja,.pl-x>p,.cfg-estado,.cfg-pase header,.cfg-pase header *,.cfg-pase dt,.mn-col>summary,.xp-t>small){font-family:'Big Shoulders Text','Big Shoulders Display',sans-serif!important}
 main p,main li,main dd{line-height:1.6}
 html body :is(.servicios li p,.datos span,.pl-pago p,.pl-g,.pl-r li,.pl-h,.pl-kit p,.xp-q,.mn-intro p,.mn-col li a,.mn-col>p,.eq-marca,.eq-guias summary,.miga li,.ficha dt,.op-s){font-size:15px!important}
 html body :is(.mn-col p a,.mn-mas>summary,.mn-fin,.mn-fin *,.eq-quien,.eq-guias li a){font-size:15px!important}html body :is(.pl-x span,.pl-x span *,.pl-kit li,.pl-kit li *){font-size:13.5px!important}.cfg-pase dt{font-size:12px!important;letter-spacing:.1em}.pl-x>p{font-size:12.5px!important}
@@ -1195,21 +1195,55 @@ a{color:#ffb08f}
 body .pl{--pl-acento:#ff7a59}body .xp .xp-b{background:#3a2a24;color:#ffb08f;box-shadow:inset 0 0 0 1px rgba(255,160,110,.45);letter-spacing:.06em}
 section.eq{--eq-fondo:#1b1815!important;--eq-texto:#efe7da!important;--eq-tenue:#c2b8a9!important;--eq-acento:#ff7a59!important;--eq-linea:rgba(255,160,110,.22)!important}
 footer{background:#0e0c0b;border-top:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 14px,#0e0c0b 14px 28px) 10}
-/* Menú de botones (pestanas.js): etiquetas de caja de carga */
-.pestanas{position:sticky;top:0;z-index:40;background:#141210;border-bottom:4px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 10px,#141210 10px 20px) 4}
-.pestanas-lista{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1360px;margin:0 auto;padding:12px 16px;justify-content:safe center}
-.pestanas-lista::-webkit-scrollbar{display:none}
-.pestana{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:8px 11px;border:2px solid #ff7a59;border-radius:2px;background:#141210;color:#ffd29d!important;text-decoration:none;font:800 15px/1.15 'Big Shoulders Text',sans-serif!important;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;transition:background .2s,color .2s}
-.pestana:hover{background:#3a2a24}
-.pestanas.plegado .pestanas-plegar{min-height:46px;padding:10px 18px;background:#211d1a;color:#ffd29d!important;font-size:16px!important;letter-spacing:.1em}
-.pestanas.plegado.abierto .pestanas-lista{grid-auto-rows:1fr;padding-bottom:14px}
-.pestanas.plegado.abierto .pestana{min-height:48px;padding:8px 10px;line-height:1.15}
-.pestanas:not(.plegado) .pestanas-plegar{display:none}
-@media (max-width:420px){.pestanas.plegado.abierto .pestanas-lista{grid-template-columns:1fr 1fr!important}}
-.pestana[aria-current=true]{background:var(--naranja);color:#141210!important;border-color:transparent}
-.pestana-todo{border-style:dashed}
-html.con-pestanas .seccion:not([hidden]){animation:sube .5s cubic-bezier(.16,1,.3,1)}
-@keyframes sube{from{opacity:0;transform:translateY(16px)}}
+/* Menú único y créditos (public/js/pestanas.js, 7-12-2026): variables del tema «cajas de carga» */
+body{--m-fondo:#141210;--m-superficie:#1b1815;--m-tinta:#efe7da;--m-tenue:#c2b8a9;--m-acento:#ff7a59;--m-acento-tinta:#141210;--m-linea:rgba(255,160,110,.22);--m-letra:Geist,system-ui,-apple-system,sans-serif;--m-letra-titulo:'Big Shoulders Display','Big Shoulders Text',sans-serif}
+/* Un solo menú: los desplegables de la cabecera (Destinos, Planificar, Antonio) repetían lo que ya lleva
+   el menú único (partes de la página y enlaces del pie). Se quedan la marca y «Diseña tu viaje». Solo
+   cuando el menú único está montado: sin JS la cabecera sigue como antes. */
+html:has(.mu-fondo-barra) .cab :is(.mn-grupos,.mn-hamb){display:none!important}
+html body .mu-fondo-barra{background:rgba(20,18,16,.95);border-bottom:4px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 10px,#141210 10px 20px) 4}
+html body .mu-abrir{border-radius:2px;background:var(--naranja);color:#141210;font:800 17px/1 'Big Shoulders Text',sans-serif!important;text-transform:uppercase;letter-spacing:.1em}
+html body .mu-donde b{color:#efe7da}html body .mu-donde b small{font:800 15px/1 'Big Shoulders Text',sans-serif!important;color:#ffb08f;opacity:1;letter-spacing:.06em}
+html body .mu-progreso{border-radius:0;height:4px}html body .mu-progreso i{background:var(--naranja)}
+html body .mu-panel{border-inline-start:6px solid transparent;border-image:repeating-linear-gradient(-45deg,#ff7a59 0 10px,#1b1815 10px 20px) 6}
+html body .mu-cab strong{font:800 30px/1 'Big Shoulders Stencil Display','Big Shoulders Display',sans-serif!important;text-transform:uppercase;letter-spacing:.04em;color:#ffd29d}
+html body .mu-cerrar{border-radius:2px;border-color:rgba(255,160,110,.45);color:#ffd29d}
+html body .mu-panel .mu-grupo>h2{margin:0 0 8px;padding:0;background:none;color:#ffb08f;-webkit-text-fill-color:currentColor;font:800 15px/1.3 'Big Shoulders Text',sans-serif!important;letter-spacing:.18em;text-transform:uppercase}
+html body .mu-lista a{border-radius:2px}html body .mu-lista a span{color:#ffb08f;opacity:1;font-family:'Big Shoulders Text',sans-serif;font-weight:800;font-size:15px}
+html body .mu-lista a:hover{background:#3a2a24}html body .mu-lista a[aria-current=true]{background:var(--naranja);color:#141210}html body .mu-lista a[aria-current=true] span{color:#141210}
+html body .mu-contacto a{border-radius:2px;background:var(--naranja);color:#141210;font:800 18px/1 'Big Shoulders Text',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+/* Pie como créditos de película: el papel en naranja espaciado, los nombres grandes en crema, la marca TONY KANSAI al final como título de cierre y el © debajo. */
+footer.creditos{display:flex;flex-direction:column;padding:clamp(72px,10vw,140px) 0 120px;background:radial-gradient(70% 30% at 50% 0%,rgba(255,122,89,.1),transparent 70%),#0e0c0b;color:#c2b8a9}
+footer.creditos .mn-pie{display:contents!important}footer.creditos :is(.mn-cols,.eq,.mn-fin){text-align:center!important}
+footer.creditos>.marca-carga{order:2;padding-top:clamp(56px,8vw,110px);margin:0 auto!important}
+footer.creditos .mn-fin{order:3}
+footer.creditos .mn-cols{padding:0 20px!important;max-width:900px!important}footer.creditos :is(.mn-col,.mn-mas){max-width:860px!important}
+footer.creditos .mn-intro p{max-width:52ch;font-size:17px!important;line-height:1.65!important;color:#efe7da}
+footer.creditos .mn-intro a,footer.creditos .mn-col p a{color:#ffd29d!important}
+footer.creditos :is(.mn-col,.mn-mas,.eq-guias)>summary,footer.creditos .eq-marca{display:block!important;margin:72px auto 18px!important;color:#ff7a59!important;opacity:1!important;font:800 16px/1.3 'Big Shoulders Text',sans-serif!important;letter-spacing:.3em!important;text-transform:uppercase!important;min-height:0!important}
+footer.creditos :is(.mn-col,.eq-guias)>summary::after{content:""!important;display:block!important;width:56px;height:6px;margin:14px auto 0;border:0!important;transform:none!important;opacity:1!important;background:repeating-linear-gradient(-45deg,#ff7a59 0 6px,transparent 6px 12px)}
+footer.creditos .mn-col{border:0!important}
+footer.creditos .mn-col>ul>li>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;font-size:clamp(18px,1.7vw,21px)!important;line-height:1.35!important;color:#efe7da!important;opacity:1!important}
+footer.creditos .mn-col>ul{display:grid!important;gap:2px!important}
+/* «Ver todo»: en los créditos no hace falta abrir nada; la lista larga va seguida, como los agradecimientos. */
+footer.creditos .mn-mas{margin-top:18px!important}
+footer.creditos .mn-mas>summary{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer.creditos .mn-mas>ul{display:grid!important;gap:0 28px!important;max-width:640px}
+@media (min-width:900px){footer.creditos .mn-mas>ul{grid-template-columns:1fr 1fr!important;max-width:860px!important}}
+footer.creditos .mn-mas li{padding:0!important}
+footer.creditos .mn-mas a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;font-size:16px!important;line-height:1.3!important;color:#c2b8a9!important;opacity:1!important}
+@media (pointer:fine){footer.creditos .mn-mas a{min-height:36px}}
+footer.creditos .mn-col p{font-size:17px!important;color:#c2b8a9!important}footer.creditos .mn-col p a{display:inline-flex!important;align-items:center;min-height:44px;font-size:18px!important}
+footer.creditos section.eq{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 20px!important}
+footer.creditos .eq-kap{max-width:680px!important;padding:0!important;background:transparent!important;border:0!important}
+footer.creditos .eq-marca{margin-top:96px!important;letter-spacing:.2em!important}footer.creditos .eq-marca strong{color:#ffd29d;font:inherit}
+footer.creditos .eq-guias>summary{margin-top:28px!important}footer.creditos .eq-guias>summary:focus{outline:0}
+footer.creditos .eq-guias li{display:flex!important;flex-direction:column-reverse;align-items:center;gap:0;padding:10px 0!important}
+footer.creditos .eq-guias .eq-quien{font:800 clamp(28px,3.4vw,40px)/1 'Big Shoulders Display',sans-serif!important;text-transform:uppercase;letter-spacing:.04em;color:#efe7da;opacity:1}
+footer.creditos .eq-guias li a{display:inline-flex!important;align-items:center;min-height:44px;font-size:16px!important;line-height:1.3!important;color:#c2b8a9!important;opacity:1!important}
+footer.creditos .eq-guias li:has(a[aria-current]) .eq-quien{color:#ff7a59}
+footer.creditos .mn-fin{display:flex!important;flex-direction:column;align-items:center;gap:6px!important;margin:24px auto 0!important;padding:0 20px!important;border:0!important;font-size:15px!important;color:#c2b8a9;opacity:1}
+footer.creditos .mn-fin a{display:inline-flex!important;align-items:center;min-height:44px;font-size:16px!important;color:#ffd29d!important}
 .marca-carga{display:block;padding-top:clamp(48px,7vw,88px);margin-bottom:clamp(28px,4vw,56px)}
 .logo-carga{display:block;position:relative;width:100%;aspect-ratio:2.6/1;max-height:440px}
 .logo-carga>.txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(64px,16vw,230px)/.82 'Big Shoulders Stencil Display',Impact,sans-serif;color:#ff7a59;transition:opacity .6s}

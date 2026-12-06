@@ -91,10 +91,12 @@ function useSuave() {
       prevent: (n: HTMLElement) => !!n.closest?.('dialog, [role="dialog"], [data-lenis-prevent], .maplibregl-map'),
     })
     const quita = lenis.on('scroll', ScrollTrigger.update)
+    // El menú único (public/js/pestanas.js) salta con este Lenis para caer justo bajo su barra.
+    ;(window as unknown as { lenis?: Lenis }).lenis = lenis
     const tic = (t: number) => lenis.raf(t * 1000)
     gsap.ticker.add(tic)
     gsap.ticker.lagSmoothing(0)
-    return () => { quita(); gsap.ticker.remove(tic); lenis.destroy() }
+    return () => { quita(); gsap.ticker.remove(tic); lenis.destroy(); delete (window as unknown as { lenis?: Lenis }).lenis }
   }, [])
 }
 
