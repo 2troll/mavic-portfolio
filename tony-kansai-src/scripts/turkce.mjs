@@ -421,6 +421,45 @@ footer{background-image:none}
 .portre img{border-color:var(--cizgi)}
 .wa-sabit{border-radius:12px;background:#2a7352}
 @media (max-width:640px){.wa-sabit{left:12px;right:12px;text-align:center;justify-content:center}}
+.sahne{position:relative;background:#f4f1ea}
+.sahne-yapisik{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sahne .afis,.sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sahne .afis{object-fit:cover;transition:opacity .9s}
+.sahne canvas{opacity:0;transition:opacity .9s}
+.sahne.canli canvas{opacity:1}.sahne.canli .afis{opacity:0}
+.gsi{position:absolute;left:12px;bottom:8px;margin:0;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.sahne.canli .gsi{color:var(--soluk);text-shadow:none}
+.pinler{display:none}.sahne.canli .pinler{display:block}
+.pin{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;font:inherit;will-change:transform}
+.pin::after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--fg)}
+.pin span{position:absolute;left:0;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--fg);border-radius:10px;padding:4px 10px;font-size:14px;font-weight:600;line-height:1.3;box-shadow:0 2px 10px rgba(0,0,0,.28);transition:background .3s,color .3s}
+.pin i{font-style:normal;font-weight:400;margin-left:6px;opacity:.6;font-size:12px}
+.pin.etkin span{background:var(--fg);color:#fff}.pin.etkin::after{background:#2a7352;box-shadow:0 0 0 2px #fff}
+.adimlar{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.adim{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:24px clamp(16px,5vw,80px)}
+.adim-kart{pointer-events:auto;width:min(420px,100%);background:rgba(253,252,250,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--cizgi);border-radius:20px;padding:20px;box-shadow:0 24px 60px -28px rgba(20,30,50,.55)}
+.adim-kart>*{margin-block:0 10px}.adim-kart>:last-child{margin-bottom:0}
+.adim h1{font-size:clamp(34px,4.4vw,52px);line-height:1.08;margin:4px 0 12px;text-wrap:balance}
+.adim h2{font-size:clamp(26px,3vw,32px)!important;margin:0 0 8px!important;line-height:1.15;text-wrap:balance}
+.adim .alt{font-size:18px;margin-bottom:14px}
+.adim .kf{border-radius:12px;aspect-ratio:16/10;margin-bottom:14px}
+.adim .kanji{font:500 15px/1 'Zen Old Mincho',serif;color:var(--soluk);letter-spacing:.12em;margin-bottom:4px}
+.adim .yer{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.adim .yer li{font-size:14px;padding:3px 10px;border-radius:8px;background:#edf4fa}
+.adim .sure{font-size:14px;color:var(--soluk);font-variant-numeric:tabular-nums}
+.adim .ipucu{font-size:14px;color:var(--soluk)}
+.adim .yuz{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.adim .btn{margin:0}
+@media (max-width:899px){
+.adim{align-items:flex-end;padding:0 12px 92px}
+.adim-kart{width:100%;padding:16px;border-radius:18px}
+.adim .kf{aspect-ratio:5/2;margin-bottom:10px}
+.adim h1{font-size:32px}.adim .alt{font-size:16px}
+.adim .yer li:nth-child(n+4){display:none}
+.pin span{font-size:13px;padding:3px 8px}
+.gsi{top:8px;bottom:auto}
+.adim-kart p{font-size:15px;line-height:1.5}
+.adim .sure,.adim .ipucu{font-size:13px}
+}
 `.replace(/\s*\n\s*/g, '')
 
 const CSS = `
@@ -523,7 +562,7 @@ function sayfa({ yol, baslik, aciklama, gorsel, jsonld, govde, dil = 'tr' }) {
 <meta property="og:image" content="${BASE}/tr/foto/${gorsel}-1920.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-${gorsel && FOTOLAR[gorsel] ? `<link rel="preload" as="image" href="${heroSrc(gorsel)}" imagesrcset="${srcset(gorsel)}" imagesizes="${HERO_SIZES}" fetchpriority="high">` : ''}
+${yol === '' ? '<link rel="preload" as="image" href="/tr/kansai/foto-1280.webp" imagesrcset="/tr/kansai/foto-1280.webp 1280w, /tr/kansai/foto-2048.webp 2048w" imagesizes="100vw" fetchpriority="high">' : gorsel && FOTOLAR[gorsel] ? `<link rel="preload" as="image" href="${heroSrc(gorsel)}" imagesrcset="${srcset(gorsel)}" imagesizes="${HERO_SIZES}" fetchpriority="high">` : ''}
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Geist:wght@400;500;600;700&display=swap">
@@ -611,20 +650,76 @@ fetch('/api/resenas/publicas?guia=ferhat',{cache:'no-cache'}).then(r=>r.ok?r.jso
 const NEGOCIO_LD = { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/`, address: { '@type': 'PostalAddress', addressLocality: 'Osaka', addressRegion: 'Osaka', addressCountry: 'JP' } }
 const yorumLd = YORUMLAR.map((y) => ({ '@type': 'Review', reviewRating: { '@type': 'Rating', ratingValue: y.stars, bestRating: 5 }, author: { '@type': 'Person', name: y.name }, reviewBody: y.text, inLanguage: y.lang || 'tr', itemReviewed: NEGOCIO_LD }))
 
+// Pieza central de la portada: el relieve real de Kansai (public/tr/kansai/, horneado con
+// scripts/hornear-kansai.py) que vuela de parada en parada con el scroll. Cada tarjeta es
+// HTML normal: sin JS se leen igual sobre la foto fija del mapa.
+const KONUM = { kix: [135.244, 34.434], osaka: [135.502, 34.694], kyoto: [135.768, 35.005], nara: [135.84, 34.685], kobe: [135.19, 34.69], himeji: [134.694, 34.839] }
+const KAMERA = { kix: [48, -30, 32], osaka: [40, 20, 36], kyoto: [36, -10, 33], nara: [36, -35, 34], kobe: [34, 5, 28], himeji: [40, 62, 34] }
+const KANJI = { kix: '関西空港', osaka: '大阪', kyoto: '京都', nara: '奈良', kobe: '神戸', himeji: '姫路' }
+const DURAK_METIN = {
+  osaka: ["Japonya'nın mutfağı: sokak yemekleri, neon ışıklar ve alışveriş. Havalimanına en yakın büyük şehir; çoğu Türk gezgin yolculuğuna burada başlar.", "Kansai Havalimanı'ndan trenle yaklaşık 40-50 dk"],
+  kyoto: ['Bin yılı aşkın süre başkent olmuş şehir: tapınaklar, geyşa sokakları ve bambu ormanı.', "Osaka'dan trenle yaklaşık 30-45 dk"],
+  nara: ["Japonya'nın ilk kalıcı başkenti. Parkta serbest dolaşan geyikler ve dev Buda'sıyla Todai-ji.", "Osaka veya Kyoto'dan yarım günde gezilir"],
+  kobe: ["Dağ ile deniz arasında liman şehri. Kobe Camii 1935'te açıldı: Japonya'da inşa edilen ilk cami; bugün de cuma namazı kılınıyor.", "Osaka'dan trenle yaklaşık 20-30 dk"],
+  himeji: ["\"Beyaz Balıkçıl Kalesi\": savaşlardan ve depremlerden sağlam çıkmış özgün kalelerin en büyüğü, UNESCO Dünya Mirası.", "Shin-Osaka'dan Shinkansen ile yaklaşık 30 dk"],
+}
+const SIRA = ['osaka', 'kyoto', 'nara', 'kobe', 'himeji']
+const adimAc = (k, [uzak, az, el], lon, lat) => `<article class="adim" id="durak-${k}" data-lon="${lon}" data-lat="${lat}" data-uzak="${uzak}" data-az="${az}" data-el="${el}"><div class="adim-kart">`
+const sahneHTML = () => {
+  const sehir = (k) => SEHIRLER.find((s) => s.yol === k)
+  const pin = (k, ad, i) => `<button class="pin" type="button" data-lon="${KONUM[k][0]}" data-lat="${KONUM[k][1]}" data-adim="${i}"><span>${esc(ad)}<i lang="ja">${KANJI[k]}</i></span></button>`
+  return `<section class="sahne" id="sehirler" aria-label="Kansai haritası: Ferhat'ın tur yaptığı şehirler">
+<div class="sahne-yapisik">
+<img class="afis" src="/tr/kansai/foto-1280.webp" srcset="/tr/kansai/foto-1280.webp 1280w, /tr/kansai/foto-2048.webp 2048w" sizes="100vw" alt="Kansai bölgesinin uydu görüntüsü: Osaka Körfezi, Kyoto, Nara, Kobe ve Himeji" width="1280" height="1007" fetchpriority="high">
+<canvas aria-hidden="true"></canvas>
+<div class="pinler" aria-hidden="true">${pin('kix', 'KIX', 1)}${SIRA.map((k, i) => pin(k, sehir(k).ad, i + 2)).join('')}</div>
+<p class="gsi">Harita: <span lang="ja">出典：国土地理院</span> (Japonya Coğrafya Kurumu)</p>
+</div>
+<div class="adimlar">
+${adimAc('kansai', [215, 0, 54], 135.34, 34.78)}
+<h1>Japonya'da Türkçe Rehber: Ferhat</h1>
+<p class="alt">Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar. Rehber sadece sizin aileniz veya grubunuz için.</p>
+<p><a class="btn" href="${WA_GENEL}">WhatsApp'tan Ferhat'a yaz</a></p>
+<p class="ipucu">Aşağı kaydırın: harita sizi Ferhat'ın gezdirdiği beş şehre götürür.</p>
+</div></article>
+${adimAc('kix', KAMERA.kix, ...KONUM.kix)}
+${kartFoto('kix', 'Kansai Uluslararası Havalimanı')}
+<p class="kanji" lang="ja">${KANJI.kix}</p>
+<h2>İstanbul'dan Kansai'ye direkt</h2>
+<p>Türk Hava Yolları İstanbul'dan Osaka Kansai Havalimanı'na (KIX) direkt uçar; gidiş yaklaşık 11 saat. Kyoto, Osaka ve Nara için en pratik havalimanı burası: denizin ortasındaki yapay ada.</p>
+<p class="sure">Japonya, Türkiye'den 6 saat ileride</p>
+<p><a href="/tr/turkiyeden-japonyaya-ucus/">Uçuş bilgileri</a> · <a href="/tr/kansai-havalimani-ulasim/">Havalimanından şehre ulaşım</a></p>
+</div></article>
+${SIRA.map((k) => { const s = sehir(k); return `${adimAc(k, KAMERA[k], ...KONUM[k])}
+${kartFoto(s.kapak, s.ad)}
+<p class="kanji" lang="ja">${KANJI[k]}</p>
+<h2>${esc(s.ad)}</h2>
+<p>${esc(DURAK_METIN[k][0])}</p>
+<ul class="yer">${s.yerler.slice(0, 4).map((y) => `<li>${esc(y[0])}</li>`).join('')}</ul>
+<p class="sure">${esc(DURAK_METIN[k][1])}</p>
+<p><a href="/tr/${s.yol}/">Ferhat ile ${esc(s.ad)} turu</a></p>
+</div></article>` }).join('\n')}
+${adimAc('ferhat', [215, 14, 60], 135.34, 34.78)}
+<img class="yuz" src="/tr/foto/ferhat-rehber-320.webp" alt="Ferhat" width="96" height="96" loading="lazy" decoding="async">
+<h2>Bu haritayı sizinle Ferhat gezer</h2>
+<p>4 yıldır Japonya'da yaşıyor. Hangi gün hangi şehir, hangi tren, nerede helal yemek ve nerede namaz: programı sizinle Türkçe hazırlar.</p>
+<p><a class="btn" href="${wa('Merhaba Ferhat, Kansai haritasına baktım. Şu şehirleri gezmek istiyoruz: ')}">Şehirlerimi WhatsApp'tan yaz</a></p>
+</div></article>
+</div>
+</section>
+<script type="module" src="/tr/kansai/kansai.js"></script>`
+}
+
 // Ana sayfa
 {
   const govde = `
-${kahraman('kiyomizu-sonbahar', 'Sonbaharda Kyoto, Kiyomizu-dera', `<span class="etiket">Japonya · Kansai · Türkçe</span>
-<h1>Japonya'da Türkçe Rehber: Ferhat</h1>
-<p class="alt">Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar. Rehber sadece sizin grubunuz için.</p>
-<p><a class="btn" href="${WA_GENEL}">WhatsApp'tan Ferhat'a yaz</a><a class="btn2" href="#sehirler">Şehirleri gör ↓</a></p>`)}
+${sahneHTML()}
 <section class="rakamlar" aria-label="Kısaca rakamlarla"><div class="kap"><ul>
 <li><strong data-say="4">4</strong><span>yıldır Japonya'da</span></li>
 <li><strong data-say="5">5</strong><span>şehir: Kyoto, Osaka, Nara, Kobe, Himeji</span></li>
 <li><strong>%<b data-say="100">100</b></strong><span>Türkçe anlatım</span></li>
 ${YORUMLAR.length ? `<li><strong>${ORTALAMA}/5</strong><span>${YORUMLAR.length} misafir yorumu</span></li>` : ''}
 </ul></div></section>
-<div class="serit" aria-hidden="true"><div>${Array(4).fill('<span><i>京都</i>Kyoto</span><span><i>大阪</i>Osaka</span><span><i>奈良</i>Nara</span><span><i>神戸</i>Kobe</span><span><i>姫路</i>Himeji</span>').join('')}</div></div>
 <div class="kap">
 <figure class="portre"><img src="/tr/foto/ferhat-rehber-640.webp" srcset="/tr/foto/ferhat-rehber-320.webp 320w, /tr/foto/ferhat-rehber-640.webp 640w, /tr/foto/ferhat-rehber-1080.webp 1080w" sizes="(max-width:700px) 160px, 220px" alt="Ferhat, Japonya'da Türkçe tur rehberi" width="640" height="640" loading="lazy" decoding="async"><figcaption><strong>Ferhat</strong>Türkçe rehber · Kansai</figcaption></figure>
 <h2>Kısaca</h2>
@@ -641,15 +736,11 @@ ${YORUMLAR.length ? `<li><strong>${ORTALAMA}/5</strong><span>${YORUMLAR.length} 
 </ul>
 <h2>Neden Türkçe rehber?</h2>
 <p>Japonya'da İngilizce her yerde konuşulmaz; tabelalar, tren hatları ve menüler ilk gelişte kafa karıştırabilir. Türkçe bir rehberle tarihi ve kültürü kendi dilinizde dinler, sorularınızı rahatça sorarsınız. Ferhat 4 yıldır Japonya'da yaşadığı için trenleri, kalabalık saatleri, nerede ne yeneceğini ve Türk gezginlerin nelere dikkat etmesi gerektiğini bilir.</p>
-<h2 id="bolge">Ferhat sizi nereye götürür, ne anlatır?</h2>
+<h2 id="bolge">Ferhat ne anlatır, sizi nereye götürür?</h2>
 <p>Ferhat Kansai'yi yakından tanır ve her yeri Türkçe anlatır: tapınağın tarihini, geleneğin anlamını, nerede ne yeneceğini. Sizi sadece kalabalık turistik noktalara değil, ara sokaklara, sakin bahçelere ve manzaralı noktalara da götürür.</p>
 <ul class="ozet">
-<li><strong>Kyoto:</strong> Fushimi Inari'nin kırmızı kapıları, Kiyomizu-dera, Gion'un eski sokakları, Arashiyama bambu ormanı, Kinkaku-ji ve Nishiki Pazarı.</li>
-<li><strong>Osaka:</strong> Osaka Kalesi, Dotonbori, Shinsekai, Kuromon Pazarı ve Umeda; alışveriş ve vergi iadesi.</li>
-<li><strong>Nara:</strong> serbest dolaşan geyikler, Todai-ji'deki Büyük Buda, Kasuga Taisha ve Naramachi.</li>
-<li><strong>Kobe:</strong> Kobe Camii (1935, Japonya'nın ilk camisi), Kitano, liman ve Rokko Dağı'ndan gece manzarası.</li>
-<li><strong>Himeji:</strong> Himeji Kalesi ve Koko-en bahçesi.</li>
 <li><strong>Türk ailelerin en çok sorduğu:</strong> helal yemek nerede, namaz nerede kılınır, çocuklarla hangi tempo, en güzel fotoğraf nerede çekilir, hangi saatte kalabalık azalır.</li>
+<li><strong>Şehirler:</strong> <a href="#sehirler">haritadaki</a> beş şehrin hepsi; her birinin ayrı sayfası var.</li>
 </ul>
 <h2 id="acenteler">Seyahat acenteleri için</h2>
 <p>Türkiye'den Japonya'ya aile, çift veya grup gönderen acenteler, Kansai'deki günler için Ferhat ile Türkçe yerel rehber olarak çalışabilir: yarım gün, tam gün veya birkaç gün; trenle ya da lisanslı ortakların şoförlü aracıyla. Fiyat programa ve kişi sayısına göre WhatsApp'tan bildirilir. <a href="/tr/${ACENTE}/">Acenteler için ayrıntılar →</a></p>
@@ -666,10 +757,6 @@ ${YORUMLAR.length ? `<li><strong>${ORTALAMA}/5</strong><span>${YORUMLAR.length} 
 <li><span class="ik">🏯</span><h3>Günübirlik</h3><p>Hiroshima ve Miyajima, Koyasan gibi uzak yerler istek üzerine sorulabilir.</p></li>
 </ul>
 <p><a class="btn" href="${wa('Merhaba Ferhat, şu seçeneklerle bir tur istiyoruz: ')}">Seçeneklerimi WhatsApp'tan yaz</a></p>
-<h2 id="sehirler">Turlar ve şehirler</h2>
-<ul class="izgara">
-${SEHIRLER.map((s) => kartLink(`/tr/${s.yol}/`, s.kapak, s.ad, s.ad, s.yerler.slice(0, 3).map((y) => y[0]).join(', '))).join('\n')}
-</ul>
 </div>${planesBloque('tr', 'ferhat', 'https://tonykansaiguide.com/tr/')}${experienciasHTML('tr')}<div class="kap">
 <h2>Nasıl çalışır?</h2>
 <ol>
