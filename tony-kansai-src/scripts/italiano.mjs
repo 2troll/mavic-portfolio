@@ -68,6 +68,15 @@ const FAQ = [
   ['Va bene per genitori anziani o bambini? E per chi mangia halal?', 'Sì. Il percorso viene costruito sui vostri ritmi, con pause e soluzioni di mobilità già verificate. Pasti halal o vegetariani e pause per la preghiera possono essere pianificati durante la giornata.'],
 ]
 
+// Paneles de ciudades (8-12-2026, efecto del reel «10 website effects»: paneles que se abren al hacer scroll).
+const CITTA = [
+  ['kioto', 'Kyoto', 'Mille anni da capitale', 'Il tempio di Kiyomizu-dera in autunno'],
+  ['osaka', 'Osaka', 'Il castello, i mercati, la cucina di strada', 'Il castello di Osaka e il suo fossato'],
+  ['nara', 'Nara', 'Il Grande Buddha e i cervi', 'Cervi davanti al Tōdai-ji di Nara'],
+  ['himeji', 'Himeji', 'Il castello bianco, patrimonio UNESCO', 'Il castello di Himeji'],
+  ['miyajima', 'Hiroshima', 'Il torii nel mare di Miyajima', 'Il grande torii di Itsukushima a Miyajima'],
+]
+
 const TEMPORADAS = {
   sakura: ['Ciliegi in fiore', '1 mar – 25 apr'],
   normal: ['Stagione normale', '26 apr – 19 ott'],
@@ -114,6 +123,26 @@ main section{padding:clamp(72px,10vw,140px) clamp(20px,5vw,64px)}
 .scroll-reveal-word,.scroll-reveal-piece{display:inline-block}
 .manifesto p.fb{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,66px);line-height:1.18;letter-spacing:-.02em}
 .striscia{margin:0;padding:0!important}
+.quadro{position:relative;background:var(--carta)}
+.quadro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.ascii.pronto canvas{opacity:1}
+.citta{padding:0!important;background:var(--sumi);color:var(--carta)}
+.citta .testa{padding:clamp(72px,9vw,130px) clamp(20px,5vw,64px) clamp(24px,3vw,40px)}
+.citta h2{margin:0;max-width:12em;color:var(--carta)}
+.citta .et{color:#e98c75}
+.pannelli{display:flex;gap:6px;height:100vh;height:100svh;padding:clamp(10px,1.4vw,18px)}
+.pan{position:relative;flex:1 1 0;min-width:0;min-height:0;margin:0;overflow:hidden;border-radius:16px;background:#2a261f}
+.pan:first-child{flex-grow:5}
+.pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pan.aperto img,.pannelli:not(.vivo) .pan img{transform:scale(1)}
+.pan::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,15,0) 40%,rgba(21,19,15,.72) 100%)}
+.pan figcaption{position:absolute;z-index:2;left:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);bottom:clamp(14px,2.4vw,30px)}
+.pan .nome{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,112px);line-height:.92;letter-spacing:-.02em;white-space:nowrap}
+.pan .motto{display:block;margin-top:10px;font-size:clamp(15px,1.3vw,18px);font-weight:600;white-space:nowrap;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.pan.aperto .motto,.pannelli:not(.vivo) .motto{opacity:1;transform:none}
+.pan .k{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.18em;color:#e98c75}
+.crediti{padding:0 clamp(20px,5vw,64px) 22px;font-size:12px;color:#9d927f}
+.crediti a{color:#cfc5b2}
 .striscia img{display:block;width:100%;height:clamp(260px,46vw,640px);object-fit:cover}
 .striscia figcaption{padding:10px clamp(20px,5vw,64px);font-size:12.5px;color:var(--tenue)}
 h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.03;letter-spacing:-.02em}
@@ -178,13 +207,20 @@ footer a{color:var(--sumi)}
 @media (min-width:821px){.fuori .barra{left:auto;right:20px;width:auto}.barra .btn{width:auto}}
 @media (max-width:1060px){.stagioni{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){
+ .pannelli{flex-direction:column;gap:5px}
+ .pan .nome{font-size:clamp(38px,11vw,64px)}
+ .pan .motto{white-space:normal}
+ .pan .nome{transition:font-size .4s}
+ .pannelli.vivo .pan:not(.aperto) .nome{font-size:30px}
+ .pannelli.vivo .pan:not(.aperto) .k{display:none}
+ .pannelli.vivo .pan:not(.aperto) figcaption{bottom:12px}
  .stagioni{grid-template-columns:1fr}
  body{font-size:17px}
  .riga{grid-template-columns:1fr;gap:12px}
  .btn{width:100%;justify-content:center}
  .cab .mini{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.pannelli{height:auto;flex-direction:column}.pan{flex:none!important;height:46vh}.pan img{transform:none!important}.pan .motto{opacity:1;transform:none}}
 `
 
 const ICONO_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.5 4.43c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg>'
@@ -205,7 +241,9 @@ function pagina() {
       { '@type': 'FAQPage', inLanguage: 'it', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: soloTesto(a) } })) },
     ],
   }
-  const creditos = ['fushimi'].map((k) => `<a href="${esc(FOTOS[k].kaynak)}" rel="nofollow">${esc(FOTOS[k].autor)}</a> (${esc(FOTOS[k].lisans)})`).join(' · ')
+  const credito = (ks) => ks.map((k) => `<a href="${esc(FOTOS[k].kaynak)}" rel="nofollow">${esc(FOTOS[k].autor)}</a> (${esc(FOTOS[k].lisans)})`).join(' · ')
+  const creditos = credito(['fushimi'])
+  const creditiCitta = credito(CITTA.map((c) => c[0]))
   return `<!doctype html>
 <html lang="it">
 <head>
@@ -250,12 +288,20 @@ ${NUMERO}
 <div data-reveal data-text="${esc(T.manifesto)}"><p class="fb">${esc(T.manifesto)}</p></div>
 </div></section>
 
-<figure class="striscia">${foto('fushimi', 'Il sentiero dei torii di Fushimi Inari a Kyoto', '100vw')}<figcaption>Foto: ${creditos}</figcaption></figure>
+<figure class="striscia ascii" data-ascii data-src="/familias/foto/fushimi-1080.webp"><div class="quadro">${foto('fushimi', 'Il sentiero dei torii di Fushimi Inari a Kyoto', '100vw')}<canvas aria-hidden="true"></canvas></div><figcaption>Foto: ${creditos}</figcaption></figure>
 
 <section><div class="larg">
 <h2>Quello che cercate, in quattro parole.</h2>
 ${COSE.map(([n, t, jp, p]) => `<div class="riga"><div><span class="n">${n}</span><h3>${esc(t)}</h3><span class="jp">${esc(jp)}</span></div><p>${esc(p)}</p></div>`).join('\n')}
 </div></section>
+
+<section class="citta" data-citta aria-label="Le città dei nostri tour">
+<div class="testa"><p class="et">Cinque città, una guida tutta per voi</p><h2>Dove vi accompagniamo.</h2></div>
+<div class="pannelli">
+${CITTA.map(([k, nome, motto, alt], i) => `<figure class="pan${i === 0 ? ' aperto' : ''}">${foto(k, alt, '(max-width:820px) 100vw, 60vw')}<figcaption><span class="k">0${i + 1}</span><span class="nome">${esc(nome)}</span><span class="motto">${esc(motto)}</span></figcaption></figure>`).join('\n')}
+</div>
+<p class="crediti">Foto: ${creditiCitta}</p>
+</section>
 
 <section class="prezzi" id="tariffe"><div class="larg">
 <h2>Quanto costa, nel vostro periodo</h2>
@@ -287,14 +333,14 @@ ${FAQ.map(([q, a]) => `<details class="q"><summary>${esc(q)}</summary><p>${a}</p
 </main>
 <footer>
 <span><a href="/">Tony Kansai Guide</a> · Altre lingue: <a href="/familias/" hreflang="es" lang="es">Español</a> · <a href="/en/" hreflang="en" lang="en">English</a></span>
-<span>Effetti: React Bits (MIT + Commons Clause), © David Haz.</span>
+<span>Effetti: React Bits (MIT + Commons Clause), © David Haz · GSAP.</span>
 </footer>
 <div class="barra"><a class="btn" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a></div>
 <script>
 // Barra de WhatsApp fija fuera del hero y del bloque de contacto, y temporada (de hoy o de la fecha elegida) resaltada en las tarjetas de precio.
 (function(){var h=document.querySelector('[data-eroe]');
-var c=document.getElementById('contatto'),v={h:1,c:0};function r(){document.documentElement.classList.toggle('fuori',!v.h&&!v.c)}
-if('IntersectionObserver'in window){[[h,'h'],[c,'c']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
+var c=document.getElementById('contatto'),z=document.querySelector('[data-citta]'),v={h:1,c:0,z:0};function r(){document.documentElement.classList.toggle('fuori',!v.h&&!v.c&&!v.z)}
+if('IntersectionObserver'in window){[[h,'h'],[c,'c'],[z,'z']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
 var NOMI={sakura:'Ciliegi in fiore',normal:'Stagione normale',otono:'Autunno',invierno:'Inverno'};
 function st(n){return n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=229)?'invierno':'normal'}
 function mostra(n,scelta){var t=st(n),g=document.querySelector('.stagioni');

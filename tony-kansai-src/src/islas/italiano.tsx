@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client'
 import Silk from './reactbits/Silk'
 import SplitText from './reactbits/SplitText'
 import ScrollReveal from './reactbits/ScrollReveal'
+import { pannelli, ascii } from './italiano-effetti'
 
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -31,4 +32,10 @@ if (!quieto) {
       </ScrollReveal>,
     )
   })
+}
+
+// Efectos del reel (8-12-2026): paneles de ciudades y foto en arte ASCII.
+if (!quieto) {
+  ascii()
+  pannelli()
 }

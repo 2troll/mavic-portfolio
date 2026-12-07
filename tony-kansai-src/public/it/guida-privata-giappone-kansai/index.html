@@ -51,6 +51,26 @@ main section{padding:clamp(72px,10vw,140px) clamp(20px,5vw,64px)}
 .scroll-reveal-word,.scroll-reveal-piece{display:inline-block}
 .manifesto p.fb{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,66px);line-height:1.18;letter-spacing:-.02em}
 .striscia{margin:0;padding:0!important}
+.quadro{position:relative;background:var(--carta)}
+.quadro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.ascii.pronto canvas{opacity:1}
+.citta{padding:0!important;background:var(--sumi);color:var(--carta)}
+.citta .testa{padding:clamp(72px,9vw,130px) clamp(20px,5vw,64px) clamp(24px,3vw,40px)}
+.citta h2{margin:0;max-width:12em;color:var(--carta)}
+.citta .et{color:#e98c75}
+.pannelli{display:flex;gap:6px;height:100vh;height:100svh;padding:clamp(10px,1.4vw,18px)}
+.pan{position:relative;flex:1 1 0;min-width:0;min-height:0;margin:0;overflow:hidden;border-radius:16px;background:#2a261f}
+.pan:first-child{flex-grow:5}
+.pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pan.aperto img,.pannelli:not(.vivo) .pan img{transform:scale(1)}
+.pan::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,15,0) 40%,rgba(21,19,15,.72) 100%)}
+.pan figcaption{position:absolute;z-index:2;left:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);bottom:clamp(14px,2.4vw,30px)}
+.pan .nome{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,112px);line-height:.92;letter-spacing:-.02em;white-space:nowrap}
+.pan .motto{display:block;margin-top:10px;font-size:clamp(15px,1.3vw,18px);font-weight:600;white-space:nowrap;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.pan.aperto .motto,.pannelli:not(.vivo) .motto{opacity:1;transform:none}
+.pan .k{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.18em;color:#e98c75}
+.crediti{padding:0 clamp(20px,5vw,64px) 22px;font-size:12px;color:#9d927f}
+.crediti a{color:#cfc5b2}
 .striscia img{display:block;width:100%;height:clamp(260px,46vw,640px);object-fit:cover}
 .striscia figcaption{padding:10px clamp(20px,5vw,64px);font-size:12.5px;color:var(--tenue)}
 h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.03;letter-spacing:-.02em}
@@ -115,13 +135,20 @@ footer a{color:var(--sumi)}
 @media (min-width:821px){.fuori .barra{left:auto;right:20px;width:auto}.barra .btn{width:auto}}
 @media (max-width:1060px){.stagioni{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){
+ .pannelli{flex-direction:column;gap:5px}
+ .pan .nome{font-size:clamp(38px,11vw,64px)}
+ .pan .motto{white-space:normal}
+ .pan .nome{transition:font-size .4s}
+ .pannelli.vivo .pan:not(.aperto) .nome{font-size:30px}
+ .pannelli.vivo .pan:not(.aperto) .k{display:none}
+ .pannelli.vivo .pan:not(.aperto) figcaption{bottom:12px}
  .stagioni{grid-template-columns:1fr}
  body{font-size:17px}
  .riga{grid-template-columns:1fr;gap:12px}
  .btn{width:100%;justify-content:center}
  .cab .mini{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.pannelli{height:auto;flex-direction:column}.pan{flex:none!important;height:46vh}.pan img{transform:none!important}.pan .motto{opacity:1;transform:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tonykansaiguide.com/it/guida-privata-giappone-kansai/#antonio","name":"Antonio","jobTitle":"Coordinatore di viaggi in Giappone","knowsLanguage":["es","en","ja","ca"],"worksFor":{"@type":"LocalBusiness","@id":"https://tonykansaiguide.com/#negocio","name":"Tony Kansai Guide"},"sameAs":["https://tonykansaiguide.com/familias/"],"contactPoint":{"@type":"ContactPoint","telephone":"+817090508554","contactType":"customer service","availableLanguage":["Spanish","English","Japanese","Catalan"]}},{"@type":"Service","name":"Guida privata in italiano in Giappone (Kyoto, Osaka, Nara, Himeji, Hiroshima)","description":"Tour privati in italiano a Kyoto, Osaka, Nara, Himeji e Hiroshima con le guide italiane del team Tony Kansai Guide. Prezzo unico per gruppo (fino a 6 persone). Scrivete direttamente ad Antonio, il coordinatore, su WhatsApp.","inLanguage":"it","availableLanguage":["Italian","Spanish","English"],"url":"https://tonykansaiguide.com/it/guida-privata-giappone-kansai/","provider":{"@id":"https://tonykansaiguide.com/it/guida-privata-giappone-kansai/#antonio"},"areaServed":["Kyoto","Osaka","Nara","Kobe","Himeji","Hiroshima"],"offers":[{"@type":"AggregateOffer","name":"Tour breve a Kyoto (2 ore)","priceCurrency":"JPY","lowPrice":25000,"highPrice":25000},{"@type":"AggregateOffer","name":"Mezza giornata (4 ore)","priceCurrency":"JPY","lowPrice":38000,"highPrice":45000},{"@type":"AggregateOffer","name":"Giornata intera (8 ore)","priceCurrency":"JPY","lowPrice":58000,"highPrice":70000}]},{"@type":"FAQPage","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Quanto costa un tour privato?","acceptedAnswer":{"@type":"Answer","text":"Il prezzo è per gruppo (fino a 6 persone), non a persona. Mezza giornata (4 ore) da ¥38.000, giornata intera (8 ore) da ¥58.000; la data del tour decide la stagione. Gruppi da 7 a 14 persone su richiesta, con supplemento."}},{"@type":"Question","name":"Che cosa è incluso?","acceptedAnswer":{"@type":"Answer","text":"Incontro in hotel, percorso, spiegazioni e aiuto con treni, biglietti e pranzo. Sono esclusi i biglietti d’ingresso e il trasporto della guida, che si pagano al momento. I pasti si pagano a parte."}},{"@type":"Question","name":"In che lingua si svolge il tour?","acceptedAnswer":{"@type":"Answer","text":"Nel team ci sono tre guide italiane, preparate e coordinate da Antonio: il tour può svolgersi in italiano. Se preferite, è possibile anche in spagnolo o in inglese. Antonio, che coordina le prenotazioni, scrive in spagnolo, inglese e giapponese (e catalano): scrivetegli pure in inglese o spagnolo e vi mette in contatto con la guida italiana."}},{"@type":"Question","name":"Come si prenota e come si paga?","acceptedAnswer":{"@type":"Answer","text":"Scrivete ad Antonio su WhatsApp con date, numero di persone e hotel. Il pagamento avviene con Wise, Revolut o in contanti in yen; i dettagli dell’acconto vengono concordati per iscritto, senza pagare nulla alla richiesta. La cancellazione è gratuita fino a 72 ore prima del tour (7 giorni nel periodo dei ciliegi in fiore)."}},{"@type":"Question","name":"Va bene per genitori anziani o bambini? E per chi mangia halal?","acceptedAnswer":{"@type":"Answer","text":"Sì. Il percorso viene costruito sui vostri ritmi, con pause e soluzioni di mobilità già verificate. Pasti halal o vegetariani e pause per la preghiera possono essere pianificati durante la giornata."}}]}]}</script>
 </head>
@@ -146,7 +173,7 @@ footer a{color:var(--sumi)}
 <div data-reveal data-text="Templi dove il tempo rallenta. Maestri artigiani che lavorano come cent’anni fa. Una tavola che cambia a ogni stagione. È questo il Giappone che vi accompagniamo a vedere: a piedi, in treno, senza fretta."><p class="fb">Templi dove il tempo rallenta. Maestri artigiani che lavorano come cent’anni fa. Una tavola che cambia a ogni stagione. È questo il Giappone che vi accompagniamo a vedere: a piedi, in treno, senza fretta.</p></div>
 </div></section>
 
-<figure class="striscia"><img src="/familias/foto/fushimi-1080.webp" srcset="/familias/foto/fushimi-720.webp 720w, /familias/foto/fushimi-1080.webp 1080w, /familias/foto/fushimi-1920.webp 1920w" sizes="100vw" alt="Il sentiero dei torii di Fushimi Inari a Kyoto" width="1920" height="1280" loading="lazy" decoding="async"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg" rel="nofollow">Basile Morin</a> (CC BY-SA 4.0)</figcaption></figure>
+<figure class="striscia ascii" data-ascii data-src="/familias/foto/fushimi-1080.webp"><div class="quadro"><img src="/familias/foto/fushimi-1080.webp" srcset="/familias/foto/fushimi-720.webp 720w, /familias/foto/fushimi-1080.webp 1080w, /familias/foto/fushimi-1920.webp 1920w" sizes="100vw" alt="Il sentiero dei torii di Fushimi Inari a Kyoto" width="1920" height="1280" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg" rel="nofollow">Basile Morin</a> (CC BY-SA 4.0)</figcaption></figure>
 
 <section><div class="larg">
 <h2>Quello che cercate, in quattro parole.</h2>
@@ -155,6 +182,18 @@ footer a{color:var(--sumi)}
 <div class="riga"><div><span class="n">03</span><h3>Tavola</h3><span class="jp">Washoku</span></div><p>La cucina giapponese segue le stagioni. A Osaka si mangia nei mercati e nei locali dove vanno i giapponesi, non dove fanno la fila i turisti. Pasti halal o vegetariani si possono pianificare.</p></div>
 <div class="riga"><div><span class="n">04</span><h3>Quiete</h3><span class="jp">Giardini e boschi</span></div><p>Il bosco di bambù di Arashiyama all’alba, il parco di Nara, i giardini dei templi. Il Giappone ha anche questo: luoghi dove fermarsi, senza fretta e senza folla di gruppo.</p></div>
 </div></section>
+
+<section class="citta" data-citta aria-label="Le città dei nostri tour">
+<div class="testa"><p class="et">Cinque città, una guida tutta per voi</p><h2>Dove vi accompagniamo.</h2></div>
+<div class="pannelli">
+<figure class="pan aperto"><img src="/familias/foto/kioto-1080.webp" srcset="/familias/foto/kioto-720.webp 720w, /familias/foto/kioto-1080.webp 1080w, /familias/foto/kioto-1920.webp 1920w" sizes="(max-width:820px) 100vw, 60vw" alt="Il tempio di Kiyomizu-dera in autunno" width="1920" height="1181" loading="lazy" decoding="async"><figcaption><span class="k">01</span><span class="nome">Kyoto</span><span class="motto">Mille anni da capitale</span></figcaption></figure>
+<figure class="pan"><img src="/familias/foto/osaka-1080.webp" srcset="/familias/foto/osaka-720.webp 720w, /familias/foto/osaka-1080.webp 1080w, /familias/foto/osaka-1920.webp 1920w" sizes="(max-width:820px) 100vw, 60vw" alt="Il castello di Osaka e il suo fossato" width="1920" height="1280" loading="lazy" decoding="async"><figcaption><span class="k">02</span><span class="nome">Osaka</span><span class="motto">Il castello, i mercati, la cucina di strada</span></figcaption></figure>
+<figure class="pan"><img src="/familias/foto/nara-1080.webp" srcset="/familias/foto/nara-720.webp 720w, /familias/foto/nara-1080.webp 1080w, /familias/foto/nara-1920.webp 1920w" sizes="(max-width:820px) 100vw, 60vw" alt="Cervi davanti al Tōdai-ji di Nara" width="1920" height="1278" loading="lazy" decoding="async"><figcaption><span class="k">03</span><span class="nome">Nara</span><span class="motto">Il Grande Buddha e i cervi</span></figcaption></figure>
+<figure class="pan"><img src="/familias/foto/himeji-1080.webp" srcset="/familias/foto/himeji-720.webp 720w, /familias/foto/himeji-1080.webp 1080w, /familias/foto/himeji-1920.webp 1920w" sizes="(max-width:820px) 100vw, 60vw" alt="Il castello di Himeji" width="1920" height="1280" loading="lazy" decoding="async"><figcaption><span class="k">04</span><span class="nome">Himeji</span><span class="motto">Il castello bianco, patrimonio UNESCO</span></figcaption></figure>
+<figure class="pan"><img src="/familias/foto/miyajima-1080.webp" srcset="/familias/foto/miyajima-720.webp 720w, /familias/foto/miyajima-1080.webp 1080w, /familias/foto/miyajima-1920.webp 1920w" sizes="(max-width:820px) 100vw, 60vw" alt="Il grande torii di Itsukushima a Miyajima" width="1920" height="1281" loading="lazy" decoding="async"><figcaption><span class="k">05</span><span class="nome">Hiroshima</span><span class="motto">Il torii nel mare di Miyajima</span></figcaption></figure>
+</div>
+<p class="crediti">Foto: <a href="https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg" rel="nofollow">Martin Falbisoner</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg" rel="nofollow">Martin Falbisoner</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Nara_deer_lounging_at_Todaiji.jpg" rel="nofollow">Photos of Japan</a> (CC0) · <a href="https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg" rel="nofollow">Nikos Kitsakis</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Itsukushima_Gate.jpg" rel="nofollow">JordyMeow</a> (CC BY-SA 3.0)</p>
+</section>
 
 <section class="prezzi" id="tariffe"><div class="larg">
 <h2>Quanto costa, nel vostro periodo</h2>
@@ -193,14 +232,14 @@ footer a{color:var(--sumi)}
 </main>
 <footer>
 <span><a href="/">Tony Kansai Guide</a> · Altre lingue: <a href="/familias/" hreflang="es" lang="es">Español</a> · <a href="/en/" hreflang="en" lang="en">English</a></span>
-<span>Effetti: React Bits (MIT + Commons Clause), © David Haz.</span>
+<span>Effetti: React Bits (MIT + Commons Clause), © David Haz · GSAP.</span>
 </footer>
 <div class="barra"><a class="btn" href="https://wa.me/817090508554?text=Ciao%20Antonio%2C%20ho%20visto%20la%20pagina%20per%20viaggiatori%20italiani%20di%20Tony%20Kansai%20Guide.%20%2F%20Hello%20Antonio%2C%20I%20found%20your%20page%20for%20Italian%20travellers.%0ADate%20%2F%20Dates%3A%0APersone%20%2F%20People%3A%0AHotel%20o%20citt%C3%A0%20%2F%20Hotel%20or%20city%3A%0ACosa%20vorremmo%20vedere%20%2F%20What%20we%20would%20like%20to%20see%3A" data-wa><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.5 4.43c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg>Scrivi ad Antonio su WhatsApp</a></div>
 <script>
 // Barra de WhatsApp fija fuera del hero y del bloque de contacto, y temporada (de hoy o de la fecha elegida) resaltada en las tarjetas de precio.
 (function(){var h=document.querySelector('[data-eroe]');
-var c=document.getElementById('contatto'),v={h:1,c:0};function r(){document.documentElement.classList.toggle('fuori',!v.h&&!v.c)}
-if('IntersectionObserver'in window){[[h,'h'],[c,'c']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
+var c=document.getElementById('contatto'),z=document.querySelector('[data-citta]'),v={h:1,c:0,z:0};function r(){document.documentElement.classList.toggle('fuori',!v.h&&!v.c&&!v.z)}
+if('IntersectionObserver'in window){[[h,'h'],[c,'c'],[z,'z']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
 var NOMI={sakura:'Ciliegi in fiore',normal:'Stagione normale',otono:'Autunno',invierno:'Inverno'};
 function st(n){return n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=229)?'invierno':'normal'}
 function mostra(n,scelta){var t=st(n),g=document.querySelector('.stagioni');
