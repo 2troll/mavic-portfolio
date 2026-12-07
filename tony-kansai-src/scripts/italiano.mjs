@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Página para viajeros italianos (8-12-2026, pedido de Tony): /it/guida-privata-giappone-kansai/
 // El contacto es Antonio (coordinador), WhatsApp +81 70-9050-8554 (el mismo de /familias/).
-// Datos que constan: Antonio habla español, japonés, inglés y catalán; NO consta que hable
-// italiano ni que el equipo tenga guía en italiano → la página lo dice con honestidad
-// (guía en español/inglés) y NO promete italiano. Precios = public/prices.json (fuente única).
+// Datos que constan: Antonio habla español, japonés, inglés y catalán (NO italiano). Desde el
+// 8-12 (dicho por Tony) hay 3 guías italianos en el equipo, preparados por Antonio → la página
+// ofrece tour en italiano; sin nombres ni licencias (no constan). Antonio atiende en ES/EN. Precios = public/prices.json (fuente única).
 // v2 (8-12): formato simple, un solo objetivo = escribir a Antonio. Efectos de React Bits
 // (versión gratuita) vía src/islas/italiano.tsx → public/it/italiano.js. Tipografía: Bodoni Moda
 // (de Parma, Bodoni) + Hanken Grotesk. Conceptos japoneses en romaji (shokunin, washoku).
@@ -42,10 +42,10 @@ function foto(k, alt, sizes, { eager = false, ancho = [720, 1080, 1920] } = {}) 
 }
 
 const T = {
-  title: 'Guida privata in Giappone per italiani | Kyoto, Osaka, Nara · Tony Kansai Guide',
-  desc: 'Tour privati a Kyoto, Osaka, Nara, Himeji e Hiroshima con guide professionali del team Tony Kansai Guide. Prezzo unico per gruppo (fino a 6 persone). Scrivete direttamente ad Antonio su WhatsApp.',
+  title: 'Guida privata in Giappone in italiano | Kyoto, Osaka, Nara · Tony Kansai Guide',
+  desc: 'Tour privati in italiano a Kyoto, Osaka, Nara, Himeji e Hiroshima con le guide italiane del team Tony Kansai Guide. Prezzo unico per gruppo (fino a 6 persone). Scrivete direttamente ad Antonio, il coordinatore, su WhatsApp.',
   h1: 'Il Giappone che cercate, spiegato da chi ci vive.',
-  sub: 'Tour privati a Kyoto, Osaka, Nara, Himeji e Hiroshima. Una guida professionale tutta per voi, un prezzo unico per il gruppo.',
+  sub: 'Tour privati a Kyoto, Osaka, Nara, Himeji e Hiroshima, con guide italiane del nostro team. Una guida tutta per voi, un prezzo unico per il gruppo.',
   cta: 'Scrivi ad Antonio su WhatsApp',
   msg: 'Ciao Antonio, ho visto la pagina per viaggiatori italiani di Tony Kansai Guide. / Hello Antonio, I found your page for Italian travellers.\nDate / Dates:\nPersone / People:\nHotel o città / Hotel or city:\nCosa vorremmo vedere / What we would like to see:',
   manifesto: 'Templi dove il tempo rallenta. Maestri artigiani che lavorano come cent’anni fa. Una tavola che cambia a ogni stagione. È questo il Giappone che vi accompagniamo a vedere: a piedi, in treno, senza fretta.',
@@ -63,7 +63,7 @@ const COSE = [
 const FAQ = [
   ['Quanto costa un tour privato?', `Il prezzo è per gruppo (fino a 6 persone), non a persona. Mezza giornata (4 ore) da ${yen(minimo('half_day_4h'))}, giornata intera (8 ore) da ${yen(minimo('full_day_8h'))}; la data del tour decide la stagione. Gruppi da 7 a 14 persone su richiesta, con supplemento.`],
   ['Che cosa è incluso?', 'Incontro in hotel, percorso, spiegazioni e aiuto con treni, biglietti e pranzo. Sono esclusi i biglietti d’ingresso e il trasporto della guida, che si pagano al momento. I pasti si pagano a parte.'],
-  ['In che lingua si svolge il tour?', 'Le guide e Antonio lavorano in spagnolo, inglese e giapponese (Antonio parla anche catalano). Al momento non garantiamo una guida in italiano: se l’inglese o lo spagnolo vanno bene al vostro gruppo, scriveteci; altrimenti vi diciamo subito con onestà cosa è possibile.'],
+  ['In che lingua si svolge il tour?', 'Nel team ci sono tre guide italiane, preparate e coordinate da Antonio: il tour può svolgersi in italiano. Se preferite, è possibile anche in spagnolo o in inglese. Antonio, che coordina le prenotazioni, scrive in spagnolo, inglese e giapponese (e catalano): scrivetegli pure in inglese o spagnolo e vi mette in contatto con la guida italiana.'],
   ['Come si prenota e come si paga?', 'Scrivete ad Antonio su WhatsApp con date, numero di persone e hotel. Il pagamento avviene con Wise, Revolut o in contanti in yen; i dettagli dell’acconto vengono concordati per iscritto, senza pagare nulla alla richiesta. La cancellazione è gratuita fino a 72 ore prima del tour (7 giorni nel periodo dei ciliegi in fiore).'],
   ['Va bene per genitori anziani o bambini? E per chi mangia halal?', 'Sì. Il percorso viene costruito sui vostri ritmi, con pause e soluzioni di mobilità già verificate. Pasti halal o vegetariani e pause per la preghiera possono essere pianificati durante la giornata.'],
 ]
@@ -170,7 +170,7 @@ footer a{color:var(--sumi)}
 const ICONO_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.5 4.43c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg>'
 
 const soloTesto = (h) => h.replace(/<[^>]+>/g, '')
-const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Risponde in spagnolo, inglese e giapponese</small></span>`
+const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio scrive in spagnolo, inglese e giapponese · i tour, anche in italiano</small></span>`
 
 function pagina() {
   const wa = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(T.msg)}`
@@ -179,7 +179,7 @@ function pagina() {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Person', '@id': `${URL_PAGINA}#antonio`, name: 'Antonio', jobTitle: 'Coordinatore di viaggi in Giappone', knowsLanguage: ['es', 'en', 'ja', 'ca'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, sameAs: [`${BASE}/familias/`], contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Spanish', 'English', 'Japanese', 'Catalan'] } },
-      { '@type': 'Service', name: 'Guida privata in Giappone (Kyoto, Osaka, Nara, Himeji, Hiroshima)', description: T.desc, inLanguage: 'it', url: URL_PAGINA, provider: { '@id': `${URL_PAGINA}#antonio` }, areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji', 'Hiroshima'],
+      { '@type': 'Service', name: 'Guida privata in italiano in Giappone (Kyoto, Osaka, Nara, Himeji, Hiroshima)', description: T.desc, inLanguage: 'it', availableLanguage: ['Italian', 'Spanish', 'English'], url: URL_PAGINA, provider: { '@id': `${URL_PAGINA}#antonio` }, areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji', 'Hiroshima'],
         offers: [['kyoto_short_tour_2h', 'Tour breve a Kyoto (2 ore)'], ['half_day_4h', 'Mezza giornata (4 ore)'], ['full_day_8h', 'Giornata intera (8 ore)']].map(([c, n]) => ({ '@type': 'AggregateOffer', name: n, priceCurrency: 'JPY', lowPrice: minimo(c), highPrice: Math.max(...ORDEN.map((id) => precio(id, c))) })) },
       { '@type': 'FAQPage', inLanguage: 'it', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: soloTesto(a) } })) },
     ],
@@ -256,7 +256,7 @@ ${FILAS.map(fila).join('\n')}
 
 <section class="contatto" id="contatto"><div class="larg">
 <h2>Scrivete direttamente ad Antonio.</h2>
-<p>Antonio è il coordinatore dei viaggi del team: vive in Giappone da 4 anni e vi mette in contatto con la guida giusta per il vostro gruppo.</p>
+<p>Antonio è il coordinatore dei viaggi del team: vive in Giappone da 4 anni e prepara le nostre tre guide italiane e vi mette in contatto con quella giusta per il vostro gruppo.</p>
 <ul><li>le date del viaggio</li><li>quante persone siete</li><li>l’hotel o la città</li><li>cosa vi piacerebbe vedere</li></ul><br>
 <a class="btn chiaro" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a>
 ${NUMERO}
