@@ -128,6 +128,24 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .lista li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--linea);font-size:clamp(18px,1.8vw,24px)}
 .lista small{display:block;font-size:14px;color:var(--tenue)}
 .lista .yen{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,36px);white-space:nowrap}
+.scelta{margin:clamp(24px,3vw,40px) 0;display:grid;gap:10px;max-width:34em}
+.scelta label{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:500}
+.scelta input{font:inherit;font-size:20px;padding:14px 16px;border:2px solid var(--sumi);border-radius:12px;background:var(--carta);color:var(--sumi);max-width:16em}
+.esito{margin:0;font-size:17px;font-weight:600;color:var(--shu)}
+.stagioni{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stag{background:var(--carta);border:2px solid var(--linea);border-radius:18px;padding:22px 20px;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.stag h3{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,30px);line-height:1.1}
+.stag .date{margin:4px 0 18px;font-size:14px;font-weight:600;color:var(--tenue)}
+.stag dl{margin:0}.stag dl>div{padding:12px 0;border-top:1px solid var(--linea)}
+.stag dt{font-size:15px;font-weight:600}.stag dt small{display:inline;margin-left:6px;font-weight:400;color:var(--tenue)}
+.stag dd{margin:2px 0 0}.stag dd .yen{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.3vw,48px);line-height:1.1;white-space:nowrap}
+.stag dd em{font-size:15px;font-style:normal;color:var(--tenue);margin-right:2px}
+.stag .breve{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:14px;color:var(--tenue)}
+.stag.attiva{background:var(--sumi);color:var(--carta);border-color:var(--sumi);transform:translateY(-6px)}
+.stag.attiva .date,.stag.attiva dt small,.stag.attiva dd em,.stag.attiva .breve{color:#cfc5b2}
+.stag.attiva dl>div,.stag.attiva .breve{border-color:rgba(244,239,228,.22)}
+.stag.attiva h3::after{content:'Il vostro periodo';display:block;margin-top:6px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e98c75}
+.stagioni.scelta-fatta .stag:not(.attiva){opacity:.55}
 .piccolo{margin:18px 0 0;max-width:56em;font-size:15px;color:var(--tenue)}
 details.tab{margin-top:22px}
 details.tab summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--shu)}
@@ -158,7 +176,9 @@ footer a{color:var(--sumi)}
 .barra .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .fuori .barra{display:block}
 @media (min-width:821px){.fuori .barra{left:auto;right:20px;width:auto}.barra .btn{width:auto}}
+@media (max-width:1060px){.stagioni{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){
+ .stagioni{grid-template-columns:1fr}
  body{font-size:17px}
  .riga{grid-template-columns:1fr;gap:12px}
  .btn{width:100%;justify-content:center}
@@ -174,7 +194,8 @@ const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio
 
 function pagina() {
   const wa = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(T.msg)}`
-  const fila = ([clave, nome, det, desde]) => `<tr><th scope="row">${esc(nome)}<small>${esc(det)}</small></th>${ORDEN.map((id) => `<td data-t="${id}">${desde ? 'da ' : ''}${yen(precio(id, clave))}</td>`).join('')}</tr>`
+  // Una tarjeta por temporada, precios en grande; la que corresponde a la fecha se resalta (script al final).
+  const tarjeta = (id) => `<article class="stag" data-t="${id}"><h3>${esc(TEMPORADAS[id][0])}</h3><p class="date">${esc(TEMPORADAS[id][1])}</p><dl>${[['half_day_4h', 'Mezza giornata', '4 ore', false], ['full_day_8h', 'Giornata intera', '8 ore', false], ['long_day_trip_from', 'Gita lunga', 'Koyasan, Kumano…', true]].map(([c, n, d, da]) => `<div><dt>${esc(n)}<small>${esc(d)}</small></dt><dd>${da ? '<em>da</em> ' : ''}${yen(precio(id, c))}</dd></div>`).join('')}</dl><p class="breve">Tour breve a Kyoto (2 ore): ${yen(precio(id, 'kyoto_short_tour_2h'))}</p></article>`
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -237,20 +258,17 @@ ${COSE.map(([n, t, jp, p]) => `<div class="riga"><div><span class="n">${n}</span
 </div></section>
 
 <section class="prezzi" id="tariffe"><div class="larg">
-<h2>Quanto costa</h2>
-<p class="piccolo" style="margin:0">Per gruppo privato fino a 6 persone, non a persona. In yen giapponesi.</p>
-<ul class="lista">
-<li><span>Mezza giornata<small>4 ore</small></span><span>da ${yen(minimo('half_day_4h'))}</span></li>
-<li><span>Giornata intera<small>8 ore</small></span><span>da ${yen(minimo('full_day_8h'))}</span></li>
-<li><span>Gita lunga<small>Koyasan, Amanohashidate, Kumano…</small></span><span>da ${yen(minimo('long_day_trip_from'))}</span></li>
-</ul>
-<details class="tab"><summary>Tariffe per stagione</summary>
-<div class="tabella"><table>
-<thead><tr><th scope="col">Tour</th>${ORDEN.map((id) => `<th scope="col" data-t="${id}">${esc(TEMPORADAS[id][0])}<small>${esc(TEMPORADAS[id][1])}</small></th>`).join('')}</tr></thead>
-<tbody>
-${FILAS.map(fila).join('\n')}
-</tbody></table></div>
-</details>
+<h2>Quanto costa, nel vostro periodo</h2>
+<p class="piccolo" style="margin:0">Per gruppo privato fino a 6 persone, non a persona. In yen giapponesi. Il prezzo dipende dalla data del tour.</p>
+<div class="scelta">
+<label for="data">Quando viaggiate?</label>
+<input type="date" id="data" name="data">
+<p class="esito" id="esito" aria-live="polite">Evidenziata la stagione di oggi. Scegliete la data del vostro tour per vedere quella giusta.</p>
+</div>
+<div class="stagioni">
+${ORDEN.map(tarjeta).join('\n')}
+</div>
+<p class="piccolo" id="capodanno" hidden><strong>Capodanno (fine dicembre – inizio gennaio):</strong> in questi giorni la tariffa viene confermata da Antonio prima della prenotazione.</p>
 <p class="piccolo">Biglietti d’ingresso, trasporto della guida e pasti si pagano a parte, al momento. Gruppi da 7 a 14 persone su richiesta. La data del tour decide la stagione; la conferma è sempre scritta.</p>
 </div></section>
 
@@ -273,12 +291,22 @@ ${FAQ.map(([q, a]) => `<details class="q"><summary>${esc(q)}</summary><p>${a}</p
 </footer>
 <div class="barra"><a class="btn" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a></div>
 <script>
-// Barra de WhatsApp fija fuera del hero y del bloque de contacto, y estación de hoy resaltada en la tabla.
+// Barra de WhatsApp fija fuera del hero y del bloque de contacto, y temporada (de hoy o de la fecha elegida) resaltada en las tarjetas de precio.
 (function(){var h=document.querySelector('[data-eroe]');
 var c=document.getElementById('contatto'),v={h:1,c:0};function r(){document.documentElement.classList.toggle('fuori',!v.h&&!v.c)}
 if('IntersectionObserver'in window){[[h,'h'],[c,'c']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
-var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=228)?'invierno':'normal';
-document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('oggi')})})()
+var NOMI={sakura:'Ciliegi in fiore',normal:'Stagione normale',otono:'Autunno',invierno:'Inverno'};
+function st(n){return n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=229)?'invierno':'normal'}
+function mostra(n,scelta){var t=st(n),g=document.querySelector('.stagioni');
+document.querySelectorAll('.stag').forEach(function(c){c.classList.toggle('attiva',c.getAttribute('data-t')===t)});
+g.classList.toggle('scelta-fatta',!!scelta);
+document.getElementById('capodanno').hidden=!(n>=1228||n<=104);
+return t}
+var o=new Date();mostra((o.getMonth()+1)*100+o.getDate(),false);
+var inp=document.getElementById('data');
+if(inp)inp.addEventListener('change',function(){var v=inp.value;if(!v)return;var p=v.split('-'),n=(+p[1])*100+(+p[2]);var t=mostra(n,true);
+document.getElementById('esito').textContent='Il vostro tour cade in: '+NOMI[t]+'. Ecco le tariffe giuste per il vostro gruppo.'})
+})()
 </script>
 <script src="/it/italiano.js" defer></script>
 </body>

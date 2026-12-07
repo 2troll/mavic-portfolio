@@ -65,6 +65,24 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .lista li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--linea);font-size:clamp(18px,1.8vw,24px)}
 .lista small{display:block;font-size:14px;color:var(--tenue)}
 .lista .yen{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,36px);white-space:nowrap}
+.scelta{margin:clamp(24px,3vw,40px) 0;display:grid;gap:10px;max-width:34em}
+.scelta label{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:500}
+.scelta input{font:inherit;font-size:20px;padding:14px 16px;border:2px solid var(--sumi);border-radius:12px;background:var(--carta);color:var(--sumi);max-width:16em}
+.esito{margin:0;font-size:17px;font-weight:600;color:var(--shu)}
+.stagioni{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stag{background:var(--carta);border:2px solid var(--linea);border-radius:18px;padding:22px 20px;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.stag h3{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,30px);line-height:1.1}
+.stag .date{margin:4px 0 18px;font-size:14px;font-weight:600;color:var(--tenue)}
+.stag dl{margin:0}.stag dl>div{padding:12px 0;border-top:1px solid var(--linea)}
+.stag dt{font-size:15px;font-weight:600}.stag dt small{display:inline;margin-left:6px;font-weight:400;color:var(--tenue)}
+.stag dd{margin:2px 0 0}.stag dd .yen{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.3vw,48px);line-height:1.1;white-space:nowrap}
+.stag dd em{font-size:15px;font-style:normal;color:var(--tenue);margin-right:2px}
+.stag .breve{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:14px;color:var(--tenue)}
+.stag.attiva{background:var(--sumi);color:var(--carta);border-color:var(--sumi);transform:translateY(-6px)}
+.stag.attiva .date,.stag.attiva dt small,.stag.attiva dd em,.stag.attiva .breve{color:#cfc5b2}
+.stag.attiva dl>div,.stag.attiva .breve{border-color:rgba(244,239,228,.22)}
+.stag.attiva h3::after{content:'Il vostro periodo';display:block;margin-top:6px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e98c75}
+.stagioni.scelta-fatta .stag:not(.attiva){opacity:.55}
 .piccolo{margin:18px 0 0;max-width:56em;font-size:15px;color:var(--tenue)}
 details.tab{margin-top:22px}
 details.tab summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--shu)}
@@ -95,7 +113,9 @@ footer a{color:var(--sumi)}
 .barra .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .fuori .barra{display:block}
 @media (min-width:821px){.fuori .barra{left:auto;right:20px;width:auto}.barra .btn{width:auto}}
+@media (max-width:1060px){.stagioni{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){
+ .stagioni{grid-template-columns:1fr}
  body{font-size:17px}
  .riga{grid-template-columns:1fr;gap:12px}
  .btn{width:100%;justify-content:center}
@@ -137,23 +157,20 @@ footer a{color:var(--sumi)}
 </div></section>
 
 <section class="prezzi" id="tariffe"><div class="larg">
-<h2>Quanto costa</h2>
-<p class="piccolo" style="margin:0">Per gruppo privato fino a 6 persone, non a persona. In yen giapponesi.</p>
-<ul class="lista">
-<li><span>Mezza giornata<small>4 ore</small></span><span>da <span class="yen">¥38.000</span></span></li>
-<li><span>Giornata intera<small>8 ore</small></span><span>da <span class="yen">¥58.000</span></span></li>
-<li><span>Gita lunga<small>Koyasan, Amanohashidate, Kumano…</small></span><span>da <span class="yen">¥70.000</span></span></li>
-</ul>
-<details class="tab"><summary>Tariffe per stagione</summary>
-<div class="tabella"><table>
-<thead><tr><th scope="col">Tour</th><th scope="col" data-t="sakura">Ciliegi in fiore<small>1 mar – 25 apr</small></th><th scope="col" data-t="normal">Stagione normale<small>26 apr – 19 ott</small></th><th scope="col" data-t="otono">Autunno<small>20 ott – 12 dic</small></th><th scope="col" data-t="invierno">Inverno<small>13 dic – 28 feb</small></th></tr></thead>
-<tbody>
-<tr><th scope="row">Tour breve a Kyoto<small>2 ore</small></th><td data-t="sakura"><span class="yen">¥25.000</span></td><td data-t="normal"><span class="yen">¥25.000</span></td><td data-t="otono"><span class="yen">¥25.000</span></td><td data-t="invierno"><span class="yen">¥25.000</span></td></tr>
-<tr><th scope="row">Mezza giornata<small>4 ore</small></th><td data-t="sakura"><span class="yen">¥45.000</span></td><td data-t="normal"><span class="yen">¥38.000</span></td><td data-t="otono"><span class="yen">¥44.000</span></td><td data-t="invierno"><span class="yen">¥42.000</span></td></tr>
-<tr><th scope="row">Giornata intera<small>8 ore</small></th><td data-t="sakura"><span class="yen">¥70.000</span></td><td data-t="normal"><span class="yen">¥58.000</span></td><td data-t="otono"><span class="yen">¥67.000</span></td><td data-t="invierno"><span class="yen">¥64.000</span></td></tr>
-<tr><th scope="row">Gita lunga<small>Koyasan, Amanohashidate, Kumano…</small></th><td data-t="sakura">da <span class="yen">¥85.000</span></td><td data-t="normal">da <span class="yen">¥70.000</span></td><td data-t="otono">da <span class="yen">¥81.000</span></td><td data-t="invierno">da <span class="yen">¥77.000</span></td></tr>
-</tbody></table></div>
-</details>
+<h2>Quanto costa, nel vostro periodo</h2>
+<p class="piccolo" style="margin:0">Per gruppo privato fino a 6 persone, non a persona. In yen giapponesi. Il prezzo dipende dalla data del tour.</p>
+<div class="scelta">
+<label for="data">Quando viaggiate?</label>
+<input type="date" id="data" name="data">
+<p class="esito" id="esito" aria-live="polite">Evidenziata la stagione di oggi. Scegliete la data del vostro tour per vedere quella giusta.</p>
+</div>
+<div class="stagioni">
+<article class="stag" data-t="sakura"><h3>Ciliegi in fiore</h3><p class="date">1 mar – 25 apr</p><dl><div><dt>Mezza giornata<small>4 ore</small></dt><dd><span class="yen">¥45.000</span></dd></div><div><dt>Giornata intera<small>8 ore</small></dt><dd><span class="yen">¥70.000</span></dd></div><div><dt>Gita lunga<small>Koyasan, Kumano…</small></dt><dd><em>da</em> <span class="yen">¥85.000</span></dd></div></dl><p class="breve">Tour breve a Kyoto (2 ore): <span class="yen">¥25.000</span></p></article>
+<article class="stag" data-t="normal"><h3>Stagione normale</h3><p class="date">26 apr – 19 ott</p><dl><div><dt>Mezza giornata<small>4 ore</small></dt><dd><span class="yen">¥38.000</span></dd></div><div><dt>Giornata intera<small>8 ore</small></dt><dd><span class="yen">¥58.000</span></dd></div><div><dt>Gita lunga<small>Koyasan, Kumano…</small></dt><dd><em>da</em> <span class="yen">¥70.000</span></dd></div></dl><p class="breve">Tour breve a Kyoto (2 ore): <span class="yen">¥25.000</span></p></article>
+<article class="stag" data-t="otono"><h3>Autunno</h3><p class="date">20 ott – 12 dic</p><dl><div><dt>Mezza giornata<small>4 ore</small></dt><dd><span class="yen">¥44.000</span></dd></div><div><dt>Giornata intera<small>8 ore</small></dt><dd><span class="yen">¥67.000</span></dd></div><div><dt>Gita lunga<small>Koyasan, Kumano…</small></dt><dd><em>da</em> <span class="yen">¥81.000</span></dd></div></dl><p class="breve">Tour breve a Kyoto (2 ore): <span class="yen">¥25.000</span></p></article>
+<article class="stag" data-t="invierno"><h3>Inverno</h3><p class="date">13 dic – 28 feb</p><dl><div><dt>Mezza giornata<small>4 ore</small></dt><dd><span class="yen">¥42.000</span></dd></div><div><dt>Giornata intera<small>8 ore</small></dt><dd><span class="yen">¥64.000</span></dd></div><div><dt>Gita lunga<small>Koyasan, Kumano…</small></dt><dd><em>da</em> <span class="yen">¥77.000</span></dd></div></dl><p class="breve">Tour breve a Kyoto (2 ore): <span class="yen">¥25.000</span></p></article>
+</div>
+<p class="piccolo" id="capodanno" hidden><strong>Capodanno (fine dicembre – inizio gennaio):</strong> in questi giorni la tariffa viene confermata da Antonio prima della prenotazione.</p>
 <p class="piccolo">Biglietti d’ingresso, trasporto della guida e pasti si pagano a parte, al momento. Gruppi da 7 a 14 persone su richiesta. La data del tour decide la stagione; la conferma è sempre scritta.</p>
 </div></section>
 
@@ -180,12 +197,22 @@ footer a{color:var(--sumi)}
 </footer>
 <div class="barra"><a class="btn" href="https://wa.me/817090508554?text=Ciao%20Antonio%2C%20ho%20visto%20la%20pagina%20per%20viaggiatori%20italiani%20di%20Tony%20Kansai%20Guide.%20%2F%20Hello%20Antonio%2C%20I%20found%20your%20page%20for%20Italian%20travellers.%0ADate%20%2F%20Dates%3A%0APersone%20%2F%20People%3A%0AHotel%20o%20citt%C3%A0%20%2F%20Hotel%20or%20city%3A%0ACosa%20vorremmo%20vedere%20%2F%20What%20we%20would%20like%20to%20see%3A" data-wa><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.5 4.43c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg>Scrivi ad Antonio su WhatsApp</a></div>
 <script>
-// Barra de WhatsApp fija fuera del hero y del bloque de contacto, y estación de hoy resaltada en la tabla.
+// Barra de WhatsApp fija fuera del hero y del bloque de contacto, y temporada (de hoy o de la fecha elegida) resaltada en las tarjetas de precio.
 (function(){var h=document.querySelector('[data-eroe]');
 var c=document.getElementById('contatto'),v={h:1,c:0};function r(){document.documentElement.classList.toggle('fuori',!v.h&&!v.c)}
 if('IntersectionObserver'in window){[[h,'h'],[c,'c']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
-var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=228)?'invierno':'normal';
-document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('oggi')})})()
+var NOMI={sakura:'Ciliegi in fiore',normal:'Stagione normale',otono:'Autunno',invierno:'Inverno'};
+function st(n){return n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=229)?'invierno':'normal'}
+function mostra(n,scelta){var t=st(n),g=document.querySelector('.stagioni');
+document.querySelectorAll('.stag').forEach(function(c){c.classList.toggle('attiva',c.getAttribute('data-t')===t)});
+g.classList.toggle('scelta-fatta',!!scelta);
+document.getElementById('capodanno').hidden=!(n>=1228||n<=104);
+return t}
+var o=new Date();mostra((o.getMonth()+1)*100+o.getDate(),false);
+var inp=document.getElementById('data');
+if(inp)inp.addEventListener('change',function(){var v=inp.value;if(!v)return;var p=v.split('-'),n=(+p[1])*100+(+p[2]);var t=mostra(n,true);
+document.getElementById('esito').textContent='Il vostro tour cade in: '+NOMI[t]+'. Ecco le tariffe giuste per il vostro gruppo.'})
+})()
 </script>
 <script src="/it/italiano.js" defer></script>
 </body>
