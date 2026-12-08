@@ -1567,6 +1567,9 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         {/* Precios justo después de los tours: es lo primero que busca quien
             llega desde el móvil (Clarity, 23-10-2026), antes que las reseñas.
             Troncal: un solo precio de referencia; el resto, a dos clics. */}
+        {/* Larion (/ru/ y /larion/): reseñas más arriba, justo tras los tours y antes del precio (Tony, 8-12-2026). */}
+        {!simple && p.guia === 'larion' && seccionResenas}
+
         {simple ? null : troncal ? <PrecioReferencia p={p} /> : (
           <section id="precios" className="v7-seccion">
             <h2>{p.precios.titulo}</h2>
@@ -1582,7 +1585,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         )}
 
         {/* Portada española: las reseñas van arriba, tras la portada (ver seccionResenas). */}
-        {!simple && seccionResenas}
+        {!simple && p.guia !== 'larion' && seccionResenas}
 
 
         {/* Desde aquí hasta las preguntas, solo /ru/ y /larion/. En la troncal de

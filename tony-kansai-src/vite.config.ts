@@ -10,7 +10,12 @@ const FIRMA = `/*! Tony Kansai Guide · (c) 2026 Tony Hanma · https://tonykansa
  * If you reuse, adapt or translate it, keep this notice and credit "Tony Hanma, tonykansaiguide.com" in the result.
  * Licence: ask tony@tonykansaiguide.com. */`
 
+// En el Mac no existe /api: se pide a la web en vivo (reseñas aprobadas desde el móvil).
+const apiEnVivo = { '/api': { target: 'https://tonykansaiguide.com', changeOrigin: true } }
+
 export default defineConfig({
+  server: { proxy: apiEnVivo },
+  preview: { proxy: apiEnVivo },
   plugins: singleFile ? [react(), viteSingleFile()] : [react()],
   base: process.env.VITE_CDN_BASE || '/',
   build: {
