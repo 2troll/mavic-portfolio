@@ -48,13 +48,13 @@ function foto(k, alt, sizes, { eager = false, ancho = [720, 1080, 1920] } = {}) 
 }
 
 const T = {
-  title: 'Guida privata in Giappone in italiano | Kyoto, Osaka, Nara · Tony Kansai Guide',
-  desc: 'Tour privati in italiano a Kyoto, Osaka, Nara, Himeji e Hiroshima con le guide italiane del team Tony Kansai Guide. Prezzo unico per gruppo (fino a 6 persone). Scrivete direttamente ad Antonio, il coordinatore, su WhatsApp.',
+  title: 'Guida privata in Giappone in italiano | Tokyo, Kyoto, Osaka, Nara · Tony Kansai Guide',
+  desc: 'Viaggi su misura e tour privati in tutto il Giappone, in italiano: Kyoto, Osaka, Nara, Tokyo, Hakone, Alpi giapponesi, Hiroshima. Guide italiane del team Tony Kansai Guide, prezzo unico per gruppo in Kansai. Scrivete direttamente ad Antonio, il coordinatore, su WhatsApp.',
   h1: 'Il Giappone che cercate, spiegato da chi ci vive.',
-  sub: 'Tour privati a Kyoto, Osaka, Nara, Himeji e Hiroshima, con guide italiane del nostro team. Una guida tutta per voi, un prezzo unico per il gruppo.',
+  sub: 'Tour privati e viaggi su misura in tutto il Giappone, con guide italiane del nostro team. Una guida tutta per voi, un prezzo unico per il gruppo.',
   cta: 'Scrivi ad Antonio su WhatsApp',
   msg: 'Ciao Antonio, ho visto la pagina per viaggiatori italiani di Tony Kansai Guide. / Hello Antonio, I found your page for Italian travellers.\nDate / Dates:\nPersone / People:\nHotel o città / Hotel or city:\nCosa vorremmo vedere / What we would like to see:',
-  manifesto: 'Templi dove il tempo rallenta. Maestri artigiani che lavorano come cent’anni fa. Una tavola che cambia a ogni stagione. È questo il Giappone che vi accompagniamo a vedere: a piedi, in treno, senza fretta.',
+  manifesto: 'Templi dove il tempo rallenta. Maestri artigiani che lavorano come cent’anni fa. Una tavola che cambia a ogni stagione. È questo il Giappone che vi accompagniamo a vedere, da Tokyo a Hiroshima: a piedi, in treno, senza fretta.',
 }
 
 // Lo que buscan los viajeros italianos, según lo que se encontró (8-12): cultura/autenticidad,
@@ -66,8 +66,16 @@ const COSE = [
   ['04', 'Quiete', 'Giardini e boschi', 'Il bosco di bambù di Arashiyama all’alba, il parco di Nara, i giardini dei templi. Il Giappone ha anche questo: luoghi dove fermarsi, senza fretta e senza folla di gruppo.'],
 ]
 
+const DOVE = [
+  ['Kansai', 'Kyoto, Osaka, Nara, Himeji, Kobe. Il cuore storico del Giappone: tour a giornata con tariffe fisse qui sotto.'],
+  ['Tokyo e dintorni', 'Tokyo, Hakone e il Monte Fuji. Preventivo su misura.'],
+  ['Alpi giapponesi', 'Takayama, Shirakawa-go e Kanazawa. Preventivo su misura.'],
+  ['Hiroshima e Miyajima', 'Il Memoriale della Pace e l’isola sacra, in un giorno da Osaka.'],
+]
+
 const FAQ = [
-  ['Quanto costa un tour privato?', `Il prezzo è per gruppo (fino a 6 persone), non a persona. Mezza giornata (4 ore) da ${yen(minimo('half_day_4h'))}, giornata intera (8 ore) da ${yen(minimo('full_day_8h'))}; la data del tour decide la stagione. Gruppi da 7 a 14 persone su richiesta, con supplemento.`],
+  ['Dove si può andare?', 'In tutto il Giappone. I tour a giornata in Kansai (Kyoto, Osaka, Nara, Himeji, Kobe, Hiroshima e Miyajima) hanno tariffe fisse per stagione; per Tokyo, Hakone, Monte Fuji, Alpi giapponesi, Kanazawa e viaggi di più giorni Antonio prepara un preventivo su misura.'],
+  ['Quanto costa un tour privato?', `In Kansai il prezzo è per gruppo (fino a 6 persone), non a persona. Mezza giornata (4 ore) da ${yen(minimo('half_day_4h'))}, giornata intera (8 ore) da ${yen(minimo('full_day_8h'))}; la data del tour decide la stagione (tabella in questa pagina). Fuori dal Kansai il preventivo è su misura. Gruppi da 7 a 14 persone su richiesta, con supplemento.`],
   ['Che cosa è incluso?', 'Incontro in hotel, percorso, spiegazioni e aiuto con treni, biglietti e pranzo. Sono esclusi i biglietti d’ingresso e il trasporto della guida, che si pagano al momento. I pasti si pagano a parte.'],
   ['In che lingua si svolge il tour?', 'Nel team ci sono tre guide italiane, preparate e coordinate da Antonio: il tour può svolgersi in italiano. Se preferite, è possibile anche in spagnolo o in inglese. Antonio, che coordina le prenotazioni, scrive in spagnolo, inglese e giapponese (e catalano): scrivetegli pure in inglese o spagnolo e vi mette in contatto con la guida italiana.'],
   ['Come si prenota e come si paga?', 'Scrivete ad Antonio su WhatsApp con date, numero di persone e hotel. Il pagamento avviene con Wise, Revolut o in contanti in yen; i dettagli dell’acconto vengono concordati per iscritto, senza pagare nulla alla richiesta. La cancellazione è gratuita fino a 72 ore prima del tour (7 giorni nel periodo dei ciliegi in fiore).'],
@@ -93,7 +101,7 @@ const FILAS = [
   ['kyoto_short_tour_2h', 'Tour breve a Kyoto', '2 ore', false],
   ['half_day_4h', 'Mezza giornata', '4 ore', false],
   ['full_day_8h', 'Giornata intera', '8 ore', false],
-  ['long_day_trip_from', 'Gita lunga', 'Koyasan, Amanohashidate, Kumano…', true],
+  ['long_day_trip_from', 'Gita lunga', 'Hiroshima, Koyasan, Kumano…', true],
 ]
 
 const CSS = `
@@ -156,6 +164,7 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .riga:last-child{border-bottom:1px solid var(--linea)}
 .riga .n{font-size:14px;font-weight:700;color:var(--shu);letter-spacing:.1em}
 .riga h3{margin:6px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,50px);line-height:1.05}
+.riga.dove{padding:clamp(18px,2.4vw,28px) 0}.riga.dove h3{font-size:clamp(26px,2.8vw,38px)}
 .riga .jp{display:block;margin-top:8px;font-size:14px;font-style:italic;color:var(--tenue)}
 .riga p{margin:0;color:#3a342b;max-width:34em}
 .prezzi{background:var(--carta2)}
@@ -163,10 +172,7 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .lista li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--linea);font-size:clamp(18px,1.8vw,24px)}
 .lista small{display:block;font-size:14px;color:var(--tenue)}
 .lista .yen{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,36px);white-space:nowrap}
-.scelta{margin:clamp(24px,3vw,40px) 0;display:grid;gap:10px;max-width:34em}
-.scelta label{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:500}
-.scelta input{font:inherit;font-size:20px;padding:14px 16px;border:2px solid var(--sumi);border-radius:12px;background:var(--carta);color:var(--sumi);max-width:16em}
-.esito{margin:0;font-size:17px;font-weight:600;color:var(--shu)}
+.oggi-riga{margin:clamp(20px,3vw,32px) 0;font-size:clamp(18px,1.6vw,22px);max-width:40em}
 .stagioni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .altre{grid-column:1/-1;margin:14px 0 0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
 .stag{background:var(--carta);border:1px solid var(--linea);border-radius:14px;padding:18px 18px 16px}
@@ -243,12 +249,12 @@ const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio
 function pagina() {
   const wa = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(T.msg)}`
   // Una tarjeta por temporada, precios en grande; la que corresponde a la fecha se resalta (script al final).
-  const tarjeta = (id) => `<article class="stag${id === TEMPORADA_HOY ? ' attiva' : ''}" data-t="${id}"><h3>${esc(TEMPORADAS[id][0])}</h3><p class="date">${esc(TEMPORADAS[id][1])}</p><dl>${[['half_day_4h', 'Mezza giornata', '4 ore', false], ['full_day_8h', 'Giornata intera', '8 ore', false], ['long_day_trip_from', 'Gita lunga', 'Koyasan, Kumano…', true]].map(([c, n, d, da]) => `<div><dt>${esc(n)}<small>${esc(d)}</small></dt><dd>${da ? '<em>da</em> ' : ''}${yen(precio(id, c))}</dd></div>`).join('')}</dl><p class="breve">Tour breve a Kyoto (2 ore): ${yen(precio(id, 'kyoto_short_tour_2h'))}</p></article>`
+  const tarjeta = (id) => `<article class="stag${id === TEMPORADA_HOY ? ' attiva' : ''}" data-t="${id}"><h3>${esc(TEMPORADAS[id][0])}</h3><p class="date">${esc(TEMPORADAS[id][1])}</p><dl>${[['half_day_4h', 'Mezza giornata', '4 ore', false], ['full_day_8h', 'Giornata intera', '8 ore', false], ['long_day_trip_from', 'Gita lunga', 'Hiroshima, Koyasan…', true]].map(([c, n, d, da]) => `<div><dt>${esc(n)}<small>${esc(d)}</small></dt><dd>${da ? '<em>da</em> ' : ''}${yen(precio(id, c))}</dd></div>`).join('')}</dl><p class="breve">Tour breve a Kyoto (2 ore): ${yen(precio(id, 'kyoto_short_tour_2h'))}</p></article>`
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Person', '@id': `${URL_PAGINA}#antonio`, name: 'Antonio', jobTitle: 'Coordinatore di viaggi in Giappone', knowsLanguage: ['es', 'en', 'ja', 'ca'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, sameAs: [`${BASE}/familias/`], contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Spanish', 'English', 'Japanese', 'Catalan'] } },
-      { '@type': 'Service', name: 'Guida privata in italiano in Giappone (Kyoto, Osaka, Nara, Himeji, Hiroshima)', description: T.desc, inLanguage: 'it', availableLanguage: ['Italian', 'Spanish', 'English'], url: URL_PAGINA, provider: { '@id': `${URL_PAGINA}#antonio` }, areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji', 'Hiroshima'],
+      { '@type': 'Service', name: 'Guida privata in italiano in tutto il Giappone (Kyoto, Osaka, Nara, Tokyo, Hakone, Alpi giapponesi, Hiroshima)', description: T.desc, inLanguage: 'it', availableLanguage: ['Italian', 'Spanish', 'English'], url: URL_PAGINA, provider: { '@id': `${URL_PAGINA}#antonio` }, areaServed: ['Japan', 'Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji', 'Hiroshima', 'Tokyo', 'Hakone', 'Takayama', 'Kanazawa'],
         offers: [['kyoto_short_tour_2h', 'Tour breve a Kyoto (2 ore)'], ['half_day_4h', 'Mezza giornata (4 ore)'], ['full_day_8h', 'Giornata intera (8 ore)']].map(([c, n]) => ({ '@type': 'AggregateOffer', name: n, priceCurrency: 'JPY', lowPrice: minimo(c), highPrice: Math.max(...ORDEN.map((id) => precio(id, c))) })) },
       { '@type': 'FAQPage', inLanguage: 'it', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: soloTesto(a) } })) },
     ],
@@ -288,7 +294,7 @@ function pagina() {
 <section class="eroe" data-eroe style="padding:0">
 <div class="seta" data-silk aria-hidden="true"></div>
 <div class="dentro">
-<p class="et">Kyoto · Osaka · Nara · Himeji · Hiroshima</p>
+<p class="et">Tutto il Giappone · Kyoto · Osaka · Tokyo · Hiroshima</p>
 <div data-split data-text="${esc(T.h1)}"><h1>${esc(T.h1)}</h1></div>
 <p class="sub">${esc(T.sub)}</p>
 <a class="btn" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a>
@@ -301,6 +307,12 @@ ${NUMERO}
 </div></section>
 
 <figure class="striscia ascii" data-ascii data-src="/familias/foto/fushimi-1080.webp"><div class="quadro">${foto('fushimi', 'Il sentiero dei torii di Fushimi Inari a Kyoto', '100vw')}<canvas aria-hidden="true"></canvas></div><figcaption>Foto: ${creditos}</figcaption></figure>
+
+<section><div class="larg">
+<h2>In tutto il Giappone, non solo a Kyoto.</h2>
+<p class="piccolo" style="margin:0 0 clamp(20px,3vw,36px)">Antonio organizza il viaggio dove volete andare e sceglie con voi la guida più adatta, italiana quando possibile.</p>
+${DOVE.map(([t, p]) => `<div class="riga dove"><div><h3>${esc(t)}</h3></div><p>${esc(p)}</p></div>`).join('\n')}
+</div></section>
 
 <section><div class="larg">
 <h2>Quello che cercate, in quattro parole.</h2>
@@ -316,18 +328,14 @@ ${CITTA.map(([k, nome, motto, alt], i) => `<figure class="pan${i === 0 ? ' apert
 </section>
 
 <section class="prezzi" id="tariffe"><div class="larg">
-<h2>Quanto costa, nel vostro periodo</h2>
-<p class="piccolo" style="margin:0">Per gruppo privato fino a 6 persone, non a persona. In yen giapponesi. Il prezzo dipende dalla data del tour.</p>
-<div class="scelta">
-<label for="data">Quando viaggiate?</label>
-<input type="date" id="data" name="data" value="${ISO_HOY}">
-<p class="esito" id="esito" aria-live="polite">La data di oggi è già inserita: in grande, la stagione di oggi. Cambiatela con la data del vostro tour per vedere le tariffe giuste.</p>
-</div>
+<h2>Quanto costa in Kansai</h2>
+<p class="piccolo" style="margin:0">Per gruppo privato fino a 6 persone, non a persona. In yen giapponesi. Il prezzo dipende dalla data del tour. Fuori dal Kansai, preventivo su misura di Antonio.</p>
+<p class="oggi-riga" id="oggi">Oggi è <strong id="oggi-data">${new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', timeZone: 'Asia/Tokyo' }).format(hoyJP)}</strong>: in grande, la stagione in corso (<strong id="oggi-stag">${esc(TEMPORADAS[TEMPORADA_HOY][0])}</strong>). Le altre sono qui sotto, in piccolo.</p>
 <div class="stagioni">
 <p class="altre">Le altre stagioni</p>
 ${ORDEN.map(tarjeta).join('\n')}
 </div>
-<p class="piccolo" id="capodanno" hidden><strong>Capodanno (fine dicembre – inizio gennaio):</strong> in questi giorni la tariffa viene confermata da Antonio prima della prenotazione.</p>
+<p class="piccolo"><strong>Capodanno (28 dicembre – 4 gennaio):</strong> in questi giorni la tariffa viene confermata da Antonio prima della prenotazione.</p>
 <p class="piccolo">Biglietti d’ingresso, trasporto della guida e pasti si pagano a parte, al momento. Gruppi da 7 a 14 persone su richiesta. La data del tour decide la stagione; la conferma è sempre scritta.</p>
 </div></section>
 
@@ -350,21 +358,16 @@ ${FAQ.map(([q, a]) => `<details class="q"><summary>${esc(q)}</summary><p>${a}</p
 </footer>
 <div class="barra"><a class="btn" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a></div>
 <script>
-// Barra de WhatsApp fija fuera del hero y del bloque de contacto, y temporada (de hoy o de la fecha elegida) resaltada en las tarjetas de precio.
+// Barra de WhatsApp fija fuera del hero y del bloque de contacto, y temporada de HOY (fecha del visitante) en grande; el build diario de las 06:00 JST ya la deja puesta.
 (function(){var h=document.querySelector('[data-eroe]');
 var c=document.getElementById('contatto'),z=document.querySelector('[data-citta]'),v={h:1,c:0,z:0};function r(){document.documentElement.classList.toggle('fuori',!v.h&&!v.c&&!v.z)}
 if('IntersectionObserver'in window){[[h,'h'],[c,'c'],[z,'z']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
 var NOMI={sakura:'Ciliegi in fiore',normal:'Stagione normale',otono:'Autunno',invierno:'Inverno'};
 function st(n){return n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=229)?'invierno':'normal'}
-function mostra(n,scelta){var t=st(n);
+var o=new Date(),t=st((o.getMonth()+1)*100+o.getDate());
 document.querySelectorAll('.stag').forEach(function(c){c.classList.toggle('attiva',c.getAttribute('data-t')===t)});
-document.getElementById('capodanno').hidden=!(n>=1228||n<=104);
-return t}
-var o=new Date();mostra((o.getMonth()+1)*100+o.getDate(),false);
-var inp=document.getElementById('data');
-if(inp)inp.value=o.getFullYear()+'-'+('0'+(o.getMonth()+1)).slice(-2)+'-'+('0'+o.getDate()).slice(-2);
-if(inp)inp.addEventListener('change',function(){var v=inp.value;if(!v)return;var p=v.split('-'),n=(+p[1])*100+(+p[2]);var t=mostra(n,true);
-document.getElementById('esito').textContent='Il vostro tour cade in: '+NOMI[t]+'. Ecco le tariffe giuste per il vostro gruppo.'})
+try{document.getElementById('oggi-data').textContent=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long'}).format(o)}catch(e){}
+document.getElementById('oggi-stag').textContent=NOMI[t]
 })()
 </script>
 <script src="/it/italiano.js" defer></script>
