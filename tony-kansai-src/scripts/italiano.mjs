@@ -27,6 +27,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const yen = (n) => `<span class="yen">¥${n.toLocaleString('it-IT')}</span>`
 const ORDEN = ['sakura', 'normal', 'otono', 'invierno']
 const base = PRECIOS.base_prices_jpy
+// Temporada de hoy (hora de Japón) para dejarla ya marcada en el HTML; el build diario de las 06:00 JST la renueva.
+const hoyJP = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }))
+const mdHoy = (hoyJP.getMonth() + 1) * 100 + hoyJP.getDate()
+const idTemporada = (n) => (n >= 301 && n <= 425 ? 'sakura' : n >= 1020 && n <= 1212 ? 'otono' : n >= 1213 || n <= 229 ? 'invierno' : 'normal')
+const TEMPORADA_HOY = idTemporada(mdHoy)
 const temporada = (id) => PRECIOS.seasons.find((s) => s.id === id) ?? (() => { throw new Error(`italiano: falta la temporada ${id} en prices.json`) })()
 const precio = (id, clave) => temporada(id).prices_jpy[clave] ?? base[clave]
 const minimo = (clave) => Math.min(...ORDEN.map((id) => precio(id, clave)))
@@ -161,20 +166,26 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .scelta label{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:500}
 .scelta input{font:inherit;font-size:20px;padding:14px 16px;border:2px solid var(--sumi);border-radius:12px;background:var(--carta);color:var(--sumi);max-width:16em}
 .esito{margin:0;font-size:17px;font-weight:600;color:var(--shu)}
-.stagioni{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stag{background:var(--carta);border:2px solid var(--linea);border-radius:18px;padding:22px 20px;transition:background .25s,color .25s,border-color .25s,transform .25s}
-.stag h3{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,30px);line-height:1.1}
-.stag .date{margin:4px 0 18px;font-size:14px;font-weight:600;color:var(--tenue)}
-.stag dl{margin:0}.stag dl>div{padding:12px 0;border-top:1px solid var(--linea)}
-.stag dt{font-size:15px;font-weight:600}.stag dt small{display:inline;margin-left:6px;font-weight:400;color:var(--tenue)}
-.stag dd{margin:2px 0 0}.stag dd .yen{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.3vw,48px);line-height:1.1;white-space:nowrap}
-.stag dd em{font-size:15px;font-style:normal;color:var(--tenue);margin-right:2px}
-.stag .breve{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:14px;color:var(--tenue)}
-.stag.attiva{background:var(--sumi);color:var(--carta);border-color:var(--sumi);transform:translateY(-6px)}
-.stag.attiva .date,.stag.attiva dt small,.stag.attiva dd em,.stag.attiva .breve{color:#cfc5b2}
-.stag.attiva dl>div,.stag.attiva .breve{border-color:rgba(244,239,228,.22)}
-.stag.attiva h3::after{content:'Il vostro periodo';display:block;margin-top:6px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e98c75}
-.stagioni.scelta-fatta .stag:not(.attiva){opacity:.55}
+.stagioni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.altre{grid-column:1/-1;margin:14px 0 0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.stag{background:var(--carta);border:1px solid var(--linea);border-radius:14px;padding:18px 18px 16px}
+.stag h3{margin:0;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.1}
+.stag .date{margin:2px 0 10px;font-size:13px;color:var(--tenue)}
+.stag dl{margin:0}.stag dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--linea)}
+.stag dt{font-size:14px;font-weight:600}.stag dt small{display:none}
+.stag dd{margin:0}.stag dd .yen{font-family:var(--serif);font-weight:500;font-size:22px;white-space:nowrap}
+.stag dd em{font-size:13px;font-style:normal;color:var(--tenue);margin-right:2px}
+.stag .breve{margin:8px 0 0;font-size:13px;color:var(--tenue)}
+.stag.attiva{grid-column:1/-1;order:-1;background:var(--sumi);color:var(--carta);border-color:var(--sumi);border-radius:22px;padding:clamp(26px,4vw,56px)}
+.stag.attiva h3{font-size:clamp(34px,5vw,66px)}
+.stag.attiva h3::after{content:'Il vostro periodo';display:block;margin-top:10px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e98c75}
+.stag.attiva .date{margin:10px 0 clamp(18px,3vw,36px);font-size:clamp(16px,1.6vw,20px);color:#cfc5b2}
+.stag.attiva dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,40px)}
+.stag.attiva dl>div{display:block;padding:18px 0 0;border-top:1px solid rgba(244,239,228,.28)}
+.stag.attiva dt{font-size:clamp(16px,1.5vw,20px)}.stag.attiva dt small{display:inline;margin-left:8px;font-weight:400;color:#cfc5b2}
+.stag.attiva dd{margin-top:6px}.stag.attiva dd .yen{font-size:clamp(34px,4.5vw,66px);line-height:1.05}
+.stag.attiva dd em{font-size:clamp(16px,1.6vw,22px);color:#cfc5b2}
+.stag.attiva .breve{margin-top:clamp(18px,3vw,32px);font-size:clamp(15px,1.4vw,18px);color:#cfc5b2}
 .piccolo{margin:18px 0 0;max-width:56em;font-size:15px;color:var(--tenue)}
 details.tab{margin-top:22px}
 details.tab summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--shu)}
@@ -205,7 +216,6 @@ footer a{color:var(--sumi)}
 .barra .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .fuori .barra{display:block}
 @media (min-width:821px){.fuori .barra{left:auto;right:20px;width:auto}.barra .btn{width:auto}}
-@media (max-width:1060px){.stagioni{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){
  .pannelli{flex-direction:column;gap:5px}
  .pan .nome{font-size:clamp(38px,11vw,64px)}
@@ -215,6 +225,7 @@ footer a{color:var(--sumi)}
  .pannelli.vivo .pan:not(.aperto) .k{display:none}
  .pannelli.vivo .pan:not(.aperto) figcaption{bottom:12px}
  .stagioni{grid-template-columns:1fr}
+ .stag.attiva dl{grid-template-columns:1fr}
  body{font-size:17px}
  .riga{grid-template-columns:1fr;gap:12px}
  .btn{width:100%;justify-content:center}
@@ -231,7 +242,7 @@ const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio
 function pagina() {
   const wa = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(T.msg)}`
   // Una tarjeta por temporada, precios en grande; la que corresponde a la fecha se resalta (script al final).
-  const tarjeta = (id) => `<article class="stag" data-t="${id}"><h3>${esc(TEMPORADAS[id][0])}</h3><p class="date">${esc(TEMPORADAS[id][1])}</p><dl>${[['half_day_4h', 'Mezza giornata', '4 ore', false], ['full_day_8h', 'Giornata intera', '8 ore', false], ['long_day_trip_from', 'Gita lunga', 'Koyasan, Kumano…', true]].map(([c, n, d, da]) => `<div><dt>${esc(n)}<small>${esc(d)}</small></dt><dd>${da ? '<em>da</em> ' : ''}${yen(precio(id, c))}</dd></div>`).join('')}</dl><p class="breve">Tour breve a Kyoto (2 ore): ${yen(precio(id, 'kyoto_short_tour_2h'))}</p></article>`
+  const tarjeta = (id) => `<article class="stag${id === TEMPORADA_HOY ? ' attiva' : ''}" data-t="${id}"><h3>${esc(TEMPORADAS[id][0])}</h3><p class="date">${esc(TEMPORADAS[id][1])}</p><dl>${[['half_day_4h', 'Mezza giornata', '4 ore', false], ['full_day_8h', 'Giornata intera', '8 ore', false], ['long_day_trip_from', 'Gita lunga', 'Koyasan, Kumano…', true]].map(([c, n, d, da]) => `<div><dt>${esc(n)}<small>${esc(d)}</small></dt><dd>${da ? '<em>da</em> ' : ''}${yen(precio(id, c))}</dd></div>`).join('')}</dl><p class="breve">Tour breve a Kyoto (2 ore): ${yen(precio(id, 'kyoto_short_tour_2h'))}</p></article>`
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -309,9 +320,10 @@ ${CITTA.map(([k, nome, motto, alt], i) => `<figure class="pan${i === 0 ? ' apert
 <div class="scelta">
 <label for="data">Quando viaggiate?</label>
 <input type="date" id="data" name="data">
-<p class="esito" id="esito" aria-live="polite">Evidenziata la stagione di oggi. Scegliete la data del vostro tour per vedere quella giusta.</p>
+<p class="esito" id="esito" aria-live="polite">In grande, la stagione di oggi. Scegliete la data del vostro tour per vedere quella giusta.</p>
 </div>
 <div class="stagioni">
+<p class="altre">Le altre stagioni</p>
 ${ORDEN.map(tarjeta).join('\n')}
 </div>
 <p class="piccolo" id="capodanno" hidden><strong>Capodanno (fine dicembre – inizio gennaio):</strong> in questi giorni la tariffa viene confermata da Antonio prima della prenotazione.</p>
@@ -343,9 +355,8 @@ var c=document.getElementById('contatto'),z=document.querySelector('[data-citta]
 if('IntersectionObserver'in window){[[h,'h'],[c,'c'],[z,'z']].forEach(function(p){if(p[0])new IntersectionObserver(function(x){v[p[1]]=x[0].isIntersecting?1:0;r()}).observe(p[0])})}
 var NOMI={sakura:'Ciliegi in fiore',normal:'Stagione normale',otono:'Autunno',invierno:'Inverno'};
 function st(n){return n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=229)?'invierno':'normal'}
-function mostra(n,scelta){var t=st(n),g=document.querySelector('.stagioni');
+function mostra(n,scelta){var t=st(n);
 document.querySelectorAll('.stag').forEach(function(c){c.classList.toggle('attiva',c.getAttribute('data-t')===t)});
-g.classList.toggle('scelta-fatta',!!scelta);
 document.getElementById('capodanno').hidden=!(n>=1228||n<=104);
 return t}
 var o=new Date();mostra((o.getMonth()+1)*100+o.getDate(),false);
