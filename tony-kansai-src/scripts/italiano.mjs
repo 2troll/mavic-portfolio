@@ -32,6 +32,7 @@ const hoyJP = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Toky
 const mdHoy = (hoyJP.getMonth() + 1) * 100 + hoyJP.getDate()
 const idTemporada = (n) => (n >= 301 && n <= 425 ? 'sakura' : n >= 1020 && n <= 1212 ? 'otono' : n >= 1213 || n <= 229 ? 'invierno' : 'normal')
 const TEMPORADA_HOY = idTemporada(mdHoy)
+const ISO_HOY = `${hoyJP.getFullYear()}-${String(hoyJP.getMonth() + 1).padStart(2, '0')}-${String(hoyJP.getDate()).padStart(2, '0')}`
 const temporada = (id) => PRECIOS.seasons.find((s) => s.id === id) ?? (() => { throw new Error(`italiano: falta la temporada ${id} en prices.json`) })()
 const precio = (id, clave) => temporada(id).prices_jpy[clave] ?? base[clave]
 const minimo = (clave) => Math.min(...ORDEN.map((id) => precio(id, clave)))
@@ -319,8 +320,8 @@ ${CITTA.map(([k, nome, motto, alt], i) => `<figure class="pan${i === 0 ? ' apert
 <p class="piccolo" style="margin:0">Per gruppo privato fino a 6 persone, non a persona. In yen giapponesi. Il prezzo dipende dalla data del tour.</p>
 <div class="scelta">
 <label for="data">Quando viaggiate?</label>
-<input type="date" id="data" name="data">
-<p class="esito" id="esito" aria-live="polite">In grande, la stagione di oggi. Scegliete la data del vostro tour per vedere quella giusta.</p>
+<input type="date" id="data" name="data" value="${ISO_HOY}">
+<p class="esito" id="esito" aria-live="polite">La data di oggi è già inserita: in grande, la stagione di oggi. Cambiatela con la data del vostro tour per vedere le tariffe giuste.</p>
 </div>
 <div class="stagioni">
 <p class="altre">Le altre stagioni</p>
@@ -361,6 +362,7 @@ document.getElementById('capodanno').hidden=!(n>=1228||n<=104);
 return t}
 var o=new Date();mostra((o.getMonth()+1)*100+o.getDate(),false);
 var inp=document.getElementById('data');
+if(inp)inp.value=o.getFullYear()+'-'+('0'+(o.getMonth()+1)).slice(-2)+'-'+('0'+o.getDate()).slice(-2);
 if(inp)inp.addEventListener('change',function(){var v=inp.value;if(!v)return;var p=v.split('-'),n=(+p[1])*100+(+p[2]);var t=mostra(n,true);
 document.getElementById('esito').textContent='Il vostro tour cade in: '+NOMI[t]+'. Ecco le tariffe giuste per il vostro gruppo.'})
 })()
