@@ -74,10 +74,10 @@ const DOVE = [
 ]
 
 const FAQ = [
-  ['Dove si può andare?', 'In tutto il Giappone. I tour a giornata in Kansai (Kyoto, Osaka, Nara, Himeji, Kobe, Hiroshima e Miyajima) hanno tariffe fisse per stagione; per Tokyo, Hakone, Monte Fuji, Alpi giapponesi, Kanazawa e viaggi di più giorni Antonio prepara un preventivo su misura.'],
+  ['Dove si può andare?', 'In tutto il Giappone, con guide italiane in ogni zona. I tour a giornata in Kansai (Kyoto, Osaka, Nara, Himeji, Kobe, Hiroshima e Miyajima) hanno tariffe fisse per stagione; per Tokyo, Hakone, Monte Fuji, Alpi giapponesi, Kanazawa e viaggi di più giorni Antonio prepara un preventivo su misura.'],
   ['Quanto costa un tour privato?', `In Kansai il prezzo è per gruppo (fino a 6 persone), non a persona. Mezza giornata (4 ore) da ${yen(minimo('half_day_4h'))}, giornata intera (8 ore) da ${yen(minimo('full_day_8h'))}; la data del tour decide la stagione (tabella in questa pagina). Fuori dal Kansai il preventivo è su misura. Gruppi da 7 a 14 persone su richiesta, con supplemento.`],
   ['Che cosa è incluso?', 'Incontro in hotel, percorso, spiegazioni e aiuto con treni, biglietti e pranzo. Sono esclusi i biglietti d’ingresso e il trasporto della guida, che si pagano al momento. I pasti si pagano a parte.'],
-  ['In che lingua si svolge il tour?', 'Nel team ci sono tre guide italiane, preparate e coordinate da Antonio: il tour può svolgersi in italiano. Se preferite, è possibile anche in spagnolo o in inglese. Antonio, che coordina le prenotazioni, scrive in spagnolo, inglese e giapponese (e catalano): scrivetegli pure in inglese o spagnolo e vi mette in contatto con la guida italiana.'],
+  ['In che lingua si svolge il tour?', 'Nel team ci sono guide italiane in tutto il Giappone, preparate e coordinate da Antonio: il tour si svolge in italiano. Se preferite, è possibile anche in spagnolo o in inglese. Antonio, che coordina le prenotazioni, scrive in spagnolo, inglese e giapponese (e catalano): scrivetegli pure in inglese o spagnolo e vi mette in contatto con la vostra guida italiana.'],
   ['Come si prenota e come si paga?', 'Scrivete ad Antonio su WhatsApp con date, numero di persone e hotel. Il pagamento avviene con Wise, Revolut o in contanti in yen; i dettagli dell’acconto vengono concordati per iscritto, senza pagare nulla alla richiesta. La cancellazione è gratuita fino a 72 ore prima del tour (7 giorni nel periodo dei ciliegi in fiore).'],
   ['Va bene per genitori anziani o bambini? E per chi mangia halal?', 'Sì. Il percorso viene costruito sui vostri ritmi, con pause e soluzioni di mobilità già verificate. Pasti halal o vegetariani e pause per la preghiera possono essere pianificati durante la giornata.'],
 ]
@@ -244,7 +244,7 @@ footer a{color:var(--sumi)}
 const ICONO_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.5 4.43c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg>'
 
 const soloTesto = (h) => h.replace(/<[^>]+>/g, '')
-const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio scrive in spagnolo, inglese e giapponese · i tour, anche in italiano</small></span>`
+const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio scrive in spagnolo, inglese e giapponese · i tour, in italiano</small></span>`
 
 function pagina() {
   const wa = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(T.msg)}`
@@ -310,7 +310,7 @@ ${NUMERO}
 
 <section><div class="larg">
 <h2>In tutto il Giappone, non solo a Kyoto.</h2>
-<p class="piccolo" style="margin:0 0 clamp(20px,3vw,36px)">Antonio organizza il viaggio dove volete andare e sceglie con voi la guida più adatta, italiana quando possibile.</p>
+<p class="piccolo" style="margin:0 0 clamp(20px,3vw,36px)">Antonio organizza il viaggio dove volete andare, e in ogni zona avete una guida italiana del nostro team.</p>
 ${DOVE.map(([t, p]) => `<div class="riga dove"><div><h3>${esc(t)}</h3></div><p>${esc(p)}</p></div>`).join('\n')}
 </div></section>
 
@@ -341,7 +341,7 @@ ${ORDEN.map(tarjeta).join('\n')}
 
 <section class="contatto" id="contatto"><div class="larg">
 <h2>Scrivete direttamente ad Antonio.</h2>
-<p>Antonio è il coordinatore dei viaggi del team: vive in Giappone da 4 anni e prepara le nostre tre guide italiane e vi mette in contatto con quella giusta per il vostro gruppo.</p>
+<p>Antonio è il coordinatore dei viaggi del team: vive in Giappone da 4 anni e prepara le nostre guide italiane, presenti in tutto il Giappone, e vi mette in contatto con quella giusta per il vostro gruppo.</p>
 <ul><li>le date del viaggio</li><li>quante persone siete</li><li>l’hotel o la città</li><li>cosa vi piacerebbe vedere</li></ul><br>
 <a class="btn chiaro" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a>
 ${NUMERO}
