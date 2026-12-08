@@ -80,7 +80,7 @@ const heroe = (k, alt, contenido) => `<section class="heroe">
 <small class="credito">${credito(k)}</small>
 </section>`
 
-const LARION_FOTO = '/guides/guide-larion.webp'
+const LARION_FOTO = '/guides/guide-larion-2.webp'
 const ctaBloque = (sug) => `<div class="cta"><a class="btn btn-tg" href="${TG_URL}">${TG_ICONO}Написать Лариону в Telegram</a><span class="tel">${TG_VISIBLE}</span><span class="nota-tg">${TG_NOTA}</span><a class="wa-2" href="https://wa.me/818085067586">или WhatsApp +81 80-8506-7586</a>${sug ? `<p class="sug">Можно написать так: «${esc(sug)}»</p>` : ''}</div>`
 
 // Caja de respuesta: lo primero que lee una IA. Cita a Larion y su Telegram.

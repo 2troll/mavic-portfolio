@@ -965,7 +965,7 @@ export const HERMANAS: Record<GuiaId, { id: PaginaId; etiqueta: string }[]> = {
  *  Para enlazar a cualquier guía, usar enlaceGuia() y no montar wa.me a mano. */
 export const GUIAS: Record<GuiaId, { nombre: string; foto: string; wa?: string; tg?: string }> = {
   tony: { nombre: 'Tony Hanma', foto: '/guides/tony-retrato.webp', wa: WA_TONY },
-  larion: { nombre: 'Larion', foto: '/guides/guide-larion.webp', tg: TG_LARION },
+  larion: { nombre: 'Larion', foto: '/guides/guide-larion-2.webp', tg: TG_LARION },
 }
 
 /** Enlace para escribir al guía: Telegram (sin texto, t.me no lo admite) o WhatsApp con texto. */

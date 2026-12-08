@@ -423,7 +423,7 @@ export const GUIDES = [
     name: 'Larion',
     role: 'Nature & Spiritual Guide',
     rating: '5.0',
-    photo: '/guides/guide-larion.jpg',
+    photo: '/guides/guide-larion-2.jpg',
     accent: '#8B5CF6',
     languages: ['🇷🇺', '🇬🇧'],
     langLabels: ['RU', 'EN'],
