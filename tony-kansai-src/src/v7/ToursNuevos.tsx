@@ -30,15 +30,15 @@ const y = (n: number, lang: Lengua) => yenLocal(n, lang)
 const TARJETA: Record<Lengua, Record<Tour, { kanji: string; titulo: string; sub: string }>> = {
   es: {
     corto: { kanji: '時', titulo: 'Tour privado de 2 horas en Kioto', sub: `${y(PRECIO_CORTO, 'es')} por grupo, no por persona · Gion, Fushimi Inari o Kiyomizu` },
-    bici: { kanji: '輪', titulo: 'Kioto en bici con guía privado', sub: `Medio día ${y(PRECIO_GUIA.medio, 'es')} o día completo ${y(PRECIO_GUIA.completo, 'es')} por grupo · bicis aparte` },
+    bici: { kanji: '輪', titulo: 'Kioto en bici con guía privado', sub: 'Medio día o día completo · precio por grupo según la temporada · bicis aparte' },
   },
   en: {
     corto: { kanji: '時', titulo: '2-hour private tour in Kyoto', sub: `${y(PRECIO_CORTO, 'en')} per group, not per person · Gion, Fushimi Inari or Kiyomizu-dera` },
-    bici: { kanji: '輪', titulo: 'Private guided bike tour in Kyoto', sub: `Half day ${y(PRECIO_GUIA.medio, 'en')} or full day ${y(PRECIO_GUIA.completo, 'en')} per group · bikes extra` },
+    bici: { kanji: '輪', titulo: 'Private guided bike tour in Kyoto', sub: 'Half day or full day · price per group by season · bikes extra' },
   },
   ar: {
     corto: { kanji: '時', titulo: 'جولة خاصة لمدة ساعتين في كيوتو', sub: `${y(PRECIO_CORTO, 'ar')} للمجموعة، لا للشخص الواحد · غيون أو فوشيمي إيناري أو كيوميزو-ديرا` },
-    bici: { kanji: '輪', titulo: 'جولة خاصة بالدراجة في كيوتو', sub: `نصف يوم ${y(PRECIO_GUIA.medio, 'ar')} أو يوم كامل ${y(PRECIO_GUIA.completo, 'ar')} للمجموعة · الدراجات على حدة` },
+    bici: { kanji: '輪', titulo: 'جولة خاصة بالدراجة في كيوتو', sub: 'نصف يوم أو يوم كامل · السعر للمجموعة حسب الموسم · الدراجات على حدة' },
   },
 }
 

@@ -5,6 +5,7 @@
 // superficie, que vuelan como hojas y se recomponen en el modelo siguiente.
 // A la izquierda, qué se ve, tiempo desde Osaka y opciones con precio.
 
+import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -247,7 +248,7 @@ export function Rutas({ p }: { p: Pagina }) {
                   <li key={o.nombre}>
                     <div className="v7-ruta-opcion-cabeza">
                       <strong>{o.nombre}</strong>
-                      <span className="v7-ruta-precio">{tramo === 'lejos' ? `${et.desdePrecio} ` : ''}<bdi>{yen(PRECIO[tramo])}</bdi></span>
+                      <span className="v7-ruta-precio">{textoPorTemporada(p.lang)}</span>
                     </div>
                     <p>{o.texto}</p>
                     <a className="v7-ruta-pedir" href={pedir(o.nombre)} target="_blank" rel="noopener noreferrer"

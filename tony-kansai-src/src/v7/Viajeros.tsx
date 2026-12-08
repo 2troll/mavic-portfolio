@@ -3,6 +3,7 @@
 // datosViajeros.ts; aquí solo la maqueta, igual para todos los mercados.
 
 // Texto visible sin «hasta 6» ni primera persona (vozEmpresa.ts); los datos no cambian.
+import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { visible } from './vozEmpresa'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -134,11 +135,9 @@ export default function Viajeros({ id }: { id: MercadoId }) {
             {YENES.map((y, i) => (
               <article key={y} className={`v7-plan tarjeta ${i === 1 ? 'v7-plan-destacado' : ''}`}>
                 <h3>{m.planes[i]}</h3>
-                <p className="v7-plan-precio"><bdi>{yenLocal(y, m.lang)}</bdi></p>
+                <PreciosPorTemporada tramo={i === 0 ? 'medio' : 'completo'} lang={m.lang} titulo={false} grupo={false} />
                 <p className="v7-plan-grupo">{visible(m.porGrupo)}</p>
-                <p className="v7-plan-persona">{m.porPersona(yenLocal(y / 4, m.lang))}</p>
-                {cambios.length > 0 && <p className="v7-plan-aprox">≈ {enDivisa(y)}</p>}
-                {pagar && <PagosAdelantado lang={m.lang} valor={y} />}
+                                                {pagar && <PagosAdelantado lang={m.lang} valor={y} />}
               </article>
             ))}
           </div>

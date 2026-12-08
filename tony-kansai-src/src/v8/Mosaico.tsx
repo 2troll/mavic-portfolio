@@ -2,6 +2,7 @@
 // falta para decidir (duración, precio y lo más destacado) y dos salidas:
 // reservar por WhatsApp con la ciudad ya escrita, o ver la página de la ciudad.
 // Duración y precio salen de los tramos de cada ruta (datosRutas): no se desfasan.
+import { PreciosPorTemporada, textoPorTemporada } from '../v7/PreciosPorTemporada'
 import { Link } from 'react-router-dom'
 import { foto } from '../v7/foto'
 import { GUIAS, enlaceGuia } from '../v7/contenido'
@@ -91,7 +92,7 @@ export function Mosaico({ lang, guia, prefijo }: { lang: Lengua; guia: 'tony' | 
                 <p><span className="v7-sr">{et.destaca}: </span>{c.zonas.slice(0, 3).map((z) => z.nombre[lang]).join(lang === 'ar' ? '، ' : ', ')}</p>
               </div>
               <p className="v9-fila-dato">{t.map((x) => HORAS[x][lang]).join(O[lang])}</p>
-              <p className="v9-fila-dato">{et.desde} <strong>{yen(desde, lang)}</strong></p>
+              <p className="v9-fila-dato">{textoPorTemporada(lang)}</p>
               <div className="v9-fila-acciones">
                 <a className="v7-boton v7-boton-peq" href={wa} target="_blank" rel="noopener noreferrer"
                   aria-label={`${et.reservar}: ${c.nombre[lang]} (WhatsApp)`}

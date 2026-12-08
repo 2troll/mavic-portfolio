@@ -9,6 +9,7 @@
 // apuntándose para el libro, pero su estampa no se ve: v8.css) y el sonido.
 // Rutas: Tony /es|en|ar/{ciudad}/; Larion /ru/{ciudad}/ y /larion/{ciudad}/.
 
+import { PreciosPorTemporada, textoPorTemporada } from '../v7/PreciosPorTemporada'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -133,7 +134,8 @@ function FranjaVenta({ lang, ciudad, lista, wa }: { lang: 'es' | 'en'; ciudad: C
     <section className="cv-franja" aria-label={t.titulo}>
       <div className="cv-precios">
         <p className="cv-precios-tit">{t.precio}</p>
-        <ul>{precios.map(([n, v]) => <li key={n + v}><span>{n}</span><strong><bdi>{yen(v)}</bdi></strong></li>)}</ul>
+        {ciudad === 'kyoto' && <ul><li><span>{t.corto}</span><strong><bdi>{yen(PRECIO_CORTO)}</bdi></strong></li></ul>}
+        <PreciosPorTemporada tramos={tramos.filter((x) => x !== 'lejos').length ? tramos.filter((x) => x !== 'lejos') : ['lejos']} lang={lang} grupo={false} />
         <p className="cv-precios-nota">{t.nota}</p>
         <a className="v7-boton cv-wa" href={wa} target="_blank" rel="noopener noreferrer"
           onClick={() => window.gtag?.('event', 'generate_lead', { pagina: `ciudad-${ciudad}`, canal: 'whatsapp_franja' })}>
@@ -359,7 +361,7 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
               ))}
             </ol>
             <div className="v8-dia-pie">
-              <p className="v8-precio"><small>{tramo === 'lejos' ? et.desde : ETIQUETAS[lang].nombres[tramo]}</small><strong><bdi>{yenLocal(PRECIO[tramo], lang)}</bdi></strong><small>{et.porGrupo}</small></p>
+              <PreciosPorTemporada tramo={tramo} lang={lang} />
               <Link className="v7-boton v7-boton-sec" to={`${PAGINA_DIA[prefijo]}#${c.itinerario}`}>{et.verDia}</Link>
             </div>
           </section>

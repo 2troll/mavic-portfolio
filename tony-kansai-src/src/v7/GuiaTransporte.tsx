@@ -5,6 +5,7 @@
 // datosGuias.ts; cada guía solo enlaza (hreflang, idiomas) con las de su grupo.
 
 // Texto visible sin «hasta 6» ni primera persona (vozEmpresa.ts); los datos no cambian.
+import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { visible } from './vozEmpresa'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -139,7 +140,7 @@ export default function GuiaTransporte({ id }: { id: GuiaId }) {
             {([['medio', p.medio], ['completo', p.completo]] as const).map(([k, nombre]) => (
               <article key={k} className={`v7-plan tarjeta ${k === 'completo' ? 'v7-plan-destacado' : ''}`}>
                 <h3>{nombre}</h3>
-                <p className="v7-plan-precio"><bdi>{yenLocal(PRECIO[k], p.lang)}</bdi></p>
+                <PreciosPorTemporada tramo={k} lang={p.lang} titulo={false} grupo={false} />
                 <p className="v7-plan-grupo">{visible(p.porGrupo)}</p>
                 <PagosAdelantado lang={p.lang} valor={PRECIO[k]} />
               </article>

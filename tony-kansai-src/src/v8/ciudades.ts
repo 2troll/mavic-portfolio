@@ -3,7 +3,9 @@
 // Fotos de zona: public/v8/zonas/{id}.webp (créditos en creditosZonas.json).
 
 import { PRECIO_1H, PRECIO_CORTO } from '../v7/datosRespuestasNuevas'
-import { META, PRECIO } from '../v7/datosRutas'
+import { META, PRECIO, ETIQUETAS } from '../v7/datosRutas'
+import { TEMPORADAS_PRECIO, TEMPORADAS_RU, precioTemporada } from '../v7/preciosTemporada'
+import { yenLocal } from '../v7/formato'
 import type { RutaId, Tramo } from '../v7/datosRutas'
 import type { ItinId } from '../v7/datosItinerarios'
 
@@ -190,13 +192,14 @@ export function precioPortada(id: CiudadId, lang: Lengua, guia: 'tony' | 'larion
   // ciudad decía «20.000 ¥» y la portada «¥38.000». yenes() se queda para el
   // título y la descripción de Google, que no cambian.
   const p = lang === 'ru' ? yenes(precioDesde(id, guia), lang) : '¥' + precioDesde(id, guia).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'es' ? '.' : ',')
+  void p
+  // 9-12-2026 (Tony): nada de «Desde ¥38.000» en grande: el precio cambia con la
+  // temporada y el cliente tiene que ver primero la temporada de su fecha.
   return {
-    // Sin «hasta 6»: Antonio pide no poner límites a la vista (que pregunten).
-    // El tope sigue en el JSON-LD, la ficha y las preguntas, que es lo que leen Google y las IAs.
-    es: `Desde ${p} por grupo, no por persona`,
-    en: `From ${p} per group, not per person`,
-    ar: `من ${p} للمجموعة، لا للشخص الواحد`,
-    ru: `От ${p} за группу, а не с человека`,
+    es: 'Precio por grupo, no por persona, según la temporada de tu fecha (sakura, otoño, invierno o resto del año)',
+    en: 'Price per group, not per person, depending on the season of your date (cherry blossom, autumn, winter or rest of the year)',
+    ar: 'السعر للمجموعة لا للشخص، حسب موسم تاريخ جولتكم (الساكورا أو الخريف أو الشتاء أو باقي السنة)',
+    ru: 'Цена за группу, а не с человека, зависит от сезона вашей даты (сакура, осень, зима или остальное время года)',
   }[lang]
 }
 
@@ -400,35 +403,49 @@ export function fichaCiudad(id: CiudadId, lang: Lengua, guia: 'tony' | 'larion')
   const POR_GRUPO: Record<Lengua, string> = { es: 'por grupo, no por persona', en: 'per group, not per person', ar: 'للمجموعة، لا للشخص الواحد', ru: 'за группу, а не с человека' }
   const corta = sinTecho(entera.split('. ')[0], lang)
   const precio = /grupo|group|المجموعة|групп/.test(corta) ? `${corta}.` : `${corta}${lang === 'ar' ? '،' : ','} ${POR_GRUPO[lang]}.`
+  // Precio por temporada, la temporada delante (9-12-2026): antes salía solo la tarifa normal.
+  const trs = tramosCiudad(id)
+  const tm: Tramo = trs.includes('completo') ? 'completo' : trs[0]
+  const nomT = (t: (typeof TEMPORADAS_PRECIO)[number]) => (lang === 'ru' ? TEMPORADAS_RU[t.id] : { nombre: t.nombre[lang], fechas: t.fechas[lang] })
+  const sep = lang === 'ar' ? '، ' : ' · '
+  const filas = TEMPORADAS_PRECIO.map((t) => `${t.emoji} ${nomT(t).nombre} (${nomT(t).fechas}): ${yenLocal(precioTemporada(PRECIO[tm], t.recargo, t.fijo), lang)}`).join(sep)
+  const cola: Record<Lengua, string> = {
+    es: `${ETIQUETAS.es.nombres[tm].toLowerCase()}, por grupo, no por persona.`,
+    en: `${ETIQUETAS.en.nombres[tm].toLowerCase()}, per group, not per person.`,
+    ar: `${ETIQUETAS.ar.nombres[tm]}، للمجموعة لا للشخص.`,
+    ru: `${ETIQUETAS.ru.nombres[tm].toLowerCase()}, за группу, а не с человека.`,
+  }
+  const precioTemp = `${filas}${lang === 'ar' ? '، ' : '; '}${cola[lang]}`
+  void precio
   const zonas = zonasEnFrase(id, lang, 4)
   if (guia === 'larion') return lang === 'ru' ? [
-    { q: 'Цена', a: precio },
+    { q: 'Цена', a: precioTemp },
     { q: 'Что увидим', a: `${mayus(zonas)}.` },
     { q: 'Языки', a: 'Русский и английский.' },
     { q: 'Оплата', a: 'Наличными в иенах в день экскурсии. Отмена более чем за 72 часа бесплатна.' },
   ] : [
-    { q: 'Price', a: precio },
+    { q: 'Price', a: precioTemp },
     { q: 'What you see', a: `${mayus(zonas)}.` },
     { q: 'Languages', a: 'Russian and English.' },
     { q: 'Payment', a: 'Cash in yen on the day. Free cancellation up to 72 hours before.' },
   ]
   const tony: Record<'es' | 'en' | 'ar', PreguntaCiudad[]> = {
     es: [
-      { q: 'Precio', a: precio },
+      { q: 'Precio', a: precioTemp },
       { q: 'Incluye', a: 'Recogida en el vestíbulo de tu hotel, ruta a tu medida, ayuda con trenes y tarjeta IC, y dónde comer (también halal y vegetariano).' },
       { q: 'Qué se ve', a: `${mayus(zonas)}.` },
       { q: 'Idiomas', a: 'Español (nativo), inglés y árabe.' },
       { q: 'Pago', a: 'En efectivo, en yenes, el día del tour, o por adelantado con Wise o Revolut. Cancelación gratis hasta 72 horas antes.' },
     ],
     en: [
-      { q: 'Price', a: precio },
+      { q: 'Price', a: precioTemp },
       { q: 'Included', a: 'Hotel lobby pick-up, a route planned around you, help with trains and IC cards, and where to eat (halal and vegetarian too).' },
       { q: 'What you see', a: `${mayus(zonas)}.` },
       { q: 'Languages', a: 'English, Spanish (native) and Arabic.' },
       { q: 'Payment', a: 'Cash in yen on the day, or in advance by Wise or Revolut. Free cancellation up to 72 hours before.' },
     ],
     ar: [
-      { q: 'السعر', a: precio },
+      { q: 'السعر', a: precioTemp },
       { q: 'يشمل', a: 'الاستقبال من بهو الفندق، ومساراً على ذوقكم، والمساعدة في القطارات وبطاقة IC، وأماكن الطعام الحلال.' },
       { q: 'ماذا نزور', a: `${zonas}.` },
       { q: 'اللغات', a: 'العربية والإسبانية والإنجليزية.' },

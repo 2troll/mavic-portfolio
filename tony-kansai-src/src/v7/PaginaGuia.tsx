@@ -12,6 +12,7 @@
 // qué es → cómo funciona → quién → dónde → cuánto → de dónde vienes →
 // preguntas → escribir.
 
+import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Children } from 'react'
 import type { ReactNode, RefObject } from 'react'
@@ -704,9 +705,9 @@ function Precios({ p, resenas }: { p: Pagina; resenas: Resena[] }) {
             <h3>{plan.nombre}</h3>
             {/* Sin «hasta 6» a la vista (vozEmpresa.ts); el Offer del JSON-LD conserva el detalle. */}
             <p className="v7-plan-detalle">{visible(plan.detalle)}</p>
-            <p className="v7-plan-precio">{plan.desde && <span className="v7-plan-desde">{p.precios.desde} </span>}<bdi>{plan.precio}</bdi></p>
+            <PreciosPorTemporada tramo={(['medio', 'completo', 'lejos'] as const)[i] ?? 'completo'} lang={p.lang} titulo={false} grupo={false} />
             <p className="v7-plan-grupo">{p.precios.porGrupo}</p>
-            {p.precios.porPersona && !plan.desde && <p className="v7-plan-persona">{p.precios.porPersona(plan.yenes)}</p>}
+            
             {/* Talón de billete: separa lo que cuesta de cómo se reserva. */}
             <div className="ck-corte" aria-hidden="true"><i /></div>
             {/* Primero se habla (WhatsApp con el plan ya escrito) y luego se paga:
@@ -1113,7 +1114,10 @@ function temporadaHoy(): (typeof TEMPORADAS_PRECIO)[number] {
 function desdeHero(lang: string): string {
   const t = temporadaHoy()
   const n = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-US' : 'es-ES').format(filaTemporada(PRECIO, t).medio)
-  return ({ es: `Desde ¥${n} por grupo`, en: `From ¥${n} per group`, ar: `ابتداءً من ${n} ين للمجموعة`, ru: `От ${n} ¥ за группу` } as Record<string, string>)[lang] ?? `From ¥${n} per group`
+  // 9-12-2026 (Tony): primero la temporada con sus fechas y después el precio.
+  const l = (lang === 'es' || lang === 'ar' ? lang : 'en') as 'es' | 'en' | 'ar'
+  const temp = lang === 'ru' ? `${t.emoji} ${TEMPORADAS_RU[t.id].nombre} (${TEMPORADAS_RU[t.id].fechas})` : `${t.emoji} ${t.nombre[l]} (${t.fechas[l]})`
+  return `${temp}: ` + (({ es: `desde ¥${n} por grupo`, en: `from ¥${n} per group`, ar: `ابتداءً من ${n} ين للمجموعة`, ru: `от ${n} ¥ за группу` } as Record<string, string>)[lang] ?? `from ¥${n} per group`)
 }
 
 /** Nombre corto de la temporada en curso para la línea de la portada (ruso: sin traducción en TEMPORADAS_PRECIO). */
@@ -1136,7 +1140,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Guía', 'Tony Hanma, español, vive en Osaka'],
     ['Idiomas', 'Español (nativo), inglés y árabe'],
     ['Dónde', 'Todo Japón: Kansai (Kioto, Osaka, Nara, Kobe, Himeji), Tokio, el monte Fuji y más'],
-    ['Precio', 'Desde ¥38.000 medio día (4 h) y ¥58.000 día completo (8 h), por grupo, no por persona. Sakura (1 mar – 25 abr): ¥45.000 medio día y ¥70.000 día completo; otoño (20 oct – 12 dic): ¥44.000 y ¥67.000; invierno (13 dic – 28 feb): ¥42.000 y ¥64.000'],
+    ['Precio', 'Según la temporada de tu fecha, por grupo, no por persona (medio día 4 h / día completo 8 h). Sakura (1 mar – 25 abr): ¥45.000 / ¥70.000; otoño (20 oct – 12 dic): ¥44.000 / ¥67.000; invierno (13 dic – 28 feb): ¥42.000 / ¥64.000; resto del año (finales de abril – mediados de octubre): ¥38.000 / ¥58.000'],
     ['Tour corto', `2 horas en Kioto, ${yenLocal(PRECIO_CORTO, 'es')} por grupo`],
     ['En bici', 'Kioto en bici con el guía, al precio de medio día o día completo; las bicis se alquilan aparte'],
     ['Grupos', 'Solo tu grupo; grupos grandes, precio a consultar'],
@@ -1150,7 +1154,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Guide', 'Tony Hanma, from Spain, lives in Osaka'],
     ['Languages', 'Spanish (native), English and Arabic'],
     ['Where', 'All of Japan: Kansai (Kyoto, Osaka, Nara, Kobe, Himeji), Tokyo, Mount Fuji and more'],
-    ['Price', 'From ¥38,000 half day (4 h) and ¥58,000 full day (8 h), per group, not per person. Cherry blossom (1 Mar – 25 Apr): ¥45,000 half day and ¥70,000 full day; autumn (20 Oct – 12 Dec): ¥44,000 and ¥67,000; winter (13 Dec – 28 Feb): ¥42,000 and ¥64,000'],
+    ['Price', 'Depends on the season of your date, per group, not per person (half day 4 h / full day 8 h). Cherry blossom (1 Mar – 25 Apr): ¥45,000 / ¥70,000; autumn (20 Oct – 12 Dec): ¥44,000 / ¥67,000; winter (13 Dec – 28 Feb): ¥42,000 / ¥64,000; rest of the year (late April – mid October): ¥38,000 / ¥58,000'],
     ['Short tour', `2 hours in Kyoto, ${yenLocal(PRECIO_CORTO, 'en')} per group`],
     ['By bike', 'Kyoto by bike with your guide, at the half-day or full-day price; bikes are rented separately'],
     ['Groups', 'Your group only; larger groups, price on request'],
@@ -1164,7 +1168,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['المرشد', 'طوني هانما، إسباني مسلم يعيش في أوساكا'],
     ['اللغات', 'العربية والإسبانية والإنجليزية'],
     ['الأماكن', 'كل اليابان: كانساي (كيوتو وأوساكا ونارا وكوبي وهيميجي) وطوكيو وجبل فوجي وغيرها'],
-    ['السعر', 'ابتداءً من ٣٨٬٠٠٠ ين لنصف يوم (٤ ساعات) و٥٨٬٠٠٠ ين ليوم كامل (٨ ساعات)، للمجموعة لا للشخص. الساكورا (١ مارس – ٢٥ أبريل): ٤٥٬٠٠٠ ين لنصف يوم و٧٠٬٠٠٠ ين ليوم كامل؛ الخريف (٢٠ أكتوبر – ١٢ ديسمبر): ٤٤٬٠٠٠ و٦٧٬٠٠٠ ين؛ الشتاء (١٣ ديسمبر – ٢٨ فبراير): ٤٢٬٠٠٠ و٦٤٬٠٠٠ ين'],
+    ['السعر', 'حسب موسم تاريخ جولتكم، للمجموعة لا للشخص (نصف يوم ٤ ساعات / يوم كامل ٨ ساعات). الساكورا (١ مارس – ٢٥ أبريل): ٤٥٬٠٠٠ / ٧٠٬٠٠٠ ين؛ الخريف (٢٠ أكتوبر – ١٢ ديسمبر): ٤٤٬٠٠٠ / ٦٧٬٠٠٠ ين؛ الشتاء (١٣ ديسمبر – ٢٨ فبراير): ٤٢٬٠٠٠ / ٦٤٬٠٠٠ ين؛ باقي السنة (أواخر أبريل – منتصف أكتوبر): ٣٨٬٠٠٠ / ٥٨٬٠٠٠ ين'],
     ['جولة قصيرة', `ساعتان في كيوتو، ${new Intl.NumberFormat('ar-EG').format(PRECIO_CORTO)} ين للمجموعة`],
     ['بالدراجة', 'كيوتو بالدراجة مع المرشد، بسعر نصف اليوم أو اليوم الكامل؛ والدراجات تُستأجر على حدة'],
     ['المجموعات', 'مجموعتك وحدها؛ المجموعات الكبيرة بسعر حسب الطلب'],

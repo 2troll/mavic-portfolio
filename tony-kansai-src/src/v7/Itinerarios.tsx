@@ -5,6 +5,7 @@
 //
 // Rutas: Tony /es/rutas/, /en/routes/, /ar/routes/; Larion /ru/routes/, /larion/routes/.
 
+import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -162,7 +163,7 @@ export default function Itinerarios({ id }: { id: ItinPaginaId }) {
                 <div className="v7-itin-pie">
                   <p className="v7-itin-precio">
                     <span>{ETIQUETAS[lang].nombres[m.tramo]}</span>
-                    <strong>{m.tramo === 'lejos' && <small>{ETIQUETAS[lang].desdePrecio} </small>}<bdi>{yen(PRECIO[m.tramo])}</bdi></strong>
+                    <PreciosPorTemporada tramo={m.tramo} lang={lang} grupo={false} />
                     <small>{et.porGrupo}{m.viajeGuia ? ` ${et.viajeGuia}` : ''}</small>
                   </p>
                   <a className="v7-boton" href={wa(t.titulo)} target="_blank" rel="noopener noreferrer"

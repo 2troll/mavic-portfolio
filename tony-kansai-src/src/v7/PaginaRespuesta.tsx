@@ -3,6 +3,7 @@
 // frase, una tabla o lista con fuentes y fecha, y al final el tour de Tony.
 // Textos, fuentes y rutas en datosRespuestas.ts. Misma piel que GuiaTransporte.
 
+import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -152,17 +153,15 @@ export default function PaginaRespuesta({ id }: { id: RespuestaId }) {
             {p.precios.lejos ? (
               <article className="v7-plan tarjeta v7-plan-destacado">
                 <h3>{p.precios.lejos.nombre}</h3>
-                <p className="v7-plan-precio"><bdi>{p.precios.lejos.desde} {yenLocal(PRECIO.lejos, p.lang)}</bdi></p>
+                <PreciosPorTemporada tramo="lejos" lang={p.lang} titulo={false} grupo={false} />
                 <p className="v7-plan-grupo">{visible(p.precios.porGrupo)}</p>
-                {cambios.length > 0 && <p className="v7-cambio"><bdi>≈ {enDivisa(PRECIO.lejos)}</bdi> {APROX[p.lang]}</p>}
-              </article>
+                              </article>
             ) : ([['medio', p.precios.medio], ['completo', p.precios.completo]] as const).map(([k, nombre]) => (
               <article key={k} className={`v7-plan tarjeta ${k === 'completo' ? 'v7-plan-destacado' : ''}`}>
                 <h3>{nombre}</h3>
-                <p className="v7-plan-precio"><bdi>{yenLocal(PRECIO_GUIA[k], p.lang)}</bdi></p>
+                <PreciosPorTemporada tramo={k} lang={p.lang} titulo={false} grupo={false} />
                 <p className="v7-plan-grupo">{visible(p.precios.porGrupo)}</p>
-                {cambios.length > 0 && <p className="v7-cambio"><bdi>≈ {enDivisa(PRECIO_GUIA[k])}</bdi> {APROX[p.lang]}</p>}
-              </article>
+                              </article>
             ))}
           </div>
           <ul className="v7-notas">

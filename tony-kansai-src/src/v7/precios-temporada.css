@@ -1,0 +1,13 @@
+/* Precio por temporada: la temporada manda, el precio va detrás y sin tamaño de titular. */
+.v7-ptemp { margin: .5rem 0 .25rem; text-align: start; }
+.v7-ptemp-titulo { font-size: .9rem; font-weight: 600; margin: 0 0 .4rem; }
+.v7-ptemp ul { list-style: none; margin: 0; padding: 0; }
+.v7-ptemp li { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .35rem 0; border-top: 1px solid rgba(127, 127, 127, .2); font-size: .9rem; line-height: 1.3; }
+.v7-ptemp li:first-child { border-top: 0; }
+.v7-ptemp-temp { flex: 1; }
+.v7-ptemp-temp small { display: block; opacity: .7; font-size: .78rem; }
+.v7-ptemp-precio { white-space: nowrap; font-weight: 600; font-size: .95rem; }
+.v7-ptemp-precio small { font-weight: 400; opacity: .7; }
+.v7-ptemp-grupo { font-size: .78rem; opacity: .75; margin: .35rem 0 0; }
+.v7-ptemp-precio { text-align: end; }
+.v7-ptemp-tramo { display: inline-block; }
