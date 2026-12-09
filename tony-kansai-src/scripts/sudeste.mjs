@@ -27,13 +27,13 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const soloTexto = (h) => h.replace(/<[^>]+>/g, '')
 
 const T = {
-  title: 'Viaje a Tailandia, Camboya y Vietnam desde España, a medida y en español | Tony Kansai Guide',
-  desc: 'Encadena Tailandia, Camboya y Vietnam en un solo viaje privado: Bangkok, Angkor, Hanói, Hoi An. Itinerario a medida y respuestas a las dudas más habituales: cuántos días, mejor época, vacunas, dinero, estafas y transporte. Trato directo en español con Antonio.',
+  title: 'Viaje a Tailandia, Camboya y Vietnam en español | Tony Kansai Guide',
+  desc: 'Viaje privado a medida por Tailandia, Camboya y Vietnam, en español: rutas, mejor época, dudas frecuentes y trato directo con Antonio por WhatsApp.',
   h1: 'Tailandia, Camboya y Vietnam, en un solo viaje.',
-  sub: 'Un recorrido privado que enlaza los tres países sin que tengas que coordinar nada. Antonio prepara contigo el itinerario, los guías y los servicios, en español, y te lo da todo por escrito.',
+  sub: 'Un recorrido privado que enlaza los tres países sin que tengas que coordinarlo todo tú. Antonio prepara contigo el itinerario, los guías y los servicios, en español, y te lo detalla por escrito.',
   cta: 'Escribe a Antonio por WhatsApp',
   msg: 'Hola Antonio, he visto la página de Tailandia, Camboya y Vietnam de Tony Kansai Guide.\nFechas aproximadas:\nPersonas (y edades si hay niños):\nPaíses o ciudades que nos gustaría ver:\nDías de viaje:\nDesde qué ciudad de España salimos:',
-  manifiesto: 'Templos al amanecer. Mercados que huelen a hierbas y brasas. Ríos, bahías y arrozales. Tres países pegados que se recorren bien si el viaje está pensado de principio a fin: por eso lo encadenamos nosotros, de Bangkok a Hanói.',
+  manifiesto: 'Templos al amanecer. Mercados que huelen a hierbas y brasas. Ríos, bahías y arrozales. Tres países pegados que se recorren bien si el viaje está pensado de principio a fin: por eso te ayudamos a enlazarlos, de Bangkok a Hanói.',
 }
 
 // Paradas del globo, en orden de recorrido sur→norte para que los arcos enlacen sin cruzarse.
@@ -48,7 +48,7 @@ const PARADAS = [
 const EXTRA = [{ id: 'chiangmai', n: 'Chiang Mai', pais: 'Tailandia', lat: 18.7883, lng: 98.9853, d: 'El norte de Tailandia: templos entre montañas, mercados y naturaleza.' }]
 
 const PAISES = [
-  ['01', 'Tailandia', 'Bangkok · Ayutthaya · Chiang Mai', 'Bangkok mezcla palacios dorados, canales y mercados nocturnos. A poco más de una hora hacia el norte está Ayutthaya, la antigua capital, con ruinas de templos Patrimonio de la Humanidad. Si quieres montaña y calma, Chiang Mai y su norte.'],
+  ['01', 'Tailandia', 'Bangkok · Ayutthaya · Chiang Mai', 'Bangkok mezcla palacios dorados, canales y mercados nocturnos. A unos 80 km al norte (entre 1 y 2 horas, según el tráfico) está Ayutthaya, la antigua capital, con ruinas de templos Patrimonio de la Humanidad. Si quieres montaña y calma, Chiang Mai y su norte.'],
   ['02', 'Camboya', 'Siem Reap · Angkor · Phnom Penh', 'Angkor Wat se levantó en el siglo 12 y es solo uno de los cientos de templos del complejo de Angkor, junto a Siem Reap. Phnom Penh, la capital, ofrece el Palacio Real y la historia reciente del país, contada con respeto.'],
   ['03', 'Vietnam', 'Hanói · Ha Long · Hoi An · Ho Chi Minh', 'Un país largo y estrecho: Hanói y su Barrio Antiguo al norte, la bahía de Ha Long (Patrimonio de la Humanidad), la ciudad de farolillos de Hoi An en el centro y el delta del Mekong cerca de Ho Chi Minh, al sur.'],
 ]
@@ -72,7 +72,7 @@ const DUDAS = [
   ]],
   ['Antes de salir de España', [
     ['¿Qué papeles necesito?', 'Pasaporte con validez suficiente y, según el país, el trámite de entrada que corresponda. Las normas cambian a menudo, así que Antonio te dice qué hacer con tus fechas y tú lo confirmas en la web del Ministerio de Asuntos Exteriores antes de reservar.'],
-    ['¿Necesito vacunas?', 'Según las guías de salud consultadas, no hay vacunas obligatorias para españoles, salvo fiebre amarilla si vienes de un país donde exista. Se suelen recomendar hepatitis A y B y fiebre tifoidea, y a veces tétanos o rabia según la ruta. Lo correcto es pedir cita en un centro de vacunación internacional unas semanas antes.'],
+    ['¿Necesito vacunas?', 'La exigencia depende de dónde vengas: la fiebre amarilla solo se pide si llegas de un país con riesgo. Se suelen recomendar hepatitis A y B y fiebre tifoidea, y el centro valora además la rabia, la encefalitis japonesa o la malaria según tu ruta y tus actividades. Sobre la malaria: el riesgo está en zonas rurales o de selva, y en Angkor, Siem Reap, Phnom Penh, Hanói y Ho Chi Minh es nulo o mínimo. Esto no sustituye una consulta médica: pide cita en un centro de vacunación internacional al menos 4-6 semanas antes.'],
     ['¿Hace falta seguro de viaje?', 'Es muy recomendable, aunque el destino sea barato: una atención médica privada o una repatriación cuesta mucho más que el seguro. Revisa que cubra asistencia médica, cancelación y equipaje.'],
     ['¿Cómo llevo el dinero: tarjeta o efectivo?', 'Las tarjetas funcionan en hoteles y restaurantes de las ciudades, pero en mercados, taxis y zonas rurales hace falta efectivo en moneda local. Avisa a tu banco antes de salir y mira las comisiones por retirar y por cambio de divisa.'],
     ['¿Qué moneda se usa en cada país?', 'Tailandia usa el baht, Vietnam el dong y Camboya el riel, aunque en Camboya el dólar estadounidense se usa mucho en zonas turísticas. Antonio te explica cuánto cambiar y dónde.'],
@@ -82,23 +82,23 @@ const DUDAS = [
   ]],
   ['Durante el viaje', [
     ['¿Es seguro viajar a Tailandia, Camboya y Vietnam?', 'En general sí para el turista que toma las precauciones habituales: cuidar el móvil y la cartera, no dejar objetos de valor en equipajes que se facturan en autobús y desconfiar de ofertas «demasiado buenas». Consulta siempre las recomendaciones de viaje actualizadas del Ministerio de Exteriores.'],
-    ['¿Cuáles son las estafas más comunes?', 'Las más repetidas: taxis que se niegan a usar el taxímetro (usa Grab o exige taxímetro), el «templo cerrado» que te desvía a una tienda, tuk-tuks que ofrecen un tour gratis y luego cobran mucho, falsas agencias y guías en Vietnam, y confundir billetes parecidos de dong (los de 500.000 y 20.000). Con un guía y traslados organizados, casi todas desaparecen.'],
+    ['¿Cuáles son las estafas más comunes?', 'Las más repetidas: taxis que se niegan a usar el taxímetro (usa Grab o exige taxímetro), el «templo cerrado» que te desvía a una tienda, tuk-tuks que ofrecen un tour gratis y luego cobran mucho, falsas agencias y guías en Vietnam, y confundir billetes parecidos de dong (los de 500.000 y 20.000). Con guía y traslados organizados, el riesgo se reduce mucho.'],
     ['¿Cómo hay que vestir en los templos?', 'Con respeto: hombros y rodillas cubiertos, y descalzo o sin zapatos en el interior de muchos templos. En Camboya, donde se es especialmente conservador, conviene llevar siempre una camisa ligera o un pañuelo a mano.'],
-    ['¿Se puede beber el agua del grifo?', 'No, bebe agua embotellada y evita el hielo en sitios dudosos. Los restaurantes de los itinerarios turísticos suelen usar hielo de calidad, pero ante la duda, pregunta.'],
+    ['¿Se puede beber el agua del grifo?', 'No, bebe agua embotellada y evita el hielo en sitios dudosos. ⚠ Orientativo: en restaurantes de zonas turísticas el hielo suele ser industrial, pero ante la duda, pregunta o pide la bebida sin hielo.'],
     ['¿Se habla inglés? ¿Y español?', 'En zonas turísticas el inglés funciona. El español es raro fuera de los servicios pensados para viajeros hispanos, y por eso lo más cómodo es contar con un guía que hable español y con alguien que te atienda en tu idioma, como Antonio.'],
     ['¿Hay que dar propina?', 'Orientativo ⚠: no es obligatoria en general, pero se agradece, sobre todo a guías y conductores tras un buen servicio. Antonio te dice qué es habitual en cada país.'],
   ]],
   ['Moverse entre países', [
-    ['¿Cómo se va de Bangkok a Siem Reap?', 'En avión o por tierra. Por tierra se cruza la frontera de Poipet, conocida por estafas con falsas oficinas de visado y tarifas infladas; por eso lo recomendable es hacerlo con traslado organizado o ir en avión.'],
-    ['¿Cómo se pasa de Camboya a Vietnam?', 'Lo más sencillo es volar desde Siem Reap a Ho Chi Minh o a Hanói. También hay rutas por tierra desde Phnom Penh, más lentas.'],
+    ['¿Cómo se va de Bangkok a Siem Reap?', 'Lo más sencillo y seguro es en avión. Los pasos terrestres entre Tailandia y Camboya han estado cerrados desde 2025 y Exteriores desaconseja la zona fronteriza: antes de plantearte la vía terrestre, confírmalo en su web. Además, en esa frontera abundan las falsas oficinas de visado y las tarifas infladas.'],
+    ['¿Cómo se pasa de Camboya a Vietnam?', 'Lo más sencillo es volar: hay vuelos directos de Siem Reap a Ho Chi Minh y, según la temporada, a Hanói (si no hay directo, con escala). Los horarios cambian, así que Antonio te confirma los vigentes para tus fechas.'],
     ['¿Los vuelos internos están incluidos?', 'No reservamos vuelos, ni los internacionales ni los internos. Antonio te orienta sobre los tramos y los horarios para que el itinerario encaje, y los compras tú.'],
     ['¿Y los traslados al aeropuerto y entre ciudades?', 'Pueden organizarse con vehículo privado dentro de cada tramo. Antonio te dice qué traslados puede organizar y cuáles conviene que reserves tú.'],
   ]],
   ['Familias, mayores y comida', [
     ['¿Se puede ir con niños?', 'Sí. Se adapta el ritmo, con pausas y trayectos cortos, y se evitan las horas de más calor en los templos. Antonio te ayuda a elegir las ciudades más cómodas para ir con peques.'],
     ['¿Es un viaje apto para personas mayores?', 'Sí, con un ritmo más lento. Algunos templos tienen muchas escaleras o terreno irregular, por eso es importante decirle a Antonio las limitaciones de movilidad desde el principio.'],
-    ['¿Se puede comer halal o vegetariano?', 'Sí, se puede planificar de antemano. Cuéntaselo a Antonio al pedir el viaje para que lo tenga en cuenta en restaurantes y traslados.'],
-    ['¿Hay problema con alergias alimentarias?', 'Hay que ir con cuidado: los platos suelen llevar cacahuete, marisco y salsa de pescado. Lleva por escrito tus alergias en el idioma local; Antonio te ayuda a prepararlas.'],
+    ['¿Se puede comer halal o vegetariano?', 'Se puede intentar planificar de antemano. Cuéntaselo a Antonio al pedir el viaje: él te dice qué puede garantizar en cada sitio, porque no en todos los restaurantes hay opciones certificadas.'],
+    ['¿Hay problema con alergias alimentarias?', 'Hay que ir con cuidado: los platos suelen llevar cacahuete, marisco y salsa de pescado. Lleva por escrito tus alergias en el idioma local; Antonio te ayuda a prepararlas. Esto no sustituye el consejo de tu médico.'],
   ]],
   ['Contratar con Antonio', [
     ['¿Quién es Antonio y qué hace?', 'Antonio es el coordinador de viajes de nuestro equipo y vive en Japón desde hace 4 años. Habla español, inglés, japonés y catalán. Te explica los servicios y los guías disponibles en cada país, prepara el itinerario contigo y te lo da todo por escrito.'],
@@ -106,9 +106,207 @@ const DUDAS = [
     ['¿Qué incluye y qué no?', 'Antonio te lo detalla en cada propuesta: servicios, guías, traslados y comidas incluidas. Quedan fuera, en general, los vuelos, el seguro y los gastos personales. Todo queda por escrito para que lo revises con calma.'],
     ['¿Hay guía en español?', 'Antonio te confirma, para tus fechas y tus ciudades, qué guías hay y en qué idioma, antes de que reserves nada.'],
     ['¿Cómo se paga y qué pasa si cancelo?', 'Las condiciones de pago y de cancelación te las da Antonio por escrito junto con la propuesta. No tienes que pagar nada antes de aceptarla.'],
-    ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp. Responde desde Japón, así que hay unas 8 horas de diferencia con la España peninsular en invierno (7 en verano): si le escribes por la tarde, te contesta a primera hora de tu mañana.'],
+    ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp. Responde desde Japón, así que hay unas 8 horas de diferencia con la España peninsular en invierno (7 en verano): escríbele cuando te venga bien y te contestará en su horario de Japón.'],
   ]],
 ]
+const NUEVAS = [
+ [
+  "Antes de salir de España",
+  "¿Puedo llevar un vapeador o cigarrillo electrónico a Tailandia?",
+  "No. En Tailandia están prohibidos incluso para uso personal, y llevarlos en la maleta ya cuenta. A turistas se les ha multado en la calle (⚠ cifras variables, desde unos miles de baht hasta decenas de miles) y la ley contempla hasta 10 años de cárcel por importar. Déjalo en casa."
+ ],
+ [
+  "Antes de salir de España",
+  "¿Qué protección necesito contra los mosquitos y el dengue?",
+  "Usa repelente autorizado durante todo el día, ropa que cubra y mosquiteras donde haga falta. Sanidad recomienda protección individual en zonas con dengue, y Camboya figura entre los países con aviso del CDC. Para la malaria, depende de la ruta: pregunta en un centro de vacunación internacional con 4-6 semanas de margen."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Cuántos días hacen falta para ver Angkor?",
+  "Un día da para lo esencial (Angkor Wat, Bayon y Ta Prohm). Con dos o tres días ves el Gran Circuito, Banteay Srei y templos más lejanos sin ir a la carrera, y te cubres si el amanecer sale nublado. ⚠ Orientativo: por el calor, muchos viajeros prefieren repartir las visitas en vez de encadenar madrugones."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Merece la pena madrugar para el amanecer en Angkor Wat?",
+  "Es un clásico y muy bonito, pero depende del cielo: con nubes o neblina el sol casi no se ve, y hay mucha gente. Angkor Wat abre a las 5:00. Si sales de madrugada, programa la siesta a mediodía; una alternativa es ver Angkor Wat con luz más tranquila por la tarde."
+ ],
+ [
+  "Planificar el viaje",
+  "¿Cuándo ir a las islas de Tailandia?",
+  "Depende de la costa. Andamán (Phuket, Krabi, Phi Phi) está mejor de noviembre a abril; el golfo (Koh Samui, Koh Phangan, Koh Tao) tiene su mejor momento entre enero y septiembre, con octubre-diciembre lluvioso en esa costa ⚠ (las guías difieren). Febrero-abril suele funcionar bien en ambas."
+ ],
+ [
+  "Planificar el viaje",
+  "¿La temporada de lluvias afecta a los ferris entre islas?",
+  "Sí. Con mal tiempo muchas rutas reducen frecuencias o paran, y el mar puede ponerse picado. Si viajas de mayo a octubre a Andamán, deja días de margen antes de un vuelo internacional y no encadenes un ferri el mismo día de la salida."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Cuántos días dedicar a Bangkok?",
+  "Entre 2 y 3 días suelen bastar para palacios, templos, mercados y barrios, con calor y tráfico de por medio. ⚠ Orientativo: más tiempo solo compensa si quieres excursiones como Ayutthaya. Si vas con niños o llegas tras un vuelo largo, deja el primer día tranquilo."
+ ],
+ [
+  "Durante el viaje",
+  "¿Qué ropa llevar a Tailandia y Camboya?",
+  "Ropa ligera y transpirable, pero que cubra hombros y rodillas para templos. Añade chubasquero fino, calzado cómodo que se quite fácil, gorra, protector solar y un pañuelo o camisa ligera. En aviones y centros comerciales el aire acondicionado es fuerte, así que una chaquetita viene bien."
+ ],
+ [
+  "Durante el viaje",
+  "¿Cuál es el código de vestimenta del Gran Palacio de Bangkok?",
+  "Estricto: hombros y rodillas cubiertos, sin pantalones cortos, tops sin mangas ni ropa transparente. En la entrada se alquilan pareos si no cumples. El horario puede cambiar o cerrar por actos oficiales, así que míralo en royalgrandpalace.th antes de ir."
+ ],
+ [
+  "Durante el viaje",
+  "¿Cómo pillo un tuk tuk o taxi en Bangkok sin que me estafen?",
+  "Usa Grab o Bolt, que enseñan el precio antes, o exige que el taxi ponga el taxímetro en cero. En tuk tuk, cierra el precio antes de subir. Desconfía de quien te ofrece un tour baratísimo o te lleva a tiendas de gemas o sastres: suele ser comisión. ⚠ Los precios cambian; compara con la app."
+ ],
+ [
+  "Durante el viaje",
+  "¿Qué debo evitar hacer en Tailandia por respeto?",
+  "No toques la cabeza de nadie, no apuntes con los pies a personas ni a imágenes de Buda y no te subas a estatuas. Las mujeres no deben tocar a los monjes ni entregarles nada en mano. Trata con respeto la imagen del rey, también en los billetes: no los pises. Es un tema legal serio."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Cómo elijo un santuario de elefantes ético en Chiang Mai?",
+  "Descarta cualquier sitio que ofrezca montar, shows o pintura, o que tenga animales encadenados. Busca lugares donde se vea a los elefantes moverse libres y que prohíban ganchos y trucos. Casi todas las guías son comerciales: revisa opiniones recientes y fotos de viajeros antes de reservar."
+ ],
+ [
+  "Durante el viaje",
+  "¿Qué hay que saber del dinero en Camboya: dólares o riel?",
+  "El dólar se usa en la mayoría de precios turísticos y el riel sirve para el cambio y las compras pequeñas. Lleva billetes limpios y sin rotos. Casi todos los cajeros cobran comisión por retirada ⚠, así que sacar poco y a menudo sale caro. Lleva siempre algo de efectivo."
+ ],
+ [
+  "Durante el viaje",
+  "¿Es seguro alquilar una moto en Tailandia?",
+  "Es una de las causas más comunes de accidentes de turistas. Si lo haces, necesitas carné adecuado y casco, y comprueba que tu seguro cubra motos. ⚠ Muchas aseguradoras lo excluyen sin permiso de conducir de moto. Alternativas más tranquilas: Grab, Bolt, taxis o un conductor privado."
+ ],
+ [
+  "Familias, mayores y comida",
+  "¿Qué ritmo conviene llevar con niños en Tailandia?",
+  "Pocos cambios de alojamiento, actividades al aire libre a primera hora o al final de la tarde y pausa a mediodía por el calor y la humedad. Reserva con cancelación gratuita. En Bangkok, mejor taxi o app que tuk tuk con peques. Pregunta al pediatra por vacunas y repelente."
+ ],
+ [
+  "Familias, mayores y comida",
+  "¿Qué playas son más cómodas para familias en Tailandia?",
+  "Las guías suelen destacar playas con servicios cerca, como Bang Tao en Phuket (supermercados y atención médica próximos). ⚠ Orientativo: con niños pequeños pesan más los servicios y el oleaje suave que la fama de la isla, y en temporada de lluvias puede haber bandera roja."
+ ],
+ [
+  "Familias, mayores y comida",
+  "¿Es difícil comer vegetariano en Tailandia y Camboya?",
+  "Se puede, pero pide siempre «sin salsa de pescado» y «sin gambas», porque se usan en casi todo. Aprende la frase en tailandés o khmer y llévala escrita. Con alergias, mejor aún: tarjeta traducida y cautela en puestos de calle. ⚠ En zonas rurales hay menos opciones."
+ ],
+ [
+  "Planificar el viaje",
+  "¿Cuándo es mejor época para Vietnam si quiero ver norte, centro y sur?",
+  "Las fuentes coinciden en que no hay mes perfecto para todo el país. Una ruta completa funciona mejor de noviembre a abril, y noviembre se cita como uno de los meses más equilibrados. Orientativo ⚠: el centro tiene riesgo de lluvias intensas en septiembre-noviembre y el sur entra en monzón desde mayo."
+ ],
+ [
+  "Planificar el viaje",
+  "¿Cuál es la mejor época para el norte de Vietnam (Hanói, Ha Long, Sapa)?",
+  "Las guías apuntan a primavera (marzo-abril) y otoño (septiembre-noviembre) como los momentos más agradables. Hay discrepancias entre fuentes ⚠ (alguna propone diciembre-marzo o abril-junio). El invierno del norte puede ser fresco y gris, así que conviene llevar una capa de abrigo."
+ ],
+ [
+  "Planificar el viaje",
+  "¿Cuándo es mejor ir a Hoi An y Hue?",
+  "La mayoría de fuentes recomiendan febrero-abril. Octubre y noviembre son los meses de lluvias fuertes e inundaciones, y un tifón puede dar varios días de mal tiempo. Diciembre es de transición: puede quedar algo de agua a principios de mes. Orientativo ⚠: son promedios y cada año varía."
+ ],
+ [
+  "Planificar el viaje",
+  "¿Qué es el Tet y afecta a mi viaje a Vietnam?",
+  "Es el Año Nuevo lunar y la mayor fiesta del país. En 2027 cae el 6 de febrero, con cierres aproximados del 4 al 10-11 de febrero según la fuente ⚠. Cierran muchos negocios y trenes, buses y vuelos internos se llenan y suben de precio. Si coincides, reserva con semanas de antelación."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Qué ver en Vietnam en 10 días?",
+  "Una ruta clásica de norte a sur: Hanói, bahía de Ha Long o Lan Ha, vuelo al centro para Hoi An (y Hue si hay tiempo) y final en Ho Chi Minh con el delta del Mekong. Orientativo ⚠: con 10 días conviene elegir dos regiones y no tres. Antonio te lo detalla según tus fechas."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Cuántos días dedicar a la bahía de Ha Long?",
+  "La opción más habitual es crucero de 2 días y 1 noche, que cubre lo esencial. El de 3 días y 2 noches da más tiempo en el agua, más kayak y zonas más tranquilas de Lan Ha. Ojo ⚠: algunos barcos anunciados como Lan Ha pasan casi todo el tiempo en Ha Long; revisa el itinerario."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Sapa merece la pena y cuántos días hacen falta?",
+  "Depende de lo que busques: paisaje de arrozales en terrazas, aldeas y senderismo. Desde Hanói son unos 380 km: tren nocturno de unas 8 h hasta Lao Cai más 45 min a Sapa, o 5,5-6 h en furgoneta. Orientativo ⚠: con menos de 3 días se va casi todo en el viaje."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Ninh Binh se hace en un día desde Hanói o es mejor dormir allí?",
+  "Hay excursiones de día completo (8-13 h) que cubren Hoa Lu, Tam Coc o Trang An y la cueva de Mua. Si quieres ir con calma y evitar el madrugón y el tráfico, hay paquetes con una noche en la zona. Confirma qué tramos están abiertos antes de reservar, porque algunos cierran por obras."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Cuántas noches pasar en Hoi An?",
+  "Con dos noches basta para el casco antiguo, una tarde de playa en An Bang y, si te apetece, probar un sastre. Algunas guías recomiendan al menos dos días completos. Si añades Hue y Da Nang, un mínimo razonable ⚠ para las tres ciudades son unos cinco días."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿Cómo se va de Hue a Hoi An y merece la pena el paso de Hai Van?",
+  "Son unos 120-145 km. Por el túnel se tarda unas 3 horas; por el paso de Hai Van, con paradas en Lang Co y las Montañas de Mármol, entre 5 y 7. Es un tramo muy bonito y se puede hacer en coche privado con conductor. Antonio te orienta sobre cómo organizarlo."
+ ],
+ [
+  "Qué ver, ciudad a ciudad",
+  "¿El delta del Mekong se ve en un día o hace falta más?",
+  "Para una primera toma de contacto sirve una excursión de un día desde Ho Chi Minh (unas 2 h de coche hasta Ben Tre, paseo en barca y bici). Existen tours que combinan Cu Chi y el delta en unas 10 horas. Las fuentes no permiten comparar bien con la opción de dos días ⚠."
+ ],
+ [
+  "Moverse entre países",
+  "¿Merece la pena el tren Hanói-Ho Chi Minh?",
+  "El tren de la Reunificación tarda entre unos 33 y 41 horas según el servicio y pasa al menos una noche a bordo; el avión, unas 2 horas. Es una experiencia más que un ahorro de tiempo. Si lo haces, la litera blanda es la más cómoda. Mucha gente lo hace solo por tramos (por ejemplo Hue-Da Nang)."
+ ],
+ [
+  "Moverse entre países",
+  "¿Es mejor ir en tren, bus o avión dentro de Vietnam?",
+  "Para tramos largos (Hanói-Da Nang, Da Nang-Ho Chi Minh) el avión ahorra días. El tren funciona bien en trayectos medios y nocturnos; los autobuses cama son baratos pero largos. Con niños o poco tiempo conviene priorizar vuelos nacionales. Orientativo ⚠: un vuelo directo Hanói-Ho Chi Minh ronda las 2 h."
+ ],
+ [
+  "Moverse entre países",
+  "¿Funciona Grab en Vietnam y cómo evito timos de taxi?",
+  "Sí, Grab da tarifa conocida de antemano, pero a un turista le puede costar verificar la cuenta. Descarga la app y añade una tarjeta antes de aterrizar y evita el mostrador de taxi de tarifa fija del aeropuerto de Tan Son Nhat, que según una fuente cuesta hasta tres veces el taxímetro ⚠. Lleva la dirección del hotel en vietnamita."
+ ],
+ [
+  "Moverse entre países",
+  "¿Mejor eSIM o tarjeta SIM local en Vietnam?",
+  "La eSIM evita colas y registro del pasaporte, aunque suele salir más cara por GB ⚠. La SIM física se compra en el aeropuerto, donde escanean el pasaporte, y la activación puede tardar. Comprueba que tu móvil esté liberado y sea compatible con eSIM."
+ ],
+ [
+  "Planificar el viaje",
+  "¿Cuál es una ruta típica de 3 semanas por Tailandia, Camboya y Vietnam?",
+  "Una distribución habitual ⚠ es unos 10 días en Tailandia (Bangkok, Chiang Mai, playa), 4 en Camboya (Siem Reap y Angkor) y 7 en Vietnam (Hanói, Ha Long, Hoi An). Los tours de agencia suelen sumar vuelos internos y 3 vuelos internacionales entre países. Antonio te ajusta el reparto a tus fechas."
+ ],
+ [
+  "Planificar el viaje",
+  "¿Qué ruta de 15 días combina los tres países sin ir con prisas?",
+  "Las rutas de 15 días suelen ir de Bangkok a Siem Reap y luego a Vietnam por Ho Chi Minh, Hue, Hoi An y Ha Long, o al revés. Hay que recortar ciudades. Algunos viajeros dedican dos días a los templos de Angkor en lugar de tres. Orientativo ⚠: con tantos vuelos, quizá sea mejor quedarse con dos países."
+ ],
+ [
+  "Familias, mayores y comida",
+  "¿Es buena idea Vietnam con niños y cuántos destinos conviene visitar?",
+  "Sí, con ritmo suave. Las guías aconsejan como máximo tres destinos en dos semanas y al menos tres noches por ciudad, y priorizar vuelos nacionales frente a trenes largos. Con menores de 2 años se recomienda evitar verduras crudas y hierbas frescas ⚠. Lleva un seguro que cubra a los niños."
+ ],
+ [
+  "Familias, mayores y comida",
+  "¿Qué planes funcionan bien con niños en Vietnam?",
+  "Se citan el Templo de la Literatura en Hanói, clases de cocina en Hoi An, la playa y el teleférico de Phu Quoc. Los mercados flotantes del Mekong abren muy temprano y pueden ser poco prácticos con peques. Antonio te ayuda a montar una ruta cómoda según la edad."
+ ],
+ [
+  "Contratar con Antonio",
+  "¿Conviene ir por libre o con una agencia local en el Sudeste Asiático?",
+  "Las fuentes son blogs y foros ⚠: por libre es fácil y barato en Vietnam y Tailandia, pero implica más tiempo de preparación. La agencia ahorra gestión y ayuda sobre todo con grupos, fechas ajustadas o fronteras. Muchos viajeros mezclan ambas cosas: traslados y primeras noches contratados y el resto libre."
+ ],
+ [
+  "Contratar con Antonio",
+  "¿Puede ayudarme Antonio solo con una parte del viaje?",
+  "Antonio te cuenta qué parte puede coordinar para tus fechas, por ejemplo guías, traslados o alguna ciudad concreta, y qué conviene que reserves tú. Se lo cuentas por WhatsApp y te responde con lo que puede hacer, por escrito."
+ ]
+]
+// Une las preguntas nuevas a su tema; los temas que no existían se añaden antes de «Contratar con Antonio».
+for (const [tema, q, a] of NUEVAS) {
+  let g = DUDAS.find(([t]) => t === tema)
+  if (!g) { g = [tema, []]; DUDAS.splice(DUDAS.length - 1, 0, g) }
+  g[1].push([q, a])
+}
 const FAQ = DUDAS.flatMap(([, qs]) => qs)
 
 const CSS = `
@@ -147,8 +345,10 @@ h1,.titular{margin:0;max-width:10.5em;font-family:var(--serif);font-weight:500;f
 .ficha{min-height:5.6em;max-width:30em;text-align:center;font-size:16px;color:#d6dccf}
 .ficha b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;color:var(--arena);line-height:1.1;margin-bottom:4px}
 .ficha b small{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lat2);margin-left:10px}
-main section:not(.hero){padding:clamp(72px,10vw,140px) clamp(20px,5vw,64px)}
+main section:not(.hero):not(.rapida){padding:clamp(72px,10vw,140px) clamp(20px,5vw,64px)}
 .larg{max-width:1100px;margin:0 auto}
+.rapida{padding:clamp(36px,5vw,64px) clamp(20px,5vw,64px);background:var(--arena2)}
+.rapida p{margin:0;max-width:52em;font-size:clamp(17px,1.5vw,20px)}
 .manifiesto{padding-block:clamp(90px,13vw,190px)!important}
 .manifiesto .scroll-reveal{margin:0}
 .manifiesto .scroll-reveal-text{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,64px);line-height:1.18;letter-spacing:-.02em}
@@ -219,9 +419,10 @@ function pagina() {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Person', '@id': `${URL_PAGINA}#antonio`, name: 'Antonio', jobTitle: 'Coordinador de viajes del equipo Tony Kansai Guide', knowsLanguage: ['es', 'en', 'ja', 'ca'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, sameAs: [`${BASE}/familias/`], contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Spanish', 'English', 'Japanese', 'Catalan'] } },
-      { '@type': 'Service', name: 'Viaje privado a medida por Tailandia, Camboya y Vietnam, en español', serviceType: 'Viaje privado a medida', description: T.desc, inLanguage: 'es', url: URL_PAGINA, provider: { '@id': `${URL_PAGINA}#antonio` }, audience: { '@type': 'Audience', audienceType: 'Viajeros de España', geographicArea: { '@type': 'Country', name: 'España' } }, areaServed: ['Thailand', 'Cambodia', 'Vietnam', 'Bangkok', 'Chiang Mai', 'Siem Reap', 'Hanoi', 'Hoi An', 'Ho Chi Minh City'] },
-      { '@type': 'FAQPage', inLanguage: 'es', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: soloTexto(a) } })) },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}/es/` }, { '@type': 'ListItem', position: 2, name: 'Viaje a Tailandia, Camboya y Vietnam', item: URL_PAGINA }] },
+      { '@type': 'Service', '@id': `${URL_PAGINA}#servicio`, name: 'Viaje privado a medida por Tailandia, Camboya y Vietnam, en español', serviceType: 'Viaje privado a medida', description: T.desc, inLanguage: 'es', url: URL_PAGINA, provider: { '@id': `${URL_PAGINA}#antonio` }, audience: { '@type': 'Audience', audienceType: 'Viajeros de España', geographicArea: { '@type': 'Country', name: 'España' } }, areaServed: ['Thailand', 'Cambodia', 'Vietnam', 'Bangkok', 'Chiang Mai', 'Siem Reap', 'Hanoi', 'Hoi An', 'Ho Chi Minh City'] },
+      { '@type': 'WebPage', '@id': `${URL_PAGINA}#pagina`, url: URL_PAGINA, name: T.title, description: T.desc, inLanguage: 'es', dateModified: MODIFICADO, isPartOf: { '@id': `${BASE}/#sitio` }, about: { '@id': `${URL_PAGINA}#servicio` }, mainEntity: { '@id': `${URL_PAGINA}#faq` }, breadcrumb: { '@id': `${URL_PAGINA}#migas` } },
+      { '@type': 'FAQPage', '@id': `${URL_PAGINA}#faq`, inLanguage: 'es', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: soloTexto(a) } })) },
+      { '@type': 'BreadcrumbList', '@id': `${URL_PAGINA}#migas`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}/es/` }, { '@type': 'ListItem', position: 2, name: 'Viaje a Tailandia, Camboya y Vietnam', item: URL_PAGINA }] },
     ],
   }
   return `<!doctype html>
@@ -239,6 +440,7 @@ function pagina() {
 <meta property="og:title" content="${esc(T.title)}">
 <meta property="og:description" content="${esc(T.desc)}">
 <meta property="og:url" content="${URL_PAGINA}">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b2d2c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -255,7 +457,7 @@ function pagina() {
 <main>
 <section class="hero" data-hero>
 <div class="texto">
-<p class="et">Tailandia · Camboya · Vietnam</p>
+<p class="et">Viaje a Tailandia, Camboya y Vietnam en español</p>
 <div data-split data-text="${esc(T.h1)}"><h1>${esc(T.h1)}</h1></div>
 <p class="sub">${esc(T.sub)}</p>
 <a class="btn" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a>
@@ -267,6 +469,8 @@ ${NUMERO}
 <p class="ficha" aria-live="polite"><b>${esc(PARADAS[0].n)}<small>${esc(PARADAS[0].pais)}</small></b>${esc(PARADAS[0].d)}</p>
 </div>
 </section>
+
+<section class="rapida"><div class="larg"><p><strong>En pocas palabras:</strong> un viaje privado de 10 a 16 días que enlaza Tailandia, Camboya y Vietnam (por ejemplo Bangkok, Angkor, Hoi An y Hanói), con itinerario a medida, guías y servicios coordinados por Antonio en español. No hay precios cerrados: recibes una propuesta por escrito antes de pagar nada. Los vuelos no se reservan.</p></div></section>
 
 <section class="manifiesto"><div class="larg">
 <div data-reveal data-text="${esc(T.manifiesto)}"><p class="fb">${esc(T.manifiesto)}</p></div>
@@ -288,9 +492,9 @@ ${RUTAS.map(([t, d, p], i) => `<div class="fila"><div><span class="n">0${i + 1}<
 <h2>Cómo lo hacemos.</h2>
 <ol>
 <li><b>Hablas con Antonio</b><span>Le cuentas fechas, quién viaja y qué te apetece ver. En español, por WhatsApp.</span></li>
-<li><b>Guías y servicios</b><span>Antonio te explica qué guías y servicios hay en cada país para tus fechas y te presenta lo que mejor encaja.</span></li>
+<li><b>Guías y servicios</b><span>Antonio coordina contigo y con los proveedores locales de cada país: te explica quién presta cada servicio, para tus fechas, y te presenta lo que mejor encaja.</span></li>
 <li><b>Propuesta por escrito</b><span>Itinerario, qué incluye y qué no, y precio. No pagas nada hasta tenerlo claro y aceptado por escrito.</span></li>
-<li><b>Tú decides</b><span>Si te encaja, se confirma por escrito y se reserva. Si no, sin problema: no hay compromiso.</span></li>
+<li><b>Tú decides</b><span>Si te encaja, se confirma por escrito. Si no, no pasa nada.</span></li>
 </ol>
 </div></section>
 
