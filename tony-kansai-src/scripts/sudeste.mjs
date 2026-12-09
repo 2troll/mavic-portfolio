@@ -28,9 +28,9 @@ const soloTexto = (h) => h.replace(/<[^>]+>/g, '')
 
 const T = {
   title: 'Viaje a Tailandia, Camboya y Vietnam desde España, a medida y en español | Tony Kansai Guide',
-  desc: 'Encadena Tailandia, Camboya y Vietnam en un solo viaje privado: Bangkok, Angkor, Hanói, Hoi An. Itinerario a medida, operadores locales con licencia verificada y trato directo en español con Antonio, coordinador del equipo Tony Kansai Guide.',
+  desc: 'Encadena Tailandia, Camboya y Vietnam en un solo viaje privado: Bangkok, Angkor, Hanói, Hoi An. Itinerario a medida y respuestas a las dudas más habituales: cuántos días, mejor época, vacunas, dinero, estafas y transporte. Trato directo en español con Antonio.',
   h1: 'Tailandia, Camboya y Vietnam, en un solo viaje.',
-  sub: 'Un recorrido privado que enlaza los tres países sin que tengas que coordinar nada: Antonio lo prepara contigo, en español, y te pone en contacto con un operador local con licencia.',
+  sub: 'Un recorrido privado que enlaza los tres países sin que tengas que coordinar nada. Antonio prepara contigo el itinerario, los guías y los servicios, en español, y te lo da todo por escrito.',
   cta: 'Escribe a Antonio por WhatsApp',
   msg: 'Hola Antonio, he visto la página de Tailandia, Camboya y Vietnam de Tony Kansai Guide.\nFechas aproximadas:\nPersonas (y edades si hay niños):\nPaíses o ciudades que nos gustaría ver:\nDías de viaje:\nDesde qué ciudad de España salimos:',
   manifiesto: 'Templos al amanecer. Mercados que huelen a hierbas y brasas. Ríos, bahías y arrozales. Tres países pegados que se recorren bien si el viaje está pensado de principio a fin: por eso lo encadenamos nosotros, de Bangkok a Hanói.',
@@ -59,23 +59,57 @@ const RUTAS = [
   ['Mekong y Angkor', '10-12 días', 'Ho Chi Minh → delta del Mekong → Phnom Penh → Siem Reap (Angkor). Para recorrer la región por el río.'],
 ]
 
-const ENTRADA = [
-  ['Tailandia', 'Con pasaporte español no hace falta visado para turismo. Los días permitidos han cambiado hace poco (varias fuentes de 2026 hablan de 30 días) y hay que rellenar la TDAC, la tarjeta de llegada digital y gratuita, unos días antes de entrar.', 'tdac.immigration.go.th'],
-  ['Camboya', 'Hace falta visado de turista: se pide por internet (e-visa oficial) o se paga a la llegada, unos 30 USD en efectivo según las fuentes. Ojo con webs intermediarias que cobran mucho más. Además, la e-Arrival Card, gratuita.', 'evisa.gov.kh'],
-  ['Vietnam', 'Los españoles pueden entrar sin visado hasta 45 días; la exención está en vigor hasta marzo de 2028. Se suele pedir pasaporte con 6 meses de validez y billete de salida.', 'Embajada de España en Vietnam'],
+// Dudas reales de la gente (búsquedas 9-12-2026). Cifras solo si constan en fuentes; lo demás, orientativo ⚠.
+// Todo lo que sea servicios, guías, precios y condiciones lo da Antonio por escrito (decisión de Tony, 9-12).
+const DUDAS = [
+  ['Planificar el viaje', [
+    ['¿Cuántos días hacen falta para ver Tailandia, Camboya y Vietnam?', 'Para enlazar los tres países con calma, tres semanas es lo cómodo; con 10-16 días funciona si recortas ciudades. Orientativo ⚠: con unos 15 días suele ser mejor centrarse en Tailandia y sumar solo uno de los otros dos países. Antonio ajusta la ruta a tus días reales.'],
+    ['¿Cuál es el mejor orden para recorrer los tres países?', 'Lo más natural es avanzar de sur a norte o de norte a sur sin deshacer camino: por ejemplo Bangkok, Siem Reap (Angkor), Ho Chi Minh, Hoi An y Hanói. Así los vuelos entre países encajan y no repites trayecto.'],
+    ['¿Cuándo es la mejor época para viajar?', 'Orientativo ⚠: en Tailandia y Camboya la época seca va de noviembre a abril (la más cómoda, de noviembre a febrero). En Vietnam el clima cambia mucho entre el norte, el centro y el sur, así que la fecha ideal depende de la ruta. Antonio te la concreta según tus días.'],
+    ['¿Se puede viajar en época de lluvias?', 'Sí. De mayo a octubre llueve, pero no todo el día: suelen ser chubascos de un rato. A cambio, hay menos gente y suele salir más barato. Conviene llevar chubasquero fino y dejar margen en el itinerario.'],
+    ['¿Es mejor ver los tres países o solo dos?', 'Depende de tus días. Con menos de dos semanas, dos países se disfrutan más que tres. Con tres semanas, los tres encajan bien. Antonio te propone las dos versiones para que compares.'],
+    ['¿Cuántas ciudades conviene visitar?', 'Menos de las que parecen: cada cambio de ciudad se come medio día entre aeropuerto, traslado y check-in. Lo habitual es 4-6 paradas en un viaje de dos o tres semanas.'],
+  ]],
+  ['Antes de salir de España', [
+    ['¿Qué papeles necesito?', 'Pasaporte con validez suficiente y, según el país, el trámite de entrada que corresponda. Las normas cambian a menudo, así que Antonio te dice qué hacer con tus fechas y tú lo confirmas en la web del Ministerio de Asuntos Exteriores antes de reservar.'],
+    ['¿Necesito vacunas?', 'Según las guías de salud consultadas, no hay vacunas obligatorias para españoles, salvo fiebre amarilla si vienes de un país donde exista. Se suelen recomendar hepatitis A y B y fiebre tifoidea, y a veces tétanos o rabia según la ruta. Lo correcto es pedir cita en un centro de vacunación internacional unas semanas antes.'],
+    ['¿Hace falta seguro de viaje?', 'Es muy recomendable, aunque el destino sea barato: una atención médica privada o una repatriación cuesta mucho más que el seguro. Revisa que cubra asistencia médica, cancelación y equipaje.'],
+    ['¿Cómo llevo el dinero: tarjeta o efectivo?', 'Las tarjetas funcionan en hoteles y restaurantes de las ciudades, pero en mercados, taxis y zonas rurales hace falta efectivo en moneda local. Avisa a tu banco antes de salir y mira las comisiones por retirar y por cambio de divisa.'],
+    ['¿Qué moneda se usa en cada país?', 'Tailandia usa el baht, Vietnam el dong y Camboya el riel, aunque en Camboya el dólar estadounidense se usa mucho en zonas turísticas. Antonio te explica cuánto cambiar y dónde.'],
+    ['¿Necesito adaptador de enchufe?', 'Orientativo ⚠: en los tres países la corriente es de unos 220-240 V y hay varios tipos de enchufe. Lo más práctico es llevar un adaptador universal.'],
+    ['¿Cómo tengo datos móviles en el viaje?', 'Lo más cómodo suele ser una eSIM antes de salir o una tarjeta local al llegar. Antonio te orienta según los países de tu ruta.'],
+    ['¿Qué diferencia horaria hay con España?', 'Los tres países van a la misma hora (UTC+7): 6 horas más que en la España peninsular en invierno y 5 en verano.'],
+  ]],
+  ['Durante el viaje', [
+    ['¿Es seguro viajar a Tailandia, Camboya y Vietnam?', 'En general sí para el turista que toma las precauciones habituales: cuidar el móvil y la cartera, no dejar objetos de valor en equipajes que se facturan en autobús y desconfiar de ofertas «demasiado buenas». Consulta siempre las recomendaciones de viaje actualizadas del Ministerio de Exteriores.'],
+    ['¿Cuáles son las estafas más comunes?', 'Las más repetidas: taxis que se niegan a usar el taxímetro (usa Grab o exige taxímetro), el «templo cerrado» que te desvía a una tienda, tuk-tuks que ofrecen un tour gratis y luego cobran mucho, falsas agencias y guías en Vietnam, y confundir billetes parecidos de dong (los de 500.000 y 20.000). Con un guía y traslados organizados, casi todas desaparecen.'],
+    ['¿Cómo hay que vestir en los templos?', 'Con respeto: hombros y rodillas cubiertos, y descalzo o sin zapatos en el interior de muchos templos. En Camboya, donde se es especialmente conservador, conviene llevar siempre una camisa ligera o un pañuelo a mano.'],
+    ['¿Se puede beber el agua del grifo?', 'No, bebe agua embotellada y evita el hielo en sitios dudosos. Los restaurantes de los itinerarios turísticos suelen usar hielo de calidad, pero ante la duda, pregunta.'],
+    ['¿Se habla inglés? ¿Y español?', 'En zonas turísticas el inglés funciona. El español es raro fuera de los servicios pensados para viajeros hispanos, y por eso lo más cómodo es contar con un guía que hable español y con alguien que te atienda en tu idioma, como Antonio.'],
+    ['¿Hay que dar propina?', 'Orientativo ⚠: no es obligatoria en general, pero se agradece, sobre todo a guías y conductores tras un buen servicio. Antonio te dice qué es habitual en cada país.'],
+  ]],
+  ['Moverse entre países', [
+    ['¿Cómo se va de Bangkok a Siem Reap?', 'En avión o por tierra. Por tierra se cruza la frontera de Poipet, conocida por estafas con falsas oficinas de visado y tarifas infladas; por eso lo recomendable es hacerlo con traslado organizado o ir en avión.'],
+    ['¿Cómo se pasa de Camboya a Vietnam?', 'Lo más sencillo es volar desde Siem Reap a Ho Chi Minh o a Hanói. También hay rutas por tierra desde Phnom Penh, más lentas.'],
+    ['¿Los vuelos internos están incluidos?', 'No reservamos vuelos, ni los internacionales ni los internos. Antonio te orienta sobre los tramos y los horarios para que el itinerario encaje, y los compras tú.'],
+    ['¿Y los traslados al aeropuerto y entre ciudades?', 'Pueden organizarse con vehículo privado dentro de cada tramo. Antonio te dice qué traslados puede organizar y cuáles conviene que reserves tú.'],
+  ]],
+  ['Familias, mayores y comida', [
+    ['¿Se puede ir con niños?', 'Sí. Se adapta el ritmo, con pausas y trayectos cortos, y se evitan las horas de más calor en los templos. Antonio te ayuda a elegir las ciudades más cómodas para ir con peques.'],
+    ['¿Es un viaje apto para personas mayores?', 'Sí, con un ritmo más lento. Algunos templos tienen muchas escaleras o terreno irregular, por eso es importante decirle a Antonio las limitaciones de movilidad desde el principio.'],
+    ['¿Se puede comer halal o vegetariano?', 'Sí, se puede planificar de antemano. Cuéntaselo a Antonio al pedir el viaje para que lo tenga en cuenta en restaurantes y traslados.'],
+    ['¿Hay problema con alergias alimentarias?', 'Hay que ir con cuidado: los platos suelen llevar cacahuete, marisco y salsa de pescado. Lleva por escrito tus alergias en el idioma local; Antonio te ayuda a prepararlas.'],
+  ]],
+  ['Contratar con Antonio', [
+    ['¿Quién es Antonio y qué hace?', 'Antonio es el coordinador de viajes de nuestro equipo y vive en Japón desde hace 4 años. Habla español, inglés, japonés y catalán. Te explica los servicios y los guías disponibles en cada país, prepara el itinerario contigo y te lo da todo por escrito.'],
+    ['¿Cuánto cuesta el viaje?', 'No publicamos precios cerrados porque dependen de las fechas, del número de personas, del hotel y de cuántas ciudades quieras enlazar. Antonio te manda una propuesta por escrito, con lo que incluye y lo que no, antes de que pagues nada.'],
+    ['¿Qué incluye y qué no?', 'Antonio te lo detalla en cada propuesta: servicios, guías, traslados y comidas incluidas. Quedan fuera, en general, los vuelos, el seguro y los gastos personales. Todo queda por escrito para que lo revises con calma.'],
+    ['¿Hay guía en español?', 'Antonio te confirma, para tus fechas y tus ciudades, qué guías hay y en qué idioma, antes de que reserves nada.'],
+    ['¿Cómo se paga y qué pasa si cancelo?', 'Las condiciones de pago y de cancelación te las da Antonio por escrito junto con la propuesta. No tienes que pagar nada antes de aceptarla.'],
+    ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp. Responde desde Japón, así que hay unas 8 horas de diferencia con la España peninsular en invierno (7 en verano): si le escribes por la tarde, te contesta a primera hora de tu mañana.'],
+  ]],
 ]
-
-const FAQ = [
-  ['¿Cuánto cuesta el viaje?', 'No publicamos precios cerrados porque dependen de las fechas, del número de personas, del hotel y de cuántas ciudades quieras enlazar. Antonio te manda una propuesta por escrito, con lo que incluye y lo que no, antes de que pagues nada.'],
-  ['¿Quién organiza el viaje en cada país?', 'Un operador local con licencia en cada país. Cuando recibimos tu petición buscamos al adecuado y comprobamos su licencia y sus referencias antes de presentártelo. Antonio coordina todo contigo, en español, de principio a fin.'],
-  ['¿Habrá guía que hable español?', 'Pedimos guía en español en cada tramo. Si en algún punto solo hubiera guía en inglés, Antonio te lo dice antes de reservar para que decidas con la información completa.'],
-  ['¿Cuántos días hacen falta?', 'Para enlazar los tres países con calma, entre 10 y 16 días. Con menos días merece la pena elegir dos países en lugar de tres. Las rutas de esta página son orientativas: Antonio las ajusta a tu fecha y a tu ritmo.'],
-  ['¿Cuándo es mejor ir?', 'Orientativo ⚠: en Tailandia y Camboya la época más seca va de noviembre a abril; en Vietnam el clima cambia mucho entre el norte, el centro y el sur, así que la mejor fecha depende de la ruta. Antonio te lo concreta según tus días.'],
-  ['¿Incluye vuelos?', 'No reservamos vuelos, ni los internacionales desde España ni los internos entre países, por motivos legales. Antonio te orienta sobre los tramos y los horarios para que el itinerario encaje.'],
-  ['¿Qué papeles necesito?', 'Pasaporte con validez suficiente y, según el país, la tarjeta digital o el visado de la tabla de esta página. Las normas cambian a menudo: confírmalas siempre en la web del Ministerio de Asuntos Exteriores antes de reservar.'],
-  ['¿Se puede viajar con niños, con mayores o comiendo halal?', 'Sí. El ritmo se adapta a cada grupo, con pausas y trayectos cortos. Las comidas halal o vegetarianas se pueden planificar de antemano.'],
-  ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp. Responde desde Japón, así que hay una diferencia de unas 8 horas con la España peninsular en invierno (7 en verano): si le escribes por la tarde, te contesta a primera hora de tu mañana.'],
-]
+const FAQ = DUDAS.flatMap(([, qs]) => qs)
 
 const CSS = `
 :root{--arena:#f2ebdb;--arena2:#e8dfc9;--laguna:#0b2d2c;--laguna2:#123d3b;--tinta:#14201f;--tenue:#5d6a66;--linea:rgba(20,32,31,.16);--laterita:#b4532a;--lat2:#e08a5e;
@@ -150,6 +184,10 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .contacto ul{display:inline-block;margin:0 0 32px;padding:0;list-style:none;text-align:left;color:#d6dccf;font-size:16px}
 .contacto li::before{content:'→ ';color:var(--lat2)}
 .faq h2{font-size:clamp(30px,4vw,52px)}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.indice a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--linea);border-radius:999px;padding:8px 16px;transition:background .2s}
+.indice a:hover{background:var(--arena2)}
+.tema{margin:clamp(36px,5vw,64px) 0 10px;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,40px);scroll-margin-top:24px}
 details.q{border-top:1px solid var(--linea);padding:18px 0}
 details.q:last-of-type{border-bottom:1px solid var(--linea)}
 details.q summary{cursor:pointer;font-family:var(--serif);font-size:clamp(20px,2vw,27px);font-weight:500;list-style:none}
@@ -250,18 +288,10 @@ ${RUTAS.map(([t, d, p], i) => `<div class="fila"><div><span class="n">0${i + 1}<
 <h2>Cómo lo hacemos.</h2>
 <ol>
 <li><b>Hablas con Antonio</b><span>Le cuentas fechas, quién viaja y qué te apetece ver. En español, por WhatsApp.</span></li>
-<li><b>Buscamos el operador</b><span>En cada país, un operador local con licencia. Comprobamos su licencia y sus referencias antes de presentártelo.</span></li>
+<li><b>Guías y servicios</b><span>Antonio te explica qué guías y servicios hay en cada país para tus fechas y te presenta lo que mejor encaja.</span></li>
 <li><b>Propuesta por escrito</b><span>Itinerario, qué incluye y qué no, y precio. No pagas nada hasta tenerlo claro y aceptado por escrito.</span></li>
 <li><b>Tú decides</b><span>Si te encaja, se confirma por escrito y se reserva. Si no, sin problema: no hay compromiso.</span></li>
 </ol>
-</div></section>
-
-<section class="entrada"><div class="larg">
-<h2>Antes de viajar: la entrada a cada país.</h2>
-<p class="peq" style="margin:0">⚠ Información revisada el ${esc(REVISADO)} en guías de viaje y fuentes consulares; no es una fuente oficial y las normas cambian a menudo. Confírmala siempre en la web del <a href="https://www.exteriores.gob.es" rel="noopener">Ministerio de Asuntos Exteriores</a> y en las webs oficiales de cada país antes de reservar.</p>
-<div class="tabla">
-${ENTRADA.map(([p, t, f]) => `<div><b>${esc(p)}</b><p>${esc(t)}</p><em>${esc(f)}</em></div>`).join('\n')}
-</div>
 </div></section>
 
 <section class="contacto" id="contacto"><div class="larg">
@@ -273,8 +303,11 @@ ${NUMERO}
 </div></section>
 
 <section class="faq"><div class="larg">
-<h2>Preguntas frecuentes</h2>
-${FAQ.map(([q, a]) => `<details class="q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+<p class="et">Todas las dudas, en un sitio</p>
+<h2>Lo que más se pregunta sobre estos tres países.</h2>
+<nav class="indice" aria-label="Temas">${DUDAS.map(([t], i) => `<a href="#d${i}">${esc(t)}</a>`).join('')}</nav>
+${DUDAS.map(([t, qs], i) => `<h3 class="tema" id="d${i}">${esc(t)}</h3>\n${qs.map(([q, a]) => `<details class="q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}`).join('\n')}
+<p class="peq">⚠ Los datos marcados como orientativos y las normas de entrada cambian con el tiempo: confírmalos con Antonio y en la web del <a href="https://www.exteriores.gob.es" rel="noopener">Ministerio de Asuntos Exteriores</a>. Última revisión: ${esc(REVISADO)}.</p>
 </div></section>
 </main>
 <footer>
