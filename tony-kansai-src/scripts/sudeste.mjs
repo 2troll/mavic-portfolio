@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Página para españoles que viajan a Tailandia, Camboya y Vietnam (9-12-2026, pedido de Tony):
 // /es/viaje-tailandia-camboya-vietnam/. El contacto es SIEMPRE Antonio (WhatsApp +81 70 9050 8554,
-// el mismo de /familias/ y /it/). Antonio coordina el viaje; no hace de guía.
+// el mismo de /familias/ y /it/). Antonio coordina el viaje.
 // Honestidad (regla 3 de Mi-contexto: nada inventado):
 //   · NO hay precios publicados ni nombres de guías/operadores: no constan. Antonio presupuesta.
 //   · Modelo real (llms.txt, Hanma Travel Partners): fuera de Japón se busca un operador local con
@@ -101,12 +101,12 @@ const DUDAS = [
     ['¿Hay problema con alergias alimentarias?', 'Hay que ir con cuidado: los platos suelen llevar cacahuete, marisco y salsa de pescado. Lleva por escrito tus alergias en el idioma local; Antonio te ayuda a prepararlas. Esto no sustituye el consejo de tu médico.'],
   ]],
   ['Contratar con Antonio', [
-    ['¿Quién es Antonio y qué hace?', 'Antonio es el coordinador de viajes de nuestro equipo. No hace de guía: coordina. Tienes guía con nosotros: agendamos todo, preparamos el viaje y mandamos al guía a tu hotel. Antonio te explica los servicios y los guías disponibles en cada país, prepara el itinerario contigo y te lo da todo por escrito.'],
+    ['¿Quién es Antonio y qué hace?', 'Antonio es el coordinador de viajes de nuestro equipo. Con nosotros tienes guía: agendamos todo, preparamos el viaje y mandamos al guía a tu hotel. Antonio te explica los servicios y los guías disponibles en cada país, prepara el itinerario contigo y te lo da todo por escrito.'],
     ['¿Cuánto cuesta el viaje?', 'No publicamos precios cerrados porque dependen de las fechas, del número de personas, del hotel y de cuántas ciudades quieras enlazar. Antonio te manda una propuesta por escrito, con lo que incluye y lo que no, antes de que pagues nada.'],
     ['¿Qué incluye y qué no?', 'Antonio te lo detalla en cada propuesta: servicios, guías, traslados y comidas incluidas. Quedan fuera, en general, los vuelos, el seguro y los gastos personales. Todo queda por escrito para que lo revises con calma.'],
     ['¿Hay guía en español?', 'Antonio te confirma, para tus fechas y tus ciudades, qué guías hay y en qué idioma, antes de que reserves nada.'],
     ['¿Cómo se paga y qué pasa si cancelo?', 'Las condiciones de pago y de cancelación te las da Antonio por escrito junto con la propuesta. No tienes que pagar nada antes de aceptarla.'],
-    ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp, a cualquier hora: te contestará en cuanto pueda. Hay diferencia horaria con España, así que puede tardar unas horas.'],
+    ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp. Él te contesta siempre.'],
   ]],
 ]
 const NUEVAS = [
