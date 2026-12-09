@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ihebAlternas } from './iheb-estilo.mjs'
+const MADRID_SERV = JSON.parse(readFileSync(new URL('./madrid-servicios.json', import.meta.url), 'utf8'))
 import { RUTAS as GUIAS_MUSULMANAS } from './guias-musulmanas.mjs'
 import { RUTAS_PM } from './partners-muslimah.mjs'
 import { RUTAS_DMC } from './partners-dmc.mjs'
@@ -100,6 +101,8 @@ const paginas = [
   { loc: '/madrid/es', priority: '0.85', changefreq: 'monthly', v7: 'madrid' },
   { loc: '/madrid/toledo-segovia-day-trip-from-madrid', priority: '0.8', changefreq: 'monthly', v7: 'madridToledo' },
   { loc: '/madrid/es/excursion-toledo-segovia-desde-madrid', priority: '0.8', changefreq: 'monthly', v7: 'madridToledo' },
+  // Árbol de servicios de Zahra (hub + ramas EN/ES + hub AR): pares en scripts/madrid-servicios.json.
+  ...MADRID_SERV.flatMap(([en, es, ar], i) => [[en, i === 0 ? '0.85' : '0.75'], [es, i === 0 ? '0.85' : '0.75'], ...(ar ? [[ar, '0.7']] : [])].map(([loc, priority]) => ({ loc: `/madrid${loc.replace(/\/$/, '')}`, priority, changefreq: 'monthly', v7: `madridServ${i}` }))),
   ...['madrid-private-walking-tour', 'madrid-food-tour', 'real-madrid-bernabeu-and-football-tour'].map((c) => ({ loc: `/madrid/${c}`, priority: '0.75', changefreq: 'monthly', v7: 'madridSolo' })),
   ...Object.values(RUTAS_CANARIAS).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.8', changefreq: 'monthly', v7: 'canarias' })),
   // Josef, guía marroquí en Kansai (ar/fr/en): scripts/marruecos.mjs.
@@ -273,6 +276,7 @@ const V7 = {
   madrid: [['en', '/madrid/'], ['es', '/madrid/es/']],
   madridToledo: [['en', '/madrid/toledo-segovia-day-trip-from-madrid/'], ['es', '/madrid/es/excursion-toledo-segovia-desde-madrid/']],
   madridSolo: [],
+  ...Object.fromEntries(MADRID_SERV.map(([en, es, ar], i) => [`madridServ${i}`, [['en', `/madrid${en}`], ['es', `/madrid${es}`], ...(ar ? [['ar', `/madrid${ar}`]] : [])]])),
   ...HERR_RUTAS,
 }
 
@@ -305,7 +309,7 @@ const FUENTE = {
   otono: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'], sakura: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   invierno: ['src/v7/datosInvierno.ts', 'src/v7/datosTemporadas.ts', 'src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   osakaKioto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'], aeropuerto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'],
-  empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], partnersGulf: ['public/partners/gulf-vip'], canarias: ['scripts/canarias.mjs'], marruecos: ['scripts/marruecos.mjs', 'public/josef/escena.js', 'public/prices.json'], italiano: ['scripts/italiano.mjs', 'public/prices.json'], acompanante: ['scripts/acompanante.mjs', 'src/v7/acompanante.ts'], ...Object.fromEntries(['ninos', 'noche', 'mayores'].map((x) => [`acomp_${x}`, ['scripts/acompanante-respuestas.mjs', 'src/v7/acompanante.ts']])), madrid: ['public/madrid'], madridToledo: ['public/madrid'], madridSolo: ['public/madrid'], partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
+  empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], partnersGulf: ['public/partners/gulf-vip'], canarias: ['scripts/canarias.mjs'], marruecos: ['scripts/marruecos.mjs', 'public/josef/escena.js', 'public/prices.json'], italiano: ['scripts/italiano.mjs', 'public/prices.json'], acompanante: ['scripts/acompanante.mjs', 'src/v7/acompanante.ts'], ...Object.fromEntries(['ninos', 'noche', 'mayores'].map((x) => [`acomp_${x}`, ['scripts/acompanante-respuestas.mjs', 'src/v7/acompanante.ts']])), madrid: ['public/madrid'], madridToledo: ['public/madrid'], madridSolo: ['public/madrid'], ...Object.fromEntries(MADRID_SERV.map((_, i) => [`madridServ${i}`, ['public/madrid']])), partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
   ventajas: ['src/v7/datosVentajas.ts', 'src/v7/Ventajas.tsx'], ventajaApp: ['src/v7/datosVentajas.ts', 'src/v7/datosVentajasDetalle.ts'],
   coste: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], mezquitas: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], halal: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'],
   ...Object.fromEntries(['kansai', 'privado', 'arabe'].map((g) => [g, ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx']])),
