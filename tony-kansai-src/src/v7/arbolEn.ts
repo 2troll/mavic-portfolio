@@ -76,6 +76,7 @@ export function arbolEn(): ArbolEn {
       { texto: 'Larion · private guide in Kansai and Hiroshima', ruta: '/larion/' },
       { texto: 'Family and group trips (in Spanish)', ruta: '/familias/' },
       { texto: 'Spain · Madrid private guide (Zahra)', ruta: '/madrid/', nuevo: true },
+      { texto: 'Spain · Madrid companion, interpreter & errands (Zahra)', ruta: '/madrid/services/', nuevo: true },
       { texto: 'Spain · Gran Canaria guides, Las Palmas & whole island', ruta: '/canary-islands/', nuevo: true },
       { texto: 'Agencies · Hanma Travel Partners', ruta: '/partners/?lang=en' },
       { texto: 'Agencies · Request a guide quote', ruta: 'https://forms.fillout.com/t/shhKbMZeRtus', fuera: true },
