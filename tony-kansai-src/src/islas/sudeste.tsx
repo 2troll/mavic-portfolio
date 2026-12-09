@@ -37,10 +37,10 @@ function globo(raiz: HTMLElement) {
 
   const g = createGlobe(canvas, {
     devicePixelRatio: dpr, width: lado() * dpr, height: lado() * dpr,
-    phi, theta, dark: 1, diffuse: 1.6, scale: 1.2, mapSamples: 16000, mapBrightness: 5.2,
-    baseColor: [0.1, 0.32, 0.3], markerColor: [0.88, 0.54, 0.37], glowColor: [0.12, 0.42, 0.38],
-    markerElevation: 0.02, arcColor: [0.88, 0.54, 0.37], arcWidth: 0.55, arcHeight: 0.22,
-    markers: datos.paradas.map((p) => ({ location: [p.lat, p.lng] as [number, number], size: ruta.includes(p) ? 0.035 : 0.025 })),
+    phi, theta, dark: 1, diffuse: 2.2, scale: 1.2, mapSamples: 40000, mapBrightness: 7, mapBaseBrightness: 0.02,
+    baseColor: [0.12, 0.36, 0.62], markerColor: [1, 0.42, 0.16], glowColor: [0.25, 0.6, 0.8],
+    markerElevation: 0.02, arcColor: [1, 0.78, 0.3], arcWidth: 0.7, arcHeight: 0.25,
+    markers: datos.paradas.map((p) => ({ location: [p.lat, p.lng] as [number, number], size: ruta.includes(p) ? 0.04 : 0.03, color: (ruta.includes(p) ? [1, 0.36, 0.1] : [1, 0.8, 0.3]) as [number, number, number] })),
     arcs: ruta.slice(1).map((p, i) => ({ from: [ruta[i].lat, ruta[i].lng] as [number, number], to: [p.lat, p.lng] as [number, number], progress: progreso })),
     onRender: (s: Record<string, unknown>) => {
       if (!tocando) {
