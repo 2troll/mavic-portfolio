@@ -58,7 +58,7 @@ const T: Record<Lang, Textos> = {
       chiste: /(chiste|broma|gracios|r[ií]ete|divi[eé]rteme)/i,
       gracias: /(gracias|adi[oó]s|chao|hasta luego)/i,
       pensando: /(\bno\b|luego|despu[eé]s|m[aá]s tarde|pens|dud|ver[eé]|no s[eé]|quiz[aá])/i,
-      si: /(\bs[ií]\b|vale|claro|reserv|venga|dale|\bok\b|okay|de acuerdo|adelante)/i,
+      si: /((^|\s)s[ií](\s|[.,!?]|$)|vale|claro|reserv|venga|dale|\bok\b|okay|de acuerdo|adelante)/i,
     },
     resp: {
       si: ['¡Así me gusta! Te llevo a reservar antes de que te arrepientas.', '¡Por fin! Ya me estaba quedando afónica. Vamos.'],
