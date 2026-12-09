@@ -6,6 +6,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import { LanguageProvider, detectLang } from './contexts/LanguageContext'
 import { translate } from './lib/dict'
 // Perezoso: es lo único del arranque que usaba framer-motion (38 KB).
+const VozReserva = lazy(() => import('./v7/VozReserva'))
 const CookieBanner = lazy(() => import('./components/CookieBanner').then((m) => ({ default: m.CookieBanner })))
 /** El aviso de cookies (y framer-motion con él) se pide cuando la página ya ha cargado. */
 function CookieTardio({ compacto }: { compacto?: boolean }) {
@@ -284,6 +285,7 @@ export default function App() {
         <LanguageProvider>
           <BrowserRouter>
             <ScrollToTop />
+            <Suspense fallback={null}><VozReserva /></Suspense>
             <Layout />
           </BrowserRouter>
         </LanguageProvider>
