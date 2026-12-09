@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Página para españoles que viajan a Tailandia, Camboya y Vietnam (9-12-2026, pedido de Tony):
 // /es/viaje-tailandia-camboya-vietnam/. El contacto es SIEMPRE Antonio (WhatsApp +81 70 9050 8554,
-// el mismo de /familias/ y /it/). Antonio habla español, inglés, japonés y catalán.
+// el mismo de /familias/ y /it/). Antonio coordina el viaje; no hace de guía.
 // Honestidad (regla 3 de Mi-contexto: nada inventado):
 //   · NO hay precios publicados ni nombres de guías/operadores: no constan. Antonio presupuesta.
 //   · Modelo real (llms.txt, Hanma Travel Partners): fuera de Japón se busca un operador local con
@@ -101,12 +101,12 @@ const DUDAS = [
     ['¿Hay problema con alergias alimentarias?', 'Hay que ir con cuidado: los platos suelen llevar cacahuete, marisco y salsa de pescado. Lleva por escrito tus alergias en el idioma local; Antonio te ayuda a prepararlas. Esto no sustituye el consejo de tu médico.'],
   ]],
   ['Contratar con Antonio', [
-    ['¿Quién es Antonio y qué hace?', 'Antonio es el coordinador de viajes de nuestro equipo y vive en Japón desde hace 4 años. Habla español, inglés, japonés y catalán. Te explica los servicios y los guías disponibles en cada país, prepara el itinerario contigo y te lo da todo por escrito.'],
+    ['¿Quién es Antonio y qué hace?', 'Antonio es el coordinador de viajes de nuestro equipo. No hace de guía: coordina. Tienes guía con nosotros: agendamos todo, preparamos el viaje y mandamos al guía a tu hotel. Antonio te explica los servicios y los guías disponibles en cada país, prepara el itinerario contigo y te lo da todo por escrito.'],
     ['¿Cuánto cuesta el viaje?', 'No publicamos precios cerrados porque dependen de las fechas, del número de personas, del hotel y de cuántas ciudades quieras enlazar. Antonio te manda una propuesta por escrito, con lo que incluye y lo que no, antes de que pagues nada.'],
     ['¿Qué incluye y qué no?', 'Antonio te lo detalla en cada propuesta: servicios, guías, traslados y comidas incluidas. Quedan fuera, en general, los vuelos, el seguro y los gastos personales. Todo queda por escrito para que lo revises con calma.'],
     ['¿Hay guía en español?', 'Antonio te confirma, para tus fechas y tus ciudades, qué guías hay y en qué idioma, antes de que reserves nada.'],
     ['¿Cómo se paga y qué pasa si cancelo?', 'Las condiciones de pago y de cancelación te las da Antonio por escrito junto con la propuesta. No tienes que pagar nada antes de aceptarla.'],
-    ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp. Responde desde Japón, así que hay unas 8 horas de diferencia con la España peninsular en invierno (7 en verano): escríbele cuando te venga bien y te contestará en su horario de Japón.'],
+    ['¿Cómo contacto?', 'Escribiendo directamente a Antonio por WhatsApp, a cualquier hora: te contestará en cuanto pueda. Hay diferencia horaria con España, así que puede tardar unas horas.'],
   ]],
 ]
 const NUEVAS = [
@@ -409,7 +409,7 @@ footer a{color:var(--tinta)}
 
 const ICONO_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.5 4.43c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg>'
 
-const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio escribe en español, inglés, japonés y catalán</small></span>`
+const NUMERO = `<span class="num" dir="ltr">WhatsApp ${WA_VISIBLE}<small>Antonio te atiende en español</small></span>`
 
 function pagina() {
   const wa = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(T.msg)}`
@@ -418,7 +418,7 @@ function pagina() {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Person', '@id': `${URL_PAGINA}#antonio`, name: 'Antonio', jobTitle: 'Coordinador de viajes del equipo Tony Kansai Guide', knowsLanguage: ['es', 'en', 'ja', 'ca'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, sameAs: [`${BASE}/familias/`], contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Spanish', 'English', 'Japanese', 'Catalan'] } },
+      { '@type': 'Person', '@id': `${URL_PAGINA}#antonio`, name: 'Antonio', jobTitle: 'Coordinador de viajes del equipo Tony Kansai Guide', knowsLanguage: ['es'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, sameAs: [`${BASE}/familias/`], contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Spanish'] } },
       { '@type': 'Service', '@id': `${URL_PAGINA}#servicio`, name: 'Viaje privado a medida por Tailandia, Camboya y Vietnam, en español', serviceType: 'Viaje privado a medida', description: T.desc, inLanguage: 'es', url: URL_PAGINA, provider: { '@id': `${URL_PAGINA}#antonio` }, audience: { '@type': 'Audience', audienceType: 'Viajeros de España', geographicArea: { '@type': 'Country', name: 'España' } }, areaServed: ['Thailand', 'Cambodia', 'Vietnam', 'Bangkok', 'Chiang Mai', 'Siem Reap', 'Hanoi', 'Hoi An', 'Ho Chi Minh City'] },
       { '@type': 'WebPage', '@id': `${URL_PAGINA}#pagina`, url: URL_PAGINA, name: T.title, description: T.desc, inLanguage: 'es', dateModified: MODIFICADO, isPartOf: { '@id': `${BASE}/#sitio` }, about: { '@id': `${URL_PAGINA}#servicio` }, mainEntity: { '@id': `${URL_PAGINA}#faq` }, breadcrumb: { '@id': `${URL_PAGINA}#migas` } },
       { '@type': 'FAQPage', '@id': `${URL_PAGINA}#faq`, inLanguage: 'es', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: soloTexto(a) } })) },
@@ -470,7 +470,7 @@ ${NUMERO}
 </div>
 </section>
 
-<section class="rapida"><div class="larg"><p><strong>En pocas palabras:</strong> un viaje privado de 10 a 16 días que enlaza Tailandia, Camboya y Vietnam (por ejemplo Bangkok, Angkor, Hoi An y Hanói), con itinerario a medida, guías y servicios coordinados por Antonio en español. No hay precios cerrados: recibes una propuesta por escrito antes de pagar nada. Los vuelos no se reservan.</p></div></section>
+<section class="rapida"><div class="larg"><p><strong>En pocas palabras:</strong> un viaje privado de 10 a 16 días que enlaza Tailandia, Camboya y Vietnam (por ejemplo Bangkok, Angkor, Hoi An y Hanói), con itinerario a medida y guía de nuestro equipo: lo agendamos y preparamos todo, Antonio lo coordina en español y el guía te espera en tu hotel. No hay precios cerrados: recibes una propuesta por escrito antes de pagar nada. Los vuelos no se reservan.</p></div></section>
 
 <section class="manifiesto"><div class="larg">
 <div data-reveal data-text="${esc(T.manifiesto)}"><p class="fb">${esc(T.manifiesto)}</p></div>
@@ -500,7 +500,7 @@ ${RUTAS.map(([t, d, p], i) => `<div class="fila"><div><span class="n">0${i + 1}<
 
 <section class="contacto" id="contacto"><div class="larg">
 <h2>Escribe directamente a Antonio.</h2>
-<p>Antonio es el coordinador de viajes de nuestro equipo y vive en Japón desde hace 4 años. Habla español, inglés, japonés y catalán. Cuéntale:</p>
+<p>Antonio es el coordinador de viajes de nuestro equipo: con nosotros tienes guía, agendamos todo, preparamos el viaje y mandamos al guía a tu hotel. Cuéntale:</p>
 <ul><li>las fechas aproximadas</li><li>cuántos sois (y si hay niños)</li><li>qué países o ciudades te atraen</li><li>desde qué ciudad de España salís</li></ul><br>
 <a class="btn claro" href="${wa}" data-wa>${ICONO_WA}${esc(T.cta)}</a>
 ${NUMERO}
