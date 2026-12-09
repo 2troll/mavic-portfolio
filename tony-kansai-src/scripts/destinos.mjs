@@ -317,7 +317,7 @@ const T = {
     japon: 'En Japón, Tony no coordina: guía él mismo en Kansai, como <a href="/es/guia-espanol-arabe-japon/">guía en español y árabe</a>. Los precios por grupo están en <a href="/es/precios/">la página de precios</a>; para elegir, mira <a href="/es/tour-privado-o-en-grupo-japon/">tour privado o en grupo</a> y excursiones de un día como <a href="/es/excursion-nara-desde-osaka/">Nara desde Osaka</a> o <a href="/es/excursion-hiroshima-miyajima-desde-osaka/">Hiroshima y Miyajima</a>. Si viajas desde España o Latinoamérica: <a href="/es/viajar-a-japon-desde-espana-y-latinoamerica/">lo práctico antes de volar</a>.',
     ctaH: '¿Te interesa alguno?', ctaP: 'Dime el viaje, las fechas y cuántos sois, y te contesto con el precio cerrado.', ctaB: 'Escribir por WhatsApp',
     msgGeneral: 'Hola, Tony. Vengo de la página de nuevos destinos.',
-    nav: { etiqueta: 'Secciones', abrir: 'Abrir menú', g1: 'Destinos', g2: 'Japón', g3: 'Más', cta: 'WhatsApp', japon: [['Precios en Japón', PRECIOS.es], ['Rutas por ciudad', '/es/rutas/'], ['Montaña', '/es/montana/']], mas: [['Página de Tony', '/es/'], ['Ventajas para tu viaje', '/es/ventajas/']] },
+    nav: { etiqueta: 'Secciones', abrir: 'Abrir menú', g1: 'Destinos', g2: 'Japón', g3: 'Más', cta: 'WhatsApp', japon: [['Precios en Japón', PRECIOS.es], ['Rutas por ciudad', '/es/rutas/'], ['Montaña', '/es/montana/']], mas: [['Página de Tony', '/es/'], ['Ventajas para tu viaje', '/es/ventajas/'], ['Tailandia, Camboya y Vietnam', '/es/viaje-tailandia-camboya-vietnam/']] },
     pie: { intro: 'Tony Hanma es guía privado en español, inglés y árabe en Kansai, y coordina viajes fuera de Japón con operadores locales con licencia.', c1: 'Japón', c2: 'Contacto', act: 'Actualizado', mas: 'Ver todo' },
   },
   en: {

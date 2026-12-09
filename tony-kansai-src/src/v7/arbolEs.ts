@@ -56,6 +56,7 @@ export function arbolEs(): ArbolEs {
     { id: 'viaje', titulo: 'Para tu viaje', enlaces: [
       ...(p.mercado.enlaces ?? []).map((e) => ({ texto: e.texto, ruta: e.ruta, app: true })),
       { texto: 'Ventajas y descuentos', ruta: '/es/ventajas/', app: true },
+      { texto: 'Tailandia, Camboya y Vietnam', ruta: '/es/viaje-tailandia-camboya-vietnam/', nuevo: true },
       { texto: 'Acompañante aeropuerto ⇄ hotel', ruta: '/es/acompanante-aeropuerto-hotel-japon/', nuevo: true },
       { texto: 'Aeropuerto de Kansai', ruta: '/es/aeropuerto-kansai/', app: true },
       { texto: 'De Osaka a Kioto', ruta: '/es/osaka-kioto/', app: true },

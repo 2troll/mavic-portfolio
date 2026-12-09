@@ -70,7 +70,8 @@ function globo(raiz: HTMLElement) {
     b.append(s)
     ficha.append(b, objetivo.d)
   }
-  botones.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.p!)))
+  // Los lectores de pantalla solo oyen la ficha cuando la persona elige una parada (el recorrido automático no habla).
+  botones.forEach((b) => b.addEventListener('click', () => { ficha.setAttribute('aria-live', 'polite'); elegir(b.dataset.p!) }))
 
   // Arrastrar para girar; al soltar vuelve suavemente a la parada elegida.
   canvas.addEventListener('pointerdown', (e) => { tocando = true; x0 = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing' })

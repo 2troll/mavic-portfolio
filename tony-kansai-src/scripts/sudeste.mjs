@@ -310,7 +310,7 @@ for (const [tema, q, a] of NUEVAS) {
 const FAQ = DUDAS.flatMap(([, qs]) => qs)
 
 const CSS = `
-:root{--arena:#f2ebdb;--arena2:#e8dfc9;--laguna:#0b2d2c;--laguna2:#123d3b;--tinta:#14201f;--tenue:#5d6a66;--linea:rgba(20,32,31,.16);--laterita:#b4532a;--lat2:#e08a5e;
+:root{--arena:#f2ebdb;--arena2:#e8dfc9;--laguna:#0b2d2c;--laguna2:#123d3b;--tinta:#14201f;--tenue:#4f5c58;--lt:#9a4521;--linea:rgba(20,32,31,.16);--laterita:#b4532a;--lat2:#e08a5e;
 --serif:'Fraunces','Iowan Old Style',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 html{background:var(--arena);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -324,14 +324,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cab .mini:hover{background:var(--arena);color:var(--laguna)}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding:120px clamp(20px,5vw,64px) clamp(36px,6vh,64px);background:radial-gradient(120% 90% at 78% 45%,var(--laguna2) 0%,var(--laguna) 62%);color:var(--arena);overflow:hidden}
 .et{margin:0 0 20px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lat2)}
-h1,.titular{margin:0;max-width:10.5em;font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.4vw,118px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h1,.titular{margin:0;max-width:10.5em;padding-bottom:.06em;font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.4vw,118px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
 .sub{margin:26px 0 30px;max-width:33em;font-size:clamp(18px,1.5vw,21px);color:#d6dccf}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 32px;border-radius:999px;background:var(--laterita);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:background .2s,transform .2s}
-.btn:hover{background:#c9633a;transform:translateY(-2px)}
+.btn:hover{background:#a24a24;transform:translateY(-2px)}
 .btn svg{width:24px;height:24px;flex:none}
 .btn.claro{background:var(--arena);color:var(--laguna)}.btn.claro:hover{background:#fff;color:var(--laterita)}
 .num{display:block;margin-top:16px;font-size:16px;font-weight:600}
-.num small{display:block;font-weight:500;font-size:14px;opacity:.78;margin-top:2px}
+.num small{display:block;font-weight:500;font-size:15px;opacity:.78;margin-top:2px}
 .globo{position:relative;display:grid;gap:18px;justify-items:center}
 .globo .lienzo{position:relative;width:min(100%,640px);aspect-ratio:1/1}
 .globo canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;contain:layout paint size;opacity:0;transition:opacity 1s}
@@ -357,9 +357,9 @@ main section:not(.hero):not(.rapida){padding:clamp(72px,10vw,140px) clamp(20px,5
 h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.02em}
 .fila{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(20px,5vw,72px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--linea)}
 .fila:last-child{border-bottom:1px solid var(--linea)}
-.fila .n{font-size:14px;font-weight:700;color:var(--laterita);letter-spacing:.1em}
+.fila .n{font-size:14px;font-weight:700;color:var(--lt);letter-spacing:.1em}
 .fila h3{margin:6px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,50px);line-height:1.05}
-.fila .lug{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--tenue)}
+.fila .lug{display:block;margin-top:8px;font-size:15px;font-weight:600;color:var(--tenue)}
 .fila p{margin:0;color:#2c3a38;max-width:34em}
 .rutas{background:var(--laguna);color:var(--arena)}
 .rutas h2{color:var(--arena)}.rutas .et{color:var(--lat2)}
@@ -372,10 +372,10 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .tabla>div{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(14px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--linea)}
 .tabla b{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,34px)}
 .tabla p{margin:0;font-size:16.5px}
-.tabla em{font-style:normal;font-size:14px;font-weight:600;color:var(--laterita);word-break:break-word}
+.tabla em{font-style:normal;font-size:14px;font-weight:600;color:var(--lt);word-break:break-word}
 .como ol{margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .como li{counter-increment:p;border-top:2px solid var(--laterita);padding-top:16px}
-.como li::before{content:'0' counter(p);display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--laterita);margin-bottom:6px}
+.como li::before{content:'0' counter(p);display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--lt);margin-bottom:6px}
 .como li b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.1;margin-bottom:6px}
 .como li span{font-size:15.5px;color:#2c3a38}
 .contacto{background:var(--laguna);color:var(--arena);text-align:center}
@@ -390,9 +390,9 @@ h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(34px
 .tema{margin:clamp(36px,5vw,64px) 0 10px;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,40px);scroll-margin-top:24px}
 details.q{border-top:1px solid var(--linea);padding:18px 0}
 details.q:last-of-type{border-bottom:1px solid var(--linea)}
-details.q summary{cursor:pointer;font-family:var(--serif);font-size:clamp(20px,2vw,27px);font-weight:500;list-style:none}
+details.q summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;cursor:pointer;font-family:var(--serif);font-size:clamp(20px,2vw,27px);font-weight:500;list-style:none}
 details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:'+';float:right;color:var(--laterita)}
+details.q summary::after{content:'+';flex:none;color:var(--lt)}
 details.q[open] summary::after{content:'–'}
 details.q p{margin:.7em 0 0;color:#2c3a38;max-width:46em}
 footer{padding:34px clamp(20px,5vw,64px) 120px;font-size:13px;color:var(--tenue);display:grid;gap:8px}
@@ -464,9 +464,9 @@ function pagina() {
 ${NUMERO}
 </div>
 <div class="globo" data-globo data-datos='${esc(datosGlobo)}'>
-<div class="lienzo"><div class="respaldo" aria-hidden="true"></div><canvas aria-label="Globo con la ruta Bangkok, Siem Reap, Ho Chi Minh, Hoi An y Hanói" role="img"></canvas></div>
+<div class="lienzo"><div class="respaldo" aria-hidden="true"></div><canvas aria-label="Globo con la ruta Bangkok, Siem Reap, Ho Chi Minh, Hoi An y Hanói, y Chiang Mai" role="img"></canvas></div>
 <div class="paradas" role="group" aria-label="Paradas del viaje">${todas.map((p, i) => `<button type="button" data-p="${p.id}" aria-pressed="${i === 0}">${esc(p.n)}</button>`).join('')}</div>
-<p class="ficha" aria-live="polite"><b>${esc(PARADAS[0].n)}<small>${esc(PARADAS[0].pais)}</small></b>${esc(PARADAS[0].d)}</p>
+<p class="ficha" aria-live="off"><b>${esc(PARADAS[0].n)}<small>${esc(PARADAS[0].pais)}</small></b>${esc(PARADAS[0].d)}</p>
 </div>
 </section>
 
