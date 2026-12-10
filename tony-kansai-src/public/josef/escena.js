@@ -169,6 +169,7 @@ async function iniciar() {
   bloom.blendMaterial.blendSrcAlpha = THREE.ZeroFactor
   bloom.blendMaterial.blendDstAlpha = THREE.OneFactor
   composer.addPass(bloom)
+  const bloomPaso = bloom
   composer.addPass(new OutputPass())
 
   // Luces: una principal cálida y suave, un contraluz neutro (sin azules ni morados) y el rebote
@@ -198,8 +199,10 @@ async function iniciar() {
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
     const mat = new THREE.PointsMaterial({ size: 0.095, map: puntoLuz, color: 0xffc27a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })
     const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; escena.add(pts)
-    return { pts, mat, base, pos, k }
+    return { pts, mat, base, pos, k, ox: new Float32Array(n), oy: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n) }
   })
+  // al asustar a la koi, las luciérnagas salen despedidas en todas direcciones y luego vuelven
+  addEventListener('josef:koi', () => luciernagas.forEach((g) => { for (let i = 0; i < g.base.length; i++) { const a = Math.random() * 6.283, v = 0.1 + Math.random() * 0.22; g.vx[i] = Math.cos(a) * v; g.vy[i] = Math.sin(a) * v } }))
 
   const cargador = new GLTFLoader()
   const aniso = renderer.capabilities.getMaxAnisotropy()
@@ -362,13 +365,26 @@ async function iniciar() {
     }
   }).catch((e) => console.warn('Josef: koi no cargada.', e))
 
+  // ----- calidad adaptativa: si los cuadros tardan, baja sola el brillo y la resolución -----
+  let prTope = 3, nivelCalidad = 0, emaDt = 1 / 60, muestras = 0
+  const NIVELES = [{ pr: 3, bloom: true }, { pr: 1.5, bloom: false }, { pr: 1, bloom: false }]
+  function vigilarRendimiento(delta) {
+    if (QUIETO || delta > 0.25) return            // pestaña que vuelve de segundo plano: no cuenta
+    emaDt += (delta - emaDt) * 0.04
+    if (++muestras < 150 || emaDt < 0.03 || nivelCalidad >= NIVELES.length - 1) return
+    nivelCalidad++; muestras = 0; emaDt = 1 / 60
+    prTope = NIVELES[nivelCalidad].pr; bloomPaso.enabled = NIVELES[nivelCalidad].bloom
+    ajustar()
+    raiz.dataset.calidad = String(nivelCalidad)
+  }
+
   // ----- encuadre según la pantalla -----
   let visW = 4, visH = 4, vertical = false, encaje = 1
   function ajustar() {
     const w = lienzo.clientWidth, h = lienzo.clientHeight
     if (!w || !h) return
     // Calidad 4K: nitidez de pantalla retina hasta un tope de ~8,3 millones de píxeles (3840x2160) para no ahogar la GPU.
-    const pr = Math.max(1, Math.min(devicePixelRatio || 1, 3, Math.sqrt(8.3e6 / (w * h))))
+    const pr = Math.max(1, Math.min(devicePixelRatio || 1, prTope, Math.sqrt(8.3e6 / (w * h))))
     renderer.setPixelRatio(pr)
     renderer.setSize(w, h, false)
     composer.setPixelRatio(pr)
@@ -434,7 +450,9 @@ async function iniciar() {
 
   function cuadro() {
     requestAnimationFrame(cuadro)
-    const dt = Math.min(reloj.getDelta(), 0.05)
+    const delta = reloj.getDelta()
+    const dt = Math.min(delta, 0.05)
+    vigilarRendimiento(delta)
     if (!visible || document.hidden) return
     if (!QUIETO) t += dt
 
@@ -449,11 +467,20 @@ async function iniciar() {
     faroMano.intensity += (vivoPuntero * 9 * (1 - suave(clamp(finS / 0.2))) - faroMano.intensity) * 0.08
     faroMano.color.setRGB(mezcla(1, amb[0] / 255, 0.35), mezcla(0.7, amb[1] / 255, 0.35), mezcla(0.44, amb[2] / 255, 0.35))
     // luciérnagas: deriva suave, parpadeo a contratiempo, tintadas por el ambiente y fuera en el desenlace
+    const px = puntero.sx * visW * 0.5, py = -puntero.sy * visH * 0.5
+    const atrae = puntero.activo && !QUIETO && finS < 0.1
     luciernagas.forEach((g) => {
       for (let i = 0; i < g.base.length; i++) {
         const b = g.base[i]
-        g.pos[i * 3] = b[0] + Math.sin(t * b[4] + b[3]) * 0.35
-        g.pos[i * 3 + 1] = b[1] + Math.cos(t * b[4] * 0.8 + b[3]) * 0.3 + Math.sin(t * 0.12 + b[3]) * 0.2
+        const x0 = b[0] + Math.sin(t * b[4] + b[3]) * 0.35
+        const y0 = b[1] + Math.cos(t * b[4] * 0.8 + b[3]) * 0.3 + Math.sin(t * 0.12 + b[3]) * 0.2
+        // curiosidad: las cercanas al puntero se acercan un poco (campana gaussiana), despacio
+        let tx = 0, ty = 0
+        if (atrae) { const dx = px - x0, dy = py - y0, w = Math.exp(-(dx * dx + dy * dy) / 2.4); tx = dx * 0.5 * w; ty = dy * 0.5 * w }
+        g.ox[i] += (tx - g.ox[i]) * 0.035; g.oy[i] += (ty - g.oy[i]) * 0.035
+        g.vx[i] *= 0.95; g.vy[i] *= 0.95
+        g.pos[i * 3] = x0 + g.ox[i] + g.vx[i] * 6
+        g.pos[i * 3 + 1] = y0 + g.oy[i] + g.vy[i] * 6
       }
       g.pts.geometry.attributes.position.needsUpdate = true
       const parpadeo = 0.5 + 0.5 * Math.sin(t * 1.1 + g.k * Math.PI)
@@ -553,6 +580,7 @@ async function iniciar() {
       }
     }
     // el brillo crece con los farolillos y se apaga cuando entra la oscuridad del desenlace
+    bloom.threshold = 1.15 + 1.1 * suave(clamp(finS / 0.2))   // en el ataque solo brilla lo realmente intenso: la koi no se quema
     bloom.strength = (0.22 + act.luz * 0.3) * (1 - suave(clamp((finS - 0.4) / 0.2)))
     composer.render()
   }

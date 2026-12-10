@@ -6,7 +6,8 @@ const AC = window.AudioContext || window.webkitAudioContext
 if (!boton || !AC) boton?.remove()
 else {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-  let ctx = null, maestro = null, vientoGain = null, envio = null, activo = false, temporizador = 0
+  let ctx = null, maestro = null, vientoGain = null, filtroViento = null, envio = null, activo = false, temporizador = 0, ritmo = 1
+  const CAPITULOS = { freq: [520, 360, 780, 440, 620], q: [0.6, 0.5, 0.9, 0.6, 0.7], ritmo: [1, 0.75, 1.6, 1, 0.65], fuerza: [1, 1.1, 0.8, 1, 1.2] }
   const hecho = { ataque: false, oscuro: false, luz: false }
 
   // ruido rosa (más cálido que el blanco): 4 s en bucle
@@ -28,6 +29,7 @@ else {
     // viento: ruido filtrado cuyo volumen y color respiran despacio
     const fuente = ctx.createBufferSource(); fuente.buffer = ruidoRosa(ctx); fuente.loop = true
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 0.6
+    filtroViento = bp
     vientoGain = ctx.createGain(); vientoGain.gain.value = 0.05
     fuente.connect(bp); bp.connect(vientoGain); vientoGain.connect(maestro)
     const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07
@@ -62,7 +64,7 @@ else {
     clearTimeout(temporizador)
     if (!activo) return
     if (!document.hidden && (window.josefEstado?.fin ?? 0) < 0.45) gota(0.6 + Math.random() * 0.7)
-    temporizador = setTimeout(siguienteGota, 1300 + Math.random() * 2800)
+    temporizador = setTimeout(siguienteGota, (1300 + Math.random() * 2800) / ritmo)
   }
 
   // la historia manda: viento según el capítulo y efectos en el desenlace
@@ -70,7 +72,13 @@ else {
     requestAnimationFrame(bucle)
     if (!ctx || !activo) return
     const fin = window.josefEstado?.fin ?? 0
-    const viento = 0.05 * (1 - clamp(fin / 0.3)) + 0.012
+    // carácter por capítulo (portada, idiomas, lugares, el día, reserva): color del viento, fuerza y ritmo de las gotas
+    const pos = (window.josefEstado?.prog ?? 0) * (CAPITULOS.freq.length - 1), i = Math.min(CAPITULOS.freq.length - 2, Math.floor(pos)), f = pos - i
+    const mezcla = (arr) => arr[i] + (arr[i + 1] - arr[i]) * f
+    filtroViento.frequency.setTargetAtTime(mezcla(CAPITULOS.freq), ctx.currentTime, 0.8)
+    filtroViento.Q.setTargetAtTime(mezcla(CAPITULOS.q), ctx.currentTime, 0.8)
+    ritmo = mezcla(CAPITULOS.ritmo)
+    const viento = (0.05 * mezcla(CAPITULOS.fuerza)) * (1 - clamp(fin / 0.3)) + 0.012
     vientoGain.gain.setTargetAtTime(viento, ctx.currentTime, 0.4)
     if (fin > 0.12 && !hecho.ataque) { hecho.ataque = true; soplo(1.9, 260, 3200, 0.2, 0.9); grave(0.16, 2.2) }
     if (fin > 0.5 && !hecho.oscuro) { hecho.oscuro = true; maestro.gain.setTargetAtTime(0.25, ctx.currentTime, 0.2) }   // dentro de la boca: casi silencio

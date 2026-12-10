@@ -120,6 +120,7 @@ const T = {
   },
 }
 const SONIDO = { ar: ['الصوت: متوقف', 'الصوت: يعمل'], fr: ['Son coupé', 'Son activé'], en: ['Sound off', 'Sound on'] }
+const SALTO = { ar: 'انتقل إلى المحتوى', fr: 'Aller au contenu', en: 'Skip to content' }
 const LOCALES = { ar: 'ar_AR', fr: 'fr_FR', en: 'en_US' }
 const NOMBRE_IDIOMA = { ar: 'العربية', fr: 'Français', en: 'English' }
 const INICIO = { ar: '/ar/', fr: '/fr/', en: '/en/' }
@@ -166,6 +167,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 [dir=rtl] .progreso{transform-origin:right center}
 html:not(.js) .grano,html:not(.js) .vineta,html:not(.js) .progreso{display:none}
 @media (prefers-reduced-motion:reduce){.progreso{transition:none}}
+.salto{position:fixed;top:-80px;inset-inline-start:14px;z-index:30;padding:12px 22px 12.7px;border-radius:42px;background:var(--tinta);color:#222;font-weight:600;font-size:14px;letter-spacing:.05em;text-decoration:none;transition:top .2s ease}
+.salto:focus{top:14px}
 .son{font:inherit;font-size:13px;letter-spacing:.05em;color:var(--tinta2);background:none;border:1px solid var(--linea);border-radius:42px;padding:6px 14px 6.7px;cursor:pointer;transition:color .2s ease,border-color .2s ease}
 .son:hover{color:var(--tinta);border-color:var(--tenue)}
 .son[aria-pressed=true]{color:var(--tinta);border-color:var(--farol2)}
@@ -339,6 +342,7 @@ ${lang === 'ar' ? '<link rel="preload" href="/josef/fonts/el-messiri-arabic-700-
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body data-estatica="marruecos">
+<a class="salto" href="#quien">${esc(SALTO[lang])}</a>
 <div class="progreso" aria-hidden="true"></div>
 <div class="grano" aria-hidden="true"></div>
 <header class="cab">
