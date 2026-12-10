@@ -88,6 +88,15 @@ else {
   requestAnimationFrame(bucle)
 
   addEventListener('josef:koi', () => { if (!activo || !ctx) return; soplo(0.45, 500, 2600, 0.12, 1.4); [0, 90, 190].forEach((ms) => setTimeout(() => activo && gota(1.1), ms)) })
+  // al pasar el ratón por encima de la koi: un chapoteo muy suave (como mucho uno cada 2,5 s)
+  let ultimoChapoteo = 0, estabaEncima = false
+  new MutationObserver(() => {
+    const encima = document.documentElement.classList.contains('koi-hover')
+    if (encima && !estabaEncima && activo && ctx && performance.now() - ultimoChapoteo > 2500) {
+      ultimoChapoteo = performance.now(); soplo(0.28, 700, 2200, 0.06, 1.6); setTimeout(() => activo && gota(0.9), 70)
+    }
+    estabaEncima = encima
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (activo) ctx.resume() })
 
   boton.addEventListener('click', async () => {

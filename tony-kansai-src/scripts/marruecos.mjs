@@ -23,6 +23,7 @@ export const RUTAS_MARRUECOS = {
   ar: '/ar/murshid-maghribi-kansai/',
   fr: '/fr/guide-marocain-kansai/',
   en: '/en/moroccan-arabic-speaking-guide-kansai/',
+  es: '/es/guia-marroqui-kansai/',
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -118,12 +119,35 @@ const T = {
     equipo: 'The Tony Kansai Guide team', otros: 'Other languages', creditos: '3D models',
     ldJob: 'Private tour guide', aria3d: 'A katana with two lit lanterns behind it and a koi carp swimming around it',
   },
+  es: {
+    lang: 'es', dir: 'ltr', palabra: 'KANSAI', nombre: 'Josef',
+    title: 'Guía marroquí en Kansai | Kioto, Osaka y Nara en árabe, francés e inglés',
+    desc: 'Josef es un guía marroquí privado en Kansai: visitas privadas por Kioto, Osaka, Nara, Kobe y Himeji en árabe (dariya marroquí y otros dialectos), francés e inglés. Un precio por grupo, reserva directa por WhatsApp.',
+    marca: 'Tony Kansai Guide', menuPrecios: 'Precios', menuJosef: 'Josef', menuReserva: 'Reservar',
+    etiqueta: 'Kioto, Osaka, Nara',
+    h1: 'Tu guía marroquí en Kansai',
+    sub: 'Josef te acompaña en una visita privada en árabe (dariya), francés e inglés.',
+    cta: 'Escribe a Josef por WhatsApp', desde: () => '', bajar: 'Desliza',
+    caps: [
+      { k: 'Quién', t: 'Josef, de Marruecos', p: 'Un guía marroquí en Kansai. Te recibe en el vestíbulo de tu hotel, te acompaña todo el día y te explica cada lugar en tu idioma.' },
+      { k: 'Idiomas', t: 'En tu idioma, todo el día', lista: ['Árabe: dariya marroquí y otros dialectos', 'Francés', 'Inglés'] },
+      { k: 'Lugares', t: 'Kioto, Osaka, Nara, Kobe, Himeji', p: 'Una visita privada solo para tu grupo, en tren y a pie, a tu ritmo. Se pueden planificar restaurantes halal y pausas para rezar durante el día.' },
+      { k: 'El día', t: 'Una ruta hecha para ti', p: () => 'Josef planifica la ruta, te recibe en el vestíbulo del hotel y te ayuda con trenes, autobuses y tarjetas IC. También con ideas de restaurantes, halal o vegetarianos.', enlace: 'Cómo reservar' },
+    ],
+    quienH: 'Josef', quienP: ['Josef es un guía marroquí del equipo de Tony Kansai Guide. Guía en árabe todo el día: en dariya con marroquíes y en otros dialectos árabes con otros viajeros que hablan árabe. También habla francés e inglés.', 'Le escribes directamente a su WhatsApp: él es quien responde y quien camina contigo el día de la visita.'],
+    fotoAlt: 'Josef frente al Pabellón Dorado, Kinkaku-ji, en Kioto', fotoPie: 'Josef en el Pabellón Dorado (Kinkaku-ji), Kioto.',
+    pasosH: 'Cómo reservar', pasos: [['Escribe a Josef', 'Por WhatsApp: tus fechas, cuántas personas viajan, tu hotel o tu ciudad.'], ['Te propone una ruta', 'Te responde en tu idioma con una idea para el día y el precio de esa temporada.'], ['Te espera en el hotel', 'El día de la visita te espera en el vestíbulo y empieza el recorrido contigo.']],
+    cierre: 'Bienvenidos a Kansai.', cierreSub: 'Dale a Josef tus fechas y él prepara la ruta.',
+    msg: 'Hola Josef, he visto tu página en Tony Kansai Guide.\nFechas:\nPersonas:\nHotel o ciudad:\nQué nos gustaría ver:',
+    equipo: 'El equipo de Tony Kansai Guide', otros: 'Otros idiomas', creditos: 'Modelos 3D',
+    ldJob: 'Guía turístico privado', aria3d: 'Una katana con dos farolillos encendidos detrás y una carpa koi nadando a su alrededor',
+  },
 }
-const SONIDO = { ar: ['الصوت: متوقف', 'الصوت: يعمل'], fr: ['Son coupé', 'Son activé'], en: ['Sound off', 'Sound on'] }
-const SALTO = { ar: 'انتقل إلى المحتوى', fr: 'Aller au contenu', en: 'Skip to content' }
-const LOCALES = { ar: 'ar_AR', fr: 'fr_FR', en: 'en_US' }
-const NOMBRE_IDIOMA = { ar: 'العربية', fr: 'Français', en: 'English' }
-const INICIO = { ar: '/ar/', fr: '/fr/', en: '/en/' }
+const SONIDO = { ar: ['الصوت: متوقف', 'الصوت: يعمل'], fr: ['Son coupé', 'Son activé'], en: ['Sound off', 'Sound on'], es: ['Sonido apagado', 'Sonido activado'] }
+const SALTO = { ar: 'انتقل إلى المحتوى', fr: 'Aller au contenu', en: 'Skip to content', es: 'Ir al contenido' }
+const LOCALES = { ar: 'ar_AR', fr: 'fr_FR', en: 'en_US', es: 'es_ES' }
+const NOMBRE_IDIOMA = { ar: 'العربية', fr: 'Français', en: 'English', es: 'Español' }
+const INICIO = { ar: '/ar/', fr: '/fr/', en: '/en/', es: '/es/' }
 
 const CSS = `
 @font-face{font-family:'Zen Kaku Gothic New';font-style:normal;font-display:swap;font-weight:700;src:url(/josef/fonts/zen-kaku-kanji-700.woff2) format('woff2')}

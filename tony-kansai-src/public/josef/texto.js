@@ -12,7 +12,7 @@ const RTL = raiz.dir === 'rtl'
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
 // Detalle: al cambiar de pestaña, el título te llama de vuelta (en el idioma de la página).
-const TITULO_AUSENTE = { ar: 'يوسف ينتظركم في كانساي', fr: 'Josef vous attend au Kansai', en: 'Josef is waiting for you in Kansai' }
+const TITULO_AUSENTE = { ar: 'يوسف ينتظركم في كانساي', fr: 'Josef vous attend au Kansai', en: 'Josef is waiting for you in Kansai', es: 'Josef te espera en Kansai' }
 const tituloOriginal = document.title
 document.addEventListener('visibilitychange', () => { document.title = document.hidden ? (TITULO_AUSENTE[raiz.lang] || tituloOriginal) : tituloOriginal })
 
