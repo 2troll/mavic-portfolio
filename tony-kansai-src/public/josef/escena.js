@@ -7,40 +7,108 @@
 import * as THREE from 'three'
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js'
 import { RoomEnvironment } from './lib/environments/RoomEnvironment.js'
+import { EffectComposer } from './lib/postprocessing/EffectComposer.js'
+import { RenderPass } from './lib/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from './lib/postprocessing/UnrealBloomPass.js'
+import { OutputPass } from './lib/postprocessing/OutputPass.js'
 
 const etapa = document.querySelector('[data-etapa]')
 const lienzo = document.querySelector('[data-lienzo]')
 const paneles = [...document.querySelectorAll('[data-cap]')]
 const palabra = document.querySelector('[data-palabra]')
+const kanjis = [...document.querySelectorAll('[data-kj]')]
+const apagon = document.querySelector('[data-apagon]')
+const luz = document.querySelector('[data-luz]')
+const final = document.querySelector('[data-final]')
 const raiz = document.documentElement
 const RTL = raiz.dir === 'rtl'
 const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches
 const BASE = new URL('.', import.meta.url).href
+
+// Scroll con inercia (Lenis, MIT): un paso de rueda ya no salta medio desenlace de golpe.
+if (window.Lenis && !QUIETO) {
+  const lenis = new window.Lenis({ lerp: 0.075, wheelMultiplier: 0.85, anchors: true })
+  const bucle = (ms) => { lenis.raf(ms); requestAnimationFrame(bucle) }
+  requestAnimationFrame(bucle)
+}
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const suave = (t) => t * t * (3 - 2 * t)
 const mezcla = (a, b, t) => a + (b - a) * t
 
 // ---------- progreso del scroll (0 → 1 a lo largo de la etapa fijada) ----------
-let progreso = 0
+// Los capítulos usan el 80 % del recorrido; el 20 % final es el desenlace:
+// la koi ataca la pantalla, el iris negro se lo traga todo y sale una luz con el contacto.
+const CAPITULOS = 0.58
+let progreso = 0   // 0 → 1 a lo largo de los capítulos
+let fin = 0        // 0 → 1 a lo largo del desenlace (valor real del scroll)
+let finS = 0       // el mismo, amortiguado: lo usan la koi, el iris y la luz para que todo fluya
 function medirScroll() {
   const r = etapa.getBoundingClientRect()
   const recorrido = r.height - innerHeight
-  progreso = recorrido > 0 ? clamp(-r.top / recorrido) : 0
+  const bruto = recorrido > 0 ? clamp(-r.top / recorrido) : 0
+  progreso = clamp(bruto / CAPITULOS)
+  fin = clamp((bruto - CAPITULOS) / (1 - CAPITULOS))
 }
+function pintarFinal() {
+  if (!apagon) return
+  // 0–0.2: la koi se gira hacia ti; 0.15–0.45: se lanza y abre la boca; 0.36–0.56: el iris se cierra; 0.56–0.6: oscuridad;
+  // 0.6–0.9: la luz crece; 0.82+: aparece el texto
+  const o = suave(clamp((finS - 0.44) / 0.16))
+  const r = 100 - 112 * o
+  apagon.style.opacity = o > 0 ? '1' : '0'
+  apagon.style.background = `radial-gradient(circle farthest-corner at 50% 50%, transparent ${r.toFixed(1)}%, #000 ${(r + 12).toFixed(1)}%)`
+  const l = suave(clamp((finS - 0.64) / 0.26))
+  luz.style.opacity = l > 0 ? '1' : '0'
+  luz.style.background = `radial-gradient(circle farthest-corner at 50% 50%, rgba(255,214,172,.85) 0, rgba(238,106,60,.6) ${(l * 26).toFixed(1)}%, rgba(122,42,22,.5) ${(l * 58).toFixed(1)}%, transparent ${(l * 100).toFixed(1)}%)`
+  const f = suave(clamp((finS - 0.84) / 0.12))
+  final.style.opacity = f.toFixed(3)
+  final.style.transform = `translate3d(0, ${((1 - f) * 24).toFixed(1)}px, 0)`
+  final.style.pointerEvents = f > 0.6 ? 'auto' : 'none'
+}
+// Ambiente de color por capítulo: bermellón del atardecer (portada), añil (idiomas), verde bambú (lugares),
+// dorado (el día) y carmín (reserva); en el desenlace vuelve al bermellón de los farolillos.
+const AMBIENTES = [[238, 106, 60], [64, 98, 196], [38, 150, 110], [230, 170, 54], [206, 58, 72]]
+const amb = [...AMBIENTES[0]]
+function objetivoAmbiente() {
+  const pos = progreso * (AMBIENTES.length - 1)
+  const i = Math.min(AMBIENTES.length - 2, Math.floor(pos))
+  const f = suave(clamp(pos - i))
+  const vuelta = suave(clamp(finS / 0.4))
+  return AMBIENTES[i].map((v, k) => mezcla(mezcla(v, AMBIENTES[i + 1][k], f), AMBIENTES[0][k], vuelta))
+}
+let finPintado = -1, ultimoCuadro = performance.now()
+function animarFinal(ahora) {
+  requestAnimationFrame(animarFinal)
+  const dt = Math.min((ahora - ultimoCuadro) / 1000, 0.05)
+  ultimoCuadro = ahora
+  const meta = objetivoAmbiente()
+  const ka = QUIETO ? 1 : 1 - Math.exp(-dt * 2.6)
+  for (let k = 0; k < 3; k++) amb[k] += (meta[k] - amb[k]) * ka
+  raiz.style.setProperty('--amb', amb.map((v) => Math.round(v)).join(','))
+  finS = QUIETO ? fin : finS + (fin - finS) * (1 - Math.exp(-dt * 5.5))
+  if (Math.abs(fin - finS) < 1e-4) finS = fin
+  if (finS !== finPintado) { finPintado = finS; pintarFinal(); pintarPaneles() }
+}
+requestAnimationFrame(animarFinal)
 function pintarPaneles() {
   const n = paneles.length
   const pos = progreso * (n - 1)
   paneles.forEach((p, i) => {
     const d = Math.abs(pos - i)
-    const o = clamp(1 - (d - 0.28) / 0.3)
+    const o = clamp(1 - (d - 0.28) / 0.3) * (1 - suave(clamp(finS / 0.12)))
     p.style.opacity = o.toFixed(3)
     p.style.transform = `translate3d(0, ${((pos - i) * -36).toFixed(1)}px, 0)`
     p.style.pointerEvents = o > 0.6 ? 'auto' : 'none'
     p.toggleAttribute('data-activo', o > 0.6)
+    const k = kanjis[i]
+    if (k) {
+      k.style.opacity = o.toFixed(3)
+      k.style.transform = `translate3d(0, calc(-50% + ${((pos - i) * -70).toFixed(1)}px), 0)`
+    }
   })
   if (palabra) {
-    palabra.style.opacity = clamp(1 - pos * 0.82, 0.07, 1).toFixed(3)
+    palabra.style.opacity = (clamp(1 - pos * 0.82, 0.07, 1) * (1 - suave(clamp(finS / 0.12)))).toFixed(3)
     palabra.style.transform = `translate(-50%, -50%) scale(${(1 + pos * 0.05).toFixed(3)})`
   }
   raiz.style.setProperty('--alba', suave(progreso).toFixed(3))
@@ -60,27 +128,51 @@ if (renderer) iniciar().catch((e) => { console.error('Josef: no se pudo cargar l
 else raiz.classList.add('sin-3d')
 
 async function iniciar() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2))
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 3))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.05
+  renderer.toneMappingExposure = 1.0
   renderer.outputColorSpace = THREE.SRGBColorSpace
 
   const escena = new THREE.Scene()
   const pmrem = new THREE.PMREMGenerator(renderer)
   escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
-  escena.environmentIntensity = 0.55
+  escena.environmentIntensity = 0.7
 
   const camara = new THREE.PerspectiveCamera(32, 1, 0.1, 60)
   camara.position.set(0, 0, 7)
 
-  const clave = new THREE.DirectionalLight(0xfff1dc, 2.4)
+  // Postproceso: brillo suave (bloom) en las zonas más luminosas, sobre todo los farolillos encendidos.
+  const composer = new EffectComposer(renderer)
+  composer.addPass(new RenderPass(escena, camara))
+  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.3, 0.5, 1.15)
+  // El bloom suma luz pero NO opacidad: así el lienzo sigue siendo transparente sobre el degradado de la página.
+  bloom.blendMaterial.blending = THREE.CustomBlending
+  bloom.blendMaterial.blendEquation = THREE.AddEquation
+  bloom.blendMaterial.blendSrc = THREE.OneFactor
+  bloom.blendMaterial.blendDst = THREE.OneFactor
+  bloom.blendMaterial.blendSrcAlpha = THREE.ZeroFactor
+  bloom.blendMaterial.blendDstAlpha = THREE.OneFactor
+  composer.addPass(bloom)
+  composer.addPass(new OutputPass())
+
+  // Luces: una principal cálida y suave, un contraluz neutro (sin azules ni morados) y el rebote
+  // anaranjado de los farolillos; el brillo de los farolillos lo da el bloom (más abajo).
+  const clave = new THREE.DirectionalLight(0xffeedd, 2.2)
   clave.position.set(-3, 4, 5)
-  const contra = new THREE.DirectionalLight(0x7fa8ff, 1.3)
+  const contra = new THREE.DirectionalLight(0xe9e4dc, 1.1)
   contra.position.set(4, -1, -3)
-  escena.add(clave, contra, new THREE.AmbientLight(0x554a66, 0.5))
+  const relleno = new THREE.HemisphereLight(0xfff2e2, 0x1b1411, 0.45)
+  escena.add(clave, contra, relleno)
 
   const cargador = new GLTFLoader()
-  const cargar = (f) => cargador.loadAsync(BASE + f)
+  const aniso = renderer.capabilities.getMaxAnisotropy()
+  const cargar = (f) => cargador.loadAsync(BASE + f).then((g) => {
+    g.scene.traverse((o) => {
+      const ms = Array.isArray(o.material) ? o.material : [o.material]
+      ms.forEach((m) => m && ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap'].forEach((k) => { if (m[k]) m[k].anisotropy = aniso }))
+    })
+    return g
+  })
 
   // Centra un modelo en el origen y lo escala para que su lado mayor mida `tam`.
   const normalizar = (obj, tam) => {
@@ -126,7 +218,80 @@ async function iniciar() {
   }).catch((e) => console.warn('Josef: farolillos no cargados.', e))
 
   // ----- koi: nada alrededor de la katana -----
-  let koi = null, mezclador = null
+  let koi = null, mezclador = null, mandibula = null, mandibula0 = 0, labioSup = null, labioInf = null
+  const vA = new THREE.Vector3(), vB = new THREE.Vector3()
+  const MAT_DIENTE = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.22, sheen: 0.4, sheenColor: new THREE.Color(0xfff2d8), side: THREE.DoubleSide })
+  const MAT_ENCIA = new THREE.MeshPhysicalMaterial({ color: 0x9a3b3f, roughness: 0.42, clearcoat: 0.8, clearcoatRoughness: 0.18 })
+  const MAT_BOCA = new THREE.MeshStandardMaterial({ color: 0x3a0608, roughness: 0.7, side: THREE.DoubleSide })
+
+  // Dientes (el modelo no trae) clavados a los huesos del labio superior y de la mandíbula,
+  // repartidos en arco entre las dos comisuras de la boca, más un fondo rojo oscuro.
+  function prepararBoca(modelo, marco) {
+    const hueso = (n) => modelo.getObjectByName(n)
+    mandibula = hueso('Jaw_M_088')
+    const sup = hueso('UpperLip_M_096'), inf = hueso('LowerLip_M_089')
+    labioSup = sup; labioInf = inf
+    const cR = hueso('CornerLip_R_074'), cL = hueso('CornerLip_L_0107')
+    if (!mandibula || !sup || !inf || !cR || !cL) { console.warn('Josef: faltan huesos de la boca.'); return }
+    mandibula0 = mandibula.rotation.x
+    marco.updateMatrixWorld(true)
+    const aMarco = (o) => marco.worldToLocal(o.getWorldPosition(new THREE.Vector3()))
+    const pS = aMarco(sup), pI = aMarco(inf), a = aMarco(cL), b = aMarco(cR)
+    const ancho = a.distanceTo(b)
+    const punta = pS.clone().lerp(pI, 0.5)
+    const ctrl = punta.clone().multiplyScalar(2).sub(a.clone().add(b).multiplyScalar(0.5)) // punto de control de la curva
+    // Dientes más creíbles: colmillos finos y curvados hacia la garganta, de tamaño y ángulo irregulares,
+    // con esmalte degradado (base ocre, punta clara) y clavados en una encía húmeda.
+    const N = 9
+    const largo = ancho * 0.2
+    const dientes = []
+    let semilla = 7
+    const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647 }   // fijo: sale igual cada vez
+    const curva = (u) => a.clone().multiplyScalar((1 - u) * (1 - u)).addScaledVector(ctrl, 2 * u * (1 - u)).addScaledVector(b, u * u)
+    const colmillo = (alto, radio, doblez) => {
+      const g = new THREE.ConeGeometry(radio, alto, 20, 10, true)
+      g.translate(0, alto / 2, 0)                              // base en el origen, punta hacia +y
+      const pos = g.attributes.position, col = []
+      const base = new THREE.Color(0xc9b78e), punta = new THREE.Color(0xf7f1e2), c = new THREE.Color()
+      for (let i = 0; i < pos.count; i++) {
+        const t = pos.getY(i) / alto
+        pos.setX(i, pos.getX(i) - Math.abs(doblez) * t * t * alto)   // se curva hacia la garganta (la boca mira a +x)
+        c.copy(base).lerp(punta, Math.min(1, t * 1.4)); col.push(c.r, c.g, c.b)
+      }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3))
+      g.computeVertexNormals()
+      return g
+    }
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1)
+      const base = curva(u)
+      const centro = 1 - Math.abs(u - 0.5) * 1.6
+      for (const arriba of [true, false]) {
+        const alto = largo * (0.7 + centro * 1.0) * (0.7 + azar() * 0.6)
+        const d = new THREE.Mesh(colmillo(alto, ancho * (0.03 + azar() * 0.014), arriba ? 0.35 : -0.35), MAT_DIENTE)
+        d.frustumCulled = false
+        d.position.copy(base)
+        d.position.y = arriba ? pS.y - ancho * 0.05 : pI.y + ancho * 0.05
+        if (arriba) d.rotation.x = Math.PI                      // punta hacia abajo
+        d.rotation.z += (azar() - 0.5) * 0.28                   // cada diente, algo torcido
+        d.rotation.x += (azar() - 0.5) * 0.18
+        marco.add(d)
+        dientes.push([d, arriba ? sup : mandibula])
+      }
+    }
+    // encías: un tubo rosado húmedo siguiendo el arco, por encima y por debajo de la fila de dientes
+    for (const arriba of [true, false]) {
+      const yEncia = arriba ? pS.y - ancho * 0.05 : pI.y + ancho * 0.05
+      const arco = new THREE.CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => { const q = curva(i / 11); q.y = yEncia; return q }))
+      const g = new THREE.Mesh(new THREE.TubeGeometry(arco, 40, ancho * 0.032, 10, false), MAT_ENCIA)
+      g.frustumCulled = false
+      g.scale.set(1, 1, 1)
+      marco.add(g)
+      dientes.push([g, arriba ? sup : mandibula])
+    }
+    marco.updateMatrixWorld(true)
+    dientes.forEach(([d, h]) => h.attach(d))
+  }
   cargar('koi.glb').then((gltf) => {
     const modelo = gltf.scene
     // Hacia dónde mira el pez: del centro del cuerpo al centro del ojo.
@@ -152,6 +317,7 @@ async function iniciar() {
     alineado.quaternion.setFromUnitVectors(frente, new THREE.Vector3(0, 0, 1))
     koi = new THREE.Group()
     koi.add(alineado)
+    prepararBoca(modelo, alineado)
     escena.add(koi)
     if (gltf.animations.length) {
       mezclador = new THREE.AnimationMixer(modelo)
@@ -164,7 +330,12 @@ async function iniciar() {
   function ajustar() {
     const w = lienzo.clientWidth, h = lienzo.clientHeight
     if (!w || !h) return
+    // Calidad 4K: nitidez de pantalla retina hasta un tope de ~8,3 millones de píxeles (3840x2160) para no ahogar la GPU.
+    const pr = Math.max(1, Math.min(devicePixelRatio || 1, 3, Math.sqrt(8.3e6 / (w * h))))
+    renderer.setPixelRatio(pr)
     renderer.setSize(w, h, false)
+    composer.setPixelRatio(pr)
+    composer.setSize(w, h)
     camara.aspect = w / h
     camara.updateProjectionMatrix()
     visH = 2 * camara.position.z * Math.tan(THREE.MathUtils.degToRad(camara.fov / 2))
@@ -196,8 +367,12 @@ async function iniciar() {
 
   const act = { x: 0, y: 0, rz: -1.26, s: 1, luz: 0 }
   const tangente = new THREE.Vector3(), siguiente = new THREE.Vector3()
+  const puntero = { x: 0, y: 0, sx: 0, sy: 0 }
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { puntero.x = (e.clientX / innerWidth - 0.5) * 2; puntero.y = (e.clientY / innerHeight - 0.5) * 2 } }, { passive: true })
+  const inicioAtaque = new THREE.Vector3(0.1, 0.3, 0.4), finAtaque = new THREE.Vector3(0, 0, 6.75), puntoAtaque = new THREE.Vector3()
+  const ANGULO_BOCA = 1.05
   const reloj = new THREE.Clock()
-  let t = 0, visible = true, primera = true
+  let t = 0, orbitaT = 0, visible = true, primera = true
   new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(etapa)
 
   function cuadro() {
@@ -205,6 +380,20 @@ async function iniciar() {
     const dt = Math.min(reloj.getDelta(), 0.05)
     if (!visible || document.hidden) return
     if (!QUIETO) t += dt
+
+    // luces: base cálida y un 30 % del color del capítulo (el contraluz, más)
+    clave.color.setRGB(mezcla(1, amb[0] / 255, 0.3), mezcla(0.93, amb[1] / 255, 0.3), mezcla(0.87, amb[2] / 255, 0.3))
+    contra.color.setRGB(mezcla(0.91, amb[0] / 255, 0.55), mezcla(0.89, amb[1] / 255, 0.55), mezcla(0.86, amb[2] / 255, 0.55))
+    relleno.color.setRGB(mezcla(1, amb[0] / 255, 0.25), mezcla(0.95, amb[1] / 255, 0.25), mezcla(0.89, amb[2] / 255, 0.25))
+
+    // paralaje suave con el puntero (solo fuera del desenlace y sin reducción de movimiento)
+    const libre = QUIETO ? 0 : 1 - suave(clamp(finS / 0.22))
+    const kp = 1 - Math.exp(-dt * 3.2)
+    puntero.sx += (puntero.x - puntero.sx) * kp
+    puntero.sy += (puntero.y - puntero.sy) * kp
+    camara.position.x = puntero.sx * 0.42 * libre
+    camara.position.y = -puntero.sy * 0.24 * libre
+    camara.lookAt(0, 0, 0)
 
     const es = estados()
     const pos = progreso * (es.length - 1)
@@ -246,16 +435,50 @@ async function iniciar() {
         act.y + Math.sin(ang * 2 + 0.6) * 0.16 + Math.sin(ang) * 0.24,
         Math.sin(ang) * rz,
       )
-      const ang = t * 0.42 + progreso * 2.2
+      orbitaT += dt * 0.42 * (1 - suave(clamp(finS / 0.12)))   // la órbita se frena sola cuando empieza el desenlace
+      const ang = orbitaT + progreso * 2.2
       orbita(ang, koi.position)
       orbita(ang + 0.06, siguiente)
       tangente.copy(siguiente)
       koi.lookAt(tangente)
       koi.rotateZ(Math.sin(t * 1.3) * 0.08)
       koi.scale.setScalar((vertical ? 0.62 : 0.9) * encaje)
+      // Desenlace, atado al scroll (finS). El punto que viaja es la BOCA de la koi: se separa de la
+      // órbita y se gira hacia ti, acelera hacia la cámara y acaba pasando de largo: la cámara entra por la boca.
+      if (finS > 0) {
+        const giroE = suave(clamp(finS / 0.22))
+        const lanzaE = (() => { const u = clamp((finS - 0.1) / 0.4); return u * u * (3 - 2 * u) * (0.3 + 0.7 * u) })()
+        const qOrbita = koi.quaternion.clone()
+        puntoAtaque.lerpVectors(inicioAtaque, finAtaque, lanzaE)
+        koi.position.lerp(puntoAtaque, giroE)
+        koi.lookAt(camara.position)
+        const qCamara = koi.quaternion.clone()
+        koi.quaternion.copy(qOrbita).slerp(qCamara, giroE)
+        koi.rotateZ(Math.sin(t * 1.3) * 0.08 * (1 - giroE))
+        koi.scale.multiplyScalar(1 + lanzaE * 0.8)
+        // el resto de la escena se encoge y se apaga para que solo quede la koi
+        const vacio = 1 - giroE
+        gKatana.scale.multiplyScalar(Math.max(vacio, 0.0001))
+        faroles.forEach((fa) => { fa.g.scale.multiplyScalar(Math.max(vacio, 0.0001)); fa.luz.intensity *= vacio })
+      }
       if (mezclador) mezclador.update(dt)
+      if (mandibula) {
+        // abre del todo mientras se acerca y cierra de golpe (el mordisco) cuando el iris ya tapa la pantalla
+        const abre = suave(clamp((finS - 0.1) / 0.18))
+        mandibula.rotation.x = mandibula0 + abre * ANGULO_BOCA
+      }
+      // El nado serpentea y descentra la cabeza: se corrige para que la boca (punto medio de los labios)
+      // esté exactamente en el punto de la trayectoria.
+      if (labioSup && labioInf && finS > 0) {
+        koi.updateMatrixWorld(true)
+        labioSup.getWorldPosition(vA); labioInf.getWorldPosition(vB)
+        vA.lerp(vB, 0.5)
+        koi.position.addScaledVector(puntoAtaque.clone().sub(vA), suave(clamp(finS / 0.22)))
+      }
     }
-    renderer.render(escena, camara)
+    // el brillo crece con los farolillos y se apaga cuando entra la oscuridad del desenlace
+    bloom.strength = (0.22 + act.luz * 0.3) * (1 - suave(clamp((finS - 0.4) / 0.2)))
+    composer.render()
   }
   cuadro()
 }

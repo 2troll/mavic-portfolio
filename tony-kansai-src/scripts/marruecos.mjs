@@ -3,8 +3,8 @@
 // Compañero de Ferhat; Ferhat pasó su contacto y sus fotos por WhatsApp.
 // Lo que consta (Tony, 6-12): es de Marruecos; guía en árabe (dariya marroquí y
 // también otros dialectos), en francés y en inglés; los clientes le escriben
-// DIRECTAMENTE a su WhatsApp (+81 80 9201 9192); precios = los de todos, por
-// temporada (public/prices.json, fuente única). NO inventar apellido, años en
+// DIRECTAMENTE a su WhatsApp (+81 80 9201 9192); SIN precios en la página (decisión
+// de Tony, 11-12-2026: los precios se dan por WhatsApp). NO inventar apellido, años en
 // Japón, licencias ni reseñas.
 // Formato «un objeto grande»: katana + koi + farolillos en 3D (public/josef/escena.js),
 // la información aparece al bajar. Rutas: ar / fr / en. Ejecutar: node scripts/marruecos.mjs
@@ -36,7 +36,7 @@ const T = {
     title: 'مرشد سياحي مغربي في كانساي | كيوتو وأوساكا ونارا بالعربية والدارجة',
     desc: 'يوسف مرشد سياحي مغربي في كانساي: جولات خاصة في كيوتو وأوساكا ونارا وكوبي وهيميجي بالعربية (الدارجة المغربية وباقي اللهجات) وبالفرنسية والإنجليزية. سعر واحد للمجموعة، والحجز مباشرة على واتساب.',
     marca: 'Tony Kansai Guide', menuPrecios: 'الأسعار', menuJosef: 'يوسف', menuReserva: 'الحجز',
-    etiqueta: 'كيوتو · أوساكا · نارا',
+    etiqueta: 'كيوتو، أوساكا، نارا',
     h1: 'مرشدكم المغربي في كانساي',
     sub: 'يوسف يرافقكم في جولة خاصة، بالعربية والدارجة المغربية، وبالفرنسية والإنجليزية.',
     cta: 'راسلوا يوسف على واتساب', desde: (p) => `الجولة القصيرة من ${p} للمجموعة`, bajar: 'انزلوا للأسفل',
@@ -44,11 +44,11 @@ const T = {
       { k: 'من هو', t: 'يوسف، من المغرب', p: 'مرشد سياحي مغربي يرشد في كانساي. يستقبلكم في بهو الفندق، يرافقكم طوال اليوم، ويشرح لكم كل مكان بلغتكم.' },
       { k: 'اللغات', t: 'بلغتكم، طوال اليوم', lista: ['العربية: الدارجة المغربية وباقي اللهجات', 'الفرنسية', 'الإنجليزية'] },
       { k: 'الأماكن', t: 'كيوتو، أوساكا، نارا، كوبي، هيميجي', p: 'جولة خاصة لمجموعتكم فقط، بالقطار والمشي، على إيقاعكم. يمكن ترتيب مطاعم حلال وأوقات للصلاة خلال اليوم.' },
-      { k: 'الأسعار', t: 'سعر واحد للمجموعة، لا للشخص', p: (m, d) => `نصف يوم (4 ساعات) من ${m}، ويوم كامل (8 ساعات) من ${d}، لمجموعة حتى 6 أشخاص. السعر يتغيّر حسب الموسم.`, enlace: 'جدول الأسعار حسب الموسم' },
+      { k: 'اليوم', t: 'مسار مُعدّ خصيصًا لكم', p: () => 'يخطّط يوسف المسار، ويستقبلكم في بهو الفندق، ويساعدكم في القطارات والحافلات وبطاقات IC. مع اقتراحات للمطاعم، حلال أو نباتية.', enlace: 'كيف تحجزون' },
     ],
     preciosH: 'الأسعار حسب الموسم', preciosNota: 'للمجموعة الخاصة حتى 6 أشخاص، بالين الياباني. تاريخ الجولة هو الذي يحدّد الموسم.',
     colTour: 'الجولة',
-    temporadas: { otono: ['الخريف', '20 أكتوبر – 12 ديسمبر'], invierno: ['الشتاء', '13 ديسمبر – 28 فبراير'], sakura: ['الساكورا', '1 مارس – 25 أبريل'], normal: ['باقي السنة', 'أواخر أبريل – منتصف أكتوبر'] },
+    temporadas: { otono: ['الخريف', '20 أكتوبر - 12 ديسمبر'], invierno: ['الشتاء', '13 ديسمبر - 28 فبراير'], sakura: ['الساكورا', '1 مارس - 25 أبريل'], normal: ['باقي السنة', 'أواخر أبريل - منتصف أكتوبر'] },
     filas: { corto: ['جولة قصيرة في كيوتو', 'ساعتان'], medio: ['نصف يوم', '4 ساعات'], dia: ['يوم كامل', '8 ساعات'], largo: ['رحلة طويلة', 'كوياسان، أمانوهاشيداته، كومانو…'] },
     desdeCorto: 'من',
     incluye: 'يشمل السعر تخطيط المسار، الاستقبال في بهو الفندق، المساعدة في القطارات والحافلات وبطاقات IC، واقتراح المطاعم (حلال أو نباتية أيضًا). تذاكر القطار، رسوم الدخول، الوجبات والأنشطة تُدفع على حدة. المجموعات حتى 14 شخصًا عند الطلب.',
@@ -65,7 +65,7 @@ const T = {
     title: 'Guide privé marocain au Kansai | Kyoto, Osaka, Nara en français et en arabe',
     desc: 'Josef, guide marocain au Kansai : visites privées à Kyoto, Osaka, Nara, Kobe et Himeji en français, en arabe (darija marocaine et autres dialectes) et en anglais. Un prix par groupe, réservation directe sur WhatsApp.',
     marca: 'Tony Kansai Guide', menuPrecios: 'Tarifs', menuJosef: 'Josef', menuReserva: 'Réserver',
-    etiqueta: 'Kyoto · Osaka · Nara',
+    etiqueta: 'Kyoto, Osaka, Nara',
     h1: 'Votre guide marocain au Kansai',
     sub: 'Josef vous accompagne en visite privée, en français, en arabe (darija) et en anglais.',
     cta: 'Écrire à Josef sur WhatsApp', desde: (p) => `Visite courte dès ${p} par groupe`, bajar: 'Faites défiler',
@@ -73,11 +73,11 @@ const T = {
       { k: 'Qui', t: 'Josef, du Maroc', p: 'Guide marocain au Kansai. Il vous retrouve dans le hall de votre hôtel, reste avec vous toute la journée et vous explique chaque lieu dans votre langue.' },
       { k: 'Langues', t: 'Dans votre langue, toute la journée', lista: ['Arabe : darija marocaine et autres dialectes', 'Français', 'Anglais'] },
       { k: 'Lieux', t: 'Kyoto, Osaka, Nara, Kobe, Himeji', p: 'Une visite privée pour votre groupe seulement, en train et à pied, à votre rythme. Restaurants halal et pauses pour la prière possibles dans la journée.' },
-      { k: 'Tarifs', t: 'Un prix par groupe, pas par personne', p: (m, d) => `Demi-journée (4 h) dès ${m}, journée complète (8 h) dès ${d}, pour un groupe jusqu’à 6 personnes. Le prix varie selon la saison.`, enlace: 'Voir les tarifs par saison' },
+      { k: 'La journée', t: 'Un itinéraire pensé pour vous', p: () => 'Josef prépare l’itinéraire, vous retrouve dans le hall de l’hôtel et vous aide avec les trains, les bus et les cartes IC. Des idées de restaurants aussi, halal ou végétariens.', enlace: 'Comment réserver' },
     ],
     preciosH: 'Tarifs par saison', preciosNota: 'Par groupe privé jusqu’à 6 personnes, en yens. La date de la visite décide de la saison.',
     colTour: 'Visite',
-    temporadas: { otono: ['Automne', '20 oct. – 12 déc.'], invierno: ['Hiver', '13 déc. – 28 févr.'], sakura: ['Sakura', '1er mars – 25 avr.'], normal: ['Reste de l’année', 'fin avr. – mi-oct.'] },
+    temporadas: { otono: ['Automne', '20 oct. - 12 déc.'], invierno: ['Hiver', '13 déc. - 28 févr.'], sakura: ['Sakura', '1er mars - 25 avr.'], normal: ['Reste de l’année', 'fin avr. - mi-oct.'] },
     filas: { corto: ['Visite courte à Kyoto', '2 heures'], medio: ['Demi-journée', '4 heures'], dia: ['Journée complète', '8 heures'], largo: ['Grande excursion', 'Koyasan, Amanohashidate, Kumano…'] },
     desdeCorto: 'dès',
     incluye: 'Le prix comprend l’itinéraire préparé, le rendez-vous dans le hall de l’hôtel, l’aide pour les trains, les bus et les cartes IC, et des idées de restaurants (halal ou végétariens aussi). Les billets de train, les entrées, les repas et les activités se paient à part. Groupes jusqu’à 14 personnes sur demande.',
@@ -94,7 +94,7 @@ const T = {
     title: 'Moroccan Arabic-Speaking Private Guide in Kansai | Kyoto, Osaka, Nara',
     desc: 'Josef is a Moroccan private guide in Kansai: private tours of Kyoto, Osaka, Nara, Kobe and Himeji in Arabic (Moroccan Darija and other dialects), French and English. One price per group, booked directly on WhatsApp.',
     marca: 'Tony Kansai Guide', menuPrecios: 'Prices', menuJosef: 'Josef', menuReserva: 'Book',
-    etiqueta: 'Kyoto · Osaka · Nara',
+    etiqueta: 'Kyoto, Osaka, Nara',
     h1: 'Your Moroccan guide in Kansai',
     sub: 'Josef takes you on a private tour in Arabic (Darija), French and English.',
     cta: 'Message Josef on WhatsApp', desde: (p) => `Short tour from ${p} per group`, bajar: 'Scroll',
@@ -102,11 +102,11 @@ const T = {
       { k: 'Who', t: 'Josef, from Morocco', p: 'A Moroccan guide in Kansai. He meets you in your hotel lobby, stays with you all day and explains every place in your language.' },
       { k: 'Languages', t: 'In your language, all day', lista: ['Arabic: Moroccan Darija and other dialects', 'French', 'English'] },
       { k: 'Places', t: 'Kyoto, Osaka, Nara, Kobe, Himeji', p: 'A private tour for your party only, by train and on foot, at your pace. Halal restaurants and prayer breaks can be planned into the day.' },
-      { k: 'Prices', t: 'One price per group, not per person', p: (m, d) => `Half day (4 hours) from ${m}, full day (8 hours) from ${d}, for a group of up to 6. The price changes with the season.`, enlace: 'See prices by season' },
+      { k: 'The day', t: 'A route made for you', p: () => 'Josef plans the route, meets you in your hotel lobby and helps with trains, buses and IC cards. Restaurant ideas too, halal or vegetarian.', enlace: 'How to book' },
     ],
     preciosH: 'Prices by season', preciosNota: 'Per private group of up to 6 people, in yen. The date of the tour decides the season.',
     colTour: 'Tour',
-    temporadas: { otono: ['Autumn', '20 Oct – 12 Dec'], invierno: ['Winter', '13 Dec – 28 Feb'], sakura: ['Sakura', '1 Mar – 25 Apr'], normal: ['Rest of the year', 'late Apr – mid Oct'] },
+    temporadas: { otono: ['Autumn', '20 Oct - 12 Dec'], invierno: ['Winter', '13 Dec - 28 Feb'], sakura: ['Sakura', '1 Mar - 25 Apr'], normal: ['Rest of the year', 'late Apr - mid Oct'] },
     filas: { corto: ['Short tour in Kyoto', '2 hours'], medio: ['Half day', '4 hours'], dia: ['Full day', '8 hours'], largo: ['Long day trip', 'Koyasan, Amanohashidate, Kumano…'] },
     desdeCorto: 'from',
     incluye: 'The price includes the planned route, meeting in your hotel lobby, help with trains, buses and IC cards, and restaurant ideas (halal or vegetarian too). Train tickets, admissions, meals and activities are paid separately. Groups of up to 14 on request.',
@@ -119,16 +119,28 @@ const T = {
     ldJob: 'Private tour guide', aria3d: 'A katana with two lit lanterns behind it and a koi carp swimming around it',
   },
 }
+const LOCALES = { ar: 'ar_AR', fr: 'fr_FR', en: 'en_US' }
 const NOMBRE_IDIOMA = { ar: 'العربية', fr: 'Français', en: 'English' }
 const INICIO = { ar: '/ar/', fr: '/fr/', en: '/en/' }
 
 const CSS = `
-:root{--bg:#0b0a0f;--bg2:#12101a;--tinta:#f4efe6;--tinta2:#d9d2c6;--tenue:#a39c92;--linea:rgba(244,239,230,.13);--farol:#f0683f;--farol2:#ffb26b;--alba:0;
---titulo:'Bricolage Grotesque','Readex Pro',system-ui,sans-serif;--texto:'Readex Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
+@font-face{font-family:'Zen Kaku Gothic New';font-style:normal;font-display:swap;font-weight:700;src:url(/josef/fonts/zen-kaku-kanji-700.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url(/josef/fonts/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist';font-style:normal;font-display:swap;font-weight:100 900;src:url(/josef/fonts/geist-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Readex Pro';font-style:normal;font-display:swap;font-weight:160 700;src:url(/josef/fonts/readex-pro-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Readex Pro';font-style:normal;font-display:swap;font-weight:160 700;src:url(/josef/fonts/readex-pro-arabic-wght-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'El Messiri';font-style:normal;font-display:swap;font-weight:600;src:url(/josef/fonts/el-messiri-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'El Messiri';font-style:normal;font-display:swap;font-weight:600;src:url(/josef/fonts/el-messiri-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'El Messiri';font-style:normal;font-display:swap;font-weight:700;src:url(/josef/fonts/el-messiri-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'El Messiri';font-style:normal;font-display:swap;font-weight:700;src:url(/josef/fonts/el-messiri-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#0e0d0c;--bg2:#161412;--tinta:#f2ede4;--tinta2:#d6cfc3;--tenue:#a0998d;--linea:rgba(242,237,228,.12);--farol:#ee6a3c;--farol2:#f4a47f;--alba:0;--amb:238,106,60;
+--titulo:'Unbounded','Zen Kaku Gothic New','El Messiri',system-ui,sans-serif;--texto:'Geist','Readex Pro',system-ui,-apple-system,'Segoe UI',sans-serif;--esc:.66}
 *{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.6;overflow-x:clip}
-[dir=rtl]{--titulo:'Readex Pro',system-ui,sans-serif}
+body{margin:0;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility}
+[dir=rtl]{--titulo:'El Messiri','Readex Pro',system-ui,sans-serif;--esc:1.08}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-offset:3px;border-radius:4px}
 .cab{position:absolute;z-index:10;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,52px);font-size:14px}
@@ -137,27 +149,46 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 .cab nav{display:flex;gap:clamp(14px,2.4vw,30px);color:var(--tinta2)}
 .cab nav a:hover{color:var(--tinta)}
 .etapa{position:relative}
-.js .etapa{height:520vh;height:520svh}
+.js .etapa{height:820vh;height:820svh}
 .fija{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:
- radial-gradient(120% 70% at 50% 108%,rgba(240,104,63,calc(.10 + var(--alba)*.26)),transparent 62%),
- radial-gradient(90% 60% at 50% -10%,rgba(86,96,190,.20),transparent 60%),var(--bg)}
+ radial-gradient(120% 70% at 50% 108%,rgba(var(--amb),calc(.12 + var(--alba)*.22)),transparent 62%),
+ radial-gradient(70% 60% at 14% 16%,rgba(var(--amb),.12),transparent 66%),
+ radial-gradient(60% 50% at 88% 30%,rgba(var(--amb),.07),transparent 70%),
+ radial-gradient(90% 55% at 50% -12%,rgba(255,236,214,.06),transparent 62%),var(--bg)}
 .js .fija{position:sticky;top:0;height:100vh;height:100svh}
-.palabra{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);margin:0;font-family:var(--titulo);font-weight:800;font-size:clamp(84px,min(24.5vw,40vh),430px);line-height:.82;letter-spacing:-.045em;white-space:nowrap;color:var(--tinta);user-select:none;pointer-events:none;will-change:transform,opacity}
-[dir=rtl] .palabra{letter-spacing:0;font-weight:700;font-size:clamp(84px,min(25vw,36vh),420px);line-height:1.1}
+.palabra{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);margin:0;font-family:var(--titulo);font-weight:700;font-size:calc(clamp(84px,min(24.5vw,40vh),430px)*var(--esc));line-height:.9;letter-spacing:-.03em;white-space:nowrap;color:var(--tinta);user-select:none;pointer-events:none;will-change:transform,opacity}
+[dir=rtl] .palabra{letter-spacing:0;font-weight:700;font-size:calc(clamp(84px,min(25vw,36vh),420px)*.78);line-height:1.1}
+.pre-t .cap.portada>*,.pre-t .palabra{visibility:hidden}
+.ln-mask{padding-block:.12em;margin-block:-.12em}
+.palabra .ch{font-variation-settings:'wght' 640}
+.kj{position:absolute;top:50%;right:4vw;transform:translate3d(0,-50%,0);writing-mode:vertical-rl;text-orientation:upright;font-family:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;font-weight:700;font-size:clamp(80px,13vw,200px);line-height:1.08;letter-spacing:.04em;color:rgba(var(--amb),.2);opacity:0;pointer-events:none;user-select:none;white-space:nowrap;will-change:opacity,transform}
+.kj.lado{right:auto;left:4vw}
+[dir=rtl] .kj{right:auto;left:4vw}
+[dir=rtl] .kj.lado{left:auto;right:4vw}
+html:not(.js) .kj{display:none}
 .lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .con-3d .lienzo{opacity:1}
 .cap{position:absolute;z-index:3;inset-inline:clamp(20px,6vw,96px);max-width:min(30em,calc(100vw - 40px));top:50%;margin-top:-9em}
 .js .cap{opacity:0;will-change:opacity,transform}
 .cap.otro{inset-inline-start:auto}
 .cap.portada{top:auto;margin:0;bottom:clamp(30px,7vh,76px);inset-inline:0;max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;gap:14px}
+.apagon,.luz{position:absolute;inset:0;pointer-events:none;opacity:0}
+.apagon{z-index:4;background:#0a0908}
+.luz{z-index:5}
+.cap.final{z-index:6;top:0;margin:0;inset-inline:0;max-width:none;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;gap:18px}
+.cap.final h2{font-size:calc(clamp(40px,7.5vw,110px)*var(--esc));max-width:11em;color:#fff;text-shadow:0 2px 24px rgba(40,10,0,.8),0 0 2px rgba(40,10,0,.6)}
+.cap.final p{color:#fff6ea;text-shadow:0 1px 14px rgba(40,10,0,.9)}
+.cap.final .tel{font-size:15px;color:var(--tinta2);text-decoration:none}
+html:not(.js) .apagon,html:not(.js) .luz,html:not(.js) .cap.final{display:none}
 .cap.centro{top:auto;margin:0;bottom:clamp(40px,10vh,110px);inset-inline:0;max-width:none;text-align:center;padding:0 20px}
-.cap.centro h2{margin-inline:auto}
-.etiqueta{margin:0;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--farol2)}
+.cap.centro h2,.cap.centro p{margin-inline:auto}
+.etiqueta{margin:0;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--farol2)}
 [dir=rtl] .etiqueta{letter-spacing:0;font-size:15px}
-h1{margin:0;font-family:var(--titulo);font-weight:700;font-size:clamp(26px,3.3vw,44px);line-height:1.12;letter-spacing:-.025em;max-width:18em}
+h1{margin:0;font-family:var(--titulo);font-weight:600;font-size:calc(clamp(26px,3.3vw,44px)*var(--esc)*1.3);line-height:1.15;letter-spacing:-.02em;max-width:12.5em}
+[dir=rtl] h1{max-width:20em}
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.35}
 .sub{margin:0;max-width:34em;color:var(--tinta2);font-size:clamp(15px,1.25vw,18px)}
-.cap h2{margin:.25em 0 .4em;font-family:var(--titulo);font-weight:700;font-size:clamp(30px,4.2vw,62px);line-height:1.06;letter-spacing:-.02em;max-width:13em;text-wrap:balance}
+.cap h2{margin:.25em 0 .4em;font-family:var(--titulo);font-weight:600;font-size:calc(clamp(30px,4.2vw,62px)*var(--esc));line-height:1.1;letter-spacing:-.02em;max-width:13em;text-wrap:balance}
 .cap p{margin:0;color:var(--tinta2);font-size:clamp(16px,1.3vw,19px);max-width:30em}
 .cap ul{margin:0;padding:0;list-style:none;font-size:clamp(18px,1.7vw,24px);color:var(--tinta)}
 .cap li{padding:.5em 0;border-top:1px solid var(--linea)}
@@ -175,7 +206,7 @@ h1{margin:0;font-family:var(--titulo);font-weight:700;font-size:clamp(26px,3.3vw
 @keyframes cae{0%,100%{transform:translateY(-4px);opacity:.3}50%{transform:translateY(4px);opacity:1}}
 main section{padding:clamp(72px,11vw,150px) clamp(20px,6vw,96px)}
 .ancho{max-width:1180px;margin:0 auto}
-.sec h2{margin:0 0 .35em;font-family:var(--titulo);font-weight:700;font-size:clamp(34px,5.6vw,84px);line-height:1;letter-spacing:-.04em}
+.sec h2{margin:0 0 .35em;font-family:var(--titulo);font-weight:600;text-wrap:balance;font-size:calc(clamp(34px,5.6vw,84px)*var(--esc));line-height:1.05;letter-spacing:-.03em}
 [dir=rtl] .sec h2{line-height:1.3;letter-spacing:0}
 .sec .nota{max-width:46em;font-size:15px}
 .tabla{margin-top:clamp(28px,4vw,52px);border-top:1px solid var(--linea)}
@@ -198,8 +229,8 @@ td.hoy,th.hoy{color:var(--farol2)}
 .pasos li::before{content:'0' counter(p);display:block;font-family:var(--titulo);font-size:14px;color:var(--farol2);margin-bottom:14px}
 .pasos h3{margin:0 0 .4em;font-size:21px;font-weight:600;letter-spacing:-.01em}
 .pasos p{margin:0;color:var(--tenue);font-size:16px}
-.cierre{text-align:center;background:radial-gradient(80% 90% at 50% 110%,rgba(240,104,63,.3),transparent 65%)}
-.cierre h2{font-size:clamp(40px,8vw,120px)}
+.cierre{text-align:center;background:radial-gradient(80% 90% at 50% 110%,rgba(238,106,60,.26),transparent 65%)}
+.cierre h2{font-size:calc(clamp(40px,8vw,120px)*var(--esc))}
 .cierre p{margin:0 auto 28px;color:var(--tinta2);max-width:28em}
 .cierre .tel{display:block;margin-top:18px;font-size:15px;color:var(--tenue);text-decoration:none}
 footer{padding:36px clamp(20px,6vw,96px) 110px;border-top:1px solid var(--linea);font-size:13px;color:var(--tenue);display:grid;gap:10px}
@@ -214,11 +245,15 @@ html:not(.js) .lienzo,html:not(.js) .bajar{display:none}
 @media (max-width:760px){
  body{font-size:16px}
  .cab nav a.sec2{display:none}
- .palabra{top:36%;font-size:25.5vw}
- [dir=rtl] .palabra{font-size:27vw}
+ .palabra{top:36%;font-size:calc(25.5vw*var(--esc))}
+ .kj{font-size:24vw;top:27%;right:3vw;color:rgba(var(--amb),.14)}
+ .kj.lado{right:auto;left:3vw;font-size:17vw}
+ [dir=rtl] .kj{right:auto;left:2vw}
+ [dir=rtl] .kj.lado{left:auto;right:2vw}
+ [dir=rtl] .palabra{font-size:calc(27vw*.95)}
  .cap,.cap.otro{top:auto;margin:0;bottom:clamp(34px,7vh,64px);inset-inline:20px;max-width:none}
  .cap.portada,.cap.centro{inset-inline:0;bottom:clamp(22px,4.5vh,44px)}
- .cap h2{font-size:clamp(28px,8.2vw,40px)}
+ .cap h2{font-size:calc(clamp(28px,8.2vw,40px)*var(--esc))}
  .retrato{width:72px;height:72px}
  .btn{width:100%;max-width:360px;justify-content:center}
  .btn.fino{width:auto}
@@ -248,8 +283,10 @@ function pagina(lang) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Person', '@id': `${BASE}${RUTAS_MARRUECOS.en}#josef`, name: 'Josef', jobTitle: t.ldJob, image: `${BASE}/josef/josef-1290.webp`, nationality: { '@type': 'Country', name: 'Morocco' }, knowsLanguage: ['ar', 'ary', 'fr', 'en'], areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Arabic', 'French', 'English'] } },
-      { '@type': 'Service', name: t.h1, description: t.desc, inLanguage: lang, url, provider: { '@id': `${BASE}${RUTAS_MARRUECOS.en}#josef` }, areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji'],
-        offers: [['kyoto_short_tour_2h', 'corto'], ['half_day_4h', 'medio'], ['full_day_8h', 'dia']].map(([clave, k]) => ({ '@type': 'AggregateOffer', name: `${t.filas[k][0]} (${t.filas[k][1]})`, priceCurrency: 'JPY', lowPrice: minimo(clave), highPrice: Math.max(...ORDEN.map((id) => precio(id, clave))) })) },
+      { '@type': 'WebPage', '@id': `${url}#pagina`, url, name: t.title, description: t.desc, inLanguage: lang, isPartOf: { '@type': 'WebSite', '@id': `${BASE}/#web`, name: 'Tony Kansai Guide', url: `${BASE}/` }, about: { '@id': `${BASE}${RUTAS_MARRUECOS.en}#josef` }, primaryImageOfPage: { '@id': `${url}#imagen` }, breadcrumb: { '@id': `${url}#migas` }, potentialAction: { '@type': 'ReadAction', target: [url] } },
+      { '@type': 'ImageObject', '@id': `${url}#imagen`, url: `${BASE}/josef/josef-1290.webp`, contentUrl: `${BASE}/josef/josef-1290.webp`, width: 1290, height: 968, caption: t.h1, inLanguage: lang },
+      { '@type': 'BreadcrumbList', '@id': `${url}#migas`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}${INICIO[lang]}` }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] },
+      { '@type': 'Service', name: t.h1, description: t.desc, inLanguage: lang, url, provider: { '@id': `${BASE}${RUTAS_MARRUECOS.en}#josef` }, areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji'] },
     ],
   }
   return `<!doctype html>
@@ -266,12 +303,22 @@ ${alternas}
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/josef/josef-1290.webp">
-<meta name="theme-color" content="#0b0a0f">
+<meta property="og:image:width" content="1290">
+<meta property="og:image:height" content="968">
+<meta property="og:image:alt" content="${esc(t.h1)}">
+<meta property="og:site_name" content="Tony Kansai Guide">
+<meta property="og:locale" content="${LOCALES[lang]}">
+${Object.keys(RUTAS_MARRUECOS).filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALES[l]}">`).join('\n')}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(t.title)}">
+<meta name="twitter:description" content="${esc(t.desc)}">
+<meta name="twitter:image" content="${BASE}/josef/josef-1290.webp">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="text/plain" href="${BASE}/llms.txt" title="llms.txt">
+<meta name="theme-color" content="#0e0d0c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+${lang === 'ar' ? '<link rel="preload" href="/josef/fonts/el-messiri-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/josef/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' : '<link rel="preload" href="/josef/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/josef/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'}
+<script>var d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pre-t');setTimeout(function(){d.classList.remove('pre-t')},3000)}</script>
 <script type="importmap">{"imports":{"three":"/josef/lib/three.module.min.js"}}</script>
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -279,29 +326,30 @@ ${alternas}
 <body data-estatica="marruecos">
 <header class="cab">
 <a class="marca" href="${INICIO[lang]}">${esc(t.marca)}</a>
-<nav aria-label="${esc(t.nombre)}"><a class="sec2" href="#quien">${esc(t.menuJosef)}</a><a href="#precios">${esc(t.menuPrecios)}</a><a href="${wa}" data-wa>${esc(t.menuReserva)}</a></nav>
+<nav aria-label="${esc(t.nombre)}"><a class="sec2" href="#quien">${esc(t.menuJosef)}</a><a href="${wa}" data-wa>${esc(t.menuReserva)}</a></nav>
 </header>
 <main>
 <div class="etapa" data-etapa>
 <div class="fija">
 <p class="palabra" data-palabra aria-hidden="true">${esc(t.palabra)}</p>
+<span class="kj" data-kj aria-hidden="true" lang="ja"></span>
+<span class="kj" data-kj aria-hidden="true" lang="ja">旅</span>
+<span class="kj lado" data-kj aria-hidden="true" lang="ja">京都<br>大阪<br>奈良</span>
+<span class="kj" data-kj aria-hidden="true" lang="ja">道</span>
+<span class="kj" data-kj aria-hidden="true" lang="ja">歓迎</span>
 <canvas class="lienzo" data-lienzo role="img" aria-label="${esc(t.aria3d)}"></canvas>
 <div class="cap portada" data-cap>
 <p class="etiqueta">${esc(t.etiqueta)}</p>
 <h1>${esc(t.h1)}</h1>
 <p class="sub">${esc(t.sub)}</p>
 <a class="btn" href="${wa}" data-wa>${ICONO_WA}${esc(t.cta)}</a>
-<p class="nota">${t.desde(yen(base.kyoto_short_tour_2h, lang))}</p>
-<span class="bajar" aria-hidden="true">${esc(t.bajar)}</span>
 </div>
 <div class="cap" data-cap>
 <img class="retrato" src="/josef/josef-480.webp" alt="" width="480" height="360" loading="lazy">
-<p class="etiqueta">${esc(c1.k)}</p>
 <h2>${esc(c1.t)}</h2>
 <p>${esc(c1.p)}</p>
 </div>
 <div class="cap otro" data-cap>
-<p class="etiqueta">${esc(c2.k)}</p>
 <h2>${esc(c2.t)}</h2>
 <ul>${c2.lista.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 </div>
@@ -311,27 +359,20 @@ ${alternas}
 <p style="margin-inline:auto">${esc(c3.p)}</p>
 </div>
 <div class="cap" data-cap>
-<p class="etiqueta">${esc(c4.k)}</p>
 <h2>${esc(c4.t)}</h2>
-<p>${c4.p(yen(minimo('half_day_4h'), lang), yen(minimo('full_day_8h'), lang))}</p>
-<a class="btn fino" href="#precios">${esc(c4.enlace)}</a>
+<p>${c4.p()}</p>
+<a class="btn fino" href="#reservar">${esc(c4.enlace)}</a>
+</div>
+<div class="apagon" data-apagon aria-hidden="true"></div>
+<div class="luz" data-luz aria-hidden="true"></div>
+<div class="cap final" data-final>
+<h2>${esc(t.cierre)}</h2>
+<p>${esc(t.cierreSub)}</p>
+<a class="btn" href="${wa}" data-wa>${ICONO_WA}${esc(t.cta)}</a>
+<a class="tel" href="${wa}" dir="ltr" data-wa>WhatsApp ${WA_VISIBLE}</a>
 </div>
 </div>
 </div>
-
-<section class="sec" id="precios"><div class="ancho">
-<h2>${esc(t.preciosH)}</h2>
-<p class="nota">${esc(t.preciosNota)}</p>
-<div class="tabla"><table>
-<thead><tr><th scope="col">${esc(t.colTour)}</th>${ORDEN.map((id) => `<th scope="col" data-t="${id}">${esc(t.temporadas[id][0])}<small>${esc(t.temporadas[id][1])}</small></th>`).join('')}</tr></thead>
-<tbody>
-${fila('kyoto_short_tour_2h', 'corto')}
-${fila('half_day_4h', 'medio')}
-${fila('full_day_8h', 'dia')}
-${fila('long_day_trip_from', 'largo', true)}
-</tbody></table></div>
-<p class="incluye">${esc(t.incluye)}</p>
-</div></section>
 
 <section class="sec" id="quien"><div class="ancho quien">
 <figure><img src="/josef/josef-960.webp" srcset="/josef/josef-480.webp 480w, /josef/josef-960.webp 960w, /josef/josef-1290.webp 1290w" sizes="(max-width:760px) 100vw, 560px" alt="${esc(t.fotoAlt)}" width="1290" height="968" loading="lazy"><figcaption>${esc(t.fotoPie)}</figcaption></figure>
@@ -356,12 +397,16 @@ ${fila('long_day_trip_from', 'largo', true)}
 </footer>
 <a class="flota" href="${wa}" data-wa aria-label="${esc(t.cta)}">${ICONO_WA}</a>
 <script>
-// Botón flotante de WhatsApp solo fuera de la escena, y temporada de hoy resaltada en la tabla.
+// Botón flotante de WhatsApp solo fuera de la escena.
 (function(){var e=document.querySelector('[data-etapa]');if(e&&'IntersectionObserver'in window)new IntersectionObserver(function(x){document.documentElement.classList.toggle('fuera',!x[0].isIntersecting)}).observe(e);
-var d=new Date(),n=(d.getMonth()+1)*100+d.getDate(),t=n>=301&&n<=425?'sakura':n>=1020&&n<=1212?'otono':(n>=1213||n<=228)?'invierno':'normal';
-document.querySelectorAll('[data-t="'+t+'"]').forEach(function(c){c.classList.add('hoy')})})()
+})()
 </script>
+<script src="/josef/lib/gsap.min.js" defer></script>
+<script src="/josef/lib/SplitText.min.js" defer></script>
+<script src="/josef/lib/ScrambleTextPlugin.min.js" defer></script>
+<script src="/josef/lib/lenis.min.js" defer></script>
 <script type="module" src="/josef/escena.js"></script>
+<script type="module" src="/josef/texto.js"></script>
 </body>
 </html>
 `
