@@ -33,14 +33,17 @@ async function iniciar() {
     letras = sp.chars
     gsap.set(letras, { yPercent: 118 })
   } else if (palabra) gsap.set(palabra, { filter: 'blur(22px)' })
-  let lineasH1 = []
-  window.SplitText.create(h1, { ...OPCIONES_LINEAS, onSplit(self) { lineasH1 = self.lines; gsap.set(self.lines, { yPercent: 115 }) } })
+  // La animación se crea DENTRO de onSplit y se devuelve (patrón de GSAP): si el texto se vuelve a dividir
+  // (carga de la fuente, giro de pantalla, cambio de ancho) la animación sigue sobre las líneas nuevas.
+  window.SplitText.create(h1, {
+    ...OPCIONES_LINEAS,
+    onSplit(self) { return gsap.fromTo(self.lines, { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.12, ease: 'expo.out', delay: 0.7 }) },
+  })
   raiz.classList.remove('pre-t')                       // ya está todo oculto por GSAP: sin parpadeo
 
   const intro = gsap.timeline({ delay: 0.15, defaults: { ease: 'expo.out' } })
   if (letras.length) intro.to(letras, { yPercent: 0, duration: 1.5, stagger: 0.08 }, 0)
   else if (palabra) intro.to(palabra, { filter: 'blur(0px)', duration: 1.6, clearProps: 'filter' }, 0)
-  intro.to(lineasH1, { yPercent: 0, duration: 1.1, stagger: 0.12 }, 0.55)
   intro.to(resto, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', clearProps: 'transform' }, 0.8)
 
   // ---------- capítulos 1..4: el titular entra por líneas al pasar a primer plano ----------
@@ -48,7 +51,7 @@ async function iniciar() {
     const cab = cap.querySelector('h2')
     const otros = [...cap.children].filter((el) => el !== cab)
     const c = { cap, cab, otros, lineas: [] }
-    if (cab) window.SplitText.create(cab, { ...OPCIONES_LINEAS, onSplit(self) { c.lineas = self.lines; if (!c.visible) gsap.set(self.lines, { yPercent: 115 }) } })
+    if (cab) window.SplitText.create(cab, { ...OPCIONES_LINEAS, onSplit(self) { c.lineas = self.lines; gsap.set(self.lines, { yPercent: c.visible ? 0 : 115 }) } })
     gsap.set(otros, { autoAlpha: 0, y: 14 })
     return c
   })

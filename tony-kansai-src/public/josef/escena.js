@@ -27,9 +27,15 @@ const BASE = new URL('.', import.meta.url).href
 
 // Scroll con inercia (Lenis, MIT): un paso de rueda ya no salta medio desenlace de golpe.
 if (window.Lenis && !QUIETO) {
-  const lenis = new window.Lenis({ lerp: 0.075, wheelMultiplier: 0.85, anchors: true })
-  const bucle = (ms) => { lenis.raf(ms); requestAnimationFrame(bucle) }
-  requestAnimationFrame(bucle)
+  const lenis = new window.Lenis({ lerp: 0.075, wheelMultiplier: 0.85, anchors: true, stopInertiaOnNavigate: true })
+  if (window.gsap) {
+    // un solo reloj para Lenis y GSAP (receta oficial): sin saltos entre los dos
+    window.gsap.ticker.add((t) => lenis.raf(t * 1000))
+    window.gsap.ticker.lagSmoothing(0)
+  } else {
+    const bucle = (ms) => { lenis.raf(ms); requestAnimationFrame(bucle) }
+    requestAnimationFrame(bucle)
+  }
 }
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
