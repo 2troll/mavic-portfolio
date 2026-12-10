@@ -119,6 +119,14 @@ function pintarPaneles() {
   }
   raiz.style.setProperty('--alba', suave(progreso).toFixed(3))
 }
+// Línea de progreso de la historia (arriba del todo): cuánto de la escena has recorrido
+function pintarProgreso() {
+  const r = etapa.getBoundingClientRect()
+  const t = clamp(-r.top / Math.max(1, r.height - innerHeight))
+  raiz.style.setProperty('--prog', t.toFixed(4))
+}
+addEventListener('scroll', pintarProgreso, { passive: true })
+pintarProgreso()
 addEventListener('scroll', () => { medirScroll(); pintarPaneles() }, { passive: true })
 addEventListener('resize', () => { medirScroll(); pintarPaneles() })
 medirScroll(); pintarPaneles()
@@ -169,6 +177,27 @@ async function iniciar() {
   contra.position.set(4, -1, -3)
   const relleno = new THREE.HemisphereLight(0xfff2e2, 0x1b1411, 0.45)
   escena.add(clave, contra, relleno)
+
+  // Detalle 1: una luz de farolillo que sigue al puntero (se nota en el filo de la katana y en la koi).
+  const faroMano = new THREE.PointLight(0xffb070, 0, 9, 1.5)
+  escena.add(faroMano)
+
+  // Detalle 2: luciérnagas (hotaru) que flotan despacio entre la escena. Dos grupos que parpadean a contratiempo.
+  const puntoLuz = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64
+    const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)')
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64)
+    return new THREE.CanvasTexture(c)
+  })()
+  const luciernagas = [0, 1].map((k) => {
+    const n = 45, pos = new Float32Array(n * 3), base = []
+    for (let i = 0; i < n; i++) { const b = [(Math.random() - 0.5) * 11, (Math.random() - 0.5) * 6.4, -4 + Math.random() * 6.5, Math.random() * 6.28, 0.15 + Math.random() * 0.3]; base.push(b); pos.set(b.slice(0, 3), i * 3) }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    const mat = new THREE.PointsMaterial({ size: 0.095, map: puntoLuz, color: 0xffc27a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })
+    const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; escena.add(pts)
+    return { pts, mat, base, pos, k }
+  })
 
   const cargador = new GLTFLoader()
   const aniso = renderer.capabilities.getMaxAnisotropy()
@@ -373,8 +402,8 @@ async function iniciar() {
 
   const act = { x: 0, y: 0, rz: -1.26, s: 1, luz: 0 }
   const tangente = new THREE.Vector3(), siguiente = new THREE.Vector3()
-  const puntero = { x: 0, y: 0, sx: 0, sy: 0 }
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { puntero.x = (e.clientX / innerWidth - 0.5) * 2; puntero.y = (e.clientY / innerHeight - 0.5) * 2 } }, { passive: true })
+  const puntero = { x: 0, y: 0, sx: 0, sy: 0, activo: false }
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { puntero.activo = true; puntero.x = (e.clientX / innerWidth - 0.5) * 2; puntero.y = (e.clientY / innerHeight - 0.5) * 2 } }, { passive: true })
   const inicioAtaque = new THREE.Vector3(0.1, 0.3, 0.4), finAtaque = new THREE.Vector3(0, 0, 6.75), puntoAtaque = new THREE.Vector3()
   const ANGULO_BOCA = 1.05
   const reloj = new THREE.Clock()
@@ -391,6 +420,24 @@ async function iniciar() {
     clave.color.setRGB(mezcla(1, amb[0] / 255, 0.3), mezcla(0.93, amb[1] / 255, 0.3), mezcla(0.87, amb[2] / 255, 0.3))
     contra.color.setRGB(mezcla(0.91, amb[0] / 255, 0.55), mezcla(0.89, amb[1] / 255, 0.55), mezcla(0.86, amb[2] / 255, 0.55))
     relleno.color.setRGB(mezcla(1, amb[0] / 255, 0.25), mezcla(0.95, amb[1] / 255, 0.25), mezcla(0.89, amb[2] / 255, 0.25))
+
+    // luz de farolillo en la mano: sigue al ratón con inercia y se apaga en el desenlace
+    const vivoPuntero = QUIETO ? 0 : (puntero.activo ? 1 : 0)
+    faroMano.position.set(puntero.sx * visW * 0.5, -puntero.sy * visH * 0.5, 2.1)
+    faroMano.intensity += (vivoPuntero * 9 * (1 - suave(clamp(finS / 0.2))) - faroMano.intensity) * 0.08
+    faroMano.color.setRGB(mezcla(1, amb[0] / 255, 0.35), mezcla(0.7, amb[1] / 255, 0.35), mezcla(0.44, amb[2] / 255, 0.35))
+    // luciérnagas: deriva suave, parpadeo a contratiempo, tintadas por el ambiente y fuera en el desenlace
+    luciernagas.forEach((g) => {
+      for (let i = 0; i < g.base.length; i++) {
+        const b = g.base[i]
+        g.pos[i * 3] = b[0] + Math.sin(t * b[4] + b[3]) * 0.35
+        g.pos[i * 3 + 1] = b[1] + Math.cos(t * b[4] * 0.8 + b[3]) * 0.3 + Math.sin(t * 0.12 + b[3]) * 0.2
+      }
+      g.pts.geometry.attributes.position.needsUpdate = true
+      const parpadeo = 0.5 + 0.5 * Math.sin(t * 1.1 + g.k * Math.PI)
+      g.mat.opacity = QUIETO ? 0.25 : (0.12 + 0.48 * parpadeo) * (1 - suave(clamp(finS / 0.18)))
+      g.mat.color.setRGB(mezcla(1, amb[0] / 255, 0.3), mezcla(0.76, amb[1] / 255, 0.3), mezcla(0.48, amb[2] / 255, 0.3))
+    })
 
     // paralaje suave con el puntero (solo fuera del desenlace y sin reducción de movimiento)
     const libre = QUIETO ? 0 : 1 - suave(clamp(finS / 0.22))
@@ -428,7 +475,7 @@ async function iniciar() {
       fa.g.position.set(cx + fa.lado * sep, visH * (vertical ? 0.375 : 0.3) + Math.sin(t * 0.6 + fa.fase) * 0.05, -3.2)
       fa.g.rotation.z = Math.sin(t * 0.5 + fa.fase) * 0.05
       fa.g.scale.setScalar(vertical ? 0.55 : 1)
-      fa.luz.intensity = 4 + act.luz * 26
+      fa.luz.intensity = (4 + act.luz * 26) * (1 + 0.06 * Math.sin(t * 9 + fa.fase * 3) + 0.035 * Math.sin(t * 23 + fa.fase))
     })
     if (faroles.mats) faroles.mats.forEach((m) => { m.emissiveIntensity = 0.35 + act.luz * 1.5 })
 

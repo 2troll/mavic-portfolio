@@ -11,6 +11,11 @@ const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches
 const RTL = raiz.dir === 'rtl'
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
+// Detalle: al cambiar de pestaña, el título te llama de vuelta (en el idioma de la página).
+const TITULO_AUSENTE = { ar: 'يوسف ينتظركم في كانساي', fr: 'Josef vous attend au Kansai', en: 'Josef is waiting for you in Kansai' }
+const tituloOriginal = document.title
+document.addEventListener('visibilitychange', () => { document.title = document.hidden ? (TITULO_AUSENTE[raiz.lang] || tituloOriginal) : tituloOriginal })
+
 async function iniciar() {
   if (!gsap || !window.SplitText || QUIETO) { raiz.classList.remove('pre-t'); return }
   gsap.registerPlugin(window.SplitText, window.ScrambleTextPlugin)
