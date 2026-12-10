@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 .cab{position:absolute;z-index:10;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,52px);font-size:14px}
 .cab a{text-decoration:none}
 .cab .marca{font-weight:600;letter-spacing:-.01em}
-.cab nav{letter-spacing:.05em;display:flex;gap:clamp(14px,2.4vw,30px);color:var(--tinta2)}
+.cab nav{letter-spacing:.05em;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);color:var(--tinta2)}
 .cab nav a:hover{color:var(--tinta)}
 .etapa{position:relative}
 .js .etapa{height:820vh;height:820svh}
@@ -78,6 +78,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 [dir=rtl] .progreso{transform-origin:right center}
 html:not(.js) .grano,html:not(.js) .vineta,html:not(.js) .progreso{display:none}
 @media (prefers-reduced-motion:reduce){.progreso{transition:none}}
+.son{font:inherit;font-size:13px;letter-spacing:.05em;color:var(--tinta2);background:none;border:1px solid var(--linea);border-radius:42px;padding:6px 14px 6.7px;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.son:hover{color:var(--tinta);border-color:var(--tenue)}
+.son[aria-pressed=true]{color:var(--tinta);border-color:var(--farol2)}
+html:not(.js) .son{display:none}
+html.koi-hover{cursor:pointer}
 .pre-t .cap.portada>*,.pre-t .palabra{visibility:hidden}
 .ln-mask{padding-block:.12em;margin-block:-.12em}
 .palabra .ch{font-variation-settings:'wght' 640}
@@ -192,7 +197,7 @@ html:not(.js) .lienzo,html:not(.js) .bajar{display:none}
 <div class="grano" aria-hidden="true"></div>
 <header class="cab">
 <a class="marca" href="/ar/">Tony Kansai Guide</a>
-<nav aria-label="يوسف"><a class="sec2" href="#quien">يوسف</a><a href="https://wa.me/818092019192?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20Tony%20Kansai%20Guide.%0A%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%3A%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%3A%0A%D8%A7%D9%84%D9%81%D9%86%D8%AF%D9%82%20%D8%A3%D9%88%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%0A%D9%85%D8%A7%D8%B0%D8%A7%20%D9%86%D8%B1%D9%8A%D8%AF%20%D8%A3%D9%86%20%D9%86%D8%B1%D9%89%3A" data-wa>الحجز</a></nav>
+<nav aria-label="يوسف"><a class="sec2" href="#quien">يوسف</a><a href="https://wa.me/818092019192?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20Tony%20Kansai%20Guide.%0A%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%3A%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%3A%0A%D8%A7%D9%84%D9%81%D9%86%D8%AF%D9%82%20%D8%A3%D9%88%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%0A%D9%85%D8%A7%D8%B0%D8%A7%20%D9%86%D8%B1%D9%8A%D8%AF%20%D8%A3%D9%86%20%D9%86%D8%B1%D9%89%3A" data-wa>الحجز</a><button class="son" type="button" data-sonido aria-pressed="false" data-off="الصوت: متوقف" data-on="الصوت: يعمل">الصوت: متوقف</button></nav>
 </header>
 <main>
 <div class="etapa" data-etapa>
@@ -275,5 +280,6 @@ html:not(.js) .lienzo,html:not(.js) .bajar{display:none}
 <script src="/josef/rb.js" defer></script>
 <script type="module" src="/josef/escena.js"></script>
 <script type="module" src="/josef/texto.js"></script>
+<script type="module" src="/josef/sonido.js"></script>
 </body>
 </html>

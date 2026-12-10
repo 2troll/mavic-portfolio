@@ -74,6 +74,7 @@ function pintarFinal() {
 }
 // Ambiente de color por capítulo: bermellón del atardecer (portada), añil (idiomas), verde bambú (lugares),
 // dorado (el día) y carmín (reserva); en el desenlace vuelve al bermellón de los farolillos.
+window.josefEstado = { fin: 0, prog: 0 }   // lo lee sonido.js (viento y gotas siguen a la historia)
 const AMBIENTES = [[238, 106, 60], [64, 98, 196], [38, 150, 110], [230, 170, 54], [206, 58, 72]]
 const amb = [...AMBIENTES[0]]
 function objetivoAmbiente() {
@@ -93,6 +94,7 @@ function animarFinal(ahora) {
   for (let k = 0; k < 3; k++) amb[k] += (meta[k] - amb[k]) * ka
   raiz.style.setProperty('--amb', amb.map((v) => Math.round(v)).join(','))
   finS = QUIETO ? fin : finS + (fin - finS) * (1 - Math.exp(-dt * 5.5))
+  window.josefEstado.fin = finS; window.josefEstado.prog = progreso
   if (Math.abs(fin - finS) < 1e-4) finS = fin
   if (finS !== finPintado) { finPintado = finS; pintarFinal(); pintarPaneles() }
 }
@@ -404,10 +406,30 @@ async function iniciar() {
   const tangente = new THREE.Vector3(), siguiente = new THREE.Vector3()
   const puntero = { x: 0, y: 0, sx: 0, sy: 0, activo: false }
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { puntero.activo = true; puntero.x = (e.clientX / innerWidth - 0.5) * 2; puntero.y = (e.clientY / innerHeight - 0.5) * 2 } }, { passive: true })
+  const vKoi = new THREE.Vector3()
+  const koiBajo = (x, y) => {
+    if (!koi || finS > 0.05 || visible === false) return false
+    koi.getWorldPosition(vKoi).project(camara)
+    const px = (vKoi.x * 0.5 + 0.5) * innerWidth, py = (-vKoi.y * 0.5 + 0.5) * innerHeight
+    const radio = (0.85 * koi.scale.x / visH) * innerHeight
+    window.josefEstado.koiPx = [px, py, radio]   // última posición de la koi en pantalla (la usan las pruebas)
+    return Math.hypot(x - px, y - py) < Math.max(radio, 34)
+  }
+  let ultimoHover = 0
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || e.timeStamp - ultimoHover < 90) return
+    ultimoHover = e.timeStamp
+    document.documentElement.classList.toggle('koi-hover', koiBajo(e.clientX, e.clientY))
+  }, { passive: true })
+  addEventListener('pointerdown', (e) => {
+    if (QUIETO || e.target.closest('a, button')) return
+    if (koiBajo(e.clientX, e.clientY)) { empujon = 1; dispatchEvent(new CustomEvent('josef:koi')) }
+  }, { passive: true })
   const inicioAtaque = new THREE.Vector3(0.1, 0.3, 0.4), finAtaque = new THREE.Vector3(0, 0, 6.75), puntoAtaque = new THREE.Vector3()
   const ANGULO_BOCA = 1.05
   const reloj = new THREE.Clock()
   let t = 0, orbitaT = 0, visible = true, primera = true
+  let empujon = 0   // 1 justo tras tocar la koi, vuelve a 0: la koi se asusta, acelera y da una vuelta de campana
   new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(etapa)
 
   function cuadro() {
@@ -488,14 +510,15 @@ async function iniciar() {
         act.y + Math.sin(ang * 2 + 0.6) * 0.16 + Math.sin(ang) * 0.24,
         Math.sin(ang) * rz,
       )
-      orbitaT += dt * 0.42 * (1 - suave(clamp(finS / 0.12)))   // la órbita se frena sola cuando empieza el desenlace
+      empujon = Math.max(0, empujon - dt * 0.55)
+      orbitaT += dt * 0.42 * (1 - suave(clamp(finS / 0.12))) * (1 + 9 * empujon * empujon)   // la órbita se frena sola cuando empieza el desenlace
       const ang = orbitaT + progreso * 2.2
       orbita(ang, koi.position)
       orbita(ang + 0.06, siguiente)
       tangente.copy(siguiente)
       koi.lookAt(tangente)
-      koi.rotateZ(Math.sin(t * 1.3) * 0.08)
-      koi.scale.setScalar((vertical ? 0.62 : 0.9) * encaje)
+      koi.rotateZ(Math.sin(t * 1.3) * 0.08 + (empujon > 0 ? suave(1 - empujon) * Math.PI * 2 : 0))   // vuelta de campana: acaba en 2π = sin salto
+      koi.scale.setScalar((vertical ? 0.62 : 0.9) * encaje * (1 + 0.16 * Math.sin(Math.PI * (1 - empujon)) * (empujon > 0 ? 1 : 0)))
       // Desenlace, atado al scroll (finS). El punto que viaja es la BOCA de la koi: se separa de la
       // órbita y se gira hacia ti, acelera hacia la cámara y acaba pasando de largo: la cámara entra por la boca.
       if (finS > 0) {

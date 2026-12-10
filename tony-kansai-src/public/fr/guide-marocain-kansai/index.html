@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 .cab{position:absolute;z-index:10;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,52px);font-size:14px}
 .cab a{text-decoration:none}
 .cab .marca{font-weight:600;letter-spacing:-.01em}
-.cab nav{letter-spacing:.05em;display:flex;gap:clamp(14px,2.4vw,30px);color:var(--tinta2)}
+.cab nav{letter-spacing:.05em;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);color:var(--tinta2)}
 .cab nav a:hover{color:var(--tinta)}
 .etapa{position:relative}
 .js .etapa{height:820vh;height:820svh}
@@ -78,6 +78,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 [dir=rtl] .progreso{transform-origin:right center}
 html:not(.js) .grano,html:not(.js) .vineta,html:not(.js) .progreso{display:none}
 @media (prefers-reduced-motion:reduce){.progreso{transition:none}}
+.son{font:inherit;font-size:13px;letter-spacing:.05em;color:var(--tinta2);background:none;border:1px solid var(--linea);border-radius:42px;padding:6px 14px 6.7px;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.son:hover{color:var(--tinta);border-color:var(--tenue)}
+.son[aria-pressed=true]{color:var(--tinta);border-color:var(--farol2)}
+html:not(.js) .son{display:none}
+html.koi-hover{cursor:pointer}
 .pre-t .cap.portada>*,.pre-t .palabra{visibility:hidden}
 .ln-mask{padding-block:.12em;margin-block:-.12em}
 .palabra .ch{font-variation-settings:'wght' 640}
@@ -192,7 +197,7 @@ html:not(.js) .lienzo,html:not(.js) .bajar{display:none}
 <div class="grano" aria-hidden="true"></div>
 <header class="cab">
 <a class="marca" href="/fr/">Tony Kansai Guide</a>
-<nav aria-label="Josef"><a class="sec2" href="#quien">Josef</a><a href="https://wa.me/818092019192?text=Bonjour%20Josef%2C%20j%E2%80%99ai%20trouv%C3%A9%20votre%20page%20sur%20Tony%20Kansai%20Guide.%0ADates%20%3A%0ANombre%20de%20personnes%20%3A%0AH%C3%B4tel%20ou%20ville%20%3A%0ACe%20que%20nous%20aimerions%20voir%20%3A" data-wa>Réserver</a></nav>
+<nav aria-label="Josef"><a class="sec2" href="#quien">Josef</a><a href="https://wa.me/818092019192?text=Bonjour%20Josef%2C%20j%E2%80%99ai%20trouv%C3%A9%20votre%20page%20sur%20Tony%20Kansai%20Guide.%0ADates%20%3A%0ANombre%20de%20personnes%20%3A%0AH%C3%B4tel%20ou%20ville%20%3A%0ACe%20que%20nous%20aimerions%20voir%20%3A" data-wa>Réserver</a><button class="son" type="button" data-sonido aria-pressed="false" data-off="Son coupé" data-on="Son activé">Son coupé</button></nav>
 </header>
 <main>
 <div class="etapa" data-etapa>
@@ -275,5 +280,6 @@ html:not(.js) .lienzo,html:not(.js) .bajar{display:none}
 <script src="/josef/rb.js" defer></script>
 <script type="module" src="/josef/escena.js"></script>
 <script type="module" src="/josef/texto.js"></script>
+<script type="module" src="/josef/sonido.js"></script>
 </body>
 </html>

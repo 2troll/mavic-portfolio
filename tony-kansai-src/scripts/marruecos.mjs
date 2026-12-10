@@ -119,6 +119,7 @@ const T = {
     ldJob: 'Private tour guide', aria3d: 'A katana with two lit lanterns behind it and a koi carp swimming around it',
   },
 }
+const SONIDO = { ar: ['الصوت: متوقف', 'الصوت: يعمل'], fr: ['Son coupé', 'Son activé'], en: ['Sound off', 'Sound on'] }
 const LOCALES = { ar: 'ar_AR', fr: 'fr_FR', en: 'en_US' }
 const NOMBRE_IDIOMA = { ar: 'العربية', fr: 'Français', en: 'English' }
 const INICIO = { ar: '/ar/', fr: '/fr/', en: '/en/' }
@@ -146,7 +147,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 .cab{position:absolute;z-index:10;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,52px);font-size:14px}
 .cab a{text-decoration:none}
 .cab .marca{font-weight:600;letter-spacing:-.01em}
-.cab nav{letter-spacing:.05em;display:flex;gap:clamp(14px,2.4vw,30px);color:var(--tinta2)}
+.cab nav{letter-spacing:.05em;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);color:var(--tinta2)}
 .cab nav a:hover{color:var(--tinta)}
 .etapa{position:relative}
 .js .etapa{height:820vh;height:820svh}
@@ -165,6 +166,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--farol2);outline-off
 [dir=rtl] .progreso{transform-origin:right center}
 html:not(.js) .grano,html:not(.js) .vineta,html:not(.js) .progreso{display:none}
 @media (prefers-reduced-motion:reduce){.progreso{transition:none}}
+.son{font:inherit;font-size:13px;letter-spacing:.05em;color:var(--tinta2);background:none;border:1px solid var(--linea);border-radius:42px;padding:6px 14px 6.7px;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.son:hover{color:var(--tinta);border-color:var(--tenue)}
+.son[aria-pressed=true]{color:var(--tinta);border-color:var(--farol2)}
+html:not(.js) .son{display:none}
+html.koi-hover{cursor:pointer}
 .pre-t .cap.portada>*,.pre-t .palabra{visibility:hidden}
 .ln-mask{padding-block:.12em;margin-block:-.12em}
 .palabra .ch{font-variation-settings:'wght' 640}
@@ -337,7 +343,7 @@ ${lang === 'ar' ? '<link rel="preload" href="/josef/fonts/el-messiri-arabic-700-
 <div class="grano" aria-hidden="true"></div>
 <header class="cab">
 <a class="marca" href="${INICIO[lang]}">${esc(t.marca)}</a>
-<nav aria-label="${esc(t.nombre)}"><a class="sec2" href="#quien">${esc(t.menuJosef)}</a><a href="${wa}" data-wa>${esc(t.menuReserva)}</a></nav>
+<nav aria-label="${esc(t.nombre)}"><a class="sec2" href="#quien">${esc(t.menuJosef)}</a><a href="${wa}" data-wa>${esc(t.menuReserva)}</a><button class="son" type="button" data-sonido aria-pressed="false" data-off="${esc(SONIDO[lang][0])}" data-on="${esc(SONIDO[lang][1])}">${esc(SONIDO[lang][0])}</button></nav>
 </header>
 <main>
 <div class="etapa" data-etapa>
@@ -420,6 +426,7 @@ ${lang === 'ar' ? '<link rel="preload" href="/josef/fonts/el-messiri-arabic-700-
 <script src="/josef/rb.js" defer></script>
 <script type="module" src="/josef/escena.js"></script>
 <script type="module" src="/josef/texto.js"></script>
+<script type="module" src="/josef/sonido.js"></script>
 </body>
 </html>
 `
