@@ -39,14 +39,14 @@ const PAQUETES = [
 ]
 const yen = (lang, n) => (lang === 'es' ? `Desde ¥${n.toLocaleString('de-DE')}` : lang === 'ar' ? `ابتداءً من ¥${n.toLocaleString('en-US')}` : `From ¥${n.toLocaleString('en-US')}`)
 
-const EXTRAS = ['casa', 'medico', 'trabajo', 'halal', 'escapadas', 'familia']
+const EXTRAS = ['casa', 'bici', 'policia', 'medico', 'trabajo', 'halal', 'escapadas', 'familia']
 
 const T = {
   es: {
     title: 'Estudiantes internacionales en Japón: primeros días, trenes, comida y papeleo | Tony Kansai Guide',
     ceja: 'Para estudiantes que llegan a Japón y para sus padres',
     h1: 'Primeros días en Japón: guía para estudiantes internacionales',
-    respuesta: 'Llegar a Japón como estudiante es emocionante y desconcertante: trenes con muchas líneas, carteles que no se entienden, trámites en el ayuntamiento y normas que nadie explica. Nuestro pack de primeros días acompaña al estudiante en persona: le enseñamos a moverse en tren, a comer bien y a hacer los trámites en el orden correcto, y le dejamos una ficha propia para defenderse solo. Los padres saben que su hijo o hija está bien ubicado desde el primer día. Tenemos guías en todo Japón.',
+    respuesta: 'Llegar a Japón como estudiante es emocionante y desconcertante: trenes con muchas líneas, carteles que no se entienden, trámites en el ayuntamiento y normas que nadie explica. Nuestro pack de primeros días acompaña al estudiante en persona: le enseñamos a moverse en tren, a comer bien y a hacer los trámites en el orden correcto, y le dejamos una ficha propia para defenderse solo. Los padres saben que su hijo o hija está bien ubicado desde el primer día. Vamos a buscarlo donde esté, en cualquier ciudad de Japón.',
     indice: 'Packs', porGrupo: 'por persona o grupo de hasta 6',
     dur: (p) => (p.dias ? `${p.dias} jornadas` : `${p.horas} h`),
     reservar: 'Pedir este pack por WhatsApp', msg: (n) => `Hola, Tony. Quiero información del pack «${n}» para un estudiante que llega a Japón.`,
@@ -75,9 +75,12 @@ const T = {
         'Resumen para la familia con lo que se hizo y lo que queda pendiente.',
       ], nota: 'Es la opción que más tranquilidad da a los padres: el estudiante sale de la primera semana con todo en orden.' },
     },
+    faqH: "Preguntas de los padres", faq: [["¿Mi hijo no habla japonés, se las arreglará?", "Los primeros días son los más difíciles. Con un guía a su lado aprende lo básico (tren, tienda, ayuntamiento) y sale con una ficha escrita. Después lo resuelve solo y nos escribe si tiene una duda."], ["¿Pueden ir a buscarlo al aeropuerto o donde esté?", "Sí. Vamos a buscarlo al aeropuerto, a la estación, a la residencia o a donde él quiera, en cualquier ciudad de Japón, con un guía de nuestro equipo. Si lleva tiempo en Japón y está perdido, también."], ["¿Con qué trámites pueden acompañarlo?", "Registro de domicilio, seguro de salud, banco, móvil, compra de bicicleta y su registro antirrobo, y qué hacer en la policía (koban) si pierde algo o necesita ayuda. Lo acompañamos y le explicamos qué pedir. No hacemos traducciones oficiales ni asesoría legal."], ["¿En qué idiomas lo pueden ayudar?", "Con Tony, en español, inglés y árabe. Con el resto del equipo, también en francés, ruso y turco, según la ciudad y la disponibilidad."], ["¿Cómo sabemos que está bien?", "Os mandamos un resumen de lo que se hizo y, si queréis, seguimos en contacto por WhatsApp durante el primer mes."], ["¿Cuánto cuesta y cómo se paga?", "Desde 38.000 ¥ la orientación de 4 horas, desde 58.000 ¥ el día completo y desde 150.000 ¥ el pack de 3 jornadas, en temporada normal. Se paga con Wise, Revolut o efectivo en yenes."]],
     extrasH: 'Con qué más podemos ayudar', extrasP: 'Todo lo que hace falta para que no se pierda en Japón. Lo vemos con vosotros antes de reservar.',
     x: {
       casa: ['Compras para el piso: tiendas de 100 yenes, muebles y electrodomésticos baratos', ''],
+      bici: ["Comprar la bicicleta y registrarla contra robos, que es obligatorio", ''],
+      policia: ["Policía y objetos perdidos: cómo funciona el koban y qué decir", ''],
       medico: ['Qué hacer si se encuentra mal: clínicas, hospitales con atención en inglés y cómo usar el seguro', ''],
       trabajo: ['Trabajo a tiempo parcial: hace falta un permiso especial y hay un límite de horas por semana', ''],
       halal: ['Comida halal y sitios para rezar cerca de la universidad', ''],
@@ -101,7 +104,7 @@ const T = {
     title: 'International students in Japan: first days, trains, food and paperwork | Tony Kansai Guide',
     ceja: 'For students arriving in Japan and for their parents',
     h1: 'First days in Japan: a guide for international students',
-    respuesta: 'Arriving in Japan as a student is exciting and bewildering: trains with many lines, signs you cannot read, paperwork at the city office and rules nobody explains. Our first-days pack goes with the student in person: we teach them to get around by train, eat well and do the paperwork in the right order, and we leave them a written sheet of their own so they can manage alone. Parents know their son or daughter is settled from day one. We have guides all over Japan.',
+    respuesta: 'Arriving in Japan as a student is exciting and bewildering: trains with many lines, signs you cannot read, paperwork at the city office and rules nobody explains. Our first-days pack goes with the student in person: we teach them to get around by train, eat well and do the paperwork in the right order, and we leave them a written sheet of their own so they can manage alone. Parents know their son or daughter is settled from day one. We come to meet them wherever they are, in any city in Japan.',
     indice: 'Packs', porGrupo: 'per person or group of up to 6',
     dur: (p) => (p.dias ? `${p.dias} days` : `${p.horas} h`),
     reservar: 'Ask for this pack on WhatsApp', msg: (n) => `Hi Tony, I would like information about the “${n}” pack for a student arriving in Japan.`,
@@ -130,9 +133,12 @@ const T = {
         'A summary for the family of what was done and what is still pending.',
       ], nota: 'This is the option that gives parents the most peace of mind: the student leaves the first week with everything in order.' },
     },
+    faqH: "Parents’ questions", faq: [["My child does not speak Japanese. Will they cope?", "The first days are the hardest. With a guide beside them they learn the basics (trains, shops, the city office) and leave with a written sheet. After that they manage alone and message us if they have a doubt."], ["Can you meet them at the airport or wherever they are?", "Yes. We go to meet them at the airport, the station, the residence or wherever they choose, in any city in Japan, with a guide from our team. If they have been in Japan for a while and feel lost, we can help too."], ["Which procedures can you go with them to?", "Address registration, health insurance, bank, phone, buying a bicycle and its anti-theft registration, and what to do at the police box (koban) if they lose something or need help. We go with them and explain what to ask for. We do not do official translations or legal advice."], ["In which languages can you help?", "With Tony, in Spanish, English and Arabic. With the rest of the team, also in French, Russian and Turkish, depending on the city and availability."], ["How will we know they are doing well?", "We send you a summary of what was done and, if you like, we stay in touch on WhatsApp during the first month."], ["How much does it cost and how do we pay?", "From ¥38,000 for the 4-hour orientation, from ¥58,000 for the full day and from ¥150,000 for the 3-day pack, in normal season. Payment by Wise, Revolut or cash in yen."]],
     extrasH: 'What else we can help with', extrasP: 'Everything needed so they do not get lost in Japan. We go through it with you before booking.',
     x: {
       casa: ['Shopping for the flat: 100-yen shops, cheap furniture and appliances', ''],
+      bici: ["Buying a bicycle and registering it against theft, which is mandatory", ''],
+      policia: ["Police and lost property: how the koban works and what to say", ''],
       medico: ['What to do if they feel unwell: clinics, hospitals with English-speaking staff and how to use the insurance', ''],
       trabajo: ['Part-time work: a special permission is required and there is a weekly hours limit', ''],
       halal: ['Halal food and places to pray near the university', ''],
@@ -156,7 +162,7 @@ const T = {
     title: 'الطلاب الدوليون في اليابان: الأيام الأولى والقطارات والطعام والأوراق | Tony Kansai Guide',
     ceja: 'للطلاب القادمين إلى اليابان ولأهلهم',
     h1: 'الأيام الأولى في اليابان: دليل الطلاب الدوليين',
-    respuesta: 'الوصول إلى اليابان كطالب تجربة مثيرة ومربكة: قطارات بخطوط كثيرة، ولافتات لا تُفهم، ومعاملات في البلدية، وقواعد لا يشرحها أحد. باقة الأيام الأولى لدينا ترافق الطالب شخصيًا: نعلّمه التنقل بالقطار والأكل الجيد وإنجاز المعاملات بالترتيب الصحيح، ونترك له ورقة خاصة به ليعتمد على نفسه. ويطمئن الأهل إلى أن ابنهم أو ابنتهم مستقر منذ اليوم الأول. لدينا مرشدون في كل اليابان.',
+    respuesta: 'الوصول إلى اليابان كطالب تجربة مثيرة ومربكة: قطارات بخطوط كثيرة، ولافتات لا تُفهم، ومعاملات في البلدية، وقواعد لا يشرحها أحد. باقة الأيام الأولى لدينا ترافق الطالب شخصيًا: نعلّمه التنقل بالقطار والأكل الجيد وإنجاز المعاملات بالترتيب الصحيح، ونترك له ورقة خاصة به ليعتمد على نفسه. ويطمئن الأهل إلى أن ابنهم أو ابنتهم مستقر منذ اليوم الأول. نذهب إليه أينما كان، في أي مدينة في اليابان.',
     indice: 'الباقات', porGrupo: 'للشخص أو لمجموعة حتى 6 أشخاص',
     dur: (p) => (p.dias ? `${p.dias} أيام` : `${p.horas} ساعات`),
     reservar: 'اطلب هذه الباقة عبر واتساب', msg: (n) => `مرحبًا طوني، أريد معلومات عن باقة «${n}» لطالب يصل إلى اليابان.`,
@@ -185,9 +191,12 @@ const T = {
         'ملخص للأسرة بما أُنجز وما بقي.',
       ], nota: 'هذا الخيار الأكثر طمأنة للأهل: يخرج الطالب من الأسبوع الأول وكل شيء مرتب.' },
     },
+    faqH: "أسئلة الأهل", faq: [["ابني لا يتحدث اليابانية، هل سيتدبّر أمره؟", "الأيام الأولى هي الأصعب. بوجود مرشد بجانبه يتعلّم الأساسيات (القطار والمتاجر والبلدية) ويخرج بورقة مكتوبة. بعدها ينجز أموره بنفسه ويراسلنا إن شكّ في شيء."], ["هل تستقبلونه في المطار أو أينما كان؟", "نعم. نذهب لاستقباله في المطار أو المحطة أو السكن أو أي مكان يختاره، في أي مدينة في اليابان، مع مرشد من فريقنا. وإن كان في اليابان منذ مدة وتاه، نساعده أيضًا."], ["ما المعاملات التي ترافقونه فيها؟", "تسجيل العنوان والتأمين الصحي والبنك والهاتف وشراء دراجة وتسجيلها ضد السرقة، وماذا يفعل عند الشرطة (كوبان) إن فقد شيئًا أو احتاج مساعدة. نرافقه ونشرح له ما يطلبه. لا نقدّم ترجمة رسمية ولا استشارة قانونية."], ["بأي لغات تساعدونه؟", "مع طوني بالعربية والإسبانية والإنجليزية. ومع بقية الفريق أيضًا بالفرنسية والروسية والتركية بحسب المدينة والتوفر."], ["كيف نعرف أنه بخير؟", "نرسل لكم ملخصًا بما أُنجز، وإن أردتم نبقى على تواصل عبر واتساب خلال الشهر الأول."], ["كم التكلفة وكيف يتم الدفع؟", "ابتداءً من 38,000 ين للتعريف لمدة 4 ساعات، ومن 58,000 ين لليوم الكامل، ومن 150,000 ين لباقة 3 أيام، في الموسم العادي. الدفع عبر Wise أو Revolut أو نقدًا بالين."]],
     extrasH: 'بماذا نساعد أيضًا', extrasP: 'كل ما يلزم حتى لا يضيع في اليابان. نراجعه معكم قبل الحجز.',
     x: {
       casa: ['التسوق للشقة: متاجر الـ100 ين والأثاث والأجهزة الرخيصة', ''],
+      bici: ["شراء دراجة وتسجيلها ضد السرقة وهو إلزامي", ''],
+      policia: ["الشرطة والمفقودات: كيف يعمل الكوبان وماذا تقول", ''],
       medico: ['ماذا تفعل إن شعرت بتعب: العيادات والمستشفيات التي تتحدث الإنجليزية وكيف تستخدم التأمين', ''],
       trabajo: ['العمل بدوام جزئي: يلزم تصريح خاص وهناك حد أقصى للساعات الأسبوعية', ''],
       halal: ['الطعام الحلال وأماكن الصلاة قرب الجامعة', ''],
@@ -256,6 +265,7 @@ ${tx.nota ? `<p class="pq-nota">${esc(tx.nota)}</p>` : ''}
           },
         })),
       },
+      { '@type': 'FAQPage', '@id': `${url}#preguntas`, inLanguage: lang, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}/${lang}/` }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] },
     ],
   }
@@ -293,7 +303,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]
 <a class="saltar" href="#${PAQUETES[0].id}">${esc(t.indice)}</a>
 <header class="top"><div class="kap"><a class="marca" href="/${lang}/"><span aria-hidden="true">⛩</span> Tony Kansai Guide</a>
 ${navHTML({ etiqueta: t.nav.etiqueta, abrir: t.nav.abrir, grupos: [
-  { t: t.nav.g1, enlaces: [...PAQUETES.map((p) => [esc(t.p[p.id].n), `#${p.id}`]), [esc(t.extrasNav), '#extras'], [esc(t.incNav), '#incluye']] },
+  { t: t.nav.g1, enlaces: [...PAQUETES.map((p) => [esc(t.p[p.id].n), `#${p.id}`]), [esc(t.faqH), '#preguntas'], [esc(t.extrasNav), '#extras'], [esc(t.incNav), '#incluye']] },
   { t: t.nav.g2, enlaces: t.nav.tours.map(([n, h]) => [esc(n), h]) },
   { t: t.nav.g3, enlaces: [...t.nav.mas.map(([n, h]) => [esc(n), h]), ...idiomas] },
 ], cta: { t: t.nav.cta, h: wa(t.msgGeneral) } })}</div></header>
@@ -309,9 +319,14 @@ ${navHTML({ etiqueta: t.nav.etiqueta, abrir: t.nav.abrir, grupos: [
 ${t.inc.map(([h, p]) => `<div><h2>${esc(h)}</h2><p>${esc(p)}</p></div>`).join('')}
 </div></section>
 
-<nav class="indice" aria-label="${esc(t.indice)}"><div class="kap"><ul>${PAQUETES.map((p) => `<li><a href="#${p.id}">${esc(t.p[p.id].n)}</a></li>`).join('')}<li><a href="#extras">${esc(t.extrasNav)}</a></li></ul></div></nav>
+<nav class="indice" aria-label="${esc(t.indice)}"><div class="kap"><ul>${PAQUETES.map((p) => `<li><a href="#${p.id}">${esc(t.p[p.id].n)}</a></li>`).join('')}<li><a href="#preguntas">${esc(t.faqH)}</a></li><li><a href="#extras">${esc(t.extrasNav)}</a></li></ul></div></nav>
 
 ${PAQUETES.map(tarjeta).join('\n')}
+
+<section class="bloque" id="preguntas"><div class="kap estrecho">
+<h2>${esc(t.faqH)}</h2>
+${t.faq.map(([q, a]) => `<details class="fq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+</div></section>
 
 <section class="bloque bloque-claro" id="extras"><div class="kap estrecho">
 <h2>${esc(t.extrasH)}</h2><p class="sub">${esc(t.extrasP)}</p>
@@ -414,7 +429,7 @@ h1{font-size:clamp(34px,7.4vw,64px)}
 .ex td:last-child{font-weight:600}
 .ex small{display:block;font-weight:400;font-size:13px;color:var(--gris)}
 @media (max-width:519px){.ex td:last-child{white-space:normal}}
-.nota{margin-top:20px!important;font-size:14px;color:var(--gris)}
+.fq{border-bottom:1px solid var(--linea);padding:4px 0}.fq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}.fq p{padding:0 0 14px;color:var(--gris);max-width:68ch}.nota{margin-top:20px!important;font-size:14px;color:var(--gris)}
 .cierre{padding:64px 0;background:var(--tinta);color:var(--papel);text-align:center}
 .cierre h2{font-size:clamp(28px,5vw,44px)}
 .cierre p{color:rgba(243,238,228,.8);margin:10px auto 24px;max-width:48ch}
