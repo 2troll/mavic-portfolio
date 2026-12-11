@@ -19,7 +19,7 @@ import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
 import { equipoHTML, equipoCSS } from './equipo-estatico.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { WA_TONY } = await import('../src/v7/contenido.ts')
+const { WA_TONY, TG_TONY } = await import('../src/v7/contenido.ts')
 
 const BASE = 'https://tonykansaiguide.com'
 const LANGS = ['es', 'en', 'ar']
@@ -229,6 +229,12 @@ for (const l of LANGS) {
 }
 
 const wa = (msg) => `https://wa.me/${WA_TONY}?text=${encodeURIComponent(msg)}`
+const CANALES = (msg) => [
+  ['WhatsApp', 'whatsapp', wa(msg)],
+  ['Instagram', 'instagram', 'https://www.instagram.com/tonykansaiguide/'],
+  ['Telegram', 'telegram', `https://t.me/${TG_TONY}`],
+  ['Email', 'gmail', 'mailto:tony@tonykansaiguide.com'],
+]
 const flecha = (lang) => (lang === 'ar' ? '←' : '→')
 
 function pagina(lang) {
@@ -337,6 +343,7 @@ ${t.faq.map(([q, a]) => `<details class="fq"><summary>${esc(q)}</summary><p>${es
 <section class="cierre"><div class="kap">
 <h2>${esc(t.ctaH)}</h2><p>${esc(t.ctaP)}</p>
 <a class="btn" href="${esc(wa(t.msgGeneral))}" rel="noopener">${esc(t.ctaB)} <span aria-hidden="true">${flecha(lang)}</span></a>
+<ul class="canales">${CANALES(t.msgGeneral).map(([n, ic, h]) => `<li><a href="${esc(h)}" rel="noopener"><img src="https://cdn.simpleicons.org/${ic}/f3eee4" alt="" width="20" height="20" loading="lazy"><span>${n}</span></a></li>`).join('')}</ul>
 </div></section>
 </main>
 <footer>${pieHTML({ mas: t.pie.mas,
@@ -435,6 +442,7 @@ h1{font-size:clamp(34px,7.4vw,64px)}
 .cierre p{color:rgba(243,238,228,.8);margin:10px auto 24px;max-width:48ch}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--acento);color:var(--acento-t);font-weight:600;font-size:17px;text-decoration:none;transition:transform .15s}
 .btn:active{transform:scale(.97)}
+.canales{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.canales a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(243,238,228,.35);border-radius:999px;text-decoration:none;font-size:15px}.canales a:hover{border-color:var(--papel)}
 footer{background:var(--papel2);padding-top:48px;color:var(--tinta)}
 `.replace(/\s*\n\s*/g, '')
 
