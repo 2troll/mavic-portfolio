@@ -173,6 +173,10 @@ const paginas = [
   { loc: '/es/viaje-comodo', priority: '0.8', changefreq: 'monthly', v7: 'comodo' },
   { loc: '/en/comfortable-tours', priority: '0.8', changefreq: 'monthly', v7: 'comodo' },
   { loc: '/ar/comfortable-tours', priority: '0.8', changefreq: 'monthly', v7: 'comodo' },
+  // Estudiantes internacionales en Japón: pack de primeros días (scripts/estudiantes.mjs, 11-12-2026).
+  { loc: '/es/estudiantes-en-japon', priority: '0.8', changefreq: 'monthly', v7: 'estudiantes' },
+  { loc: '/en/international-students-japan', priority: '0.8', changefreq: 'monthly', v7: 'estudiantes' },
+  { loc: '/ar/international-students-japan', priority: '0.8', changefreq: 'monthly', v7: 'estudiantes' },
   // Familia en Kioto y recogida en el hotel de Osaka, en inglés (21-11-2026).
   { loc: '/en/kyoto-private-guide-family', priority: '0.8', changefreq: 'monthly', v7: 'familia' },
   { loc: '/es/japon-con-ninos', priority: '0.9', changefreq: 'monthly', v7: 'familia' },
@@ -260,6 +264,7 @@ const V7 = {
   corto: [['es', '/es/guia-privado-kioto-2-horas/'], ['en', '/en/kyoto-private-guide-2-hours/'], ['ar', '/ar/kyoto-private-guide-2-hours/']],
   bici: [['es', '/es/tour-privado-bici-kioto/'], ['en', '/en/kyoto-private-bike-tour/'], ['ar', '/ar/kyoto-private-bike-tour/']],
   comodo: [['es', '/es/viaje-comodo/'], ['en', '/en/comfortable-tours/'], ['ar', '/ar/comfortable-tours/']],
+  estudiantes: [['es', '/es/estudiantes-en-japon/'], ['en', '/en/international-students-japan/'], ['ar', '/ar/international-students-japan/']],
   familia: [['en', '/en/kyoto-private-guide-family/'], ['es', '/es/japon-con-ninos/']],
   bebes: [['es', '/es/japon-con-bebes/']],
   verano: [['es', '/es/japon-con-ninos-en-verano/']],
@@ -324,6 +329,7 @@ const FUENTE = {
   ...Object.fromEntries(['kansai', 'privado', 'arabe'].map((g) => [g, ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx']])),
   ...Object.fromEntries(['corto', 'bici'].map((g) => [g, ['src/v7/datosRespuestasNuevas.ts', 'src/v7/PaginaRespuesta.tsx']])),
   comodo: ['scripts/viaje-comodo.mjs'],
+  estudiantes: ['scripts/estudiantes.mjs'],
   ...Object.fromEntries(['mexico', 'uk', 'espana', 'golfo', 'usa', 'argentina', 'rusia', 'hispano', 'anglo'].map((m) => [m, ['src/v7/datosViajeros.ts', 'src/v7/Viajeros.tsx']])),
 }
 const FUENTE_RUTA = {
