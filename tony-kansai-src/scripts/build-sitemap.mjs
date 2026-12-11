@@ -169,6 +169,10 @@ const paginas = [
   { loc: '/en/kyoto-private-bike-tour', priority: '0.8', changefreq: 'monthly', v7: 'bici' },
   { loc: '/ar/kyoto-private-guide-2-hours', priority: '0.8', changefreq: 'monthly', v7: 'corto' },
   { loc: '/ar/kyoto-private-bike-tour', priority: '0.8', changefreq: 'monthly', v7: 'bici' },
+  // Viaje cómodo: coche de puerta a puerta y rutas sin cuestas, sin precios (scripts/viaje-comodo.mjs, 11-12-2026).
+  { loc: '/es/viaje-comodo', priority: '0.8', changefreq: 'monthly', v7: 'comodo' },
+  { loc: '/en/comfortable-tours', priority: '0.8', changefreq: 'monthly', v7: 'comodo' },
+  { loc: '/ar/comfortable-tours', priority: '0.8', changefreq: 'monthly', v7: 'comodo' },
   // Familia en Kioto y recogida en el hotel de Osaka, en inglés (21-11-2026).
   { loc: '/en/kyoto-private-guide-family', priority: '0.8', changefreq: 'monthly', v7: 'familia' },
   { loc: '/es/japon-con-ninos', priority: '0.9', changefreq: 'monthly', v7: 'familia' },
@@ -255,6 +259,7 @@ const V7 = {
   halal: [['ar', '/ar/halal-kyoto-osaka/'], ['en', '/en/halal-kyoto-osaka/']],
   corto: [['es', '/es/guia-privado-kioto-2-horas/'], ['en', '/en/kyoto-private-guide-2-hours/'], ['ar', '/ar/kyoto-private-guide-2-hours/']],
   bici: [['es', '/es/tour-privado-bici-kioto/'], ['en', '/en/kyoto-private-bike-tour/'], ['ar', '/ar/kyoto-private-bike-tour/']],
+  comodo: [['es', '/es/viaje-comodo/'], ['en', '/en/comfortable-tours/'], ['ar', '/ar/comfortable-tours/']],
   familia: [['en', '/en/kyoto-private-guide-family/'], ['es', '/es/japon-con-ninos/']],
   bebes: [['es', '/es/japon-con-bebes/']],
   verano: [['es', '/es/japon-con-ninos-en-verano/']],
@@ -318,6 +323,7 @@ const FUENTE = {
   coste: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], mezquitas: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], halal: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'],
   ...Object.fromEntries(['kansai', 'privado', 'arabe'].map((g) => [g, ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx']])),
   ...Object.fromEntries(['corto', 'bici'].map((g) => [g, ['src/v7/datosRespuestasNuevas.ts', 'src/v7/PaginaRespuesta.tsx']])),
+  comodo: ['scripts/viaje-comodo.mjs'],
   ...Object.fromEntries(['mexico', 'uk', 'espana', 'golfo', 'usa', 'argentina', 'rusia', 'hispano', 'anglo'].map((m) => [m, ['src/v7/datosViajeros.ts', 'src/v7/Viajeros.tsx']])),
 }
 const FUENTE_RUTA = {
