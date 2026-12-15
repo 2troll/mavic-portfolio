@@ -11,11 +11,13 @@ import { fileURLToPath } from 'node:url'
 import { D } from './manual-japon-datos.mjs'
 import { X } from './manual-japon-extra.mjs'
 import { R } from './manual-japon-reg.mjs'
+import { V } from './manual-japon-vida.mjs'
+import { T } from './manual-japon-tips.mjs'
 
 // Capítulos y preguntas añadidos: se suman a los base antes de validar.
 for (const l of ['es', 'en', 'ar']) {
-  D[l].caps.push(...X[l].caps, ...R[l].caps)
-  D[l].faq.push(...X[l].faq)
+  D[l].caps.push(...X[l].caps, ...V[l].caps, ...T[l].caps, ...R[l].caps)
+  D[l].faq.push(...X[l].faq, ...V[l].faq, ...T[l].faq)
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -27,7 +29,7 @@ const RUTA = { es: '/es/manual-vida-en-japon/', en: '/en/japan-student-life-manu
 const PACK = { es: '/es/estudiantes-en-japon/', en: '/en/international-students-japan/', ar: '/ar/international-students-japan/' }
 const HOY = new Date().toISOString().slice(0, 10)
 // Un color por capítulo, como las líneas de un mapa de metro (todos con texto blanco legible).
-const LINEA = ['#0b5d4b', '#7a5c00', '#2f5d9e', '#8c2f6b', '#17696a', '#5b3a8c', '#1d5aa6', '#c8342b', '#a35a00', '#6a3fa0', '#007a8a', '#8a4b2d', '#2a7a2a', '#b0286b', '#3b4a54', '#0d6e8f']
+const LINEA = ['#0b5d4b', '#7a5c00', '#2f5d9e', '#8c2f6b', '#17696a', '#5b3a8c', '#1d5aa6', '#c8342b', '#a35a00', '#6a3fa0', '#007a8a', '#8a4b2d', '#2a7a2a', '#b0286b', '#3b4a54', '#0d6e8f', '#9a3b00', '#2b6a3d', '#7b2d8e', '#006b8f', '#a02c4a', '#3d5a1f', '#1f4e8c', '#8a5a00', '#5a2d82', '#0f6b5c', '#b0431f']
 
 // Fotos generadas con Gemini Pro (app web, 15-12-2026); una por capítulo, con su texto alternativo.
 const FOTO = {
@@ -39,6 +41,22 @@ const FOTO = {
   zonas: ['calle-kioto', { es: 'Calle tranquila de Kioto con casas de madera y una bicicleta aparcada', en: 'Quiet Kyoto street with wooden houses and a parked bicycle', ar: 'شارع هادئ في كيوتو ببيوت خشبية ودراجة متوقفة' }],
   compras: ['tienda-100', { es: 'Un estudiante mira productos en una tienda japonesa de todo a 100 yenes', en: 'A student browses a Japanese 100-yen shop', ar: 'طالب يتصفح منتجات في متجر ياباني بسعر 100 ين' }],
   comida: ['supermercado', { es: 'Un estudiante lee la etiqueta de un producto en un supermercado japonés', en: 'A student reads a product label in a Japanese supermarket', ar: 'طالب يقرأ ملصق منتج في سوبرماركت ياباني' }],
+}
+
+const _t = (es, en, ar) => ({ es, en, ar })
+const FOTO2 = {
+  'calendario-basura': ['basura-calendario', _t('Kenji, guía del equipo, explica a Lucía el calendario de recogida de basura junto a un punto de recogida', 'Kenji, a team guide, explains the trash collection calendar to Lucía next to a collection point', 'كينجي، مرشد من الفريق، يشرح للوسيا تقويم جمع النفايات بجانب نقطة الجمع')],
+  'trash-calendar': ['basura-calendario', _t('', 'Kenji, a team guide, explains the trash collection calendar to Lucía next to a collection point', 'كينجي، مرشد من الفريق، يشرح للوسيا تقويم جمع النفايات بجانب نقطة الجمع')],
+  konbini: ['konbini', _t('Lucía usa la máquina de copias e impresión de un konbini mientras Kenji le muestra la pantalla', 'Lucía uses the copy and print machine in a konbini while Kenji shows her the screen', 'لوسيا تستخدم جهاز النسخ والطباعة في كونبيني بينما يريها كينجي الشاشة')],
+  'papeles-fotos': ['ayuntamiento-lucia', _t('Lucía entrega su pasaporte y su tarjeta de residencia en la ventanilla de un ayuntamiento, acompañada por Kenji', 'Lucía hands over her passport and residence card at a city hall counter, accompanied by Kenji', 'لوسيا تسلّم جواز سفرها وبطاقة إقامتها عند شباك البلدية برفقة كينجي')],
+  bicicleta: ['bicicleta', _t('Kenji enseña a Lucía la pegatina de registro antirrobo de una bicicleta en un aparcamiento junto a la estación', 'Kenji shows Lucía the anti-theft registration sticker on a bicycle at a station bike park', 'كينجي يُري لوسيا ملصق تسجيل مكافحة السرقة على دراجة في موقف بجانب المحطة')],
+}
+FOTO2['papers-photos'] = FOTO2['papeles-fotos']; FOTO2.bicycle = FOTO2.bicicleta
+
+const P = {
+  es: { h: 'Conoce a Lucía y a Kenji', p: 'Así es el programa: una estudiante que llega y un ayudante del equipo que la acompaña 3 o 4 días para que todo salga a la primera.', alt: 'Lucía y Kenji, junto a la máquina de copias de un konbini', a: ['Lucía', 'La estudiante recién llegada', 'Representa a tu hijo o hija: llega con maletas, dudas y ganas. No sabe aún cómo se tira la basura ni dónde imprimir un papel.'], b: ['Kenji', 'El ayudante del equipo', 'Guía local que siempre está a su lado: explica, acompaña a las ventanillas, enseña los trucos y se asegura de que nada se quede sin resolver.'], ia: 'Personajes ilustrativos; imágenes creadas con inteligencia artificial.' },
+  en: { h: 'Meet Lucía and Kenji', p: 'This is how the program works: a student who has just arrived and a team helper who stays with her for 3 or 4 days so everything goes right the first time.', alt: 'Lucía and Kenji next to the copy machine of a konbini', a: ['Lucía', 'The newly arrived student', 'She stands for your son or daughter: arriving with suitcases, questions and enthusiasm. She does not yet know how trash works or where to print a form.'], b: ['Kenji', 'The team helper', 'A local guide who is always at her side: he explains, goes with her to the counters, shows the tricks and makes sure nothing is left unsolved.'], ia: 'Illustrative characters; images created with artificial intelligence.' },
+  ar: { h: 'تعرّف على لوسيا وكينجي', p: 'هكذا يعمل البرنامج: طالبة وصلت للتو ومساعد من الفريق يرافقها 3 أو 4 أيام ليسير كل شيء من المرة الأولى.', alt: 'لوسيا وكينجي بجانب جهاز النسخ في كونبيني', a: ['لوسيا', 'الطالبة الوافدة حديثاً', 'تمثل ابنك أو ابنتك: تصل بحقائبها وأسئلتها وحماسها. لا تعرف بعد كيف تُرمى النفايات ولا أين تطبع ورقة.'], b: ['كينجي', 'مساعد الفريق', 'مرشد محلي بجانبها دائماً: يشرح ويرافقها إلى الشبابيك ويُريها الحيل ويتأكد ألا يبقى شيء دون حل.'], ia: 'شخصيات توضيحية؛ الصور أُنشئت بالذكاء الاصطناعي.' },
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -126,6 +144,35 @@ html[dir=rtl] h1{font-size:clamp(34px,6vw,62px)}
 .lead{margin-top:20px;font-size:18px;color:#cfe3da;max-width:60ch}
 .heroe .bt{margin-top:28px}
 .nota{margin-top:20px;font-size:14px;color:#9db8ad;max-width:60ch}
+
+/* Portada tipo Apple: foto a lo grande, titular enorme y texto encima */
+.heroe{position:relative;min-height:88vh;display:flex;align-items:center;padding:96px 0 72px;background:#0a1512 var(--h) 78% center/cover no-repeat;isolation:isolate}
+.heroe::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,20,16,.92) 0%,rgba(6,20,16,.78) 34%,rgba(6,20,16,.12) 68%,rgba(6,20,16,0) 100%)}
+html[dir=rtl] .heroe{background-position:22% center}
+html[dir=rtl] .heroe::before{background:linear-gradient(270deg,rgba(6,20,16,.92) 0%,rgba(6,20,16,.78) 34%,rgba(6,20,16,.12) 68%,rgba(6,20,16,0) 100%)}
+.heroe .k{display:block;width:100%}
+.heroe .ht{max-width:620px}
+.heroe h1{font-size:clamp(44px,8vw,96px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+html[dir=rtl] .heroe h1{letter-spacing:0;font-size:clamp(38px,6.4vw,78px);line-height:1.15}
+.heroe .lead{font-size:clamp(18px,2.1vw,24px);line-height:1.45;color:#e3efe9;max-width:34em}
+@media (max-width:760px){.heroe{min-height:0;align-items:flex-end;padding:300px 0 40px;background-position:70% top;background-size:auto 340px}.heroe::before{background:linear-gradient(180deg,rgba(6,20,16,0) 0,rgba(6,20,16,.55) 220px,#0a1512 330px)}}
+.salidas{background:var(--noche);padding:28px 0 36px}
+.salidas .panel{max-width:760px;margin:0 auto;background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px}
+.pers{padding:72px 0;background:var(--b)}
+.pers .k{display:grid;gap:36px;align-items:center}
+@media (min-width:980px){.pers .k{grid-template-columns:1.1fr .9fr;gap:64px}}
+.pers-f img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 30px 60px -30px rgba(8,36,29,.5)}
+.pers-t h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.03em;line-height:1.05}
+html[dir=rtl] .pers-t h2{letter-spacing:0}
+.pers-t>p{margin-top:14px;color:var(--gris);font-size:18px;max-width:44ch}
+.pers-c{display:grid;gap:14px;margin-top:24px}
+@media (min-width:600px){.pers-c{grid-template-columns:1fr 1fr}}
+.pers-c article{background:#fff;border-radius:16px;padding:18px 20px;border:1px solid var(--linea)}
+.pers-c h3{font-size:22px;letter-spacing:-.02em}
+.pers-c b{display:block;margin:2px 0 8px;font-size:14px;color:var(--verde)}
+.pers-c p{font-size:15.5px;color:var(--gris)}
+.pers .ia{margin-top:16px;font-size:13px;color:var(--gris)}
+.foto{border-radius:16px}
 
 /* Panel de salidas: lo memorable de la página */
 .panel{background:#000;border-radius:10px;border:2px solid #1b3a31;padding:16px 18px 10px;font-family:var(--sans)}
@@ -281,7 +328,7 @@ function pagina(lang) {
   const capitulo = (c, i) => {
     const [id, h, intro, hazlo, evita, frase] = c
     return `<section class="cap" id="${id}" style="--c:${LINEA[i % LINEA.length]}"><div class="k">
-<div class="cap-t"><div class="ins" aria-hidden="true">${num(lang, i + 1)}</div><h2>${esc(h)}</h2><p>${esc(intro)}</p>${FOTO[id] ? `<img class="foto" src="/manual-japon/${FOTO[id][0]}.jpg" alt="${esc(FOTO[id][1][lang])}" width="1400" height="933" loading="lazy">` : ''}</div>
+<div class="cap-t"><div class="ins" aria-hidden="true">${num(lang, i + 1)}</div><h2>${esc(h)}</h2><p>${esc(intro)}</p>${(FOTO[id] || (FOTO2[id] && FOTO2[id][1][lang] ? FOTO2[id] : null)) ? (() => { const f = FOTO[id] || FOTO2[id]; const nueva = !FOTO[id]; return `<img class="foto" src="/manual-japon/${f[0]}.jpg" alt="${esc(f[1][lang])}" width="${nueva ? 1600 : 1400}" height="${nueva ? 900 : 933}" loading="lazy">` })() : ''}</div>
 <div class="dos">
 <div class="hz"><h3>${esc(t.ui.hazlo)}</h3><ul>${hazlo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ev"><h3>${esc(t.ui.evita)}</h3><ul>${evita.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -318,14 +365,19 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]
 <nav class="idiomas" aria-label="${esc(t.otros)}">${LANGS.filter((l) => l !== lang).map((l) => `<a href="${RUTA[l]}" hreflang="${l}" lang="${l}">${l === 'ar' ? 'العربية' : l === 'es' ? 'Español' : 'English'}</a>`).join('')}</nav>
 <a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a></div></header>
 <main>
-<section class="heroe"><div class="k">
-<div><h1>${esc(t.h1)}</h1><p class="lead">${esc(t.lead)}</p>
+<section class="heroe" style="--h:url(/manual-japon/portada.jpg)"><div class="k">
+<div class="ht"><h1>${esc(t.h1)}</h1><p class="lead">${esc(t.lead)}</p>
 <a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a>
 <button type="button" class="imp" onclick="window.print()">${esc(X[lang].imprimir)}</button>
 <p class="nota">${esc(t.nota)}</p></div>
-<div class="panel"><h2>${esc(t.boardH)}</h2><table><thead><tr>${t.boardCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+</div></section>
+<section class="salidas"><div class="k"><div class="panel"><h2>${esc(t.boardH)}</h2><table><thead><tr>${t.boardCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
 <tbody>${t.board.map(([d, dest, est]) => `<tr><td>${esc(num(lang, d))}</td><td>${esc(dest)}</td><td>${esc(est)}</td></tr>`).join('')}</tbody></table></div>
 </div></section>
+<section class="pers"><div class="k"><div class="pers-f"><img src="/manual-japon/konbini.jpg" alt="${esc(P[lang].alt)}" width="1600" height="900" loading="lazy"></div>
+<div class="pers-t"><h2>${esc(P[lang].h)}</h2><p>${esc(P[lang].p)}</p>
+<div class="pers-c"><article><h3>${esc(P[lang].a[0])}</h3><b>${esc(P[lang].a[1])}</b><p>${esc(P[lang].a[2])}</p></article><article><h3>${esc(P[lang].b[0])}</h3><b>${esc(P[lang].b[1])}</b><p>${esc(P[lang].b[2])}</p></article></div>
+<p class="ia">${esc(P[lang].ia)}</p></div></div></section>
 
 <nav class="mapa" aria-label="${esc(t.mapa)}"><div class="k"><ul>${t.caps.map((c, i) => `<li><a href="#${c[0]}" style="--c:${LINEA[i % LINEA.length]}"><b aria-hidden="true">${num(lang, i + 1)}</b>${esc(c[1].split(':')[0])}</a></li>`).join('')}</ul></div></nav>
 
