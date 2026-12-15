@@ -2,13 +2,20 @@
 // Concepto: señalética de estación japonesa. Un panel de salidas en la cabecera, un
 // mapa de líneas (capítulos numerados como paradas de un viaje de llegada a vida
 // diaria), y cada capítulo con su color de línea. Sin precios (15-12-2026).
-// Textos en scripts/manual-japon-datos.mjs. Sin imágenes: las de pago están desactivadas.
+// Textos en scripts/manual-japon-datos.mjs. Fotos generadas con Gemini Pro (suscripción), sin texto legible.
 //
 // Uso: node scripts/manual-japon.mjs → public/es/manual-vida-en-japon/, public/en/japan-student-life-manual/, public/ar/japan-student-life-manual/
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { D } from './manual-japon-datos.mjs'
+import { X } from './manual-japon-extra.mjs'
+
+// Capítulos y preguntas añadidos: se suman a los base antes de validar.
+for (const l of ['es', 'en', 'ar']) {
+  D[l].caps.push(...X[l].caps)
+  D[l].faq.push(...X[l].faq)
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { WA_TONY, TG_TONY } = await import('../src/v7/contenido.ts')
@@ -19,12 +26,17 @@ const RUTA = { es: '/es/manual-vida-en-japon/', en: '/en/japan-student-life-manu
 const PACK = { es: '/es/estudiantes-en-japon/', en: '/en/international-students-japan/', ar: '/ar/international-students-japan/' }
 const HOY = new Date().toISOString().slice(0, 10)
 // Un color por capítulo, como las líneas de un mapa de metro (todos con texto blanco legible).
-const LINEA = ['#0b5d4b', '#1d5aa6', '#c8342b', '#a35a00', '#6a3fa0', '#007a8a', '#8a4b2d', '#2a7a2a', '#b0286b', '#3b4a54', '#0d6e8f']
+const LINEA = ['#0b5d4b', '#7a5c00', '#2f5d9e', '#8c2f6b', '#17696a', '#5b3a8c', '#1d5aa6', '#c8342b', '#a35a00', '#6a3fa0', '#007a8a', '#8a4b2d', '#2a7a2a', '#b0286b', '#3b4a54', '#0d6e8f']
 
 // Fotos generadas con Gemini Pro (app web, 15-12-2026); una por capítulo, con su texto alternativo.
 const FOTO = {
   transporte: ['estacion', { es: 'Un estudiante y un guía local miran el mapa del móvil en una estación de tren de Osaka', en: 'A student and a local guide look at a phone map in an Osaka train station', ar: 'طالب ومرشد محلي ينظران إلى خريطة الهاتف في محطة قطار بأوساكا' }],
   basura: ['barrio', { es: 'Calle residencial japonesa con las bolsas de basura separadas bajo una red y bicicletas aparcadas', en: 'Japanese residential street with sorted trash bags under a net and parked bicycles', ar: 'شارع سكني ياباني فيه أكياس نفايات مفروزة تحت شبكة ودراجات متوقفة' }],
+  papeleo: ['ayuntamiento', { es: 'Un estudiante entrega su pasaporte y su tarjeta de residencia en la ventanilla de un ayuntamiento japonés', en: 'A student hands over a passport and residence card at a Japanese city hall counter', ar: 'طالب يسلّم جواز سفره وبطاقة إقامته عند شباك بلدية يابانية' }],
+  dinero: ['cajero', { es: 'Un estudiante saca yenes de un cajero automático dentro de un konbini', en: 'A student withdraws yen from an ATM inside a convenience store', ar: 'طالب يسحب الين من جهاز صراف داخل متجر صغير' }],
+  casa: ['genkan', { es: 'La entrada (genkan) de un apartamento japonés con los zapatos ordenados', en: 'The genkan entrance of a Japanese apartment with shoes neatly placed', ar: 'مدخل (جينكان) شقة يابانية مع أحذية مرتّبة' }],
+  zonas: ['calle-kioto', { es: 'Calle tranquila de Kioto con casas de madera y una bicicleta aparcada', en: 'Quiet Kyoto street with wooden houses and a parked bicycle', ar: 'شارع هادئ في كيوتو ببيوت خشبية ودراجة متوقفة' }],
+  compras: ['tienda-100', { es: 'Un estudiante mira productos en una tienda japonesa de todo a 100 yenes', en: 'A student browses a Japanese 100-yen shop', ar: 'طالب يتصفح منتجات في متجر ياباني بسعر 100 ين' }],
   comida: ['supermercado', { es: 'Un estudiante lee la etiqueta de un producto en un supermercado japonés', en: 'A student reads a product label in a Japanese supermarket', ar: 'طالب يقرأ ملصق منتج في سوبرماركت ياباني' }],
 }
 
@@ -41,6 +53,14 @@ for (const l of LANGS) {
 }
 
 const CSS = `
+.imp{margin-top:14px;margin-inline-start:12px;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:6px;padding:11px 18px;font:600 15px var(--sans);cursor:pointer}
+.fuentes{padding:48px 0;background:var(--b2)}
+.fuentes h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
+.fuentes p{max-width:64ch;color:var(--gris)}
+.fuentes ul{margin:16px 0;display:grid;gap:8px}
+.fuentes li a{font-weight:600}
+.fuentes .rev{font-size:14px}
+@media print{.cab,.mapa,.imp,.bt,.canales,.cierre,.panel{display:none!important}body{background:#fff;font-size:12pt}.cap,.plan,.lista,.faq,.fuentes{break-inside:avoid-page;padding:18px 0!important;background:#fff!important}.foto{max-height:240px;object-fit:cover}details>p{display:block!important}a{text-decoration:none}}
 :root{--b:#f5f6f2;--b2:#e9ece5;--ink:#10201a;--noche:#08241d;--verde:#0b5d4b;--sol:#f4c430;--gris:#52615a;--linea:rgba(16,32,26,.16);--rojo:#b3261e;
 --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--disp:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif}
 html[dir=rtl]{--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--disp:'IBM Plex Sans Arabic',system-ui,sans-serif}
@@ -210,6 +230,7 @@ function pagina(lang) {
       { '@type': 'WebPage', '@id': `${url}#pagina`, url, name: t.title, description: desc, inLanguage: lang, dateModified: HOY, publisher: { '@type': 'Organization', name: 'Tony Kansai Guide', url: BASE } },
       { '@type': 'ItemList', name: t.h1, itemListElement: t.caps.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: nombre(c), url: `${url}#${c[0]}` })) },
       { '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'Service', '@id': `${url}#servicio`, name: t.h1, description: desc, inLanguage: lang, serviceType: 'Student arrival and daily-life guidance in Japan', areaServed: { '@type': 'Country', name: 'Japan' }, audience: { '@type': 'Audience', audienceType: 'International students and their parents' }, provider: { '@type': 'Organization', name: 'Tony Kansai Guide', url: BASE } },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}/${lang}/` }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] },
     ],
   }
@@ -261,6 +282,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]
 <section class="heroe"><div class="k">
 <div><h1>${esc(t.h1)}</h1><p class="lead">${esc(t.lead)}</p>
 <a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a>
+<button type="button" class="imp" onclick="window.print()">${esc(X[lang].imprimir)}</button>
 <p class="nota">${esc(t.nota)}</p></div>
 <div class="panel"><h2>${esc(t.boardH)}</h2><table><thead><tr>${t.boardCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
 <tbody>${t.board.map(([d, dest, est]) => `<tr><td>${esc(num(lang, d))}</td><td>${esc(dest)}</td><td>${esc(est)}</td></tr>`).join('')}</tbody></table></div>
@@ -279,6 +301,9 @@ ${t.caps.map(capitulo).join('\n')}
 
 <section class="faq" id="preguntas"><div class="k"><h2>${esc(t.faqH)}</h2>
 ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
+
+<section class="fuentes" id="fuentes"><div class="k"><h2>${esc(X[lang].fuentesH)}</h2><p>${esc(X[lang].fuentesP)}</p>
+<ul>${X[lang].fuentes.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul><p class="rev">${esc(X[lang].rev)}: <bdi dir="ltr">${HOY}</bdi></p></div></section>
 
 <section class="cierre"><div class="k"><h2>${esc(t.cierreH)}</h2><p>${esc(t.cierreP)}</p>
 <a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a>
