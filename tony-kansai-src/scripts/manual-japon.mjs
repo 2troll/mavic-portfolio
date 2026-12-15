@@ -1,0 +1,295 @@
+// Página «Manual de vida en Japón para estudiantes» (ES / EN / AR), HTML estático.
+// Concepto: señalética de estación japonesa. Un panel de salidas en la cabecera, un
+// mapa de líneas (capítulos numerados como paradas de un viaje de llegada a vida
+// diaria), y cada capítulo con su color de línea. Sin precios (15-12-2026).
+// Textos en scripts/manual-japon-datos.mjs. Sin imágenes: las de pago están desactivadas.
+//
+// Uso: node scripts/manual-japon.mjs → public/es/manual-vida-en-japon/, public/en/japan-student-life-manual/, public/ar/japan-student-life-manual/
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { D } from './manual-japon-datos.mjs'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const { WA_TONY, TG_TONY } = await import('../src/v7/contenido.ts')
+
+const BASE = 'https://tonykansaiguide.com'
+const LANGS = ['es', 'en', 'ar']
+const RUTA = { es: '/es/manual-vida-en-japon/', en: '/en/japan-student-life-manual/', ar: '/ar/japan-student-life-manual/' }
+const PACK = { es: '/es/estudiantes-en-japon/', en: '/en/international-students-japan/', ar: '/ar/international-students-japan/' }
+const HOY = new Date().toISOString().slice(0, 10)
+// Un color por capítulo, como las líneas de un mapa de metro (todos con texto blanco legible).
+const LINEA = ['#0b5d4b', '#1d5aa6', '#c8342b', '#a35a00', '#6a3fa0', '#007a8a', '#8a4b2d', '#2a7a2a', '#b0286b', '#3b4a54', '#0d6e8f']
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const wa = (msg) => `https://wa.me/${WA_TONY}?text=${encodeURIComponent(msg)}`
+const num = (lang, n) => (lang === 'ar' ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n))
+
+// Reglas de contenido de Tony: halal, sin pagos no permitidos, sin hebreo.
+const PROHIBIDO = /alcohol|sake|cerveza|beer|vino|wine|cerdo|pork|hebre|paypal|pagos? por transferencia/i
+for (const l of LANGS) {
+  const m = JSON.stringify(D[l], (k, v) => (typeof v === 'function' ? v(1, 2) : v)).match(PROHIBIDO)
+  if (m) throw new Error(`manual-japon: palabra no permitida en ${l}: «${m[0]}»`)
+  if (D[l].caps.length !== D.es.caps.length || D[l].list.length !== D.es.list.length) throw new Error(`manual-japon: ${l} no cuadra con es`)
+}
+
+const CSS = `
+:root{--b:#f5f6f2;--b2:#e9ece5;--ink:#10201a;--noche:#08241d;--verde:#0b5d4b;--sol:#f4c430;--gris:#52615a;--linea:rgba(16,32,26,.16);--rojo:#b3261e;
+--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--disp:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif}
+html[dir=rtl]{--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--disp:'IBM Plex Sans Arabic',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--b);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:3px}
+[dir=ltr]{unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.k{max-width:1180px;margin:0 auto;padding:0 18px}
+@media (min-width:760px){.k{padding:0 32px}}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.35}
+
+/* Cabecera */
+.cab{background:var(--noche);color:#fff}
+.cab .k{display:flex;align-items:center;gap:14px;min-height:58px}
+.marca{font:700 17px/1 var(--disp);text-decoration:none;margin-inline-end:auto}
+.idiomas{display:flex;gap:4px}
+.idiomas a{padding:6px 10px;border-radius:6px;font-size:14px;text-decoration:none;color:#cfe3da}
+.idiomas a:hover{background:rgba(255,255,255,.1)}
+.cab .bt{display:none}
+@media (min-width:760px){.cab .bt{display:inline-flex}}
+
+/* Botón */
+.bt{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--sol);color:#1a1500;font:600 16px/1 var(--sans);text-decoration:none}
+.bt:hover{background:#ffd54a}
+.cab .bt{min-height:40px;padding:0 16px;font-size:14px}
+
+/* Héroe */
+.heroe{background:var(--noche);color:#fff;padding:34px 0 52px}
+.heroe .k{display:grid;gap:36px}
+@media (min-width:980px){.heroe{padding:70px 0 84px}.heroe .k{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}}
+h1{font-size:clamp(38px,7vw,76px);font-weight:700}
+html[dir=rtl] h1{font-size:clamp(34px,6vw,62px)}
+.lead{margin-top:20px;font-size:18px;color:#cfe3da;max-width:60ch}
+.heroe .bt{margin-top:28px}
+.nota{margin-top:20px;font-size:14px;color:#9db8ad;max-width:60ch}
+
+/* Panel de salidas: lo memorable de la página */
+.panel{background:#000;border-radius:10px;border:2px solid #1b3a31;padding:16px 18px 10px;font-family:var(--sans)}
+.panel h2{font:600 13px/1 var(--sans);color:#9db8ad;letter-spacing:.04em;margin-bottom:10px}
+html[dir=rtl] .panel h2{letter-spacing:0}
+.panel table{width:100%;border-collapse:collapse}
+.panel th{font:500 12px/1 var(--sans);color:#6f8f82;text-align:start;padding:0 8px 8px 0;border-bottom:1px solid #1b3a31}
+html[dir=rtl] .panel th{padding:0 0 8px 8px}
+.panel td{padding:13px 8px 13px 0;border-bottom:1px solid #12251f;color:var(--sol);font:600 17px/1.3 var(--sans);vertical-align:top}
+html[dir=rtl] .panel td{padding:13px 0 13px 8px}
+.panel td:first-child{width:3.2em;font-family:var(--disp);font-size:24px}
+.panel td:last-child{color:#5fe0a0;white-space:nowrap;font-size:14px;width:1%}
+.panel tr{animation:fila .5s both}
+.panel tr:nth-child(1){animation-delay:.2s}.panel tr:nth-child(2){animation-delay:.55s}.panel tr:nth-child(3){animation-delay:.9s}.panel tr:nth-child(4){animation-delay:1.25s}
+@keyframes fila{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Mapa de capítulos */
+.mapa{position:sticky;top:0;z-index:30;background:var(--b);border-bottom:1px solid var(--linea)}
+.mapa ul{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.mapa ul::-webkit-scrollbar{display:none}
+.mapa a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--linea);background:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
+html[dir=rtl] .mapa a{padding:0 6px 0 14px}
+.mapa a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/1 var(--sans)}
+.mapa a:hover{border-color:var(--ink)}
+.mapa a[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Capítulos */
+.cap{padding:56px 0 52px;border-top:8px solid var(--c);scroll-margin-top:60px}
+.cap:nth-of-type(even){background:var(--b2)}
+.cap .k{display:grid;gap:28px}
+@media (min-width:980px){.cap .k{grid-template-columns:.8fr 1.2fr;gap:64px}.cap-t{position:sticky;top:90px;align-self:start}}
+.ins{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;font:700 22px/1 var(--disp);margin-bottom:16px}
+.cap h2{font-size:clamp(28px,4vw,42px);font-weight:700}
+.cap-t p{margin-top:14px;color:var(--gris);font-size:18px;max-width:44ch}
+.dos{display:grid;gap:22px}
+@media (min-width:640px){.dos{grid-template-columns:1fr 1fr}}
+.dos h3{font:700 15px/1 var(--sans);margin-bottom:12px;color:var(--c)}
+.dos .ev h3{color:var(--rojo)}
+.dos li{position:relative;padding-inline-start:26px;margin-bottom:12px}
+.hz li::before{content:'';position:absolute;inset-inline-start:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ev li::before{content:'×';position:absolute;inset-inline-start:2px;top:-.05em;font:700 22px/1.4 var(--sans);color:var(--rojo)}
+.frase{grid-column:1/-1;margin-top:6px;padding:16px 20px;background:#fff;border-inline-start:6px solid var(--c);border-radius:4px}
+.frase small{display:block;font-size:13px;color:var(--gris)}
+.frase b{display:block;margin:2px 0;font:700 clamp(20px,2.6vw,26px)/1.25 var(--disp);color:var(--c)}
+.frase span{color:var(--gris)}
+
+/* Plan */
+.plan{padding:64px 0;background:var(--noche);color:#fff}
+.plan h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+.plan>.k>p{margin-top:12px;color:#cfe3da;max-width:62ch}
+.dias{display:grid;gap:14px;margin-top:34px}
+@media (min-width:760px){.dias{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.dias{grid-template-columns:repeat(4,1fr)}}
+.dia{background:#0f3329;border-top:6px solid var(--sol);padding:20px 20px 22px;border-radius:0 0 8px 8px}
+.dia small{font:700 14px/1 var(--sans);color:var(--sol)}
+.dia h3{margin:8px 0 14px;font-size:22px}
+.dia li{margin-bottom:9px;padding-inline-start:18px;position:relative;font-size:16px;color:#dbece4}
+.dia li::before{content:'';position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;background:var(--sol);border-radius:50%}
+.dia p{margin-top:14px;padding-top:12px;border-top:1px solid #1d4a3c;font-weight:600;color:#fff;font-size:15px}
+
+/* Lista de los padres */
+.lista{padding:64px 0}
+.lista .k{display:grid;gap:28px}
+@media (min-width:980px){.lista .k{grid-template-columns:.8fr 1.2fr;gap:64px}}
+.lista h2{font-size:clamp(28px,4vw,42px);font-weight:700}
+.lista .k>div>p{margin-top:12px;color:var(--gris)}
+progress{width:100%;height:12px;margin-top:20px;accent-color:var(--verde)}
+#prog{margin-top:8px;font-weight:600}
+.lista ul{display:grid;gap:8px}
+.lista label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:#fff;border:1px solid var(--linea);border-radius:8px;cursor:pointer}
+.lista input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--verde);flex:none}
+.lista input:checked+span{text-decoration:line-through;color:var(--gris)}
+
+/* Preguntas */
+.faq{padding:56px 0;background:var(--b2)}
+.faq .k{max-width:860px}
+.faq h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+details{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;padding:18px 0;font:600 18px/1.4 var(--sans);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:24px;line-height:1;color:var(--verde)}
+details[open] summary::after{content:'−'}
+details p{padding:0 0 20px;color:var(--gris);max-width:68ch}
+
+/* Cierre y pie */
+.cierre{background:var(--verde);color:#fff;padding:64px 0}
+.cierre h2{font-size:clamp(30px,4.6vw,52px);font-weight:700}
+.cierre p{margin-top:14px;max-width:56ch;color:#e0f1ea;font-size:18px}
+.cierre .bt{margin-top:26px}
+.canales{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.canales a{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;text-decoration:none;font-size:15px}
+.canales a:hover{background:rgba(255,255,255,.12)}
+footer{background:var(--noche);color:#9db8ad;padding:36px 0;font-size:15px}
+footer .k{display:grid;gap:16px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer p{max-width:70ch}
+`
+
+const JS = `
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('.cap')),links=[].slice.call(document.querySelectorAll('.mapa a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')})}})},{rootMargin:'-30% 0px -60% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+  var cks=[].slice.call(document.querySelectorAll('.lista input')),p=document.getElementById('prog'),bar=document.getElementById('bar'),key='manual-japon-'+document.documentElement.lang,txt=p.getAttribute('data-t').split('|');
+  var st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  function pinta(){var n=cks.filter(function(c){return c.checked}).length;bar.value=n;p.textContent=txt[0]+n+txt[1]+cks.length+txt[2]}
+  cks.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',function(){st[i]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}pinta()})});
+  pinta();
+})();
+`
+
+function pagina(lang) {
+  const t = D[lang]
+  const rtl = lang === 'ar'
+  const url = BASE + RUTA[lang]
+  const desc = t.lead.slice(0, 300)
+  const tp = t.progreso('\u0001', '\u0002').split(/\u0001|\u0002/) // [antes, entre, después]
+  const nombre = (c) => c[1]
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': `${url}#pagina`, url, name: t.title, description: desc, inLanguage: lang, dateModified: HOY, publisher: { '@type': 'Organization', name: 'Tony Kansai Guide', url: BASE } },
+      { '@type': 'ItemList', name: t.h1, itemListElement: t.caps.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: nombre(c), url: `${url}#${c[0]}` })) },
+      { '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}/${lang}/` }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] },
+    ],
+  }
+
+  const fuentes = rtl
+    ? 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700'
+    : 'family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700'
+
+  const capitulo = (c, i) => {
+    const [id, h, intro, hazlo, evita, frase] = c
+    return `<section class="cap" id="${id}" style="--c:${LINEA[i % LINEA.length]}"><div class="k">
+<div class="cap-t"><div class="ins" aria-hidden="true">${num(lang, i + 1)}</div><h2>${esc(h)}</h2><p>${esc(intro)}</p></div>
+<div class="dos">
+<div class="hz"><h3>${esc(t.ui.hazlo)}</h3><ul>${hazlo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="ev"><h3>${esc(t.ui.evita)}</h3><ul>${evita.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="frase"><small>${esc(t.ui.frase)}</small><b dir="ltr">${esc(frase[0])}</b><span>${esc(frase[1])}</span></div>
+</div></div></section>`
+  }
+
+  return `<!doctype html>
+<html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}" data-estatica="manual-japon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(t.title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#08241d">
+<link rel="canonical" href="${url}">
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${BASE}${RUTA.en}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tony Kansai Guide">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(t.title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fuentes}&display=swap">
+<style>${CSS}</style>
+</head>
+<body>
+<header class="cab"><div class="k"><a class="marca" href="/${lang}/">Tony Kansai Guide</a>
+<nav class="idiomas" aria-label="${esc(t.otros)}">${LANGS.filter((l) => l !== lang).map((l) => `<a href="${RUTA[l]}" hreflang="${l}" lang="${l}">${l === 'ar' ? 'العربية' : l === 'es' ? 'Español' : 'English'}</a>`).join('')}</nav>
+<a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a></div></header>
+<main>
+<section class="heroe"><div class="k">
+<div><h1>${esc(t.h1)}</h1><p class="lead">${esc(t.lead)}</p>
+<a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a>
+<p class="nota">${esc(t.nota)}</p></div>
+<div class="panel"><h2>${esc(t.boardH)}</h2><table><thead><tr>${t.boardCols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+<tbody>${t.board.map(([d, dest, est]) => `<tr><td>${esc(num(lang, d))}</td><td>${esc(dest)}</td><td>${esc(est)}</td></tr>`).join('')}</tbody></table></div>
+</div></section>
+
+<nav class="mapa" aria-label="${esc(t.mapa)}"><div class="k"><ul>${t.caps.map((c, i) => `<li><a href="#${c[0]}" style="--c:${LINEA[i % LINEA.length]}"><b aria-hidden="true">${num(lang, i + 1)}</b>${esc(c[1].split(':')[0])}</a></li>`).join('')}</ul></div></nav>
+
+${t.caps.map(capitulo).join('\n')}
+
+<section class="plan" id="plan"><div class="k"><h2>${esc(t.planH)}</h2><p>${esc(t.planP)}</p>
+<div class="dias">${t.plan.map((p) => `<article class="dia"><small>${esc(p.d)}</small><h3>${esc(p.t)}</h3><ul>${p.i.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(p.r)}</p></article>`).join('')}</div></div></section>
+
+<section class="lista" id="lista"><div class="k"><div><h2>${esc(t.listH)}</h2><p>${esc(t.listP)}</p>
+<progress id="bar" max="${t.list.length}" value="0" aria-label="${esc(t.listH)}"></progress><p id="prog" data-t="${esc(tp.join('|'))}" aria-live="polite"></p></div>
+<ul>${t.list.map((x) => `<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul></div></section>
+
+<section class="faq" id="preguntas"><div class="k"><h2>${esc(t.faqH)}</h2>
+${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
+
+<section class="cierre"><div class="k"><h2>${esc(t.cierreH)}</h2><p>${esc(t.cierreP)}</p>
+<a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a>
+<ul class="canales">
+<li><a href="https://www.instagram.com/tonykansaiguide/" rel="noopener">Instagram</a></li>
+<li><a href="https://t.me/${TG_TONY}" rel="noopener">Telegram</a></li>
+<li><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></li></ul></div></section>
+</main>
+<footer><div class="k"><nav><a href="/${lang}/">${esc(t.nav.casa)}</a><a href="${PACK[lang]}">${esc(t.nav.pack)}</a>${LANGS.filter((l) => l !== lang).map((l) => `<a href="${RUTA[l]}" hreflang="${l}">${l === 'ar' ? 'العربية' : l === 'es' ? 'Español' : 'English'}</a>`).join('')}</nav>
+<p>${esc(t.pie)}</p><p>${esc(t.act)}: <bdi dir="ltr">${HOY}</bdi></p></div></footer>
+<script>${JS}</script>
+</body>
+</html>
+`
+}
+
+for (const lang of LANGS) {
+  const dir = join(root, 'public', RUTA[lang])
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'index.html'), pagina(lang))
+  console.log('manual-japon:', RUTA[lang])
+}

@@ -177,6 +177,10 @@ const paginas = [
   { loc: '/es/estudiantes-en-japon', priority: '0.8', changefreq: 'monthly', v7: 'estudiantes' },
   { loc: '/en/international-students-japan', priority: '0.8', changefreq: 'monthly', v7: 'estudiantes' },
   { loc: '/ar/international-students-japan', priority: '0.8', changefreq: 'monthly', v7: 'estudiantes' },
+  // Manual de vida en Japón para estudiantes (scripts/manual-japon.mjs, 15-12-2026).
+  { loc: '/es/manual-vida-en-japon', priority: '0.8', changefreq: 'monthly', v7: 'manual-japon' },
+  { loc: '/en/japan-student-life-manual', priority: '0.8', changefreq: 'monthly', v7: 'manual-japon' },
+  { loc: '/ar/japan-student-life-manual', priority: '0.8', changefreq: 'monthly', v7: 'manual-japon' },
   // Familia en Kioto y recogida en el hotel de Osaka, en inglés (21-11-2026).
   { loc: '/en/kyoto-private-guide-family', priority: '0.8', changefreq: 'monthly', v7: 'familia' },
   { loc: '/es/japon-con-ninos', priority: '0.9', changefreq: 'monthly', v7: 'familia' },
@@ -265,6 +269,7 @@ const V7 = {
   bici: [['es', '/es/tour-privado-bici-kioto/'], ['en', '/en/kyoto-private-bike-tour/'], ['ar', '/ar/kyoto-private-bike-tour/']],
   comodo: [['es', '/es/viaje-comodo/'], ['en', '/en/comfortable-tours/'], ['ar', '/ar/comfortable-tours/']],
   estudiantes: [['es', '/es/estudiantes-en-japon/'], ['en', '/en/international-students-japan/'], ['ar', '/ar/international-students-japan/']],
+  'manual-japon': [['es', '/es/manual-vida-en-japon/'], ['en', '/en/japan-student-life-manual/'], ['ar', '/ar/japan-student-life-manual/']],
   familia: [['en', '/en/kyoto-private-guide-family/'], ['es', '/es/japon-con-ninos/']],
   bebes: [['es', '/es/japon-con-bebes/']],
   verano: [['es', '/es/japon-con-ninos-en-verano/']],
@@ -330,6 +335,7 @@ const FUENTE = {
   ...Object.fromEntries(['corto', 'bici'].map((g) => [g, ['src/v7/datosRespuestasNuevas.ts', 'src/v7/PaginaRespuesta.tsx']])),
   comodo: ['scripts/viaje-comodo.mjs'],
   estudiantes: ['scripts/estudiantes.mjs'],
+  'manual-japon': ['scripts/manual-japon.mjs', 'scripts/manual-japon-datos.mjs'],
   ...Object.fromEntries(['mexico', 'uk', 'espana', 'golfo', 'usa', 'argentina', 'rusia', 'hispano', 'anglo'].map((m) => [m, ['src/v7/datosViajeros.ts', 'src/v7/Viajeros.tsx']])),
 }
 const FUENTE_RUTA = {
