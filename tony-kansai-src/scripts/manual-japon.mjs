@@ -10,10 +10,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { D } from './manual-japon-datos.mjs'
 import { X } from './manual-japon-extra.mjs'
+import { R } from './manual-japon-reg.mjs'
 
 // Capítulos y preguntas añadidos: se suman a los base antes de validar.
 for (const l of ['es', 'en', 'ar']) {
-  D[l].caps.push(...X[l].caps)
+  D[l].caps.push(...X[l].caps, ...R[l].caps)
   D[l].faq.push(...X[l].faq)
 }
 
@@ -53,6 +54,23 @@ for (const l of LANGS) {
 }
 
 const CSS = `
+.reg{padding:56px 0;background:#fff}
+.reg .k{display:grid;gap:28px}
+@media (min-width:860px){.reg .k{grid-template-columns:1fr 1.2fr;align-items:start}}
+.reg h2{font-size:clamp(26px,3.8vw,40px);margin-bottom:10px}
+.reg p{color:var(--gris);max-width:56ch}
+.reg form{display:grid;gap:14px}
+.reg label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.reg input{font:inherit;padding:13px 14px;border:1.5px solid var(--linea);border-radius:8px;background:var(--b);color:var(--ink)}
+.reg input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(11,93,75,.2)}
+.reg .bt{justify-self:start;border:0;cursor:pointer;font:700 16px var(--sans)}
+.pago{padding:44px 0;background:var(--b2)}
+.pago h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+.pago p{max-width:64ch;color:var(--gris)}
+.bt2{display:inline-block;margin-top:16px;padding:12px 20px;border:1.5px solid var(--ink);border-radius:6px;font-weight:600;text-decoration:none}
+html.lenis{scroll-behavior:auto}
+.foto{will-change:transform}
+@media print{.reg,.pago{display:none!important}}
 .imp{margin-top:14px;margin-inline-start:12px;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:6px;padding:11px 18px;font:600 15px var(--sans);cursor:pointer}
 .fuentes{padding:48px 0;background:var(--b2)}
 .fuentes h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
@@ -213,6 +231,21 @@ const JS = `
   function pinta(){var n=cks.filter(function(c){return c.checked}).length;bar.value=n;p.textContent=txt[0]+n+txt[1]+cks.length+txt[2]}
   cks.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',function(){st[i]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}pinta()})});
   pinta();
+  var f=document.getElementById('regf');
+  if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var et=JSON.parse(f.getAttribute('data-et')),m=f.getAttribute('data-msg'),l=[];
+    Object.keys(et).forEach(function(k){var v=(f.elements[k]&&f.elements[k].value||'').trim();if(v)l.push(et[k]+': '+v)});
+    window.open(f.getAttribute('data-wa')+'?text='+encodeURIComponent(m+(l.length?'\n'+l.join('\n'):'')),'_blank','noopener')});
+  // Movimiento: desplazamiento suave (Lenis) y las fotos se revelan al entrar (GSAP). Nada si el usuario pide menos movimiento.
+  window.addEventListener('load',function(){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap||!window.ScrollTrigger||!window.Lenis)return;
+    gsap.registerPlugin(ScrollTrigger);
+    var lenis=new Lenis({anchors:true,lerp:.1});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    gsap.utils.toArray('.foto').forEach(function(img){
+      gsap.fromTo(img,{scale:1.12,clipPath:'inset(8% 6% 8% 6% round 18px)'},{scale:1,clipPath:'inset(0% 0% 0% 0% round 6px)',ease:'none',scrollTrigger:{trigger:img,start:'top 92%',end:'top 38%',scrub:true}});
+    });
+  });
 })();
 `
 
@@ -302,18 +335,29 @@ ${t.caps.map(capitulo).join('\n')}
 <section class="faq" id="preguntas"><div class="k"><h2>${esc(t.faqH)}</h2>
 ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
 
+<section class="reg" id="registro"><div class="k"><div><h2>${esc(R[lang].reg.h)}</h2><p>${esc(R[lang].reg.p)}</p></div>
+<form id="regf" data-wa="${esc(`https://wa.me/${WA_TONY}`)}" data-msg="${esc(R[lang].reg.plantilla)}" data-et="${esc(JSON.stringify(R[lang].reg.etiquetas))}">
+${R[lang].reg.campos.map(([n, l, ty]) => `<label><span>${esc(l)}</span><input name="${n}" type="${ty}" autocomplete="off"></label>`).join('')}
+<button type="submit" class="bt">${esc(R[lang].reg.btn)}</button></form></div></section>
+
+<section class="pago" id="pago"><div class="k"><h2>${esc(R[lang].pago.h)}</h2><p>${esc(R[lang].pago.p)}</p>
+<a class="bt2" href="https://revolut.me/73t" rel="noopener">${esc(R[lang].pago.btn)}</a></div></section>
+
 <section class="fuentes" id="fuentes"><div class="k"><h2>${esc(X[lang].fuentesH)}</h2><p>${esc(X[lang].fuentesP)}</p>
 <ul>${X[lang].fuentes.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul><p class="rev">${esc(X[lang].rev)}: <bdi dir="ltr">${HOY}</bdi></p></div></section>
 
 <section class="cierre"><div class="k"><h2>${esc(t.cierreH)}</h2><p>${esc(t.cierreP)}</p>
 <a class="bt" href="${esc(wa(t.msg))}" rel="noopener">${esc(t.cta)}</a>
+<p>${esc(R[lang].contacto.p)} ${esc(R[lang].contacto.otros)}</p>
 <ul class="canales">
 <li><a href="https://www.instagram.com/tonykansaiguide/" rel="noopener">Instagram</a></li>
+<li><a href="${esc(wa(t.msg))}" rel="noopener">WhatsApp</a></li>
 <li><a href="https://t.me/${TG_TONY}" rel="noopener">Telegram</a></li>
 <li><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></li></ul></div></section>
 </main>
 <footer><div class="k"><nav><a href="/${lang}/">${esc(t.nav.casa)}</a><a href="${PACK[lang]}">${esc(t.nav.pack)}</a>${LANGS.filter((l) => l !== lang).map((l) => `<a href="${RUTA[l]}" hreflang="${l}">${l === 'ar' ? 'العربية' : l === 'es' ? 'Español' : 'English'}</a>`).join('')}</nav>
 <p>${esc(t.pie)}</p><p>${esc(t.act)}: <bdi dir="ltr">${HOY}</bdi></p></div></footer>
+<script src="/manual-japon/vendor/gsap.min.js" defer></script><script src="/manual-japon/vendor/ScrollTrigger.min.js" defer></script><script src="/manual-japon/vendor/lenis.min.js" defer></script>
 <script>${JS}</script>
 </body>
 </html>
