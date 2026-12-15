@@ -59,12 +59,18 @@ const CSS = `
 @media (min-width:860px){.reg .k{grid-template-columns:1fr 1.2fr;align-items:start}}
 .reg h2{font-size:clamp(26px,3.8vw,40px);margin-bottom:10px}
 .reg p{color:var(--gris);max-width:56ch}
-.reg form{display:grid;gap:14px}
+.reg form{display:grid;gap:14px;background:var(--b);border:1px solid var(--linea);border-radius:14px;padding:26px}
+.pasos{margin-top:26px;display:grid;gap:16px}
+.pasos li{display:flex;gap:14px;align-items:flex-start}
+.pasos b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font:700 16px var(--disp)}
+.pasos strong{display:block;font-weight:700}
+.pasos span{color:var(--gris);font-size:15px}
 .reg label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .reg input{font:inherit;padding:13px 14px;border:1.5px solid var(--linea);border-radius:8px;background:var(--b);color:var(--ink)}
 .reg input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(11,93,75,.2)}
 .reg .bt{justify-self:start;border:0;cursor:pointer;font:700 16px var(--sans)}
 .pago{padding:44px 0;background:var(--b2)}
+.pago .k{border-inline-start:5px solid var(--sol);padding-inline-start:24px}
 .pago h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
 .pago p{max-width:64ch;color:var(--gris)}
 .bt2{display:inline-block;margin-top:16px;padding:12px 20px;border:1.5px solid var(--ink);border-radius:6px;font-weight:600;text-decoration:none}
@@ -335,7 +341,7 @@ ${t.caps.map(capitulo).join('\n')}
 <section class="faq" id="preguntas"><div class="k"><h2>${esc(t.faqH)}</h2>
 ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
 
-<section class="reg" id="registro"><div class="k"><div><h2>${esc(R[lang].reg.h)}</h2><p>${esc(R[lang].reg.p)}</p></div>
+<section class="reg" id="registro"><div class="k"><div><h2>${esc(R[lang].reg.h)}</h2><p>${esc(R[lang].reg.p)}</p><ol class="pasos">${R[lang].reg.pasos.map(([a, b], i) => `<li><b aria-hidden="true">${num(lang, i + 1)}</b><div><strong>${esc(a)}</strong><span>${esc(b)}</span></div></li>`).join('')}</ol></div>
 <form id="regf" data-wa="${esc(`https://wa.me/${WA_TONY}`)}" data-msg="${esc(R[lang].reg.plantilla)}" data-et="${esc(JSON.stringify(R[lang].reg.etiquetas))}">
 ${R[lang].reg.campos.map(([n, l, ty]) => `<label><span>${esc(l)}</span><input name="${n}" type="${ty}" autocomplete="off"></label>`).join('')}
 <button type="submit" class="bt">${esc(R[lang].reg.btn)}</button></form></div></section>

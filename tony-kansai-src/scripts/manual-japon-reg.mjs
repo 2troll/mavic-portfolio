@@ -9,6 +9,7 @@ export const R = {
     reg: {
       h: 'Regístrate y cuéntanos tu llegada', p: 'Déjanos tus datos y te respondemos por WhatsApp en tu idioma. No guardamos nada en esta página: se abre un mensaje ya escrito que tú envías.',
       campos: [['nombre', 'Nombre del estudiante', 'text'], ['pais', 'País de origen', 'text'], ['idioma', 'Idioma en el que prefieres hablar', 'text'], ['destino', 'Ciudad o universidad en Japón', 'text'], ['fecha', 'Fecha de llegada', 'date'], ['contacto', 'Quién escribe (estudiante, madre, padre…)', 'text']],
+      pasos: [['Nos escribes', 'Rellenas el formulario y se abre WhatsApp con tus datos.'], ['Lo confirmamos', 'Hablamos contigo, acordamos fechas y condiciones por escrito.'], ['Pagas y reservas', 'Revolut, Wise o efectivo en yenes, solo tras la confirmación.']],
       btn: 'Enviar por WhatsApp', plantilla: 'Hola, quiero registrar a un estudiante para el acompañamiento en Japón.',
       etiquetas: { nombre: 'Estudiante', pais: 'País', idioma: 'Idioma', destino: 'Destino', fecha: 'Llegada', contacto: 'Escribe' },
     },
@@ -23,6 +24,7 @@ export const R = {
     reg: {
       h: 'Register and tell us about the arrival', p: 'Leave your details and we reply on WhatsApp in your language. Nothing is stored on this page: a ready-written message opens and you send it yourself.',
       campos: [['nombre', 'Student’s name', 'text'], ['pais', 'Home country', 'text'], ['idioma', 'Language you prefer to speak', 'text'], ['destino', 'City or university in Japan', 'text'], ['fecha', 'Arrival date', 'date'], ['contacto', 'Who is writing (student, mother, father…)', 'text']],
+      pasos: [['You write to us', 'Fill in the form and WhatsApp opens with your details.'], ['We confirm', 'We talk with you and agree dates and terms in writing.'], ['You pay and book', 'Revolut, Wise or cash in yen, only after confirmation.']],
       btn: 'Send by WhatsApp', plantilla: 'Hello, I would like to register a student for the arrival support in Japan.',
       etiquetas: { nombre: 'Student', pais: 'Country', idioma: 'Language', destino: 'Destination', fecha: 'Arrival', contacto: 'Writing' },
     },
@@ -37,6 +39,7 @@ export const R = {
     reg: {
       h: 'سجّل وأخبرنا عن موعد الوصول', p: 'اترك بياناتك ونرد عليك في واتساب بلغتك. لا نحفظ شيئاً في هذه الصفحة: تُفتح رسالة جاهزة وترسلها أنت.',
       campos: [['nombre', 'اسم الطالب', 'text'], ['pais', 'بلد الأصل', 'text'], ['idioma', 'اللغة التي تفضّل التحدث بها', 'text'], ['destino', 'المدينة أو الجامعة في اليابان', 'text'], ['fecha', 'تاريخ الوصول', 'date'], ['contacto', 'من يكتب (الطالب، الأم، الأب…)', 'text']],
+      pasos: [['تراسلنا', 'تملأ النموذج فيُفتح واتساب ببياناتك.'], ['نؤكد', 'نتحدث معك ونتفق كتابياً على المواعيد والشروط.'], ['تدفع وتحجز', 'Revolut أو Wise أو نقداً بالين، بعد التأكيد فقط.']],
       btn: 'أرسل عبر واتساب', plantilla: 'مرحباً، أريد تسجيل طالب للمرافقة في اليابان.',
       etiquetas: { nombre: 'الطالب', pais: 'البلد', idioma: 'اللغة', destino: 'الوجهة', fecha: 'الوصول', contacto: 'الكاتب' },
     },

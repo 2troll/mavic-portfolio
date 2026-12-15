@@ -28,12 +28,18 @@
 @media (min-width:860px){.reg .k{grid-template-columns:1fr 1.2fr;align-items:start}}
 .reg h2{font-size:clamp(26px,3.8vw,40px);margin-bottom:10px}
 .reg p{color:var(--gris);max-width:56ch}
-.reg form{display:grid;gap:14px}
+.reg form{display:grid;gap:14px;background:var(--b);border:1px solid var(--linea);border-radius:14px;padding:26px}
+.pasos{margin-top:26px;display:grid;gap:16px}
+.pasos li{display:flex;gap:14px;align-items:flex-start}
+.pasos b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font:700 16px var(--disp)}
+.pasos strong{display:block;font-weight:700}
+.pasos span{color:var(--gris);font-size:15px}
 .reg label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .reg input{font:inherit;padding:13px 14px;border:1.5px solid var(--linea);border-radius:8px;background:var(--b);color:var(--ink)}
 .reg input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(11,93,75,.2)}
 .reg .bt{justify-self:start;border:0;cursor:pointer;font:700 16px var(--sans)}
 .pago{padding:44px 0;background:var(--b2)}
+.pago .k{border-inline-start:5px solid var(--sol);padding-inline-start:24px}
 .pago h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
 .pago p{max-width:64ch;color:var(--gris)}
 .bt2{display:inline-block;margin-top:16px;padding:12px 20px;border:1.5px solid var(--ink);border-radius:6px;font-weight:600;text-decoration:none}
@@ -334,7 +340,7 @@ footer p{max-width:70ch}
 <section class="faq" id="preguntas"><div class="k"><h2>Preguntas de los padres</h2>
 <details><summary>¿Mi hijo necesita hablar japonés?</summary><p>No para empezar. Con hiragana, katakana, diez frases y las apps adecuadas puede vivir los primeros meses; el guía le enseña cuáles.</p></details><details><summary>¿Cuántos días dura el acompañamiento?</summary><p>Entre 3 y 4 días seguidos, según lo que el estudiante necesite y las zonas que quiera conocer.</p></details><details><summary>¿En qué ciudades trabajan?</summary><p>Kansai (Osaka, Kioto, Kobe, Nara) y Tokio con nuestro equipo. Para otras ciudades, consúltanos.</p></details><details><summary>¿Gestionan trámites legales o de visado?</summary><p>No. Acompañamos y explicamos qué pedir en cada ventanilla; la asesoría legal y de visados corresponde a su escuela o a un profesional.</p></details><details><summary>¿Qué documentos debe llevar mi hijo en la mano al aterrizar?</summary><p>Pasaporte, visado o certificado de elegibilidad, carta de admisión y la dirección del primer alojamiento, todo en papel y en el móvil. La tarjeta de residencia se entrega en los aeropuertos grandes; en los demás llega por correo.</p></details><details><summary>¿Es seguro Japón para un estudiante extranjero?</summary><p>Sí, es uno de los países con menos delincuencia. Los riesgos reales son estafas por SMS o teléfono, ceder la cuenta bancaria o la SIM a terceros y los terremotos, para los que basta dejar activados los avisos del móvil.</p></details><details><summary>¿Puede mi hijo trabajar a tiempo parcial?</summary><p>Sí, con el permiso de actividades fuera del estatus y respetando el límite de horas semanales. Trabajar sin permiso puede afectar a la renovación del visado.</p></details><details><summary>¿Con cuánta antelación debemos contactaros?</summary><p>Lo ideal es entre uno y dos meses antes del vuelo, para preparar el recibimiento y el orden de trámites; también podemos ayudar si ya ha llegado.</p></details></div></section>
 
-<section class="reg" id="registro"><div class="k"><div><h2>Regístrate y cuéntanos tu llegada</h2><p>Déjanos tus datos y te respondemos por WhatsApp en tu idioma. No guardamos nada en esta página: se abre un mensaje ya escrito que tú envías.</p></div>
+<section class="reg" id="registro"><div class="k"><div><h2>Regístrate y cuéntanos tu llegada</h2><p>Déjanos tus datos y te respondemos por WhatsApp en tu idioma. No guardamos nada en esta página: se abre un mensaje ya escrito que tú envías.</p><ol class="pasos"><li><b aria-hidden="true">1</b><div><strong>Nos escribes</strong><span>Rellenas el formulario y se abre WhatsApp con tus datos.</span></div></li><li><b aria-hidden="true">2</b><div><strong>Lo confirmamos</strong><span>Hablamos contigo, acordamos fechas y condiciones por escrito.</span></div></li><li><b aria-hidden="true">3</b><div><strong>Pagas y reservas</strong><span>Revolut, Wise o efectivo en yenes, solo tras la confirmación.</span></div></li></ol></div>
 <form id="regf" data-wa="https://wa.me/34634193106" data-msg="Hola, quiero registrar a un estudiante para el acompañamiento en Japón." data-et="{&quot;nombre&quot;:&quot;Estudiante&quot;,&quot;pais&quot;:&quot;País&quot;,&quot;idioma&quot;:&quot;Idioma&quot;,&quot;destino&quot;:&quot;Destino&quot;,&quot;fecha&quot;:&quot;Llegada&quot;,&quot;contacto&quot;:&quot;Escribe&quot;}">
 <label><span>Nombre del estudiante</span><input name="nombre" type="text" autocomplete="off"></label><label><span>País de origen</span><input name="pais" type="text" autocomplete="off"></label><label><span>Idioma en el que prefieres hablar</span><input name="idioma" type="text" autocomplete="off"></label><label><span>Ciudad o universidad en Japón</span><input name="destino" type="text" autocomplete="off"></label><label><span>Fecha de llegada</span><input name="fecha" type="date" autocomplete="off"></label><label><span>Quién escribe (estudiante, madre, padre…)</span><input name="contacto" type="text" autocomplete="off"></label>
 <button type="submit" class="bt">Enviar por WhatsApp</button></form></div></section>
