@@ -21,6 +21,13 @@ const HOY = new Date().toISOString().slice(0, 10)
 // Un color por capítulo, como las líneas de un mapa de metro (todos con texto blanco legible).
 const LINEA = ['#0b5d4b', '#1d5aa6', '#c8342b', '#a35a00', '#6a3fa0', '#007a8a', '#8a4b2d', '#2a7a2a', '#b0286b', '#3b4a54', '#0d6e8f']
 
+// Fotos generadas con Gemini Pro (app web, 15-12-2026); una por capítulo, con su texto alternativo.
+const FOTO = {
+  transporte: ['estacion', { es: 'Un estudiante y un guía local miran el mapa del móvil en una estación de tren de Osaka', en: 'A student and a local guide look at a phone map in an Osaka train station', ar: 'طالب ومرشد محلي ينظران إلى خريطة الهاتف في محطة قطار بأوساكا' }],
+  basura: ['barrio', { es: 'Calle residencial japonesa con las bolsas de basura separadas bajo una red y bicicletas aparcadas', en: 'Japanese residential street with sorted trash bags under a net and parked bicycles', ar: 'شارع سكني ياباني فيه أكياس نفايات مفروزة تحت شبكة ودراجات متوقفة' }],
+  comida: ['supermercado', { es: 'Un estudiante lee la etiqueta de un producto en un supermercado japonés', en: 'A student reads a product label in a Japanese supermarket', ar: 'طالب يقرأ ملصق منتج في سوبرماركت ياباني' }],
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const wa = (msg) => `https://wa.me/${WA_TONY}?text=${encodeURIComponent(msg)}`
 const num = (lang, n) => (lang === 'ar' ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n))
@@ -109,6 +116,7 @@ html[dir=rtl] .mapa a{padding:0 6px 0 14px}
 .ins{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;font:700 22px/1 var(--disp);margin-bottom:16px}
 .cap h2{font-size:clamp(28px,4vw,42px);font-weight:700}
 .cap-t p{margin-top:14px;color:var(--gris);font-size:18px;max-width:44ch}
+.foto{display:block;width:100%;height:auto;margin-top:22px;border-radius:6px}
 .dos{display:grid;gap:22px}
 @media (min-width:640px){.dos{grid-template-columns:1fr 1fr}}
 .dos h3{font:700 15px/1 var(--sans);margin-bottom:12px;color:var(--c)}
@@ -213,7 +221,7 @@ function pagina(lang) {
   const capitulo = (c, i) => {
     const [id, h, intro, hazlo, evita, frase] = c
     return `<section class="cap" id="${id}" style="--c:${LINEA[i % LINEA.length]}"><div class="k">
-<div class="cap-t"><div class="ins" aria-hidden="true">${num(lang, i + 1)}</div><h2>${esc(h)}</h2><p>${esc(intro)}</p></div>
+<div class="cap-t"><div class="ins" aria-hidden="true">${num(lang, i + 1)}</div><h2>${esc(h)}</h2><p>${esc(intro)}</p>${FOTO[id] ? `<img class="foto" src="/manual-japon/${FOTO[id][0]}.jpg" alt="${esc(FOTO[id][1][lang])}" width="1400" height="933" loading="lazy">` : ''}</div>
 <div class="dos">
 <div class="hz"><h3>${esc(t.ui.hazlo)}</h3><ul>${hazlo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ev"><h3>${esc(t.ui.evita)}</h3><ul>${evita.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
