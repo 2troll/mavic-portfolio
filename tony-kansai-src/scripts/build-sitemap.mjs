@@ -87,6 +87,8 @@ const paginas = [
   ...['/en/careers/muslim-female-guide', '/es/empleo/guia-musulmana', '/ar/wazaif/murshida-muslima'].map((loc) => ({ loc, priority: '0.8', changefreq: 'monthly', v7: 'empleo' })),
   // Oferta: guías en español en todo Japón, abierta a estudiantes (scripts/empleo-guias-espanol.mjs, 16-12-2026).
   ...['/es/empleo/guia-espanol-japon', '/ja/kyujin/supeingo-gaido'].map((loc) => ({ loc, priority: '0.8', changefreq: 'monthly', v7: 'empleo' })),
+  // Oferta: guías de cualquier idioma en todo Japón, abierta a estudiantes (scripts/empleo-guias-idiomas.mjs, 16-12-2026).
+  ...['/en/careers/tour-guide-japan', '/it/lavoro/guida-turistica-giappone', '/fr/emploi/guide-touristique-japon', '/de/jobs/reisefuehrer-japan', '/pt/vagas/guia-turismo-japao', '/ko/jobs/tour-guide-japan', '/zh/jobs/tour-guide-japan', '/zh-tw/jobs/tour-guide-japan'].map((loc) => ({ loc, priority: '0.8', changefreq: 'monthly', v7: 'empleo' })),
   // Guías musulmanas mujeres para clientas y familias musulmanas (scripts/guias-musulmanas.mjs, 24-11-2026).
   ...Object.values(GUIAS_MUSULMANAS).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.95', changefreq: 'monthly', v7: 'guiasMusulmanas' })),
   // Hanma Travel Partners: guías musulmanas para AGENCIAS (scripts/partners-muslimah.mjs, 27-11-2026).
