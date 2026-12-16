@@ -12,7 +12,7 @@ PUBLICAR = '--publicar' in sys.argv
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://tonykansaiguide.com'
 WA = '34634193106'
-WISE = 'https://wise.com/pay/me/amirk1643'
+REVOLUT = 'https://revolut.me/73t'  # enlace de cobro del operador (JPY, tarjeta y Apple Pay; verificado 11-12)
 
 # ── DATOS PROVISIONALES ⚠ (cambiar aquí y regenerar) ───────────────────────────────
 # Guía: 68.000 ¥ por grupo (tarifa de senderismo de la web ✅), 30 % de señal = 20.400 ¥.
@@ -46,12 +46,12 @@ T = {
    ('Bajada','Descenso por Yoshida','Bajamos por el sendero de arena. Rodillas protegidas, bastones, tiempo para comer y el autobús de regreso.'),
   ],
   pasos_k='Reserva por pasos', pasos_h='Pagas cada cosa por separado.',
-  pasos_p='Importe fijo por paso, por Wise. Cada pago confirma una parte real de la expedición: tu plaza, tu cama arriba, la tasa de paso y el guía.',
+  pasos_p='Importe fijo por paso, por Revolut. Cada pago confirma una parte real de la expedición: tu plaza, tu cama arriba, la tasa de paso y el guía.',
   paso=dict(plaza=('Tu plaza en el grupo','Bloquea tu fecha y tu sitio. Nos permite reservar la cabaña para todos.'),
             cabana=('Cama en la cabaña de altura','Reservamos tu cama y la cena y desayuno de la cabaña. Es lo que más rápido se agota.'),
             tasa=('Tasa de paso y conservación','La tasa de acceso a la ruta. Se paga por persona y la gestionamos nosotros.'),
             guia=('Guía y transporte','Guía de montaña contigo toda la subida y el transporte de ida y vuelta. Va el último.')),
-  pagar='Pagar con Wise', total='Total por persona', prov='⚠ Importes provisionales hasta publicar fechas.',
+  pagar='Pagar con Revolut', total='Total por persona', prov='⚠ Importes provisionales hasta publicar fechas.',
   fechas_k='Salidas', fechas_h='Fechas de 2027.', fechas_p='Salida sábado, vuelta domingo. Si tu fecha no está, escríbenos.',
   incl_k='Todo listo', incl_h='Qué llevamos nosotros.',
   incl=['Guía de montaña contigo en todo momento','Cabaña reservada, cena y desayuno','Ajuste de equipo y bastón en la 5.ª estación','Plan de aclimatación y paradas de agua','Plan B si el tiempo cierra la cima','Cuaderno de ruta con los cinco sellos'],
@@ -80,12 +80,12 @@ T = {
    ('Descent','Down the Yoshida trail','We come down the sand path. Protected knees, poles, time to eat and the bus back.'),
   ],
   pasos_k='Book by steps', pasos_h='Pay for each part separately.',
-  pasos_p='A fixed price per step, through Wise. Each payment confirms a real part of the expedition: your place, your bed up high, the access fee and the guide.',
+  pasos_p='A fixed price per step, through Revolut. Each payment confirms a real part of the expedition: your place, your bed up high, the access fee and the guide.',
   paso=dict(plaza=('Your place in the group','Holds your date and your spot. It lets us reserve the hut for everyone.'),
             cabana=('Bed in the high hut','We book your bed plus the hut dinner and breakfast. This is what sells out first.'),
             tasa=('Trail access and conservation fee','The fee to enter the route. Paid per person and handled by us.'),
             guia=('Guide and transport','A mountain guide with you the whole climb, plus return transport. This one comes last.')),
-  pagar='Pay with Wise', total='Total per person', prov='⚠ Prices are provisional until dates are published.',
+  pagar='Pay with Revolut', total='Total per person', prov='⚠ Prices are provisional until dates are published.',
   fechas_k='Departures', fechas_h='2027 dates.', fechas_p='Leave Saturday, back Sunday. If your date is not here, write to us.',
   incl_k='All ready', incl_h='What we take care of.',
   incl=['A mountain guide with you throughout','Hut booked, with dinner and breakfast','Gear and pole fitting at the 5th station','Acclimatisation plan and water stops','Plan B if weather closes the summit','Route book with the five stamps'],
@@ -114,12 +114,12 @@ T = {
    ('Descente','Descente par la voie Yoshida','Nous redescendons par le sentier de sable. Genoux protégés, bâtons, temps pour manger et le bus du retour.'),
   ],
   pasos_k='Réservation par étapes', pasos_h='Vous payez chaque chose séparément.',
-  pasos_p='Un montant fixe par étape, via Wise. Chaque paiement confirme une vraie partie de l’expédition : votre place, votre lit en altitude, la taxe d’accès et le guide.',
+  pasos_p='Un montant fixe par étape, via Revolut. Chaque paiement confirme une vraie partie de l’expédition : votre place, votre lit en altitude, la taxe d’accès et le guide.',
   paso=dict(plaza=('Votre place dans le groupe','Bloque votre date et votre place. Elle nous permet de réserver le refuge pour tous.'),
             cabana=('Lit au refuge d’altitude','Nous réservons votre lit, plus le dîner et le petit-déjeuner du refuge. C’est ce qui part en premier.'),
             tasa=('Taxe d’accès et de préservation','La taxe d’entrée sur le parcours. Payée par personne et gérée par nous.'),
             guia=('Guide et transport','Un guide de montagne avec vous pendant toute l’ascension et le transport aller-retour. Cette étape vient en dernier.')),
-  pagar='Payer avec Wise', total='Total par personne', prov='⚠ Montants provisoires jusqu’à la publication des dates.',
+  pagar='Payer avec Revolut', total='Total par personne', prov='⚠ Montants provisoires jusqu’à la publication des dates.',
   fechas_k='Départs', fechas_h='Dates 2027.', fechas_p='Départ le samedi, retour le dimanche. Si votre date n’y est pas, écrivez-nous.',
   incl_k='Tout est prêt', incl_h='Ce dont nous nous occupons.',
   incl=['Un guide de montagne avec vous en permanence','Refuge réservé, dîner et petit-déjeuner','Réglage du matériel et du bâton à la 5e station','Plan d’acclimatation et pauses d’eau','Plan B si la météo ferme le sommet','Carnet de route avec les cinq tampons'],
@@ -156,27 +156,27 @@ for _l in VIAJE: T[_l].update({'v_' + a: b for a, b in VIAJE[_l].items()})
 UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'fr': {'g': 'par groupe (jusqu’à 6)', 'p': 'par personne'}}
 EX = {
  'es': dict(total='Ejemplo: grupo de {n} personas', 
-   pasos_p='Importe fijo por paso, por Wise. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
+   pasos_p='Importe fijo por paso, por Revolut. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
    fechas_p='Salida sábado, vuelta domingo, nunca en viernes. Fechas previstas; se confirman cuando abren las reservas de cabañas. Si tu fecha no está, escríbenos.',
-   desc='Sube el Monte Fuji con guía profesional por la ruta Yoshida: cabaña reservada a 3.000 m, amanecer en la cima, tasa y transporte gestionados. Precios claros y reserva por pasos con Wise.',
-   faq=[('¿Cuánto cuesta subir el Monte Fuji con guía?','Guía privado 68.000 ¥ por grupo de hasta 6 personas, más la cabaña (⚠ unos 14.000 ¥ por persona con cena y desayuno) y la tasa de paso (⚠ 4.000 ¥ por persona en 2026). Para 2 personas, ⚠ unos 104.000 ¥ en total.'),
-        ('¿Con cuánta antelación hay que reservar?','Las cabañas del Fuji se agotan en días: en 2026 abrieron las reservas el 27 de abril. Para julio y agosto, escríbenos cuanto antes (idealmente 3 meses antes) y te guardamos cama en cuanto abran.'),
+   desc='Sube el Monte Fuji con guía profesional por la ruta Yoshida: cabaña reservada a 3.000 m, amanecer en la cima, tasa y transporte gestionados. Precios claros y reserva por pasos con Revolut.',
+   faq=[('¿Cuánto cuesta subir el Monte Fuji con guía?','Guía privado 68.000 ¥ por grupo de hasta 6 personas, más la cabaña (⚠ unos 14.000 ¥ por persona con cena y desayuno) y la tasa de paso (✅ 4.000 ¥ por persona, cifra oficial 2026). Para 2 personas, ⚠ unos 104.000 ¥ en total.'),
+        ('¿Con cuánta antelación hay que reservar?','Las cabañas del Fuji se agotan en días: en 2026 el sistema oficial de paso abrió el 27 de abril y muchas cabañas abren sus reservas hacia mayo. Para julio y agosto, escríbenos cuanto antes (idealmente 3 meses antes) y te guardamos cama en cuanto abran.'),
         ('¿Quién es el guía?','Tony, guía de senderismo profesional que va contigo toda la subida, marca el ritmo, decide el plan B y se ocupa de la cabaña, la tasa y el transporte.'),
         ('¿Y si hace mal tiempo o cancelo?','Si el parte impide subir, movemos la salida o devolvemos lo no consumido. La cabaña aplica sus propias condiciones de cancelación, que te damos por escrito antes de pagar. ⚠ Política exacta por confirmar.')]),
  'en': dict(total='Example: group of {n}', 
-   pasos_p='Fixed amount per step, through Wise. You pay each thing separately: the booking deposit, your bed up high, the trail fee and the rest of the guide.',
+   pasos_p='Fixed amount per step, through Revolut. You pay each thing separately: the booking deposit, your bed up high, the trail fee and the rest of the guide.',
    fechas_p='Leave Saturday, back Sunday, never on a Friday. Planned dates, confirmed when hut bookings open. If your date is not listed, message us.',
-   desc='Climb Mount Fuji with a professional guide on the Yoshida Trail: hut reserved at 3,000 m, summit sunrise, fee and transport handled. Clear prices, step-by-step booking with Wise.',
-   faq=[('How much does it cost to climb Mount Fuji with a guide?','Private guide ¥68,000 per group of up to 6, plus the hut (⚠ about ¥14,000 per person with dinner and breakfast) and the trail fee (⚠ ¥4,000 per person in 2026). For 2 people, ⚠ about ¥104,000 in total.'),
-        ('How far ahead should I book?','Fuji huts sell out within days: in 2026 bookings opened on 27 April. For July and August, message us as early as possible (ideally 3 months ahead) and we hold your bed as soon as they open.'),
+   desc='Climb Mount Fuji with a professional guide on the Yoshida Trail: hut reserved at 3,000 m, summit sunrise, fee and transport handled. Clear prices, step-by-step booking with Revolut.',
+   faq=[('How much does it cost to climb Mount Fuji with a guide?','Private guide ¥68,000 per group of up to 6, plus the hut (⚠ about ¥14,000 per person with dinner and breakfast) and the trail fee (✅ ¥4,000 per person, official 2026 figure). For 2 people, ⚠ about ¥104,000 in total.'),
+        ('How far ahead should I book?','Fuji huts sell out within days: in 2026 the official trail-pass system opened on 27 April and many huts open bookings around May. For July and August, message us as early as possible (ideally 3 months ahead) and we hold your bed as soon as they open.'),
         ('Who is the guide?','Tony, a professional hiking guide who stays with you the whole climb, sets the pace, decides the plan B and handles the hut, the fee and the transport.'),
         ('What if the weather is bad or I cancel?','If the forecast stops us, we move the departure or refund what is unused. The hut applies its own cancellation terms, which we give you in writing before you pay. ⚠ Exact policy to be confirmed.')]),
  'fr': dict(total='Exemple : groupe de {n} personnes',
-   pasos_p='Montant fixe par étape, via Wise. Vous payez chaque chose séparément : l’acompte de la place, le lit en altitude, la taxe d’accès et le reste du guide.',
+   pasos_p='Montant fixe par étape, via Revolut. Vous payez chaque chose séparément : l’acompte de la place, le lit en altitude, la taxe d’accès et le reste du guide.',
    fechas_p='Départ le samedi, retour le dimanche, jamais le vendredi. Dates prévues, confirmées à l’ouverture des réservations des refuges. Si votre date n’y est pas, écrivez-nous.',
-   desc='Gravissez le mont Fuji avec un guide professionnel par la voie Yoshida : refuge réservé à 3 000 m, lever du soleil au sommet, taxe et transport gérés. Prix clairs, réservation étape par étape avec Wise.',
-   faq=[('Combien coûte l’ascension du Fuji avec un guide ?','Guide privé 68 000 ¥ par groupe de 6 personnes maximum, plus le refuge (⚠ environ 14 000 ¥ par personne avec dîner et petit-déjeuner) et la taxe d’accès (⚠ 4 000 ¥ par personne en 2026). Pour 2 personnes, ⚠ environ 104 000 ¥ au total.'),
-        ('Combien de temps à l’avance faut-il réserver ?','Les refuges du Fuji sont complets en quelques jours : en 2026, les réservations ont ouvert le 27 avril. Pour juillet et août, écrivez-nous au plus tôt (idéalement 3 mois avant) et nous bloquons votre lit dès l’ouverture.'),
+   desc='Gravissez le mont Fuji avec un guide professionnel par la voie Yoshida : refuge réservé à 3 000 m, lever du soleil au sommet, taxe et transport gérés. Prix clairs, réservation étape par étape avec Revolut.',
+   faq=[('Combien coûte l’ascension du Fuji avec un guide ?','Guide privé 68 000 ¥ par groupe de 6 personnes maximum, plus le refuge (⚠ environ 14 000 ¥ par personne avec dîner et petit-déjeuner) et la taxe d’accès (✅ 4 000 ¥ par personne, chiffre officiel 2026). Pour 2 personnes, ⚠ environ 104 000 ¥ au total.'),
+        ('Combien de temps à l’avance faut-il réserver ?','Les refuges du Fuji sont complets en quelques jours : en 2026, le système officiel de réservation du passage a ouvert le 27 avril et beaucoup de refuges ouvrent leurs réservations vers mai. Pour juillet et août, écrivez-nous au plus tôt (idéalement 3 mois avant) et nous bloquons votre lit dès l’ouverture.'),
         ('Qui est le guide ?','Tony, guide de randonnée professionnel qui reste avec vous pendant toute la montée, donne le rythme, décide du plan B et s’occupe du refuge, de la taxe et du transport.'),
         ('Et si le temps est mauvais ou si j’annule ?','Si la météo l’empêche, nous reportons le départ ou remboursons ce qui n’est pas consommé. Le refuge applique ses propres conditions d’annulation, que nous vous donnons par écrit avant le paiement. ⚠ Politique exacte à confirmer.')]),
 }
@@ -211,13 +211,13 @@ STAMP = {'es': 'Aquí se estampa el sello de hierro en tu bastón de peregrino.'
          'en': 'Here the iron-brand stamp is pressed onto your walking stick.',
          'fr': 'Ici, le tampon de fer est pressé sur votre bâton de marche.'}
 PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web; 30 % de señal, resto un mes antes).',
-               'Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (10.000–15.000 ¥ según cabaña) y tasa ⚠ 4.000 ¥ por persona (la de 2026; la de 2027 aún no se ha publicado).',
+               'Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (rango 2026 publicado: 10.000–15.000 ¥ según cabaña; lo fijan ellas) y tasa ✅ 4.000 ¥ por persona (cifra oficial 2026 de la prefectura de Yamanashi; la de 2027 aún no se ha publicado).',
                'Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos.'],
         'en': ["Guide ✅ ¥68,000 per group (this site's hiking rate; 30% deposit, balance one month before).",
-               'Hut ⚠ ¥14,000 per person with dinner and breakfast (¥10,000–15,000 depending on the hut) and fee ⚠ ¥4,000 per person (the 2026 figure; 2027 not yet published).',
+               'Hut ⚠ ¥14,000 per person with dinner and breakfast (published 2026 range: ¥10,000–15,000 depending on the hut; set by the huts) and fee ✅ ¥4,000 per person (official 2026 figure from Yamanashi Prefecture; 2027 not yet published).',
                'We confirm the exact amount before charging. Each step link is for 1 person: for more, message us.'],
         'fr': ['Guide ✅ 68 000 ¥ par groupe (tarif randonnée de ce site ; acompte de 30 %, solde un mois avant).',
-               'Refuge ⚠ 14 000 ¥ par personne avec dîner et petit-déjeuner (10 000–15 000 ¥ selon le refuge) et taxe ⚠ 4 000 ¥ par personne (celle de 2026 ; 2027 pas encore publiée).',
+               'Refuge ⚠ 14 000 ¥ par personne avec dîner et petit-déjeuner (fourchette publiée 2026 : 10 000–15 000 ¥ selon le refuge ; fixée par eux) et taxe ✅ 4 000 ¥ par personne (chiffre officiel 2026 de la préfecture de Yamanashi ; 2027 pas encore publié).',
                'Nous confirmons le montant exact avant d’encaisser. Le lien de chaque étape est pour 1 personne : pour plus, écrivez-nous.']}
 # Dato real «cómo se paga» (30 % de señal, resto un mes antes: ya está en PROV)
 PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'fr': 'Acompte 30 % · solde un mois avant'}
@@ -365,7 +365,7 @@ def journal(lang):
       (K['quien'], fq[2][1], UN[lang]['g']),
       (P['cabana'][0], cut(RESERVA[lang], 110), precio('cabana', True)),
       (K['cabana'], est_[2][2], cf(3)),
-      (P['tasa'][0], P['tasa'][1], precio('tasa', True)),
+      (P['tasa'][0], P['tasa'][1], precio('tasa')),
       (K['precio'], fq[0][1], tot_ej),
       (K['pago'], inc[1], PAGO[lang]),
       (K['canc'], fq[3][1], inc[4]),
@@ -390,7 +390,7 @@ def journal(lang):
     for k, v, u in PASOS:
         nm, ds = t['paso'][k]
         n_ = PASOS.index((k, v, u)) + 1
-        pasos += f'<div class="p"><div><span class="k">0{n_}</span><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank"><span>Wise</span></a></div>'
+        pasos += f'<div class="p"><div><span class="k">0{n_}</span><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{REVOLUT}?amount={v}&amp;currency=JPY&amp;note={urllib.parse.quote('Fuji 2027 ' + nm)}" rel="noopener" target="_blank"><span>Revolut</span></a></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
     nt = ''.join(f'<p class="nt">{H.escape(x)}</p>' for x in PROV[lang])
     card = (f'<div class="rsv-card"><div class="rsv-top"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p></div>'
