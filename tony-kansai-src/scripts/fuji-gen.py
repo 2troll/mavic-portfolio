@@ -202,7 +202,7 @@ def perfil_svg(t):
 
 import re, html as H, urllib.parse
 BASE_HTML = (RAIZ / 'scripts' / 'fuji-journal-base.html').read_text(encoding='utf-8')
-CRED = {'es': 'Hanma Studio', 'en': 'Hanma Studio', 'fr': 'Hanma Studio'}
+CRED = {'es': 'Hanma Labs', 'en': 'Hanma Labs', 'fr': 'Hanma Labs'}
 # Textos de interfaz del original, traducidos (ya no queda texto suyo a la vista)
 UI = {'es': {'Start': 'Empezar', 'Click and hold': 'Mantén pulsado', 'Close': 'Cerrar', 'Scroll ↓': 'Desliza ↓', 'Begin Journey': 'Empezar la subida', 'Sound': 'Sonido', 'Path': 'Ruta', 'Intro': 'Inicio',
             'Final thoughts': 'Reservar', 'Stations': 'estaciones', 'meters': 'metros', 'Station info / もっと読む': 'Más información', 'NEXT 次の駅': 'Siguiente estación', 'Start<br>over': 'Volver<br>al inicio', 'Start Over': 'Volver al inicio'},
@@ -241,8 +241,18 @@ FONT_CSS = """
 .info__dates{font-size:13px!important}.info__price{font-size:19px!important}.tk-ficha .m{font-size:13px}.tk-ficha .f b{font-size:16px}
 .rsv-card h2{font-size:clamp(20px,2.1vw,30px)!important}.rsv-card .p>b{font-size:18px!important}.rsv-card .tot{font-size:14px!important}.rsv-card .p div b{font-size:13px!important}.rsv-fm h3{font-size:21px}
 @media (aspect-ratio <= 1){.info__dates,.info__price{display:none!important}html body .info__more .info__more-text+.info__more-text{display:none!important}}
-html body .outro{position:fixed;inset:0;z-index:99999;background:#0e1424;color:#f6f0e4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .5s}
-html body .outro.on{visibility:visible;cursor:pointer}html body .outro p{margin:0;font-family:'Dela Gothic One',sans-serif;font-size:clamp(24px,4.6vw,56px);line-height:1.15}html body .outro small{font:500 13px 'DM Sans',sans-serif;opacity:.7;letter-spacing:.04em}
+html body .outro{position:fixed;inset:0;z-index:99999;background:rgba(14,20,36,0);color:#e8f4ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;visibility:hidden;pointer-events:none;transition:background 1.1s ease 1s}
+html body .outro.frz{visibility:visible;pointer-events:auto}html body .outro.on{background:#0e1424;cursor:pointer}
+html body .outro .ct{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transition:opacity 1.4s ease 1.9s;position:relative;z-index:2}html body .outro.on .ct{opacity:1}
+html body .outro p{margin:0;font-family:'Dela Gothic One',sans-serif;font-size:clamp(24px,4.6vw,56px);line-height:1.15;color:#f2f9ff;text-shadow:0 0 18px rgba(170,215,255,.55),0 2px 0 rgba(120,170,215,.5)}
+html body .outro small{font:500 13px 'DM Sans',sans-serif;color:#cfe6fa;opacity:.85;letter-spacing:.04em}
+html body .outro .lb{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}html body .outro .lb img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px rgba(200,230,255,.5),0 0 22px rgba(150,205,255,.35)}
+html body .outro .lb b{font:400 15px 'Dela Gothic One',sans-serif;color:#f2f9ff;text-shadow:0 0 12px rgba(170,215,255,.6)}
+html body .outro .sgn{position:absolute;right:5vw;bottom:5vh;width:min(190px,34vw);filter:brightness(0) invert(1) drop-shadow(0 0 8px rgba(170,215,255,.6));opacity:0;transition:opacity 1.4s ease 2.4s;z-index:2}html body .outro.on .sgn{opacity:.9}
+html body .outro .sh{position:absolute;inset:0;background:linear-gradient(135deg,rgba(236,247,255,.9),rgba(160,200,235,.78) 55%,rgba(220,240,255,.88));opacity:0;transition:opacity .8s ease;will-change:transform,opacity}
+html body .outro.frz .sh{opacity:1}
+html body .outro.on .sh{transition:transform 1.5s cubic-bezier(.55,.05,.9,.6) var(--d),opacity 1.3s ease var(--d);transform:translate(var(--tx),115vh) rotate(var(--r));opacity:0}
+@media (prefers-reduced-motion:reduce){html body .outro .sh{display:none}html body .outro,html body .outro .ct,html body .outro .sgn{transition:none}}
 html body .ai-txt{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:normal}
 html body .info__dates,html body .info__price,html body .info__sub{display:none!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff8a6e;outline-offset:2px}
@@ -475,7 +485,7 @@ def journal(lang):
             f'<div class="rsv-bot"><div class="rsv-grid">{pasos}</div>'
             f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}: {yen(total, lang)}</span><a class="b js-fm" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div></div>'
             f'<div class="rsv-nt">{nt}</div>'
-            f'<div class="rsv-sg"><img class="f" src="/v7/fuji-viaje/firma-tony-hanma-azul.png" alt="Tony Hanma"><span class="sl"><img src="/v7/fuji-viaje/iniciales-th-azul.png" alt="TH"></span><small>{FORM[lang]["sg"]}</small></div></div>' + form_html(lang, wa))
+            f'<div class="rsv-sg"><img class="f" src="/v7/fuji-viaje/firma-tony-hanma-azul.png" alt="Tony Hanma"><small>{FORM[lang]["sg"]}</small></div></div>' + form_html(lang, wa))
     body = re.sub(r'<div class="final__text".*?</div><div class="final__nav"', lambda m: f'<div class="final__text">{card}</div><div class="final__nav"', body, count=1, flags=re.S)
     body = re.sub(r'href="https://www.halfof8.com"( data-pointer-state="hidden")?>halfof8.com</a>', lambda m: f'href="/{lang}/"' + (m.group(1) or '') + '>tonykansaiguide.com</a>', body)
     body = body.replace('>Scroll to start<', '>Scroll ↓<').replace('合目', '').replace('メートル', '')
@@ -511,13 +521,18 @@ var u=m.dataset.wa+"?text="+encodeURIComponent(t);if(!window.open(u,"_blank","no
       + '<script>(function(){var b=document.querySelector(".tk-pill"),o=document.querySelector(".tk-pr");if(!b||!o)return;var inn=o.querySelector(".tk-in");b.addEventListener("click",function(){if(!inn.firstChild){var c=document.querySelector(".rsv-card");if(c){var k=c.cloneNode(true);k.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id")});k.querySelectorAll("a.b").forEach(function(n){n.remove()});inn.appendChild(k)}}o.hidden=false;document.documentElement.style.overflow="hidden"});function cl(){o.hidden=true;document.documentElement.style.overflow=""}o.querySelector(".tk-x").addEventListener("click",cl);o.querySelector(".tk-go").addEventListener("click",function(){cl();var f=document.getElementById("rsvfm");if(f){f.classList.add("on");var i=f.querySelector("input");if(i)i.focus()}});addEventListener("keydown",function(e){if(e.key==="Escape"&&!o.hidden)cl()})})()</script>')
     snow = '<script src="/v7/fuji-viaje/snowflakes.min.js" defer></script><script>addEventListener("load",function(){if(!window.Snowflakes||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var m=matchMedia("(aspect-ratio <= 1)").matches;var s=new Snowflakes({color:"#ffffff",count:m?22:46,minSize:6,maxSize:m?14:18,minOpacity:.35,maxOpacity:.85,speed:.7,rotation:false,wind:true,zIndex:4});var f=function(){document.querySelector(".outro.on")||document.querySelector(".__final")?s.hide&&s.hide():s.show&&s.show()};setInterval(f,1500)})</script>'
     ficha = ficha + pill + snow
-    body = body.replace('</body>', f'<div class="ai-txt">{ai}</div><div class="outro" aria-hidden="true"><p>{H.escape(ou[0])}</p><small>Hanma Studio</small><small>{H.escape(ou[1])}</small></div>' + ficha + '''<script>(function(){var o=document.querySelector(".outro"),a=0,y0=0,W=700;function bot(){return scrollY>=document.documentElement.scrollHeight-innerHeight-3}
-function set(v){a=Math.max(0,Math.min(W,v));o.style.opacity=a/W;o.classList.toggle("on",a>W*.35)}
-addEventListener("wheel",function(e){if(bot()||a>0)set(a+e.deltaY)},{passive:true});
+    body = body.replace('</body>', f'<div class="ai-txt">{ai}</div><div class="outro" aria-hidden="true"><div class="sg"></div><div class="ct"><p>{H.escape(ou[0])}</p><div class="lb"><img src="/v7/fuji-viaje/hanma-labs.svg" alt="Hanma Labs"><b>Hanma Labs</b></div><small>{H.escape(ou[1])}</small></div><img class="sgn" src="/v7/fuji-viaje/firma-tony-hanma-azul.png" alt="Tony Hanma"></div>' + ficha + '''<script>(function(){var o=document.querySelector(".outro"),sg=o.querySelector(".sg"),a=0,y0=0,W=900,built=0,lock=0;
+function build(){if(built)return;built=1;var C=7,R=5,pts=[],i,j,f="";for(j=0;j<=R;j++){pts[j]=[];for(i=0;i<=C;i++){var jx=(i>0&&i<C)?(Math.random()-.5)*7:0,jy=(j>0&&j<R)?(Math.random()-.5)*9:0;pts[j][i]=[i/C*100+jx,j/R*100+jy]}}
+function tri(p,q,r){var d=document.createElement("i");d.className="sh";d.style.clipPath="polygon("+[p,q,r].map(function(v){return v[0].toFixed(1)+"% "+v[1].toFixed(1)+"%"}).join(",")+")";var cx=(p[0]+q[0]+r[0])/3;d.style.setProperty("--tx",((cx-50)*.5+(Math.random()-.5)*14).toFixed(1)+"vw");d.style.setProperty("--r",((Math.random()-.5)*70).toFixed(0)+"deg");d.style.setProperty("--d",(Math.random()*.7+(1-(p[1]+q[1]+r[1])/300)*.5).toFixed(2)+"s");sg.parentNode.insertBefore(d,sg)}
+for(j=0;j<R;j++)for(i=0;i<C;i++){var A=pts[j][i],B=pts[j][i+1],Cc=pts[j+1][i],D=pts[j+1][i+1];if((i+j)%2){tri(A,B,D);tri(A,D,Cc)}else{tri(A,B,Cc);tri(B,D,Cc)}}}
+function bot(){var h=document.documentElement.scrollHeight;return h>innerHeight*3&&scrollY>=h-innerHeight-3}
+function set(v){a=Math.max(0,Math.min(W,v));if(a>W*.2){build();o.classList.add("frz")}else if(!lock)o.classList.remove("frz");if(a>W*.62)o.classList.add("on");else if(!lock)o.classList.remove("on");if(a>=W*.62)lock=1}
+function reset(){lock=0;a=0;o.classList.remove("on");o.classList.remove("frz")}
+addEventListener("wheel",function(e){if(lock){if(e.deltaY<-120)reset();return}if(bot()||a>0)set(a+e.deltaY)},{passive:true});
 addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
-addEventListener("touchmove",function(e){if(bot()||a>0){set(a+(y0-e.touches[0].clientY)*.6);y0=e.touches[0].clientY}},{passive:true});
-addEventListener("keydown",function(e){if((e.key==="ArrowDown"||e.key==="PageDown"||e.key==="End")&&bot())set(a+260);else if(a>0&&(e.key==="ArrowUp"||e.key==="PageUp"||e.key==="Home"))set(0)});
-addEventListener("scroll",function(){if(a>0&&!bot())set(0)},{passive:true});o.addEventListener("click",function(){set(0)})})()</script></body>''', 1)
+addEventListener("touchmove",function(e){var d=y0-e.touches[0].clientY;y0=e.touches[0].clientY;if(lock){return}if(bot()||a>0)set(a+d*.9)},{passive:true});
+addEventListener("keydown",function(e){if(lock){if(e.key==="ArrowUp"||e.key==="PageUp"||e.key==="Home")reset();return}if((e.key==="ArrowDown"||e.key==="PageDown"||e.key==="End")&&bot())set(a+300)});
+addEventListener("scroll",function(){if(!lock&&a>0&&scrollY<document.documentElement.scrollHeight-innerHeight-160)reset()},{passive:true});o.addEventListener("click",reset)})()</script></body>''', 1)
     ORD = {'es': {'5th Station': '5.ª estación', '7th Tomoe Kan': 'Tomoe Kan (7.ª)', '8th Tomoe Kan': 'Tomoe Kan (8.ª)'}, 'en': {}, 'fr': {'5th Station': '5e station', '7th Tomoe Kan': 'Tomoe Kan (7e)', '8th Tomoe Kan': 'Tomoe Kan (8e)'}}[lang]
     for k_, v_ in ORD.items(): body = body.replace(k_, v_)
     body = body.replace('<!doctype', '<!doctype')
