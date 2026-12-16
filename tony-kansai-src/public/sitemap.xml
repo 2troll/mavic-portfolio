@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -27,7 +27,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -36,7 +36,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -45,7 +45,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1973,7 +1973,7 @@
   </url>
   <url>
     <loc>https://tonykansaiguide.com/es/calculadora-guia/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2069,13 +2069,13 @@
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/private-guide-calculator/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ar/private-guide-calculator/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2231,7 +2231,7 @@
   </url>
   <url>
     <loc>https://tonykansaiguide.com/partners/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2249,6 +2249,66 @@
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ar/wazaif/murshida-muslima/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/empleo/guia-espanol-japon/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/ja/kyujin/supeingo-gaido/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/en/careers/tour-guide-japan/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/it/lavoro/guida-turistica-giappone/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/fr/emploi/guide-touristique-japon/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/de/jobs/reisefuehrer-japan/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/pt/vagas/guia-turismo-japao/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/ko/jobs/tour-guide-japan/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/zh/jobs/tour-guide-japan/</loc>
+    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/zh-tw/jobs/tour-guide-japan/</loc>
     <lastmod>2026-11-25T13:14:39+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -2352,14 +2412,32 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://tonykansaiguide.com/partners/gulf-vip/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/partners/gulf-vip/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/partners/gulf-vip/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/partners/gulf-vip/"/>
+    <lastmod>2026-12-07T12:41:37+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/partners/gulf-vip/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/partners/gulf-vip/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/partners/gulf-vip/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/partners/gulf-vip/"/>
+    <lastmod>2026-12-07T12:41:37+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://tonykansaiguide.com/en/usa/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/es/usa/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2372,7 +2450,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/soprovozhdenie-aeroport-otel-yaponiya/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tonykansaiguide.com/tr/havalimani-otel-refakatci-japonya/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-to-hotel-escort-japan/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2385,7 +2463,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/soprovozhdenie-aeroport-otel-yaponiya/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tonykansaiguide.com/tr/havalimani-otel-refakatci-japonya/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-to-hotel-escort-japan/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2398,7 +2476,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/soprovozhdenie-aeroport-otel-yaponiya/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tonykansaiguide.com/tr/havalimani-otel-refakatci-japonya/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-to-hotel-escort-japan/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2411,7 +2489,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/soprovozhdenie-aeroport-otel-yaponiya/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tonykansaiguide.com/tr/havalimani-otel-refakatci-japonya/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-to-hotel-escort-japan/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2424,7 +2502,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/soprovozhdenie-aeroport-otel-yaponiya/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tonykansaiguide.com/tr/havalimani-otel-refakatci-japonya/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-to-hotel-escort-japan/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2437,7 +2515,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/soprovozhdenie-aeroport-otel-yaponiya/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tonykansaiguide.com/tr/havalimani-otel-refakatci-japonya/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-to-hotel-escort-japan/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2446,7 +2524,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kansai-airport-to-kyoto-with-kids-and-luggage/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/aeropuerto-kansai-a-kioto-con-ninos-y-maletas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kansai-airport-to-kyoto-with-kids-and-luggage/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2455,7 +2533,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kansai-airport-to-kyoto-with-kids-and-luggage/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/aeropuerto-kansai-a-kioto-con-ninos-y-maletas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kansai-airport-to-kyoto-with-kids-and-luggage/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2464,7 +2542,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/arriving-late-at-night-kansai-airport/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/llegar-de-noche-aeropuerto-kansai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/arriving-late-at-night-kansai-airport/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2473,7 +2551,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/arriving-late-at-night-kansai-airport/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/llegar-de-noche-aeropuerto-kansai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/arriving-late-at-night-kansai-airport/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2482,7 +2560,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/airport-assistance-japan-elderly-parents/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/asistencia-aeropuerto-japon-personas-mayores/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-assistance-japan-elderly-parents/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2491,7 +2569,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/airport-assistance-japan-elderly-parents/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/asistencia-aeropuerto-japon-personas-mayores/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/airport-assistance-japan-elderly-parents/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-04T23:12:36+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2500,7 +2578,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/"/>
-    <lastmod>2026-12-03T05:30:19+09:00</lastmod>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2509,7 +2587,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/"/>
-    <lastmod>2026-12-03T05:30:19+09:00</lastmod>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2518,7 +2596,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/toledo-segovia-day-trip-from-madrid/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/excursion-toledo-segovia-desde-madrid/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/toledo-segovia-day-trip-from-madrid/"/>
-    <lastmod>2026-12-03T05:30:19+09:00</lastmod>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2527,25 +2605,415 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/toledo-segovia-day-trip-from-madrid/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/excursion-toledo-segovia-desde-madrid/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/toledo-segovia-day-trip-from-madrid/"/>
-    <lastmod>2026-12-03T05:30:19+09:00</lastmod>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tonykansaiguide.com/madrid/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/madrid/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/madrid/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/madrid/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/concierge-on-demand/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/concierge-on-demand/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/conserjeria-bajo-demanda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/concierge-on-demand/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/conserjeria-bajo-demanda/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/concierge-on-demand/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/conserjeria-bajo-demanda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/concierge-on-demand/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/weddings-and-celebrations/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/weddings-and-celebrations/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/bodas-y-celebraciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/weddings-and-celebrations/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/bodas-y-celebraciones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/weddings-and-celebrations/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/bodas-y-celebraciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/weddings-and-celebrations/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/students-and-relocation-support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/students-and-relocation-support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/estudiantes-y-reubicacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/students-and-relocation-support/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/estudiantes-y-reubicacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/students-and-relocation-support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/estudiantes-y-reubicacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/students-and-relocation-support/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/medical-and-wellbeing-companion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/medical-and-wellbeing-companion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/acompanante-medico-y-bienestar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/medical-and-wellbeing-companion/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/acompanante-medico-y-bienestar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/medical-and-wellbeing-companion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/acompanante-medico-y-bienestar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/medical-and-wellbeing-companion/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/introductions-and-local-network/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/introductions-and-local-network/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/contactos-y-red-local/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/introductions-and-local-network/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/contactos-y-red-local/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/introductions-and-local-network/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/contactos-y-red-local/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/introductions-and-local-network/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/delegations-and-vip-visits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/delegations-and-vip-visits/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/delegaciones-y-visitas-vip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/delegations-and-vip-visits/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/delegaciones-y-visitas-vip/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/delegations-and-vip-visits/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/delegaciones-y-visitas-vip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/delegations-and-vip-visits/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/trade-fairs-and-business-meetings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/trade-fairs-and-business-meetings/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/ferias-y-reuniones-de-negocios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/trade-fairs-and-business-meetings/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/ferias-y-reuniones-de-negocios/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/trade-fairs-and-business-meetings/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/ferias-y-reuniones-de-negocios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/trade-fairs-and-business-meetings/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/errands-courier-and-delivery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/errands-courier-and-delivery/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/recados-mensajeria-y-entregas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/errands-courier-and-delivery/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/recados-mensajeria-y-entregas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/errands-courier-and-delivery/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/recados-mensajeria-y-entregas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/errands-courier-and-delivery/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/business-interpreting-and-negotiation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/business-interpreting-and-negotiation/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/interprete-y-negociacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/business-interpreting-and-negotiation/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/interprete-y-negociacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/business-interpreting-and-negotiation/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/interprete-y-negociacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/business-interpreting-and-negotiation/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/executive-companion-and-escort/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/executive-companion-and-escort/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/acompanante-para-ejecutivos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/executive-companion-and-escort/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/acompanante-para-ejecutivos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/executive-companion-and-escort/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/acompanante-para-ejecutivos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/executive-companion-and-escort/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/arrival-and-transport/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/arrival-and-transport/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/llegada-y-transporte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/arrival-and-transport/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/llegada-y-transporte/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/arrival-and-transport/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/llegada-y-transporte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/arrival-and-transport/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/stay-and-settle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/stay-and-settle/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/alojamiento-y-primeros-dias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/stay-and-settle/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/alojamiento-y-primeros-dias/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/stay-and-settle/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/alojamiento-y-primeros-dias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/stay-and-settle/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/muslim-friendly-madrid/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/muslim-friendly-madrid/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/madrid-halal-y-musulman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/muslim-friendly-madrid/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/madrid-halal-y-musulman/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/muslim-friendly-madrid/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/madrid-halal-y-musulman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/muslim-friendly-madrid/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/families-and-seniors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/families-and-seniors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/familias-y-mayores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/families-and-seniors/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/familias-y-mayores/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/families-and-seniors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/familias-y-mayores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/families-and-seniors/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/agencies-and-groups/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/agencies-and-groups/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/agencias-y-grupos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/agencies-and-groups/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/agencias-y-grupos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/agencies-and-groups/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/agencias-y-grupos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/agencies-and-groups/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/shopping-books-and-gifts/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/shopping-books-and-gifts/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/compras-libros-y-regalos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/shopping-books-and-gifts/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/compras-libros-y-regalos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/shopping-books-and-gifts/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/compras-libros-y-regalos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/shopping-books-and-gifts/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/paperwork-and-practical-help/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/paperwork-and-practical-help/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/tramites-y-ayuda-practica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/paperwork-and-practical-help/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/tramites-y-ayuda-practica/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/paperwork-and-practical-help/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/tramites-y-ayuda-practica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/paperwork-and-practical-help/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/football-and-events/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/football-and-events/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/futbol-y-eventos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/football-and-events/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/futbol-y-eventos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/football-and-events/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/futbol-y-eventos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/football-and-events/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/spain-and-canary-islands/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/spain-and-canary-islands/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/espana-y-canarias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/spain-and-canary-islands/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/espana-y-canarias/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/spain-and-canary-islands/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/espana-y-canarias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/spain-and-canary-islands/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/services/ask-for-anything/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/ask-for-anything/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/pide-lo-que-necesites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/ask-for-anything/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/madrid/es/servicios/pide-lo-que-necesites/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/madrid/services/ask-for-anything/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/madrid/es/servicios/pide-lo-que-necesites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/madrid/services/ask-for-anything/"/>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://tonykansaiguide.com/madrid/madrid-private-walking-tour/</loc>
-    <lastmod>2026-12-03T05:30:19+09:00</lastmod>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/madrid/madrid-food-tour/</loc>
-    <lastmod>2026-12-03T05:30:19+09:00</lastmod>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/madrid/real-madrid-bernabeu-and-football-tour/</loc>
-    <lastmod>2026-12-03T05:30:19+09:00</lastmod>
+    <lastmod>2026-12-11T18:26:20+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -2566,6 +3034,62 @@
     <lastmod>2026-12-04T22:26:21+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/ar/murshid-maghribi-kansai/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <lastmod>2026-12-11T02:15:25+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/fr/guide-marocain-kansai/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <lastmod>2026-12-11T02:15:25+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <lastmod>2026-12-11T02:15:25+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/guia-marroqui-kansai/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
+    <lastmod>2026-12-11T02:15:25+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/it/guida-privata-giappone-kansai/</loc>
+    <lastmod>2026-12-08T10:43:34+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/viaje-tailandia-camboya-vietnam/</loc>
+    <lastmod>2026-12-09T22:59:45+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/zh/</loc>
@@ -2602,481 +3126,481 @@
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/otono/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/invierno/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/primavera/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/en/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/en/autumn/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/en/winter/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/en/spring/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/ar/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/ar/autumn/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/ar/winter/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tiktok/ar/spring/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/condiciones/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/organizar-viaje-japon-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-grupo-10-personas/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/transporte-privado-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/ryokan-y-montana-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/itinerario-japon-a-medida/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/japon-vip-a-medida/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/guia-en-espanol-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-espana/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-mexico/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-centroamerica/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/tasas-turisticas-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/habitaciones-familia-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/comer-en-japon-en-grupo/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/tarjeta-icoca-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/aeropuerto-al-hotel-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/shinkansen-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-con-ninos/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/agencias-receptivo-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/japon-y-corea-del-sur/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/kioto-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/osaka-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/tokio-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/nara-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/hakone-y-monte-fuji-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/takayama-y-shirakawago-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/kanazawa-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/hiroshima-y-miyajima-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/itinerario-japon-7-dias-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/itinerario-japon-10-dias-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/itinerario-japon-14-dias-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/universal-studios-japan-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/tokyo-disney-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/sakura-2027-en-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/semana-santa-japon-2027/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/otono-momiji-japon-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/japon-en-invierno-con-ninos/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/vacaciones-de-verano-japon-familia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-quinceanera-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-con-abuelos/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/reunion-familiar-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-graduacion-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/agencias-mexico-receptivo-japon/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/spanish-speaking-family-trips-japan/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/opiniones-clientes/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-colombia/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-argentina/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-chile/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-peru/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/viaje-japon-desde-estados-unidos/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/japon-grupo-amigos-jubilados/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/presupuesto-viaje-japon-familia-dolares/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/familias/vuelos-latinoamerica-japon-escalas/</loc>
-    <lastmod>2026-12-02T22:50:35+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/gid-v-kioto-na-russkom/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/gid-v-osake-na-russkom/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/nara-s-gidom-na-russkom/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/hirosima-i-miyadzima-s-gidom/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/viza-v-yaponiyu-dlya-rossiyan-2026/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/kak-platit-v-yaponii-rossiyaninu/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/kak-dobratsya-iz-rossii-v-yaponiyu/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/marshrut-po-yaponii-na-10-dnej/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/kogda-luchshe-ehat-v-yaponiyu/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/yaponiya-s-detmi-gid/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/eda-v-yaponii-chto-poprobovat/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/shopping-v-yaponii-tax-free/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/otvety/gid-po-yaponii-cena/</loc>
-    <lastmod>2026-11-10T19:46:50+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3237,170 +3761,296 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tonykansaiguide.com/shuhei/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/ja/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/es/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/fr/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/ja/furansugo-lesson/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/ja/supeingo-lesson/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/ja/eigo-toeic-lesson/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/ja/online-taimen-lesson/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/ja/tsuyaku-honyaku/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/ja/gaikokujin-sapoto/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/es/clases-de-japones/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/es/traductor-interprete-japones/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/es/acompanante-tramites-japon/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/es/para-empresas-y-agencias/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/en/japanese-conversation-lessons/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/en/interpreter-translator-japan/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/en/paperwork-and-errands-japan/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/fr/cours-de-japonais/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/shuhei/fr/interprete-traducteur-japon/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tonykansaiguide.com/tr/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/kyoto/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/osaka/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/nara/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/kobe/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/himeji/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-vize/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/helal-yemek-cami/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/osakadan-kyotoya-ulasim/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/kansai-havalimani-ulasim/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-gezi-plani/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/turkce-rehber-japonya/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-ne-zaman-gidilir/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-oncesi-bilinmesi-gerekenler/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/kyoto-bir-gunde/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/osaka-bir-gunde/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/tokyodan-kyotoya/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-balayi/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-aile-cocuk/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/kyoto-helal-restoranlar/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/osaka-helal-restoranlar/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonyada-namaz-vakitleri-ve-mescitler/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/ramazanda-japonya/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-balayi-7-gun/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/turkiyeden-japonyaya-ucus/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/japonya-butce-hesabi/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/kyoto-kimono-kiralama/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/tr/seyahat-acenteleri-icin-turkce-rehber-japonya/</loc>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/tr/turkish-speaking-guide-japan/</loc>
-    <lastmod>2026-11-21T14:01:14+09:00</lastmod>
+    <lastmod>2026-12-06T21:27:11+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3449,12 +4099,42 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://tonykansaiguide.com/es/fuji/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/fuji/"/>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/en/fuji/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/fuji/"/>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/ar/fuji/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/fuji/"/>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://tonykansaiguide.com/es/osaka/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/osaka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/osaka/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/osaka/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3464,7 +4144,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/osaka/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/osaka/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3474,7 +4154,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/osaka/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/osaka/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3484,7 +4164,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3494,7 +4174,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3504,7 +4184,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3514,7 +4194,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/nara/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/nara/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/nara/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3524,7 +4204,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/nara/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/nara/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/nara/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3534,7 +4214,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/nara/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/nara/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/nara/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3544,7 +4224,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kobe/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kobe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kobe/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3554,7 +4234,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kobe/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kobe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kobe/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3564,7 +4244,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kobe/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kobe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kobe/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3574,7 +4254,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/himeji/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/himeji/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/himeji/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3584,7 +4264,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/himeji/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/himeji/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/himeji/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3594,7 +4274,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/himeji/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/himeji/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/himeji/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3604,7 +4284,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/hiroshima/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3614,7 +4294,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/hiroshima/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3624,7 +4304,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/hiroshima/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3634,7 +4314,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/beyond/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/beyond/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/beyond/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3644,7 +4324,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/beyond/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/beyond/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/beyond/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3654,7 +4334,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/beyond/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/beyond/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/beyond/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3663,7 +4343,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/hiroshima/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3672,7 +4352,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/hiroshima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/hiroshima/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3681,7 +4361,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/kyoto/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3690,7 +4370,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/kyoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/kyoto/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3699,7 +4379,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/nara/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/nara/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/nara/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3708,7 +4388,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/nara/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/nara/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/nara/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3717,7 +4397,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/osaka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/osaka/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3726,7 +4406,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/osaka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/osaka/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3735,7 +4415,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/himeji/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/himeji/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/himeji/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3744,31 +4424,31 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/himeji/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/himeji/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/himeji/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/es/viajar-a-japon-desde-espana-y-latinoamerica/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/travel-to-japan-from-uk-and-usa/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ar/from-gulf/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ru/from-russia/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3777,7 +4457,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/osaka-kioto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/osaka-to-kyoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/osaka-to-kyoto/"/>
-    <lastmod>2026-12-04T22:36:31+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3786,7 +4466,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/osaka-kioto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/osaka-to-kyoto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/osaka-to-kyoto/"/>
-    <lastmod>2026-12-04T22:36:31+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3795,7 +4475,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/aeropuerto-kansai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kansai-airport/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kansai-airport/"/>
-    <lastmod>2026-12-04T22:36:31+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3804,19 +4484,19 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/aeropuerto-kansai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kansai-airport/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kansai-airport/"/>
-    <lastmod>2026-12-04T22:36:31+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/ar/mosques-kansai/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/mosques-kansai/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3825,7 +4505,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/halal-kyoto-osaka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/halal-kyoto-osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/halal-kyoto-osaka/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3834,37 +4514,37 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/halal-kyoto-osaka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/halal-kyoto-osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/halal-kyoto-osaka/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/es/guia-espanol-kansai/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/es/tour-privado-o-en-grupo-japon/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/es/guia-espanol-arabe-japon/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/spanish-speaking-guide-japan/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/arabic-speaking-guide-japan/</loc>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3874,7 +4554,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-guide-2-hours/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto-private-guide-2-hours/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-guide-2-hours/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3884,7 +4564,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-guide-2-hours/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto-private-guide-2-hours/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-guide-2-hours/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3894,7 +4574,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-bike-tour/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto-private-bike-tour/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-bike-tour/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3904,7 +4584,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-bike-tour/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto-private-bike-tour/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-bike-tour/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3914,7 +4594,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-guide-2-hours/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto-private-guide-2-hours/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-guide-2-hours/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3924,19 +4604,139 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-bike-tour/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/kyoto-private-bike-tour/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-bike-tour/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/viaje-comodo/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/viaje-comodo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/comfortable-tours/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/comfortable-tours/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/comfortable-tours/"/>
+    <lastmod>2026-12-11T19:26:41+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/en/comfortable-tours/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/viaje-comodo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/comfortable-tours/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/comfortable-tours/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/comfortable-tours/"/>
+    <lastmod>2026-12-11T19:26:41+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/ar/comfortable-tours/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/viaje-comodo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/comfortable-tours/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/comfortable-tours/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/comfortable-tours/"/>
+    <lastmod>2026-12-11T19:26:41+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/estudiantes-en-japon/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/estudiantes-en-japon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/international-students-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/international-students-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/international-students-japan/"/>
+    <lastmod>2026-12-15T14:29:47+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/en/international-students-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/estudiantes-en-japon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/international-students-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/international-students-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/international-students-japan/"/>
+    <lastmod>2026-12-15T14:29:47+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/ar/international-students-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/estudiantes-en-japon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/international-students-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/international-students-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/international-students-japan/"/>
+    <lastmod>2026-12-15T14:29:47+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/manual-vida-en-japon/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/manual-vida-en-japon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/japan-student-life-manual/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/japan-student-life-manual/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/japan-student-life-manual/"/>
+    <lastmod>2026-12-15T15:17:45+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/en/japan-student-life-manual/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/manual-vida-en-japon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/japan-student-life-manual/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/japan-student-life-manual/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/japan-student-life-manual/"/>
+    <lastmod>2026-12-15T15:17:45+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/ar/japan-student-life-manual/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/manual-vida-en-japon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/japan-student-life-manual/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/japan-student-life-manual/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/japan-student-life-manual/"/>
+    <lastmod>2026-12-15T15:17:45+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/kyoto-private-guide-family/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-guide-family/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/japon-con-ninos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-guide-family/"/>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/japon-con-ninos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/kyoto-private-guide-family/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/japon-con-ninos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/kyoto-private-guide-family/"/>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/japon-con-bebes/</loc>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/japon-con-ninos-en-verano/</loc>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tonykansaiguide.com/es/japon-abuelos-movilidad-reducida/</loc>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/osaka-private-guide-hotel-pickup/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3945,7 +4745,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/nara-day-trip-from-osaka/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/excursion-nara-desde-osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/nara-day-trip-from-osaka/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3954,7 +4754,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/nara-day-trip-from-osaka/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/excursion-nara-desde-osaka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/nara-day-trip-from-osaka/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3962,7 +4762,7 @@
     <loc>https://tonykansaiguide.com/es/excursion-hiroshima-miyajima-desde-osaka/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/excursion-hiroshima-miyajima-desde-osaka/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/hiroshima-miyajima-day-trip/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3970,19 +4770,19 @@
     <loc>https://tonykansaiguide.com/ar/hiroshima-miyajima-day-trip/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/excursion-hiroshima-miyajima-desde-osaka/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/hiroshima-miyajima-day-trip/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/koyasan-day-trip-private-guide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/en/kobe-private-guide-one-day/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3992,7 +4792,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/prices/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/prices/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/prices/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -4002,7 +4802,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/prices/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/prices/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/prices/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -4012,7 +4812,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/prices/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/prices/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/prices/"/>
-    <lastmod>2026-12-04T19:30:29+09:00</lastmod>
+    <lastmod>2026-12-08T15:07:49+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -4022,7 +4822,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/destinations/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/destinations/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/destinations/"/>
-    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <lastmod>2026-12-09T18:32:15+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -4032,7 +4832,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/destinations/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/destinations/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/destinations/"/>
-    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <lastmod>2026-12-09T18:32:15+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -4042,7 +4842,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/destinations/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/destinations/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/destinations/"/>
-    <lastmod>2026-11-25T13:14:39+09:00</lastmod>
+    <lastmod>2026-12-09T18:32:15+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -6952,7 +7752,7 @@
   </url>
   <url>
     <loc>https://tonykansaiguide.com/international/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09T23:13:13+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6992,7 +7792,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/routes/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/routes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/routes/"/>
-    <lastmod>2026-11-25T08:38:05+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -7002,7 +7802,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/routes/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/routes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/routes/"/>
-    <lastmod>2026-11-25T08:38:05+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -7012,7 +7812,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/routes/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/routes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/routes/"/>
-    <lastmod>2026-11-25T08:38:05+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -7021,7 +7821,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/routes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/routes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/routes/"/>
-    <lastmod>2026-11-25T08:38:05+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -7030,13 +7830,13 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/ru/routes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/larion/routes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/larion/routes/"/>
-    <lastmod>2026-11-25T08:38:05+09:00</lastmod>
+    <lastmod>2026-12-09T07:58:31+09:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tonykansaiguide.com/resenas.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-11-25T20:52:44+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -7069,7 +7869,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/cookies/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://tonykansaiguide.com/cookies/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/cookies/"/>
-    <lastmod>2026-10-12T04:52:29+09:00</lastmod>
+    <lastmod>2026-12-07T06:06:12+09:00</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -7105,49 +7905,5 @@
     <lastmod>2026-10-01T22:37:30+09:00</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://tonykansaiguide.com/ar/murshid-maghribi-kansai/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <lastmod>2026-12-11T02:00:00+09:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://tonykansaiguide.com/fr/guide-marocain-kansai/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <lastmod>2026-12-11T02:00:00+09:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <lastmod>2026-12-11T02:00:00+09:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://tonykansaiguide.com/es/guia-marroqui-kansai/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tonykansaiguide.com/ar/murshid-maghribi-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://tonykansaiguide.com/fr/guide-marocain-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tonykansaiguide.com/es/guia-marroqui-kansai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tonykansaiguide.com/en/moroccan-arabic-speaking-guide-kansai/"/>
-    <lastmod>2026-12-11T02:00:00+09:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>
