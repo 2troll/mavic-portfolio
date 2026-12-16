@@ -134,8 +134,9 @@ T = {
 }
 
 def yen(n, lang):
-    s = f'{n:,}'.replace(',', '٬' if lang == 'ar' else ',')
-    return f'¥{s}' if lang != 'ar' else f'{s} ¥'
+    # Un solo formato por idioma: es «68.000 ¥», en «¥68,000», ar «68٬000 ¥»
+    if lang == 'en': return f'¥{n:,}'
+    return f'{n:,}'.replace(',', '٬' if lang == 'ar' else '.') + ' ¥'
 
 # Estaciones de la ruta Yoshida (altitudes y nombres de cabañas: dato público de la ruta; cada cabaña tiene su sello de hierro para el bastón).
 ESTACIONES = [(2305,'Fuji-san 5th Station','富士山五合目'),(2700,'Hanage-ya','花小屋'),(2720,'Hinode-kan','日の出館'),(2740,'Tomoe-kan (7th)','七合目トモエ館'),(2790,'Kamaiwa-kan','鎌岩館'),(2800,'Fuji Ichi-kan','富士一館'),(2805,'Torii-sō','鳥居荘'),(3000,'Tōyō-kan','東洋館'),(3100,'Taishi-kan','太子館'),(3150,'Hōrai-kan','蓬莱館'),(3200,'Hakuun-sō','白雲荘'),(3250,'Ganso-muro','元祖室'),(3400,'Fujisan Hotel','富士山ホテル'),(3405,'Tomoe-kan (8th)','本八合目トモエ館'),(3450,'Goraikō-kan','御来光館'),(3715,'Kusushi Shrine','久須志神社'),(3776,'Kengamine · Summit','剣ヶ峰')]
@@ -153,27 +154,27 @@ for _l in VIAJE: T[_l].update({'v_' + a: b for a, b in VIAJE[_l].items()})
 
 UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'ar': {'g': 'للمجموعة (حتى 6)', 'p': 'للشخص'}}
 EX = {
- 'es': dict(total='Ejemplo: grupo de {n} personas', prov='Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web; 30 % de señal, resto un mes antes). Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (según cabaña, 10.000–15.000 ¥) y tasa ⚠ 4.000 ¥ por persona (la de 2026; la de 2027 aún no se ha publicado). Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos y te mandamos el importe exacto.',
-   pasos_p='Importe fijo por paso, por Wise. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía. Así reservamos la cabaña a tiempo y nada se paga a ciegas.',
+ 'es': dict(total='Ejemplo: grupo de {n} personas', 
+   pasos_p='Importe fijo por paso, por Wise. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
    fechas_p='Salida sábado, vuelta domingo, nunca en viernes. Fechas previstas; se confirman cuando abren las reservas de cabañas. Si tu fecha no está, escríbenos.',
    desc='Sube el Monte Fuji con guía profesional por la ruta Yoshida: cabaña reservada a 3.000 m, amanecer en la cima, tasa y transporte gestionados. Precios claros y reserva por pasos con Wise.',
    faq=[('¿Cuánto cuesta subir el Monte Fuji con guía?','Guía privado 68.000 ¥ por grupo de hasta 6 personas, más la cabaña (⚠ unos 14.000 ¥ por persona con cena y desayuno) y la tasa de paso (⚠ 4.000 ¥ por persona en 2026). Para 2 personas, ⚠ unos 104.000 ¥ en total.'),
         ('¿Con cuánta antelación hay que reservar?','Las cabañas del Fuji se agotan en días: en 2026 abrieron las reservas el 27 de abril. Para julio y agosto, escríbenos cuanto antes (idealmente 3 meses antes) y te guardamos cama en cuanto abran.'),
         ('¿Quién es el guía?','Tony, guía de senderismo profesional que va contigo toda la subida, marca el ritmo, decide el plan B y se ocupa de la cabaña, la tasa y el transporte.'),
         ('¿Y si hace mal tiempo o cancelo?','Si el parte impide subir, movemos la salida o devolvemos lo no consumido. La cabaña aplica sus propias condiciones de cancelación, que te damos por escrito antes de pagar. ⚠ Política exacta por confirmar.')]),
- 'en': dict(total='Example: group of {n}', prov='Guide ✅ ¥68,000 per group (this site\'s hiking rate; 30% deposit, balance one month before). Hut ⚠ ¥14,000 per person with dinner and breakfast (¥10,000–15,000 depending on the hut) and fee ⚠ ¥4,000 per person (the 2026 figure; 2027 not yet published). We confirm the exact amount before charging. Each step link is for 1 person: for more, message us and we send the exact amount.',
-   pasos_p='Fixed amount per step, through Wise. You pay each thing separately: the booking deposit, your bed up high, the trail fee and the rest of the guide. This way we book the hut in time and nothing is paid blind.',
+ 'en': dict(total='Example: group of {n}', 
+   pasos_p='Fixed amount per step, through Wise. You pay each thing separately: the booking deposit, your bed up high, the trail fee and the rest of the guide.',
    fechas_p='Leave Saturday, back Sunday, never on a Friday. Planned dates, confirmed when hut bookings open. If your date is not listed, message us.',
    desc='Climb Mount Fuji with a professional guide on the Yoshida Trail: hut reserved at 3,000 m, summit sunrise, fee and transport handled. Clear prices, step-by-step booking with Wise.',
    faq=[('How much does it cost to climb Mount Fuji with a guide?','Private guide ¥68,000 per group of up to 6, plus the hut (⚠ about ¥14,000 per person with dinner and breakfast) and the trail fee (⚠ ¥4,000 per person in 2026). For 2 people, ⚠ about ¥104,000 in total.'),
         ('How far ahead should I book?','Fuji huts sell out within days: in 2026 bookings opened on 27 April. For July and August, message us as early as possible (ideally 3 months ahead) and we hold your bed as soon as they open.'),
         ('Who is the guide?','Tony, a professional hiking guide who stays with you the whole climb, sets the pace, decides the plan B and handles the hut, the fee and the transport.'),
         ('What if the weather is bad or I cancel?','If the forecast stops us, we move the departure or refund what is unused. The hut applies its own cancellation terms, which we give you in writing before you pay. ⚠ Exact policy to be confirmed.')]),
- 'ar': dict(total='مثال: مجموعة من {n} أشخاص', prov='المرشد ✅ 68٬000 ين للمجموعة (تعرفة المشي في هذا الموقع؛ عربون 30٪ والباقي قبل شهر). الكوخ ⚠ نحو 14٬000 ين للشخص مع العشاء والفطور (10٬000–15٬000 حسب الكوخ) والرسم ⚠ 4٬000 ين للشخص (رقم 2026، ورسم 2027 لم يُنشر بعد). نؤكد المبلغ الدقيق قبل التحصيل. رابط كل خطوة لشخص واحد؛ للأكثر راسلنا لنرسل المبلغ الدقيق.',
-   pasos_p='مبلغ ثابت لكل خطوة عبر Wise. تدفع كل شيء على حدة: عربون المقعد، سريرك في الأعلى، رسم المسار وباقي المرشد. هكذا نحجز الكوخ في وقته.',
+ 'ar': dict(total='مثال: مجموعة من {n} أشخاص', 
+   pasos_p='مبلغ ثابت لكل خطوة عبر Wise. تدفع كل شيء على حدة: عربون المقعد، سريرك في الأعلى، رسم المسار وباقي المرشد.',
    fechas_p='الذهاب السبت والعودة الأحد، ولا رحلات يوم الجمعة. مواعيد مخطّطة تُؤكَّد عند فتح حجوزات الأكواخ. إن لم تجد موعدك راسلنا.',
    desc='اصعد جبل فوجي مع مرشد محترف عبر مسار يوشيدا: كوخ محجوز على ارتفاع 3٬000 م، شروق الشمس من القمة، والرسوم والنقل علينا. أسعار واضحة وحجز على خطوات عبر Wise.',
-   faq=[('كم تكلفة تسلّق جبل فوجي مع مرشد؟','مرشد خاص 68٬000 ين لمجموعة حتى 6 أشخاص، إضافةً إلى الكوخ (⚠ نحو 14٬000 ين للشخص مع العشاء والفطور) ورسم المسار (⚠ 4٬000 ين للشخص في 2026). لشخصين ⚠ نحو 104٬000 ين.'),
+   faq=[('كم تكلفة تسلّق جبل فوجي مع مرشد؟','مرشد خاص 68٬000 ¥ لمجموعة حتى 6 أشخاص، إضافةً إلى الكوخ (⚠ نحو 14٬000 ¥ للشخص مع العشاء والفطور) ورسم المسار (⚠ 4٬000 ¥ للشخص في 2026). لشخصين ⚠ نحو 104٬000 ¥.'),
         ('قبل كم من الوقت يجب الحجز؟','تنفد أكواخ فوجي خلال أيام: في 2026 فُتح الحجز في 27 أبريل. ليوليو وأغسطس راسلنا مبكرًا (ويُفضّل قبل 3 أشهر) ونحجز لك سريرًا فور الفتح.'),
         ('من هو المرشد؟','توني، مرشد مشي محترف يرافقك طوال الصعود ويضبط الإيقاع ويقرّر الخطة البديلة ويتولى الكوخ والرسم والنقل.'),
         ('ماذا لو كان الطقس سيئًا أو ألغيت؟','إن منعنا الطقس نؤجّل الرحلة أو نردّ ما لم يُستهلك. للكوخ شروط إلغاء خاصة نعطيك إياها كتابةً قبل الدفع. ⚠ السياسة الدقيقة قيد التأكيد.')]),
@@ -205,13 +206,24 @@ UI = {'es': {'Start': 'Empezar', 'Click and hold': 'Mantén pulsado', 'Close': '
             'Final thoughts': 'Book', 'Stations': 'stations', 'meters': 'metres', 'Station info / もっと読む': 'More info', 'NEXT 次の駅': 'Next station', 'Start<br>over': 'Start<br>over', 'Start Over': 'Start over'},
       'ar': {'Start': 'ابدأ', 'Click and hold': 'اضغط مطوّلًا', 'Close': 'إغلاق', 'Scroll ↓': 'مرّر ↓', 'Begin Journey': 'ابدأ الصعود', 'Sound': 'الصوت', 'Path': 'المسار', 'Intro': 'البداية',
             'Final thoughts': 'الحجز', 'Stations': 'محطات', 'meters': 'متر', 'Station info / もっと読む': 'مزيد من المعلومات', 'NEXT 次の駅': 'المحطة التالية', 'Start<br>over': 'العودة<br>للبداية', 'Start Over': 'العودة للبداية'}}
-STAMP = {'es': 'Aquí se estampa el sello de hierro (焼印) en tu bastón de peregrino.',
-         'en': 'Here the iron-brand stamp (焼印) is pressed onto your walking stick.',
-         'ar': 'هنا يُختم ختم الحديد (焼印) على عصا المشي.'}
+STAMP = {'es': 'Aquí se estampa el sello de hierro en tu bastón de peregrino.',
+         'en': 'Here the iron-brand stamp is pressed onto your walking stick.',
+         'ar': 'هنا يُختم ختم الحديد على عصا المشي.'}
+PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web; 30 % de señal, resto un mes antes).',
+               'Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (10.000–15.000 ¥ según cabaña) y tasa ⚠ 4.000 ¥ por persona (la de 2026; la de 2027 aún no se ha publicado).',
+               'Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos.'],
+        'en': ["Guide ✅ ¥68,000 per group (this site's hiking rate; 30% deposit, balance one month before).",
+               'Hut ⚠ ¥14,000 per person with dinner and breakfast (¥10,000–15,000 depending on the hut) and fee ⚠ ¥4,000 per person (the 2026 figure; 2027 not yet published).',
+               'We confirm the exact amount before charging. Each step link is for 1 person: for more, message us.'],
+        'ar': ['المرشد ✅ 68٬000 ¥ للمجموعة (تعرفة المشي في هذا الموقع؛ عربون 30٪ والباقي قبل شهر).',
+               'الكوخ ⚠ نحو 14٬000 ¥ للشخص مع العشاء والفطور (10٬000–15٬000 ¥ حسب الكوخ) والرسم ⚠ 4٬000 ¥ للشخص (رقم 2026، ورسم 2027 لم يُنشر بعد).',
+               'نؤكد المبلغ الدقيق قبل التحصيل. رابط كل خطوة لشخص واحد؛ للأكثر راسلنا.']}
+# Dato real «cómo se paga» (30 % de señal, resto un mes antes: ya está en PROV)
+PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'ar': 'عربون 30٪ · الباقي قبل شهر'}
 BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'ar': ('احجز وادفع', 'إغلاق')}
-KICK = {'es': dict(ruta='La ruta', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
-        'en': dict(ruta='The route', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
-        'ar': dict(ruta='المسار', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
+KICK = {'es': dict(ruta='La ruta', salida='La salida', tramo='Primer tramo', cabana='La cabaña', cima='La cima', sal1='Primera salida', pago='Cómo se paga', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
+        'en': dict(ruta='The route', salida='The start', tramo='First stretch', cabana='The hut', cima='The summit', sal1='First departure', pago='How you pay', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
+        'ar': dict(ruta='المسار', salida='الانطلاق', tramo='أول مرحلة', cabana='الكوخ', cima='القمة', sal1='أول رحلة', pago='طريقة الدفع', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
 RESERVA = {'es': 'Las cabañas del Fuji hay que reservarlas con meses de antelación: se agotan en días. Por eso reservamos la tuya en cuanto abren.',
            'en': 'Fuji huts must be booked months ahead: they sell out in days. That is why we reserve yours the moment bookings open.',
            'ar': 'يجب حجز أكواخ فوجي قبل أشهر: فهي تنفد خلال أيام. لذلك نحجز كوخك فور فتح الحجز.'}
@@ -223,15 +235,20 @@ EST_CSS = """
 .info__main{margin:0 0 14px!important}
 .info__sub{opacity:.8;margin:0!important}
 .info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:22px!important;line-height:1.2!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
-.rsv-card{display:block;text-align:left;font:15px/1.45 "DM Sans",sans-serif;max-height:90vh;overflow:auto;padding:4px 6px}
+.__final .info,.__final .info__item,.__final .intro{opacity:0!important;visibility:hidden!important;pointer-events:none}
+.rsv-card{display:block;text-align:left;font:15px/1.45 "DM Sans",sans-serif;max-height:90vh;overflow:auto;padding:16px 18px;border-radius:14px;background:linear-gradient(180deg,rgba(18,14,24,.62),rgba(18,14,24,.5));text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .rsv-card h2{font:400 clamp(22px,2.3vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 8px}.rsv-card .l{opacity:.8;margin:0 0 14px;font-size:14px}
 .rsv-card .p{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.3)}
 .rsv-card .p b{font-weight:700}.rsv-card .p small{display:block;opacity:.65;font-size:12px}
 .rsv-card .b{display:inline-block;border:1px solid #fff;color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}.rsv-card .b:hover{background:#fff;color:#000}
-.rsv-card .tot{display:flex;justify-content:space-between;border-top:1px solid #fff;padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.6;font-size:12px;margin:0 0 14px}
+.rsv-card .tot{display:flex;justify-content:space-between;border-top:1px solid #fff;padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.8;font-size:12px;margin:0 0 6px}.rsv-card .nt:last-of-type{margin-bottom:14px}
 .final{overflow:auto}.final .final__text{grid-column:10/-2!important;text-align:left!important;margin:0!important}
 @media (aspect-ratio <= 1){.final .final__text{grid-column:1/-1!important}.rsv-card .p{grid-template-columns:1fr auto}.rsv-card .p .b{grid-column:1/-1;text-align:center}}
 """
+
+def limpia(x):
+    # En el JSON-LD (lo que leen buscadores e IAs) no van las marcas ⚠/✅ de la página visible.
+    return re.sub(r'\s{2,}', ' ', x.replace('⚠', '').replace('✅', '')).strip()
 
 def journal(lang):
     t = T[lang]; url = BASE + t['url'] + '/'; ex = EX.get(lang, {})
@@ -241,7 +258,7 @@ def journal(lang):
     ld = [{'@context': 'https://schema.org', '@type': 'TouristTrip', 'name': t['title'].split('|')[0].strip(), 'description': t['desc'], 'url': url, 'inLanguage': lang,
            'touristType': 'Hiking', 'image': f'{BASE}/v7/fotos/fuji-cima-1200.webp', 'provider': {'@type': 'Organization', 'name': 'Tony Kansai Guide', 'url': BASE},
            'itinerary': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': e[0]} for i, e in enumerate(t['est'])]}},
-          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': limpia(a)}} for q, a in dict(t['faq']).items()]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Tony Kansai Guide', 'item': f'{BASE}/{lang}/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Fuji', 'item': url}]}]
     s = BASE_HTML
     # ── cabecera: título, descripción, robots, canonical, hreflang, JSON-LD
@@ -278,41 +295,54 @@ def journal(lang):
     body = re.sub(r'<p class="intro-mob__credits".*?</p>', f'<p class="intro-mob__credits" data-letter-splitter-block>{H.escape(CRED[lang])}</p>', body, count=1, flags=re.S)
     body = body.replace('<p class="intro-mob__journal" data-letter-splitter-block>½8 Journal</p>', '<p class="intro-mob__journal" data-letter-splitter-block>Tony Kansai Guide</p>').replace('<p class="intro-mob__special" data-letter-splitter-block>Special entry</p>', '<p class="intro-mob__special" data-letter-splitter-block>Fuji 2027</p>')
     # ── estaciones: toda nuestra oferta repartida por la subida (kicker · texto · dato)
-    def cut(x, n=170):
+    def cut(x, n=150, last=False):
+        if last:  # «Reserva con tiempo»: la frase importante es la última (julio/agosto, 3 meses antes); la cortaba el límite
+            x = re.split(r'(?<=[.!?])\s+', x.strip())[-1]
         if len(x) <= n: return x
-        c = x[:n]; i = max(c.rfind('. '), c.rfind('.'))
-        return c[:i + 1] if i > 60 else c.rsplit(' ', 1)[0] + '…'
-    K = KICK[lang]; fq = [(q, cut(a_)) for q, a_ in t['faq']]; est_ = [(a_, b_, cut(c_)) for a_, b_, c_ in t['est']]; inc = t['incl']; P = t['paso']
+        c = x[:n]; ends = [m.end() for m in re.finditer(r'[.!?؟](?=\s|$)', c)]  # fin de frase real: no el punto de «4.000»
+        i = ends[-1] if ends else 0
+        if i > 60: return c[:i]
+        c = c.rsplit(' ', 1)[0]
+        if c.count('(') > c.count(')'): c = c[:c.rfind('(')].rstrip()  # no dejar un paréntesis abierto
+        return c.rstrip(' ,;:') + '…'
+    K = KICK[lang]; fq = [(q, cut(a_, last=(i == 1))) for i, (q, a_) in enumerate(t['faq'])]; est_ = [(a_, b_, cut(c_)) for a_, b_, c_ in t['est']]; inc = t['incl']; P = t['paso']
     gtot = sum(v for k, v, u in PASOS if k in ('plaza', 'guia'))
     pr = {k: (v, u) for k, v, u in PASOS}
     def precio(k, warn=False):
         v, u = pr[k]; return ('⚠ ' if warn else '') + f'{yen(v, lang)} · {UN[lang][u]}'
-    fechas_ = ' · '.join(f'{d[8:]}/{d[5:7]}/{d[:4]}' for d in SALIDAS)
+    # en árabe cada fecha va aislada de izquierda a derecha (LRI…PDI) para que dd/mm/aaaa no se invierta
+    iso = (lambda x: '\u2066' + x + '\u2069') if lang == 'ar' else (lambda x: x)
+    fechas_ = ' · '.join(iso(f'{d[8:]}/{d[5:7]}/{d[:4]}') for d in SALIDAS)
+    d0 = SALIDAS[0]; prim = iso(f'{d0[8:]}/{d0[5:7]}/{d0[:4]}')
+    cif_ = t['cifras']; tot_ej = f"{t['total'].format(n=EJEMPLO_PERSONAS)}: {yen(total, lang)}"
+    cf = lambda i: f'{cif_[i][0]} · {cif_[i][1]}'  # dato real de las cifras de portada (con su ⚠ si lo lleva)
+    # (kicker, texto principal, dato). El sello solo en la estación 2; en el resto, un dato real de los datos.
     INFO = [
-      (K['ruta'], est_[0][2], f"{K['g']}: {yen(gtot, lang)} · {UN[lang]['g']}"),
-      (K['ruta'], est_[1][2], STAMP[lang]),
+      (K['salida'], est_[0][2], f"{K['g']}: {yen(gtot, lang)} · {UN[lang]['g']}"),
+      (K['tramo'], est_[1][2], STAMP[lang]),
       (P['plaza'][0], P['plaza'][1], precio('plaza')),
       (K['fechas'], t['fechas_p'], fechas_),
       (K['incl'], inc[0], inc[2]),
-      (K['incl'], inc[3], inc[4]),
-      (K['ant'], fq[1][1], STAMP[lang]),
-      (K['quien'], fq[2][1], STAMP[lang]),
-      (P['cabana'][0], RESERVA[lang], precio('cabana', True)),
-      (K['ruta'], est_[2][2], STAMP[lang]),
+      (K['incl'], inc[3], cf(1)),
+      (K['ant'], fq[1][1], f"{K['sal1']}: {prim}"),
+      (K['quien'], fq[2][1], UN[lang]['g']),
+      (P['cabana'][0], cut(RESERVA[lang], 110), precio('cabana', True)),
+      (K['cabana'], est_[2][2], cf(3)),
       (P['tasa'][0], P['tasa'][1], precio('tasa', True)),
-      (K['precio'], fq[0][1], STAMP[lang]),
-      (K['incl'], inc[1], inc[5]),
-      (K['canc'], fq[3][1], STAMP[lang]),
-      (K['ruta'], est_[3][2], STAMP[lang]),
+      (K['precio'], fq[0][1], tot_ej),
+      (K['pago'], inc[1], PAGO[lang]),
+      (K['canc'], fq[3][1], inc[4]),
+      (K['cima'], est_[3][2], cf(0)),
       (P['guia'][0], P['guia'][1], precio('guia')),
     ]
     idx = [0]
     def estacion(m):
-        art = m.group(0); kick, main, det = INFO[idx[0]]; idx[0] += 1
+        i = idx[0]; art = m.group(0); kick, main, det = INFO[i]; idx[0] += 1
+        main = cut(main)  # el bloque no debe desbordar su contenedor
         ps_ = re.findall(r'<p class="info__text-block"[^>]*>.*?</p>', art, flags=re.S)
         mk = lambda cls, x: f'<p class="info__text-block {cls}" data-letter-splitter-block>{H.escape(x)}</p>'
         art = art.replace(ps_[0], mk('info__kick', kick) + mk('info__main', main))
-        art = art.replace(ps_[1], mk('info__price' if det not in (STAMP[lang],) else 'info__sub', det))
+        art = art.replace(ps_[1], mk('info__sub' if i == 1 else 'info__price', det))
         spans = re.findall(r'<span class="info__more-text">.*?</span>', art, flags=re.S)
         art = art.replace(spans[0], f'<span class="info__more-text">{H.escape(main[:80])}</span>').replace(spans[1], f'<span class="info__more-text">{H.escape(det[:80])}</span>')
         return art
@@ -324,13 +354,14 @@ def journal(lang):
         nm, ds = t['paso'][k]
         pasos += f'<div class="p"><div><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank">Wise</a></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
+    nt = ''.join(f'<p class="nt">{H.escape(x)}</p>' for x in PROV[lang])
     card = (f'<div class="rsv-card"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p>{pasos}'
-            f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nt">{H.escape(t["prov"])}</p>'
+            f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div>{nt}'
             f'<a class="b" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div>')
     body = re.sub(r'<div class="final__text".*?</div><div class="final__nav"', lambda m: f'<div class="final__text">{card}</div><div class="final__nav"', body, count=1, flags=re.S)
     body = re.sub(r'href="https://www.halfof8.com"( data-pointer-state="hidden")?>halfof8.com</a>', lambda m: f'href="/{lang}/"' + (m.group(1) or '') + '>tonykansaiguide.com</a>', body)
     body = body.replace('>Scroll to start<', '>Scroll ↓<').replace('合目', '').replace('メートル', '')
-    for en, loc in UI[lang].items():
+    for en, loc in sorted(UI[lang].items(), key=lambda kv: -len(kv[0])):  # 'Start<br>over' antes que 'Start'
         if en in ('Stations', 'meters'):
             body = re.sub(r'>\s*' + en + r'\s*<', f'>{loc}<', body); body = body.replace('>' + en + '<br>', '>' + loc + '<br>')
         else:
