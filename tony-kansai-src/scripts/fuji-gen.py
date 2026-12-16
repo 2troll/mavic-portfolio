@@ -234,11 +234,14 @@ EST_CSS = """
 .info__kick:before,.info__kick:after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
 .info__main{margin:0 0 14px!important}
 .info__sub{opacity:.8;margin:0!important}
+.info__dates{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:15px!important;line-height:1.5!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
 .info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:22px!important;line-height:1.2!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
 .tk-ficha{position:fixed;left:clamp(20px,3vw,52px);bottom:clamp(20px,5vh,56px);width:190px;z-index:5;pointer-events:none;color:#fff;opacity:0;transition:opacity .6s;font:12px/1.3 "DM Sans",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.__journey-scroll:not(.__final) .tk-ficha{opacity:.95}
+[data-st="1"]:not(.__final) .tk-ficha{opacity:.95}
+.intro__text,.intro__col-text-2{text-shadow:0 0 10px rgba(20,12,24,.35)}
 .tk-ficha .m{font:400 15px/1.1 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 4px}.tk-ficha .s{opacity:.8;margin:0 0 14px;letter-spacing:.02em}
 .tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:400 19px/1.1 "Dela Gothic One","DM Sans",sans-serif;margin-bottom:2px}
+[dir=rtl] .tk-ficha{left:auto;right:clamp(20px,3vw,52px);text-align:right}  /* en árabe el texto de estación va a la izquierda: la ficha pasa a la derecha */
 @media (aspect-ratio <= 1){.tk-ficha{display:none}}
 .__final .info,.__final .info__item,.__final .intro{opacity:0!important;visibility:hidden!important;pointer-events:none}
 .rsv-card{display:contents;font:15px/1.45 "DM Sans",sans-serif}
@@ -376,7 +379,7 @@ def journal(lang):
         ps_ = re.findall(r'<p class="info__text-block"[^>]*>.*?</p>', art, flags=re.S)
         mk = lambda cls, x: f'<p class="info__text-block {cls}" data-letter-splitter-block>{H.escape(x)}</p>'
         art = art.replace(ps_[0], mk('info__kick', kick) + mk('info__main', main))
-        art = art.replace(ps_[1], mk('info__sub' if i == 1 else 'info__price', det))
+        art = art.replace(ps_[1], mk('info__sub' if i == 1 else 'info__dates' if i == 3 else 'info__price', det))
         spans = re.findall(r'<span class="info__more-text">.*?</span>', art, flags=re.S)
         art = art.replace(spans[0], f'<span class="info__more-text">{H.escape(main[:80])}</span>').replace(spans[1], f'<span class="info__more-text">{H.escape(det[:80])}</span>')
         return art
@@ -402,8 +405,12 @@ def journal(lang):
             body = re.sub(r'>\s*' + en + r'\s*<', f'>{loc}<', body); body = body.replace('>' + en + '<br>', '>' + loc + '<br>')
         else:
             body = re.sub(r'(>\s*)' + re.escape(en) + r'(\s*<)', lambda m: m.group(1) + loc + m.group(2), body)
-    ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(a)}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
+    body = body.replace('</body>', '<script>(function(){var h=document.documentElement,f=function(){h.dataset.st=/^#\\d/.test(location.hash)?"1":"0"};setInterval(f,400);f()})()</script></body>', 1)
+    isl = (lambda x: re.sub(r'[\d٬,.–]+', lambda m: '\u2066' + m.group() + '\u2069', x)) if lang == 'ar' else (lambda x: x)  # números aislados para que 3٬776 no se desordene en RTL
+    ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(isl(a))}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
     body = body.replace('</body>', ficha + '</body>', 1)
+    ORD = {'es': {'5th Station': '5.ª estación', '7th Tomoe Kan': 'Tomoe Kan (7.ª)', '8th Tomoe Kan': 'Tomoe Kan (8.ª)'}, 'en': {}, 'ar': {'5th Station': 'المحطة الخامسة', '7th Tomoe Kan': 'Tomoe Kan (7)', '8th Tomoe Kan': 'Tomoe Kan (8)'}}[lang]
+    for k_, v_ in ORD.items(): body = body.replace(k_, v_)
     body = body.replace('<!doctype', '<!doctype')
     return head + body
 
