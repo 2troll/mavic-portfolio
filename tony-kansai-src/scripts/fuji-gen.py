@@ -154,6 +154,7 @@ VIAJE = {
 for _l in VIAJE: T[_l].update({'v_' + a: b for a, b in VIAJE[_l].items()})
 
 UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'fr': {'g': 'par groupe (jusqu’à 6)', 'p': 'par personne'}}
+NEW = {'es': ('¿Qué tiempo hace en el Fuji?', 'En la cima hace casi 0 °C incluso en verano y el viento enfría aún más. En verano son habituales las tormentas de tarde: el guía decide el plan B según el parte.', '¿Qué normas hay para subir el Fuji?', 'La ruta Yoshida abre del 1 de julio al 10 de septiembre. La tasa de 4.000 ¥ se paga en las puertas de la 5.ª estación, con vigilancia las 24 horas, y la cabaña se reserva aparte. ⚠ Hay un tope diario de personas (unas 4.000 según un documento anterior).'), 'en': ('What is the weather like on Fuji?', 'The summit is close to 0 °C even in summer, and wind makes it feel colder. Afternoon storms are common in summer: the guide decides the plan B from the forecast.', 'What are the rules for climbing Fuji?', 'The Yoshida trail is open from 1 July to 10 September. The ¥4,000 fee is paid at the gates of the 5th station, which are guarded 24 hours, and the hut is booked separately. ⚠ There is a daily cap on climbers (about 4,000 per an earlier document).'), 'fr': ('Quel temps fait-il sur le Fuji ?', 'Au sommet, il fait près de 0 °C même en été, et le vent refroidit encore. Les orages d’après-midi sont fréquents en été : le guide décide du plan B selon la météo.', 'Quelles sont les règles pour gravir le Fuji ?', 'La voie Yoshida est ouverte du 1er juillet au 10 septembre. La taxe de 4 000 ¥ se paie aux portes de la 5e station, surveillées 24 h sur 24, et le refuge se réserve à part. ⚠ Il existe un plafond quotidien de randonneurs (environ 4 000 selon un document antérieur).')}
 EX = {
  'es': dict(total='Ejemplo: grupo de {n} personas', 
    pasos_p='Importe fijo por paso, por Revolut. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
@@ -183,6 +184,7 @@ EX = {
 for _l, _d in EX.items():
     T[_l].update(_d)
     T[_l]['faq'] = _d['faq'] + T[_l]['faq'][3:]  # conserva «¿Qué llevo?»
+    _n = NEW[_l]; T[_l]['faq'] += [(_n[0], _n[1]), (_n[2], _n[3])]  # clima y normas (fuentes: fujisan-climb.jp)
 
 def perfil_svg(t):
     W, H, P = 1000, 360, 40
@@ -222,9 +224,9 @@ PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web;
 # Dato real «cómo se paga» (30 % de señal, resto un mes antes: ya está en PROV)
 PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'fr': 'Acompte 30 % · solde un mois avant'}
 BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'fr': ('Réserver et payer', 'Fermer')}
-KICK = {'es': dict(marca='Guía de montaña · Fuji 2027', ruta='La ruta', salida='La salida', tramo='Primer tramo', cabana='La cabaña', cima='La cima', sal1='Primera salida', pago='Cómo se paga', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
-        'en': dict(marca='Mountain guide · Fuji 2027', ruta='The route', salida='The start', tramo='First stretch', cabana='The hut', cima='The summit', sal1='First departure', pago='How you pay', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
-        'fr': dict(marca='Guide de montagne · Fuji 2027', ruta='Le parcours', salida='Le départ', tramo='Premier tronçon', cabana='Le refuge', cima='Le sommet', sal1='Premier départ', pago='Comment payer', fechas='Dates 2027', incl='Inclus', ant='Réservez tôt', quien='Votre guide', canc='Mauvais temps ou changements', precio='Combien ça coûte', g='Guide')}
+KICK = {'es': dict(marca='Guía de montaña · Fuji 2027', ruta='La ruta', salida='La salida', tramo='Primer tramo', cabana='La cabaña', cima='La cima', sal1='Primera salida', pago='Cómo se paga', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía', clima='El tiempo', reglas='Las normas'),
+        'en': dict(marca='Mountain guide · Fuji 2027', ruta='The route', salida='The start', tramo='First stretch', cabana='The hut', cima='The summit', sal1='First departure', pago='How you pay', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide', clima='The weather', reglas='The rules'),
+        'fr': dict(marca='Guide de montagne · Fuji 2027', ruta='Le parcours', salida='Le départ', tramo='Premier tronçon', cabana='Le refuge', cima='Le sommet', sal1='Premier départ', pago='Comment payer', fechas='Dates 2027', incl='Inclus', ant='Réservez tôt', quien='Votre guide', canc='Mauvais temps ou changements', precio='Combien ça coûte', g='Guide', clima='La météo', reglas='Les règles')}
 RESERVA = {'es': 'Las cabañas del Fuji hay que reservarlas con meses de antelación: se agotan en días. Por eso reservamos la tuya en cuanto abren.',
            'en': 'Fuji huts must be booked months ahead: they sell out in days. That is why we reserve yours the moment bookings open.',
            'fr': 'Les refuges du Fuji se réservent des mois à l’avance : ils sont complets en quelques jours. C’est pourquoi nous réservons le vôtre dès l’ouverture.'}
@@ -241,7 +243,7 @@ EST_CSS = """
 [data-st="1"]:not(.__final) .tk-ficha{opacity:.95}
 .intro__text,.intro__col-text-2{text-shadow:none}
 .tk-ficha .m{font:700 15px/1.1 "DM Sans",sans-serif;margin:0 0 4px}.tk-ficha .s{opacity:.8;margin:0 0 14px;letter-spacing:.02em}
-.tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:700 19px/1.1 "DM Sans",sans-serif;margin-bottom:2px}
+.tk-ficha .lg{pointer-events:auto;margin-top:14px;font-size:12px;letter-spacing:.1em;opacity:.85}.tk-ficha .lg a{color:#fff;text-decoration:none}.tk-ficha .lg a[aria-current=page]{text-decoration:underline;text-underline-offset:3px}.tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:700 19px/1.1 "DM Sans",sans-serif;margin-bottom:2px}
 @media (aspect-ratio <= 1){.tk-ficha{display:none}}
 .__final .info,.__final .info__item,.__final .intro{opacity:0!important;visibility:hidden!important;pointer-events:none}
 .rsv-card{display:contents;font:15px/1.45 "DM Sans",sans-serif}
@@ -342,6 +344,7 @@ def journal(lang):
         c = c.rsplit(' ', 1)[0]
         if c.count('(') > c.count(')'): c = c[:c.rfind('(')].rstrip()  # no dejar un paréntesis abierto
         return c.rstrip(' ,;:') + '…'
+    DET = {'es': ('≈ 0 °C en la cima · web oficial', 'Tasa 4.000 ¥ por persona · oficial'), 'en': ('≈ 0 °C at the summit · official site', 'Fee ¥4,000 per person · official'), 'fr': ('≈ 0 °C au sommet · site officiel', 'Taxe 4 000 ¥ par personne · officiel')}
     K = KICK[lang]; fq = [(q, cut(a_, last=(i == 1))) for i, (q, a_) in enumerate(t['faq'])]; est_ = [(a_, b_, cut(c_)) for a_, b_, c_ in t['est']]; inc = t['incl']; P = t['paso']
     gtot = sum(v for k, v, u in PASOS if k in ('plaza', 'guia'))
     pr = {k: (v, u) for k, v, u in PASOS}
@@ -359,8 +362,8 @@ def journal(lang):
       (K['tramo'], est_[1][2], STAMP[lang]),
       (P['plaza'][0], P['plaza'][1], precio('plaza')),
       (K['fechas'], t['fechas_p'], fechas_),
-      (K['incl'], inc[0], inc[2]),
-      (K['incl'], inc[3], cf(1)),
+      (K['reglas'], fq[6][1], DET[lang][1]),
+      (K['clima'], fq[5][1], DET[lang][0]),
       (K['ant'], fq[1][1], f"{K['sal1']}: {prim}"),
       (K['quien'], fq[2][1], UN[lang]['g']),
       (P['cabana'][0], cut(RESERVA[lang], 110), precio('cabana', True)),
@@ -408,6 +411,8 @@ def journal(lang):
     body = body.replace('</body>', '<script>(function(){var h=document.documentElement,f=function(){h.dataset.st=/^#\\d/.test(location.hash)?"1":"0"};setInterval(f,400);f()})()</script></body>', 1)
     isl = lambda x: x
     ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(isl(a))}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
+    lg = '<div class="lg">' + ' · '.join(f'<a href="{T[l]["url"]}/" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{l.upper()}</a>' for l in T) + '</div>'
+    ficha = ficha.replace('</aside>', lg + '</aside>')
     body = body.replace('</body>', ficha + '</body>', 1)
     ORD = {'es': {'5th Station': '5.ª estación', '7th Tomoe Kan': 'Tomoe Kan (7.ª)', '8th Tomoe Kan': 'Tomoe Kan (8.ª)'}, 'en': {}, 'fr': {'5th Station': '5e station', '7th Tomoe Kan': 'Tomoe Kan (7e)', '8th Tomoe Kan': 'Tomoe Kan (8e)'}}[lang]
     for k_, v_ in ORD.items(): body = body.replace(k_, v_)
