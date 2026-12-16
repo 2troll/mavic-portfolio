@@ -137,6 +137,20 @@ def yen(n, lang):
     s = f'{n:,}'.replace(',', '٬' if lang == 'ar' else ',')
     return f'¥{s}' if lang != 'ar' else f'{s} ¥'
 
+# Estaciones de la ruta Yoshida (altitudes y nombres de cabañas: dato público de la ruta; cada cabaña tiene su sello de hierro para el bastón).
+ESTACIONES = [(2305,'Fuji-san 5th Station','富士山五合目'),(2700,'Hanage-ya','花小屋'),(2720,'Hinode-kan','日の出館'),(2740,'Tomoe-kan (7th)','七合目トモエ館'),(2790,'Kamaiwa-kan','鎌岩館'),(2800,'Fuji Ichi-kan','富士一館'),(2805,'Torii-sō','鳥居荘'),(3000,'Tōyō-kan','東洋館'),(3100,'Taishi-kan','太子館'),(3150,'Hōrai-kan','蓬莱館'),(3200,'Hakuun-sō','白雲荘'),(3250,'Ganso-muro','元祖室'),(3400,'Fujisan Hotel','富士山ホテル'),(3405,'Tomoe-kan (8th)','本八合目トモエ館'),(3450,'Goraikō-kan','御来光館'),(3715,'Kusushi Shrine','久須志神社'),(3776,'Kengamine · Summit','剣ヶ峰')]
+NOTAS = {
+ 'es': {2305:'Aquí nos encontramos y empezamos a caminar despacio para aclimatar.',3100:'Zona de cabañas donde se suele pasar la noche. Elegimos cabaña al reservar.',3450:'«Goraikō» es ver salir el sol: el motivo de subir de madrugada.',3715:'Santuario junto a la cima, a pocos minutos del punto más alto.',3776:'Kengamine, el punto más alto de Japón. Amanecer, foto de grupo y té caliente.','*':'Paso por la cabaña: pausa de agua y sello de hierro para el bastón.'},
+ 'en': {2305:'We meet here and start walking slowly to acclimatise.',3100:'Hut zone where climbers usually sleep. We choose the hut when booking.',3450:'“Goraikō” means watching the sunrise: the reason for the pre-dawn climb.',3715:'Shrine next to the summit, a few minutes from the highest point.',3776:'Kengamine, the highest point in Japan. Sunrise, group photo and hot tea.','*':'Hut stop: water break and an iron-brand stamp for your walking stick.'},
+ 'ar': {2305:'نلتقي هنا ونبدأ المشي ببطء للتأقلم مع الارتفاع.',3100:'منطقة الأكواخ حيث يبيت المتسلقون عادةً. نختار الكوخ عند الحجز.',3450:'«غورايكو» تعني مشاهدة الشروق: سبب الصعود قبل الفجر.',3715:'ضريح بجوار القمة على بُعد دقائق من أعلى نقطة.',3776:'كينغامين، أعلى نقطة في اليابان. شروق وصورة جماعية وشاي ساخن.','*':'محطة عند الكوخ: استراحة ماء وختم حديدي لعصا المشي.'},
+}
+VIAJE = {
+ 'es': dict(k='Estación', alt='metros sobre el mar', mant='Mantén pulsado para empezar a subir', cab_k='El viaje', cab_h='De la 5.ª estación a la cima, cabaña por cabaña.', cab_p='Desliza hacia abajo y sube con nosotros. Cada cabaña tiene su sello de hierro para el bastón: aquí los coleccionas todos.', plan_k='El plan', plan_h='Cómo es la subida, hora a hora.', plan_p='Lo que haremos nosotros por ti en cada tramo.', fuente='Inspirado en <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a>, de Anton Sokolov.'),
+ 'en': dict(k='Station', alt='metres above sea level', mant='Press and hold to start climbing', cab_k='The journey', cab_h='From the 5th station to the summit, hut by hut.', cab_p='Scroll down and climb with us. Every hut has its own iron-brand stamp for your walking stick: here you collect them all.', plan_k='The plan', plan_h='How the climb goes, hour by hour.', plan_p='What we do for you on each stretch.', fuente='Inspired by <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> by Anton Sokolov.'),
+ 'ar': dict(k='محطة', alt='متر فوق سطح البحر', mant='اضغط مطوّلًا لتبدأ الصعود', cab_k='الرحلة', cab_h='من المحطة الخامسة إلى القمة، كوخًا بعد كوخ.', cab_p='مرّر للأسفل واصعد معنا. لكل كوخ ختمه الحديدي لعصا المشي، وهنا تجمعها كلها.', plan_k='الخطة', plan_h='كيف يسير الصعود ساعةً بساعة.', plan_p='ما نفعله نيابةً عنك في كل مرحلة.', fuente='مستوحى من <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> لأنطون سوكولوف.'),
+}
+for _l in VIAJE: T[_l].update({'v_' + a: b for a, b in VIAJE[_l].items()})
+
 UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'ar': {'g': 'للمجموعة (حتى 6)', 'p': 'للشخص'}}
 EX = {
  'es': dict(total='Ejemplo: grupo de {n} personas', prov='Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web; 30 % de señal, resto un mes antes). Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (según cabaña, 10.000–15.000 ¥) y tasa ⚠ 4.000 ¥ por persona (la de 2026; la de 2027 aún no se ha publicado). Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos y te mandamos el importe exacto.',
@@ -180,6 +194,9 @@ def perfil_svg(t):
     return f'''<svg viewBox="0 0 {W} {H}" role="img" aria-label="{t['perfil_alt']}" class="perfil">
 <polygon class="area" points="{area}"/><polyline class="linea" points="{pts}" pathLength="1"/>{pins}</svg>'''
 
+VCSS = (RAIZ / 'scripts' / 'fuji-viaje.css').read_text(encoding='utf-8')
+VJS = (RAIZ / 'scripts' / 'fuji-viaje.js').read_text(encoding='utf-8')
+
 def pagina(lang):
     t = T[lang]
     url = BASE + t['url'] + '/'
@@ -214,6 +231,8 @@ def pagina(lang):
     cifras = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in t['cifras'])
     import urllib.parse
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
+    stj = json.dumps([{'a': a, 'n': n, 'ja': ja, 'k': f"{t['v_k']} {i+1}", 't': NOTAS[lang].get(a, NOTAS[lang]['*'])} for i, (a, n, ja) in enumerate(ESTACIONES)], ensure_ascii=False)
+    lista = ''.join(f'<li><b>{a:,} m</b> · {n} ({ja}). {NOTAS[lang].get(a, NOTAS[lang]["*"])}</li>' for a, n, ja in ESTACIONES)
     h1 = t['h1'].replace('\n', '<br>')
     langs = ''.join(f'<a href="{T[l]["url"]}/" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{l.upper()}</a>' for l in T)
     return f'''<!doctype html>
@@ -269,13 +288,17 @@ footer{{padding:32px 0;border-top:1px solid var(--linea);font-size:14px;color:va
 .reveal{{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}}.reveal.in{{opacity:1;transform:none}}
 @media(max-width:760px){{.fotos{{grid-template-columns:1fr}}.cols{{grid-template-columns:1fr}}.paso{{grid-template-columns:36px 1fr}}.pr{{grid-column:1/-1;justify-items:start;text-align:start}}.est{{grid-template-columns:56px 1fr}}.est .n{{width:44px;height:44px;font-size:18px}}}}
 @media(prefers-reduced-motion:reduce){{.reveal{{opacity:1;transform:none;transition:none}}.perfil .linea{{stroke-dashoffset:0;animation:none!important}}html{{scroll-behavior:auto}}}}
-</style>
+{VCSS}</style>
 </head>
 <body>
 <header><a href="/{lang}/" style="text-decoration:none;font-weight:700">{t['back']}</a><div class="l">{langs}<a class="btn" href="#pasos" style="opacity:1">{t['nav_cta']}</a></div></header>
 <main>
-<div class="hero"><img src="/v7/fotos/fuji-cima-1200.webp" srcset="/v7/fotos/fuji-cima-1200.webp 1200w,/v7/fotos/fuji-cima.webp 2720w" sizes="100vw" alt="{t['alt_foto']}" width="2720" height="1530" fetchpriority="high"><div class="wrap"><p class="k">{t['kicker']}</p><h1>{h1}</h1><p class="sub">{t['sub']}</p><div class="cifras">{cifras}</div></div></div>
-<section id="ruta"><div class="wrap"><p class="k">{t['ruta_k']}</p><h2>{t['ruta_h']}</h2><p class="lead">{t['ruta_p']}</p>{perfil_svg(t)}{fotos}{est}</div></section>
+<div class="hero"><img src="/v7/fotos/fuji-cima-1200.webp" srcset="/v7/fotos/fuji-cima-1200.webp 1200w,/v7/fotos/fuji-cima.webp 2720w" sizes="100vw" alt="{t['alt_foto']}" width="2720" height="1530" fetchpriority="high"><div class="wrap"><p class="k">{t['kicker']}</p><h1>{h1}</h1><p class="sub">{t['sub']}</p><div class="cifras">{cifras}</div><button class="mantener" type="button" aria-label="{t['v_mant']}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="b" cx="60" cy="60" r="54"/><circle class="r" cx="60" cy="60" r="54"/></svg><span>{t['v_mant']}</span></button></div></div>
+<section id="ruta"><div class="wrap viaje-cab"><p class="k">{t['v_cab_k']}</p><h2>{t['v_cab_h']}</h2><p class="lead">{t['v_cab_p']}</p></div>
+<div class="pista" style="--n:{len(ESTACIONES)}"><div class="escena"><canvas aria-hidden="true"></canvas><div class="alt"><b>2305</b><span>{t['v_alt']}</span></div>
+<div class="cuerpo"><div class="card"><p class="k"></p><h3></h3><p class="ja" lang="ja"></p><p></p></div><div class="sello" aria-hidden="true"><b></b><i></i></div></div><div class="sellos" aria-hidden="true"></div></div></div>
+<ol class="lista-seo">{lista}</ol><script type="application/json" id="st-data">{stj}</script><p class="wrap fuente">{t['v_fuente']}</p></section>
+<section id="plan"><div class="wrap"><p class="k">{t['v_plan_k']}</p><h2>{t['v_plan_h']}</h2><p class="lead">{t['v_plan_p']}</p>{perfil_svg(t)}{fotos}{est}</div></section>
 <section id="pasos" class="claro"><div class="wrap"><p class="k">{t['pasos_k']}</p><h2>{t['pasos_h']}</h2><p class="lead">{t['pasos_p']}</p>
 <ol class="pasos">{pasos}</ol><div class="tot"><span>{t['total'].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nota">{t['prov']}</p></div></section>
 <section><div class="wrap cols"><div><p class="k">{t['fechas_k']}</p><h2>{t['fechas_h']}</h2><p class="lead">{t['fechas_p']}</p><ul class="l f" style="margin-top:20px">{fechas}</ul></div>
@@ -284,9 +307,10 @@ footer{{padding:32px 0;border-top:1px solid var(--linea);font-size:14px;color:va
 <section class="cta"><div class="wrap"><h2>{t['cta_h']}</h2><p class="lead">{t['cta_p']}</p><a class="btn" href="{wa}" rel="noopener">{t['cta']}</a></div></section>
 </main>
 <footer><div class="wrap">© Tony Kansai Guide · <a href="/{lang}/">tonykansaiguide.com</a></div></footer>
+<script type="module">{VJS}</script>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.15}});
-document.querySelectorAll('.reveal,#ruta').forEach(x=>io.observe(x));
+document.querySelectorAll('.reveal,#plan').forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
