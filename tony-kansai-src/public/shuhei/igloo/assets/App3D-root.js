@@ -4748,7 +4748,7 @@ What you can practise:
 
 What this is: conversation practice with a native speaker, adapted to you. It is not an accredited Japanese-language school. Tell us your level and goal when you write.
 
-Online or in person. The price is agreed before starting.`,socialTitle:"/// Contact",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Booking",links:[{name:"BOOK",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"SERVICE_02 Translation",hash:"translation",tint:"#ff5fae",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Summary",content:`For understanding a document or getting your point across in writing in Japanese. Japanese with English, French or Spanish.
+Online or in person. The price is agreed before starting.`,socialTitle:"/// Contact",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Booking",links:[{name:"BOOK",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"SERVICE_02 Translation",hash:"translation",tint:"#ff5fae",gem:"ja_samurai",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Summary",content:`For understanding a document or getting your point across in writing in Japanese. Japanese with English, French or Spanish.
 
 Typical jobs:
 - Emails and messages to suppliers or accommodation
@@ -4758,7 +4758,7 @@ Typical jobs:
 
 Please note: translations are not sworn and have no official validity. For official procedures we tell you what is required before starting.
 
-The price is agreed before starting.`,socialTitle:"/// Contact",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Booking",links:[{name:"BOOK",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICE_03 Paperwork and errands",hash:"errands",tint:"#34f08a",gem:"ja_nami",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Summary",content:`If you need to go to a counter, call a company or understand a Japanese document, Shuhei can come with you or help you remotely with the language.
+The price is agreed before starting.`,socialTitle:"/// Contact",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Booking",links:[{name:"BOOK",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICE_03 Paperwork and errands",hash:"errands",tint:"#34f08a",gem:"ja_hiroshige",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Summary",content:`If you need to go to a counter, call a company or understand a Japanese document, Shuhei can come with you or help you remotely with the language.
 
 Examples:
 - City office, bank, mobile phone shop, hospital
@@ -4768,7 +4768,7 @@ Examples:
 
 What this is not: Shuhei is not a lawyer or an administrative scrivener (gyosei shoshi). Shuhei does not file procedures on your behalf or give legal advice. Shuhei helps with language and communication.
 
-Where Shuhei can go with you depends on the city: tell us where you are and when, and we confirm. The price is agreed beforehand, by hours and place.`,socialTitle:"/// Contact",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Booking",links:[{name:"BOOK",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICE_04 For businesses and agencies",hash:"business",tint:"#35c9ff",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Summary",content:`For agencies, shops, hotels and companies that work with Japanese clients or suppliers and need to communicate clearly in Japanese.
+Where Shuhei can go with you depends on the city: tell us where you are and when, and we confirm. The price is agreed beforehand, by hours and place.`,socialTitle:"/// Contact",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Booking",links:[{name:"BOOK",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICE_04 For businesses and agencies",hash:"business",tint:"#35c9ff",gem:"ja_himeji",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Summary",content:`For agencies, shops, hotels and companies that work with Japanese clients or suppliers and need to communicate clearly in Japanese.
 
 Language support:
 - Meetings and calls with interpreting

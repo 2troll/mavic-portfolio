@@ -56,7 +56,7 @@ const HUE = { root: 0, ja: 0, es: 3, en: 9, fr: 6 }
 // Gemas: lila, rosa, verde fosforescente, cian, ámbar, rubí, zafiro, lima, naranja, violeta, turquesa, fucsia
 const GEMA = ['#b36bff', '#ff5fae', '#34f08a', '#35c9ff', '#ffb02e', '#ff4d5e', '#5b7bff', '#c8ff3a', '#ff8a3d', '#9b5cff', '#2ee6c4', '#ff7ad9']
 // Icono que va "congelado" dentro de cada gema (Fluent Emoji 3D, MIT)
-const GEMAS = { ja: ['ja_nami', 'ja_hiroshige'], es: ['es_colon', 'es_quijote'], fr: ['fr_eiffel'], en: ['en_shake'] }
+const GEMAS = { ja: ['ja_nami', 'ja_samurai', 'ja_hiroshige', 'ja_himeji'], es: ['es_colon', 'es_sagrada', 'es_quijote', 'es_flamenco'], fr: ['fr_eiffel', 'fr_notredame', 'fr_jeanne'], en: ['en_shake', 'en_bigben', 'en_tower'] }
 const tintar = (t, n) => t.hue == null ? '' : `,tint:${q(GEMA[(t.hue + n) % GEMA.length])},gem:${q(t.gemas[n % t.gemas.length])}`
 const cuboNuevo = (t, c, n) => `{title:${q(c.title)},hash:${q(c.hash)}${tintar(t, n)},date:"16/12/2026",temp:${n % 2 ? -3 : 0},obj:${q(n % 2 ? 'cube1' : 'cube3')},innerobject:"cubo",interior:{enabled:!0,title:${q(t.sum)},content:${bt(c.body)},socialTitle:${q(t.discover)},social:[{name:"LINE",link:${q(LINE)}},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:${q(t.visit)},links:[{name:${q(t.book)},link:${q(LINE)}}],obj:${q(RING)},objScale:1.2}}`
 

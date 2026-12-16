@@ -4748,7 +4748,7 @@ Qué se puede trabajar:
 
 Antes de empezar: dinos tu nivel, tu objetivo y cuánto tiempo tienes. No es una academia con título oficial de profesor de japonés: es práctica y conversación con un nativo, adaptada a ti. Si buscas preparación específica de un examen como el JLPT, pregúntalo antes.
 
-Online o en persona. El precio se acuerda antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"SERVICIO_02 Traducción",hash:"traduccion",tint:"#ffb02e",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Para entender un documento o hacerte entender por escrito en japonés. Japonés con español, francés o inglés.
+Online o en persona. El precio se acuerda antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"SERVICIO_02 Traducción",hash:"traduccion",tint:"#ffb02e",gem:"es_sagrada",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Para entender un documento o hacerte entender por escrito en japonés. Japonés con español, francés o inglés.
 
 Casos habituales:
 - Correos y mensajes a proveedores o alojamientos
@@ -4758,7 +4758,7 @@ Casos habituales:
 
 Importante: las traducciones no son juradas ni tienen validez oficial. Para trámites oficiales te indicamos qué se necesita antes de empezar.
 
-El precio se acuerda antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICIO_03 Interpretación",hash:"interpretacion",tint:"#ff4d5e",gem:"es_colon",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Para hablar con una empresa japonesa y hacerte entender en una gestión. Shuhei trabaja con japonés y español, francés o inglés.
+El precio se acuerda antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICIO_03 Interpretación",hash:"interpretacion",tint:"#ff4d5e",gem:"es_quijote",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Para hablar con una empresa japonesa y hacerte entender en una gestión. Shuhei trabaja con japonés y español, francés o inglés.
 
 Casos habituales:
 - Reuniones y visitas con empresas japonesas
@@ -4766,7 +4766,7 @@ Casos habituales:
 - Llamadas a empresas con interpretación
 - Por teléfono o videollamada, según el caso
 
-Cuéntanos con quién hablas, de qué y para cuándo. Se te propone cómo hacerlo y el precio antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICIO_04 Trámites y acompañamiento",hash:"tramites",tint:"#5b7bff",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Si necesitas ir a una ventanilla, llamar a una empresa o entender un papel en japonés, Shuhei puede acompañarte o ayudarte a distancia con el idioma.
+Cuéntanos con quién hablas, de qué y para cuándo. Se te propone cómo hacerlo y el precio antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICIO_04 Trámites y acompañamiento",hash:"tramites",tint:"#5b7bff",gem:"es_flamenco",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Si necesitas ir a una ventanilla, llamar a una empresa o entender un papel en japonés, Shuhei puede acompañarte o ayudarte a distancia con el idioma.
 
 Ejemplos:
 - Ayuntamiento, banco, teléfono móvil, hospital
@@ -4785,7 +4785,7 @@ Qué se puede hacer:
 
 Agencias de viajes y otros agentes también pueden recibir ayuda con la comunicación en japonés.
 
-Cuéntanos qué necesitas y para cuándo. El precio se propone y se acuerda antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICIO_06 Para empresas y agencias",hash:"empresas",tint:"#ff8a3d",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Para agencias, tiendas, hoteles y empresas que trabajan con clientes o proveedores japoneses y necesitan comunicarse con claridad en japonés.
+Cuéntanos qué necesitas y para cuándo. El precio se propone y se acuerda antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"SERVICIO_06 Para empresas y agencias",hash:"empresas",tint:"#ff8a3d",gem:"es_sagrada",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Para agencias, tiendas, hoteles y empresas que trabajan con clientes o proveedores japoneses y necesitan comunicarse con claridad en japonés.
 
 Apoyo de idiomas:
 - Reuniones y llamadas con interpretación
@@ -4793,7 +4793,7 @@ Apoyo de idiomas:
 - Comunicación con proveedores y clientes japoneses
 - Preparar y revisar mensajes en japonés
 
-Cómo empezar: cuéntanos qué empresa eres, qué necesitas y para cuándo. Se te propone un formato (por horas o por proyecto) y el precio antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"PRECIOS_01 Precios y cómo reservar",hash:"precios",tint:"#9b5cff",gem:"es_colon",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Precios
+Cómo empezar: cuéntanos qué empresa eres, qué necesitas y para cuándo. Se te propone un formato (por horas o por proyecto) y el precio antes de empezar.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"PRECIOS_01 Precios y cómo reservar",hash:"precios",tint:"#9b5cff",gem:"es_quijote",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Precios
 
 Clases (online o en persona): 6.000 ¥ por hora.
 
@@ -4810,7 +4810,7 @@ Cómo reservar
 - 3. Confirmamos precio y horario
 - 4. Empezamos
 
-Límites: no hacemos traducciones juradas ni trabajo de abogado o gyōsei shoshi.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"DATOS_01 Idiomas y cifras",hash:"datos",tint:"#2ee6c4",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Japonés
+Límites: no hacemos traducciones juradas ni trabajo de abogado o gyōsei shoshi.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"DATOS_01 Idiomas y cifras",hash:"datos",tint:"#2ee6c4",gem:"es_flamenco",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Japonés
 Nativo
 
 Francés
@@ -4831,7 +4831,7 @@ Clases, interpretación, traducción, acompañamiento, trámites, empresas y age
 - LINE: botón «LINE» de abajo
 - WhatsApp: +34 634 193 106 (botón «WA» de abajo)
 
-Escribe qué necesitas, para cuándo y tu nivel. Confirmamos precio y horario.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_01 Un día normal en Japón",hash:"historia-dia-normal",tint:"#b36bff",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Konbini, trenes puntuales, reciclaje, efectivo y tarjeta IC: lo que se vuelve normal tras unas semanas viviendo en Japón.
+Escribe qué necesitas, para cuándo y tu nivel. Confirmamos precio y horario.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_01 Un día normal en Japón",hash:"historia-dia-normal",tint:"#b36bff",gem:"es_sagrada",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Konbini, trenes puntuales, reciclaje, efectivo y tarjeta IC: lo que se vuelve normal tras unas semanas viviendo en Japón.
 
 Imagina a alguien que acaba de llegar. Por la mañana compra un onigiri y un té en el konbini y pasa la tarjeta IC (Suica, ICOCA…) por el torniquete de la estación. Los trenes siguen el horario con mucha exactitud, y un retraso de pocos minutos se anuncia con disculpas.
 
@@ -4839,7 +4839,7 @@ El pago sin efectivo crece, pero algunos restaurantes y tiendas pequeñas aún s
 
 El reciclaje suele sorprender: las categorías, los días de recogida e incluso el tipo de bolsa dependen del municipio. Lo más seguro es leer la guía del ayuntamiento, que muchas veces existe en varios idiomas.
 
-Estas reglas pequeñas no salen en las guías de viaje. Shuhei puede ayudarte a entenderlas, en japonés y en español.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_02 Trámites que confunden",hash:"historia-tramites",tint:"#ff5fae",gem:"es_colon",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Ayuntamiento, banco, móvil, alquiler: los formularios y el vocabulario desorientan. Alguien que hable ambos idiomas te ayuda a entender qué piden.
+Estas reglas pequeñas no salen en las guías de viaje. Shuhei puede ayudarte a entenderlas, en japonés y en español.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_02 Trámites que confunden",hash:"historia-tramites",tint:"#ff5fae",gem:"es_quijote",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Ayuntamiento, banco, móvil, alquiler: los formularios y el vocabulario desorientan. Alguien que hable ambos idiomas te ayuda a entender qué piden.
 
 Registrarte en el ayuntamiento al mudarte, abrir una cuenta, contratar un móvil, alquilar un piso: son trámites muy habituales al vivir en Japón. Los documentos y el orden cambian según el municipio o la empresa.
 
@@ -4847,7 +4847,7 @@ Un caso habitual: te dan un formulario lleno de términos administrativos, o en 
 
 Shuhei puede ayudarte a entender documentos y conversaciones entre japonés y español, francés o inglés, para que sepas qué te están pidiendo. Importante: no es asesoría legal, ni traducción jurada, ni hace trámites en tu nombre. Para una decisión oficial, consulta con la ventanilla correspondiente o con un profesional habilitado.
 
-Entender la pregunta ya es la mitad del trámite.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_03 Cortesía y malentendidos",hash:"historia-cortesia",tint:"#34f08a",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Los aizuchi, el «sí» que no es sí, el keigo: lo que hay detrás de la cortesía japonesa, explicado con calma.
+Entender la pregunta ya es la mitad del trámite.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_03 Cortesía y malentendidos",hash:"historia-cortesia",tint:"#34f08a",gem:"es_flamenco",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Los aizuchi, el «sí» que no es sí, el keigo: lo que hay detrás de la cortesía japonesa, explicado con calma.
 
 Mientras hablas, tu interlocutor japonés intercala «hai», «un», «naruhodo». Son aizuchi: significan «te estoy escuchando», no «estoy de acuerdo». Muchos hispanohablantes entienden un sí, y el otro solo estaba siguiendo la conversación.
 
@@ -4863,7 +4863,7 @@ En los correos se abre con «osewa ni natte orimasu» y se cierra con «yoroshik
 
 Imagina que envías una propuesta y pasa una semana sin respuesta. No tiene por qué ser un rechazo: el equipo japonés puede estar consultando a su responsable y a otros departamentos.
 
-Shuhei puede ayudar a leer y escribir estos intercambios teniendo en cuenta el contexto cultural. Para contratos o asuntos legales, consulta con un profesional.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_05 Lo que necesita un japonés para escribir al extranjero",hash:"historia-lado-japones",tint:"#ffb02e",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Correos en español, francés o inglés: tono adecuado, estructura y malentendidos típicos, vistos desde el lado japonés.
+Shuhei puede ayudar a leer y escribir estos intercambios teniendo en cuenta el contexto cultural. Para contratos o asuntos legales, consulta con un profesional.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_05 Lo que necesita un japonés para escribir al extranjero",hash:"historia-lado-japones",tint:"#ffb02e",gem:"es_sagrada",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Correos en español, francés o inglés: tono adecuado, estructura y malentendidos típicos, vistos desde el lado japonés.
 
 Un texto cortés en japonés, traducido palabra por palabra, suele quedar demasiado largo o demasiado indirecto. En español o en francés se espera con frecuencia que el motivo del mensaje aparezca antes.
 
@@ -4871,7 +4871,7 @@ Al revés, muchos japoneses temen resultar maleducados si escriben breve. Lo imp
 
 Por ejemplo, escribir a un hotel, una escuela o un socio en el extranjero: basta con explicar en japonés lo que se quiere decir, y Shuhei ayuda a darle forma para que el destinatario lo entienda.
 
-Sus puntos fuertes: francés (C1), español (B2, en progreso) e inglés escrito. Shuhei no ha hecho prueba oral de inglés; para interpretar en inglés conviene hablarlo antes.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_06 Aprender japonés de verdad: del aula al parque",hash:"historia-aprender",tint:"#ff4d5e",gem:"es_colon",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Con el libro no basta para hablar. Clases presenciales, a veces al aire libre, para practicar conversación real.
+Sus puntos fuertes: francés (C1), español (B2, en progreso) e inglés escrito. Shuhei no ha hecho prueba oral de inglés; para interpretar en inglés conviene hablarlo antes.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_06 Aprender japonés de verdad: del aula al parque",hash:"historia-aprender",tint:"#ff4d5e",gem:"es_quijote",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Con el libro no basta para hablar. Clases presenciales, a veces al aire libre, para practicar conversación real.
 
 Conocer la gramática y el vocabulario y aun así no saber hablar: a muchos estudiantes les pasa. La razón es simple, falta práctica oral.
 
@@ -4879,7 +4879,7 @@ Por eso conviene salir de la mesa de estudio. Un día de buen tiempo, se camina 
 
 El contenido se adapta a tu nivel y objetivo: japonés para viajar, para la vida diaria o para el trabajo. Las explicaciones pueden darse en japonés, español, francés o inglés.
 
-Las clases presenciales se acuerdan según lugar y fechas; el formato en línea se puede consultar. Cuéntame tu nivel y lo que buscas.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_07 Las estaciones marcan la vida diaria",hash:"historia-estaciones",tint:"#5b7bff",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Hanami, época de lluvias, calor, tifones y Año Nuevo: qué cambia en la rutina con cada estación.
+Las clases presenciales se acuerdan según lugar y fechas; el formato en línea se puede consultar. Cuéntame tu nivel y lo que buscas.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"HISTORIA_07 Las estaciones marcan la vida diaria",hash:"historia-estaciones",tint:"#5b7bff",gem:"es_flamenco",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Hanami, época de lluvias, calor, tifones y Año Nuevo: qué cambia en la rutina con cada estación.
 
 En primavera florecen los cerezos. La fecha varía según la región y el año; en Kansai suele ser entre finales de marzo y principios de abril. El hanami consiste en comer bajo los árboles en familia o con amigos.
 
@@ -4895,7 +4895,7 @@ Idiomas: japonés (lengua materna), francés C1 (certificado), español B2 (cert
 
 El precio depende del servicio, por eso no aparece aquí: se acuerda contigo antes de empezar. El lugar de las clases presenciales y la opción en línea se consultan.
 
-Lo que Shuhei no es: traductor jurado, abogado ni gyōsei shoshi (gestor administrativo habilitado). Si hay una decisión legal o un documento oficial de por medio, lo mejor es acudir a un profesional habilitado.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"RESERVA Escribir por LINE",hash:"reserva",tint:"#ff8a3d",gem:"es_quijote",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Escribe por LINE con lo que necesitas, para cuándo y tu nivel de japonés. Se te responde con una propuesta.
+Lo que Shuhei no es: traductor jurado, abogado ni gyōsei shoshi (gestor administrativo habilitado). Si hay una decisión legal o un documento oficial de por medio, lo mejor es acudir a un profesional habilitado.`,socialTitle:"/// Contacto",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// Reserva",links:[{name:"RESERVAR",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"RESERVA Escribir por LINE",hash:"reserva",tint:"#ff8a3d",gem:"es_sagrada",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// Resumen",content:`Escribe por LINE con lo que necesitas, para cuándo y tu nivel de japonés. Se te responde con una propuesta.
 
 Condiciones:
 - Precio: depende del servicio, la duración y el lugar; se acuerda por escrito antes de empezar

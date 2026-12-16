@@ -4747,7 +4747,7 @@ uniform vec2 kernel[STEPS];varying vec2 vOffset;varying vec2 vUv;void main(){vec
 
 最初に目的とレベルを聞き、あなたに合わせて内容を決めます。試験対策は、試験の種類と日程を教えてください。
 
-料金は内容に応じて、事前にご相談します。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"サービス_02 スペイン語レッスン",hash:"supeingo",tint:"#ff5fae",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`スペイン語はB2です（証明書は約2か月後に取得予定）。日本語で文法のポイントを説明しながら、旅行や日常でよく使う表現を練習します。
+料金は内容に応じて、事前にご相談します。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"サービス_02 スペイン語レッスン",hash:"supeingo",tint:"#ff5fae",gem:"ja_samurai",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`スペイン語はB2です（証明書は約2か月後に取得予定）。日本語で文法のポイントを説明しながら、旅行や日常でよく使う表現を練習します。
 
 レッスン内容：
 - あいさつ・自己紹介・買い物などの基本表現
@@ -4755,14 +4755,14 @@ uniform vec2 kernel[STEPS];varying vec2 vOffset;varying vec2 vUv;void main(){vec
 - 動詞の活用など、つまずきやすい文法の整理
 - スペイン語圏の方との会話の準備
 
-初心者の方には日本語で丁寧に、慣れてきたらなるべくスペイン語で話す時間を増やします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_03 英語・TOEIC対策",hash:"eigo",tint:"#34f08a",gem:"ja_nami",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`TOEIC 880（リスニング・リーディング）です。スコアを伸ばしたい方、仕事や旅行で英語を使いたい方に、目的に合わせて練習をサポートします。
+初心者の方には日本語で丁寧に、慣れてきたらなるべくスペイン語で話す時間を増やします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_03 英語・TOEIC対策",hash:"eigo",tint:"#34f08a",gem:"ja_hiroshige",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`TOEIC 880（リスニング・リーディング）です。スコアを伸ばしたい方、仕事や旅行で英語を使いたい方に、目的に合わせて練習をサポートします。
 
 レッスン内容：
 - TOEICのリスニング・リーディング対策
 - 日常英会話、旅行英語
 - 仕事で使うメールや表現の確認
 
-お伝えしておくこと：TOEIC 880はスピーキング試験を含まないスコアです。スピーキングの公式スコアはありません。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_04 オンライン・対面",hash:"taimen",tint:"#35c9ff",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`教室にこだわらず、あなたに合う形でレッスンをします。続けやすい方法を一緒に決めましょう。
+お伝えしておくこと：TOEIC 880はスピーキング試験を含まないスコアです。スピーキングの公式スコアはありません。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_04 オンライン・対面",hash:"taimen",tint:"#35c9ff",gem:"ja_himeji",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`教室にこだわらず、あなたに合う形でレッスンをします。続けやすい方法を一緒に決めましょう。
 
 形式：
 - オンライン（ビデオ通話）
@@ -4777,7 +4777,7 @@ uniform vec2 kernel[STEPS];varying vec2 vOffset;varying vec2 vUv;void main(){vec
 - 店舗やホテルの案内文、メニューの翻訳
 - 旅行会社・ガイドの外国語対応の補助
 
-ご注意：宣誓翻訳や公的機関に提出する認証付き翻訳は承っていません。必要な場合は先にお伝えください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_06 外国人の生活サポート",hash:"sapoto",tint:"#ff4d5e",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`日本語が不安な外国の方のために、窓口への同行、電話のやり取り、書類の読み解きをお手伝いします。フランス語・スペイン語・英語に対応します。
+ご注意：宣誓翻訳や公的機関に提出する認証付き翻訳は承っていません。必要な場合は先にお伝えください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_06 外国人の生活サポート",hash:"sapoto",tint:"#ff4d5e",gem:"ja_samurai",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`日本語が不安な外国の方のために、窓口への同行、電話のやり取り、書類の読み解きをお手伝いします。フランス語・スペイン語・英語に対応します。
 
 サポート例：
 - 役所・銀行・携帯ショップ・病院への同行と通訳
@@ -4785,14 +4785,14 @@ uniform vec2 kernel[STEPS];varying vec2 vOffset;varying vec2 vUv;void main(){vec
 - 書類や通知の内容の説明
 - 電話での問い合わせの代行（通訳）
 
-ご注意：弁護士・行政書士ではありません。法律上の代理や申請書類の作成代行はできません。ことばの面での同行・通訳・説明が中心です。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_07 企業の外国語対応",hash:"kigyo",tint:"#5b7bff",gem:"ja_nami",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`企業・旅行会社・店舗の外国語対応をお手伝いします。
+ご注意：弁護士・行政書士ではありません。法律上の代理や申請書類の作成代行はできません。ことばの面での同行・通訳・説明が中心です。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_07 企業の外国語対応",hash:"kigyo",tint:"#5b7bff",gem:"ja_hiroshige",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`企業・旅行会社・店舗の外国語対応をお手伝いします。
 
 例：
 - 外国のお客様や取引先への対応
 - 商談・打ち合わせの通訳
 - メール・案内文・資料の翻訳
 
-まずは内容と日程を送ってください。進め方と料金をご提案します。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"料金_01 料金と予約の流れ",hash:"precios",tint:"#c8ff3a",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`料金
+まずは内容と日程を送ってください。進め方と料金をご提案します。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"料金_01 料金と予約の流れ",hash:"precios",tint:"#c8ff3a",gem:"ja_himeji",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`料金
 
 レッスン（オンライン・対面）：1時間 6,000円。
 
@@ -4825,12 +4825,12 @@ TOEIC 880（会話の試験なし）
 1時間 6,000円
 
 対応
-レッスン・通訳・翻訳・同行・手続き・企業・旅行会社`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"連絡_01 連絡先",hash:"contacto",tint:"#9b5cff",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`連絡方法
+レッスン・通訳・翻訳・同行・手続き・企業・旅行会社`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"連絡_01 連絡先",hash:"contacto",tint:"#9b5cff",gem:"ja_samurai",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`連絡方法
 
 - LINE：下の「LINE」ボタン
 - WhatsApp：+34 634 193 106（下の「WA」ボタン）
 
-メッセージに、内容、希望日時、レベルを書いてください。確認のうえ、料金と日時をお知らせします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_01 日本の ふつうの一日",hash:"historia-dia-normal",tint:"#2ee6c4",gem:"ja_nami",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`コンビニ、電車、ごみ出し、現金とICカード。日本に住むと「あたりまえ」になることを、外国から来た人の目線で。
+メッセージに、内容、希望日時、レベルを書いてください。確認のうえ、料金と日時をお知らせします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_01 日本の ふつうの一日",hash:"historia-dia-normal",tint:"#2ee6c4",gem:"ja_hiroshige",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`コンビニ、電車、ごみ出し、現金とICカード。日本に住むと「あたりまえ」になることを、外国から来た人の目線で。
 
 たとえば、日本に来たばかりの人を想像してみてください。朝はコンビニでおにぎりとお茶を買い、駅で交通系ICカード（Suica、ICOCAなど）をタッチして電車に乗ります。電車は時刻表どおりに来ることが多く、数分の遅れでもアナウンスが流れます。
 
@@ -4838,7 +4838,7 @@ TOEIC 880（会話の試験なし）
 
 ごみは「燃えるごみ」「プラスチック」「びん・かん」など、曜日と分け方が地域ごとに決まっています。出す時間や袋の指定もあり、最初は戸惑う人が多いです。分からないときは、住んでいる市区町村の案内を見るのが確実です。
 
-こうした小さな「あたりまえ」は、説明されないと気づけません。しゅうへいは、日本語と外国語の両方で、生活のこまかい疑問をいっしょに整理するお手伝いができます。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_02 役所・銀行・スマホ・部屋探し",hash:"historia-tetsuzuki",tint:"#ff7ad9",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`手続きは書類も言葉もむずかしく感じます。両方の言語が分かる人がいると、何を聞かれているのかが見えてきます。
+こうした小さな「あたりまえ」は、説明されないと気づけません。しゅうへいは、日本語と外国語の両方で、生活のこまかい疑問をいっしょに整理するお手伝いができます。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_02 役所・銀行・スマホ・部屋探し",hash:"historia-tetsuzuki",tint:"#ff7ad9",gem:"ja_himeji",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`手続きは書類も言葉もむずかしく感じます。両方の言語が分かる人がいると、何を聞かれているのかが見えてきます。
 
 「引っ越したら役所に行く」「銀行口座をつくる」「スマホを契約する」「部屋を借りる」。日本で暮らすなら、どれもよく出てくる手続きです。ただし、必要な書類や順番は、市区町村や会社によって違います。
 
@@ -4854,7 +4854,7 @@ TOEIC 880（会話の試験なし）
 
 敬語（けいご）は、相手や場面で言い方を変えるしくみです。完ぺきでなくても大丈夫ですが、最初のあいさつと「お願いします」「ありがとうございます」を丁寧に言うだけで、印象は大きく変わります。
 
-言葉の意味だけでなく、「どういうつもりで言ったのか」を説明できることが、通訳のいちばん大切な仕事のひとつです。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_04 日本の会社と話すとき",hash:"historia-kaisha",tint:"#ff5fae",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`会議、根回し、メールの書き方。外国の人が日本の会社と仕事をするとき、つまずきやすいポイントを紹介します。
+言葉の意味だけでなく、「どういうつもりで言ったのか」を説明できることが、通訳のいちばん大切な仕事のひとつです。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_04 日本の会社と話すとき",hash:"historia-kaisha",tint:"#ff5fae",gem:"ja_samurai",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`会議、根回し、メールの書き方。外国の人が日本の会社と仕事をするとき、つまずきやすいポイントを紹介します。
 
 日本の会社では、会議の場で結論を出すより、会議の前に関係者へ説明して合意を整える「根回し（ねまわし）」が大切にされることがあります。会議で相手が静かでも、反対というより「持ち帰って確認したい」という場合が少なくありません。
 
@@ -4862,7 +4862,7 @@ TOEIC 880（会話の試験なし）
 
 想像してみてください。外国の会社が日本の会社に提案を送ったものの、返事が来ない。実は日本側は、上司や関係部署に確認している最中だった。こういうとき、「待ってください」と「断られた」を取り違えないことが大切です。
 
-しゅうへいは、会議やメールの場面で、言葉だけでなく文化の背景も合わせて説明するお手伝いができます。ビジネスの契約や法律の判断は、専門家に相談してください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_05 日本の人が外国と話すとき",hash:"historia-nihonjin-gaikoku",tint:"#34f08a",gem:"ja_nami",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`フランス語・スペイン語・英語で連絡したい日本の人へ。メールの書き方や、ありがちなすれちがいをいっしょに考えます。
+しゅうへいは、会議やメールの場面で、言葉だけでなく文化の背景も合わせて説明するお手伝いができます。ビジネスの契約や法律の判断は、専門家に相談してください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_05 日本の人が外国と話すとき",hash:"historia-nihonjin-gaikoku",tint:"#34f08a",gem:"ja_hiroshige",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`フランス語・スペイン語・英語で連絡したい日本の人へ。メールの書き方や、ありがちなすれちがいをいっしょに考えます。
 
 日本語で書くとていねいな文章が、そのまま外国語になると、長すぎたり、遠まわしすぎたりすることがあります。たとえばフランス語やスペイン語のメールは、日本語より結論が先に来る書き方が自然な場面も多いです。
 
@@ -4870,7 +4870,7 @@ TOEIC 880（会話の試験なし）
 
 たとえば、取引先や宿、学校、役所に外国語でメールを書きたいとき。「何を伝えたいか」を日本語で話してもらえれば、フランス語・スペイン語・英語で、相手に伝わる文章にするお手伝いをします。
 
-得意なのは、フランス語（C1）とスペイン語（B2）、そして書く・読む英語です。英語のスピーキングの試験は受けていないため、会話の通訳は言語によって相談させてください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_06 教室から、公園へ",hash:"historia-manabu",tint:"#35c9ff",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`日本語は、教科書だけでは話せるようになりません。外へ出て、本物の会話をする練習のすすめ。
+得意なのは、フランス語（C1）とスペイン語（B2）、そして書く・読む英語です。英語のスピーキングの試験は受けていないため、会話の通訳は言語によって相談させてください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_06 教室から、公園へ",hash:"historia-manabu",tint:"#35c9ff",gem:"ja_himeji",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`日本語は、教科書だけでは話せるようになりません。外へ出て、本物の会話をする練習のすすめ。
 
 日本語の勉強で、文法も単語も分かるのに、いざ話そうとすると言葉が出てこない。多くの学習者が通る道です。理由はかんたんで、話す練習の回数が足りないからです。
 
@@ -4886,7 +4886,7 @@ TOEIC 880（会話の試験なし）
 
 8月には、お盆の休みがあります。年末年始は、多くの会社やお店が休みになることがあります。大みそかのあとは、初詣（はつもうで）に出かけたり、おせち料理を食べたり、年賀状を送ったりする習慣があります。
 
-季節の行事を知ると、日本の生活がもっと楽しくなります。分からないことは、気軽に聞いてください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_08 しゅうへいに相談するには",hash:"historia-shuhei-to",tint:"#ff4d5e",gem:"ja_hiroshige",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`LINEで連絡。内容・希望日・レベルを書いてください。料金は、内容を聞いてから、はじめる前に決めます。
+季節の行事を知ると、日本の生活がもっと楽しくなります。分からないことは、気軽に聞いてください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"物語_08 しゅうへいに相談するには",hash:"historia-shuhei-to",tint:"#ff4d5e",gem:"ja_samurai",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`LINEで連絡。内容・希望日・レベルを書いてください。料金は、内容を聞いてから、はじめる前に決めます。
 
 連絡は、LINEが基本です。WhatsAppも使えます。最初のメッセージには、次のことを書いてもらえると話が早くなります。（1）何をしたいか　（2）いつごろか　（3）日本語や外国語のレベル　（4）対面かオンラインか。
 
@@ -4894,7 +4894,7 @@ TOEIC 880（会話の試験なし）
 
 料金は内容によって変わるため、ここには書いていません。依頼を聞いたうえで、はじめる前に、お互いに合意してから進めます。対面の場所や、オンラインでできるかどうかも相談です。
 
-できないこともはっきりお伝えします。しゅうへいは、公的な証明つきの翻訳者ではなく、弁護士でも、行政書士でもありません。法律や正式な書類の判断が必要なときは、専門家へ相談をおすすめします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"予約 LINEで相談",hash:"yoyaku",tint:"#5b7bff",gem:"ja_nami",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`内容・希望日時・レベルを書いてくだされば、折り返し調整します。
+できないこともはっきりお伝えします。しゅうへいは、公的な証明つきの翻訳者ではなく、弁護士でも、行政書士でもありません。法律や正式な書類の判断が必要なときは、専門家へ相談をおすすめします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"予約 LINEで相談",hash:"yoyaku",tint:"#5b7bff",gem:"ja_hiroshige",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`内容・希望日時・レベルを書いてくだされば、折り返し調整します。
 
 ご案内：
 - 料金は内容（レッスンか通訳か、時間、場所）に応じて、事前にご相談のうえお伝えします
