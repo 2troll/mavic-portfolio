@@ -27,10 +27,14 @@ function iniciar() {
   const cam = new THREE.PerspectiveCamera(55, 1, 0.1, 80)
 
   const PALABRAS = ['こんにちは', 'Bonjour', 'Hola', 'Hello', 'ありがとう', 'Merci', 'Gracias', 'Thank you', '日本語', 'Français', 'Español', 'English', 'あ', 'é', 'ñ', 'ç', 'ア', 'ü', 'さようなら', 'Au revoir', 'Adiós', 'Goodbye', 'はい', 'Oui', 'Sí', 'Yes']
-  const N = movil ? 34 : 56, PASO = 2.7
+  const BASE = +sec.dataset.n || 56
+  const L = { ja: ['こんにちは', 'ありがとう', '日本語', 'さようなら', 'はい', 'あ', 'ア'], fr: ['Bonjour', 'Merci', 'Français', 'Au revoir', 'Oui', 'é', 'ç'], es: ['Hola', 'Gracias', 'Español', 'Adiós', 'Sí', 'ñ'], en: ['Hello', 'Thank you', 'English', 'Goodbye', 'Yes'] }[sec.dataset.lang]
+  if (L) PALABRAS.unshift(...L, ...L)
+  const N = movil ? Math.round(BASE * 0.6) : BASE, PASO = 2.7
+  const acento = getComputedStyle(document.documentElement).getPropertyValue('--coral').trim() || '#cc785c'
   const FONT = '700 {S}px "Hiragino Sans","Yu Gothic","Noto Sans JP",Inter,system-ui,sans-serif'
   const vidrio = new THREE.MeshPhysicalMaterial({ color: 0xe4ecf3, roughness: 0.1, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0.5, envMapIntensity: 1.5, ior: 1.5, specularIntensity: 1 })
-  const coral = new THREE.MeshPhysicalMaterial({ color: 0xcc785c, roughness: 0.25, clearcoat: 1, transparent: true, opacity: 0.9, envMapIntensity: 1.2 })
+  const coral = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(acento), roughness: 0.25, clearcoat: 1, transparent: true, opacity: 0.9, envMapIntensity: 1.2 })
   const losas = []
 
   function textura(txt) {
@@ -61,7 +65,7 @@ function iniciar() {
   // Losa final, coral, justo al final del recorrido.
   const fin = new THREE.Mesh(new RoundedBoxGeometry(5, 3, 0.5, 4, 0.15), coral)
   fin.position.set(0, 0, -N * PASO - 8); scene.add(fin)
-  const rotulo = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshBasicMaterial({ map: textura('Shuhei'), transparent: true, depthWrite: false })); rotulo.position.z = 0.27; fin.add(rotulo)
+  const rotulo = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshBasicMaterial({ map: textura(sec.dataset.fin || 'Shuhei'), transparent: true, depthWrite: false })); rotulo.position.z = 0.27; fin.add(rotulo)
   const luz = new THREE.DirectionalLight(0xffffff, 2.2); luz.position.set(4, 6, 8); scene.add(luz)
 
   // Motas de polvo de luz (partículas), como la atmósfera de la referencia.
@@ -94,7 +98,7 @@ function iniciar() {
     if (!visible) return
     const t = (now - t0) / 1000
     prog += (objetivo - prog) * 0.07; px += (tx - px) * 0.05; py += (ty - py) * 0.05
-    const z = 6 - prog * (largo + 8)
+    const z = 6 - prog * (largo - 1)
     cam.position.set(Math.sin(prog * 9) * 0.7 + px * 2.2, Math.cos(prog * 7) * 0.4 - py * 1.4, z)
     cam.lookAt(px * 1.2, -py * 0.8, z - 8)
     for (const g of losas) { const d = g.userData; g.position.y = d.y0 + Math.sin(t * d.v + d.f) * 0.35; g.rotation.y += 0.0007 }

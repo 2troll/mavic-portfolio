@@ -73,31 +73,30 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 .selector .card b{font-size:1.75rem}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 
-/* Un sistema por idioma (design-md): ja=notion · es=claude · en=intercom · fr=airbnb */
-html[lang=ja]{--canvas:#ffffff;--soft:#fafaf9;--card:#f6f5f4;--strong:#ede9e4;--ink:#000;--body:#37352f;--muted:#6b6a67;--line:#e5e3df;--coral:#5645d4;--coral-d:#4534b3;--dark:#0a1530;--dark2:#1a2a52;--ondark:#fff;--ondark2:#b8c0d6;--serif:var(--sans)}
-html[lang=ja] h1,html[lang=ja] section.bloque h2,html[lang=ja] .card b{font-weight:700;letter-spacing:0}
-html[lang=ja] h1,html[lang=ja] .lead{word-break:auto-phrase;line-break:strict}html[lang=ja] h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
-html[lang=ja] .btn{border-radius:8px}html[lang=ja] .card{border-radius:16px}html[lang=ja] .retrato img{border-radius:24px}
-html[lang=en]{--canvas:#f5f1ec;--soft:#ebe7e1;--card:#ebe7e1;--strong:#d3cec6;--ink:#111;--body:#111;--muted:#626260;--line:#d3cec6;--coral:#111;--coral-d:#000;--dark:#111;--dark2:#2a2a28;--ondark:#f5f1ec;--ondark2:#9c9fa5;--serif:var(--sans)}
-html[lang=en] .saludo{color:#111}html[lang=en] h1,html[lang=en] section.bloque h2,html[lang=en] .card b{font-weight:500}
-html[lang=en] .btn{border-radius:9999px}html[lang=en] .btn.primary{color:#f5f1ec}html[lang=en] .contacto .btn.primary{background:#f5f1ec;color:#111;border-color:#f5f1ec}
-html[lang=en] .card{border-radius:24px}html[lang=en] .retrato img{border-radius:24px}
-html[lang=fr]{--canvas:#fff;--soft:#f7f7f7;--card:#f7f7f7;--strong:#ebebeb;--ink:#222;--body:#3f3f3f;--muted:#6a6a6a;--line:#ddd;--coral:#ff385c;--coral-d:#e00b41;--dark:#222;--dark2:#3f3f3f;--ondark:#fff;--ondark2:#b0b0b0;--serif:var(--sans)}
-html[lang=fr] h1,html[lang=fr] section.bloque h2,html[lang=fr] .card b{font-weight:700;letter-spacing:-.02em}
-html[lang=fr] .btn{border-radius:14px}html[lang=fr] .card{border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-html[lang=fr] .card:hover{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}html[lang=fr] .retrato img{border-radius:32px}
-
+/* Formato único (referencia igloo.inc): gris azulado, vidrio, tipografía mono en etiquetas. Un acento por idioma (design-md: ja=notion, es=claude, en=intercom, fr=airbnb). */
+:root{--canvas:#e9edf1;--soft:#dde3e9;--card:rgba(255,255,255,.55);--strong:#cfd7df;--ink:#141413;--body:#2b2f33;--muted:#56616b;--line:#c3ccd5;--dark:#141a20;--dark2:#232c35;--ondark:#eef2f5;--ondark2:#9fabb7;--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace;--serif:var(--sans);--coral:#cc785c;--coral-d:#a9583e}
+html[lang=ja]{--coral:#5645d4;--coral-d:#4534b3}html[lang=en]{--coral:#141413;--coral-d:#000}html[lang=fr]{--coral:#e0214a;--coral-d:#bf1f45}
+h1,section.bloque h2,.card b{font-weight:500;letter-spacing:-.02em}
+html[lang=ja] h1,html[lang=ja] .lead{word-break:auto-phrase;line-break:strict}
+.btn{border-radius:9999px}.btn.primary{color:#fff}html[lang=en] .btn.primary{color:#f5f1ec}
+.card{background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.65);border-radius:16px}
+.card:hover{background:rgba(255,255,255,.8)}
+.cred li{background:var(--card);border:1px solid rgba(255,255,255,.65);border-radius:16px}
+nav.lang a,.brand{font-family:var(--mono)}.brand{font-size:1rem;letter-spacing:.02em}
+section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
+.contacto .btn.primary{background:var(--coral);border-color:var(--coral)}html[lang=en] .contacto .btn.primary{background:#eef2f5;color:#141413;border-color:#eef2f5}
 /* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
 #mundo{position:relative;background:#a6afba;color:#141413;font-family:ui-monospace,"IBM Plex Mono",Menlo,monospace}
 #mundo canvas{display:none}
 #mundo .caps{padding:56px 0}
 #mundo .cap{max-width:1120px;margin:0 auto;padding:20px 24px}
-#mundo .cap h2,#mundo .cap h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
+#mundo .cap h2,#mundo .cap h1{font-family:var(--sans);font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
 #mundo .cap p{max-width:46ch;margin:0 0 16px;font-size:15px;line-height:1.6}
 #mundo .cap .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+#mundo .cap ul.cred{grid-template-columns:1fr;gap:6px;margin:0 0 12px;padding:0;list-style:none}#mundo .cap ul.cred li{background:none;border:0;padding:0;font-size:14px;color:#141413;border-radius:0}#mundo .cap .cta{margin-top:4px}#mundo .cap .btn{font-family:var(--sans);font-size:14px}
 #mundo .cap a.ir{display:inline-block;padding:10px 16px;border:1px solid #141413;border-radius:9999px;text-decoration:none;font-size:14px}
 #mundo .cap a.ir:hover{background:#141413;color:#fff}
-.mundo-3d #mundo{height:620vh}
+.mundo-3d #mundo{height:var(--alto,620vh)}
 .mundo-3d #mundo .fija{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
 .mundo-3d #mundo canvas{display:block;width:100%;height:100%}
 .mundo-3d #mundo .caps{position:absolute;inset:0;padding:0;pointer-events:none}
@@ -121,16 +120,18 @@ html[lang=fr] .card:hover{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 <nav class="lang" aria-label="Languages"><a href="/shuhei/ja/" hreflang="ja" aria-current="page">日本語</a><a href="/shuhei/es/" hreflang="es">Español</a><a href="/shuhei/en/" hreflang="en">English</a><a href="/shuhei/fr/" hreflang="fr">Français</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap"><div>
-<p class="saludo" aria-hidden="true"><span>こんにちは</span><span>Bonjour</span><span>Hola</span><span>Hello</span></p>
-<h1>フランス語・スペイン語・英語を、日本語で、わかりやすく。</h1><p class="lead">しゅうへいは日本語が母語で、フランス語・スペイン語・英語を話します。語学レッスン、通訳・翻訳、外国の方の手続きや日常のサポート、企業の言語対応まで、「ことば」に関わることをまとめてお手伝いします。</p>
-<div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">LINEで相談</a><a class="btn ghost" href="#contacto">まずは気軽にご連絡ください</a></div>
-</div><figure class="retrato" style="margin:0"><img src="/shuhei/foto/shuhei.jpg" alt="しゅうへい" width="300" height="315" loading="eager"><p>しゅうへい · 日本語 · Français · Español · English</p></figure></div></section>
+<section id="mundo" class="m-pag" style="--alto:340vh" data-lang="ja" data-n="30" data-fin="しゅうへい" aria-label="しゅうへい"><div class="fija"><canvas aria-hidden="true"></canvas>
+<div class="mundo-barra" aria-hidden="true"><i></i></div><div class="pista" aria-hidden="true">scroll ↓</div>
+<div class="caps">
+<div class="cap on"><div class="wrap" style="padding:0"><p class="et">しゅうへい · こんにちは</p><h1>フランス語・スペイン語・英語を、日本語で、わかりやすく。</h1><p>しゅうへいは日本語が母語で、フランス語・スペイン語・英語を話します。語学レッスン、通訳・翻訳、外国の方の手続きや日常のサポート、企業の言語対応まで、「ことば」に関わることをまとめてお手伝いします。</p><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">LINEで相談</a><a class="btn ghost" href="#contacto">まずは気軽にご連絡ください</a></div></div></div>
+<div class="cap"><div class="wrap" style="padding:0"><p class="et">しゅうへい</p><h2>語学力</h2><ul class="cred"><li>日本語：母語</li><li>フランス語：C1（証明書あり）</li><li>スペイン語：B2（約2か月後に証明書取得予定）</li><li>英語：TOEIC 880（スピーキング試験は未受験）</li></ul></div></div>
+<div class="cap"><div class="wrap" style="padding:0"><p class="et">LINE · WhatsApp</p><h2>まずは気軽にご連絡ください</h2><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">LINEで相談</a><a class="btn ghost" href="https://wa.me/34634193106?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81%E3%81%97%E3%82%85%E3%81%86%E3%81%B8%E3%81%84%E3%81%95%E3%82%93%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%A6%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E5%86%85%E5%AE%B9%EF%BC%9A%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E8%AA%9E%E3%83%BB%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E8%AA%9E%E3%83%BB%E8%8B%B1%E8%AA%9E%E3%82%92%E3%80%81%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%80%81%E3%82%8F%E3%81%8B%E3%82%8A%E3%82%84%E3%81%99%E3%81%8F%E3%80%82" rel="noopener">WhatsApp</a></div></div></div>
+</div></div></section>
+<script src="/shuhei/mundo.js" defer></script>
 <section class="bloque"><div class="wrap"><h2>できること</h2><ul class="lista"><li>フランス語のレッスン（初心者から会話・試験対策まで）</li><li>スペイン語のレッスン（旅行会話から日常会話まで）</li><li>英語のレッスン、TOEIC対策</li><li>オンライン、または対面（公園での会話練習など、場所は相談）</li><li>日本語⇄フランス語・スペイン語・英語の通訳・翻訳</li><li>外国の方の役所・銀行・病院などへの同行と通訳</li><li>企業・旅行会社・店舗の外国語対応</li></ul></div></section>
 <section class="bloque"><div class="wrap"><h2>こんな方へ</h2><p>フランス語やスペイン語を、自分のペースで話せるようになりたい方。海外旅行・留学・仕事の前に、実際に使える言葉を身につけたい方。外国人のお客様や取引先への対応で困っている企業の方。日本で暮らす外国の方で、手続きや電話の対応に不安がある方。</p></div></section>
 <section class="bloque"><div class="wrap"><h2>進め方</h2><p>1. LINEかWhatsAppで、目的・希望日時・現在のレベルを送ってください。2. 内容に合わせた進め方と料金をご提案します。3. 納得いただけたら開始。オンラインか対面かは相談で決めます。</p></div></section>
 <section class="bloque"><div class="wrap"><h2>サービス</h2><div class="cards"><a class="card" href="/shuhei/ja/furansugo-lesson/"><b>フランス語レッスン｜日本語で説明、実際に話せるように</b><span>フランス語C1の日本人講師によるレッスン</span></a><a class="card" href="/shuhei/ja/supeingo-lesson/"><b>スペイン語レッスン｜旅行から日常会話まで</b><span>スペイン語B2の日本人講師によるレッスン</span></a><a class="card" href="/shuhei/ja/eigo-toeic-lesson/"><b>英語レッスンとTOEIC対策</b><span>TOEIC 880の講師による英語レッスン</span></a><a class="card" href="/shuhei/ja/online-taimen-lesson/"><b>オンラインでも、対面でも。場所は相談で。</b><span>フランス語・スペイン語・英語のレッスンを、オンラインまたは対面で</span></a><a class="card" href="/shuhei/ja/tsuyaku-honyaku/"><b>通訳・翻訳｜日本語とフランス語・スペイン語・英語</b><span>日本語⇄フランス語・スペイン語・英語の通訳・翻訳</span></a><a class="card" href="/shuhei/ja/gaikokujin-sapoto/"><b>日本での手続きや連絡を、ことばの面からサポート</b><span>日本で暮らす・旅行する外国の方の、役所・銀行・病院・賃貸の手続き同行、電話や書類の通訳サポート</span></a></div></div></section>
-<section class="bloque"><div class="wrap"><h2>語学力</h2><ul class="cred"><li>日本語：母語</li><li>フランス語：C1（証明書あり）</li><li>スペイン語：B2（約2か月後に証明書取得予定）</li><li>英語：TOEIC 880（スピーキング試験は未受験）</li></ul></div></section>
 <section class="bloque"><div class="wrap"><h2>よくある質問</h2><details><summary>料金はいくらですか？</summary><p>内容（レッスンか通訳か、時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。</p></details><details><summary>初心者でも大丈夫ですか？</summary><p>はい。日本語で説明できるので、初心者の方にも向いています。</p></details><details><summary>対面はどこでできますか？</summary><p>お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。</p></details></div></section>
 </main>
 <section class="contacto" id="contacto"><div class="wrap">

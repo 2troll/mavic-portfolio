@@ -81,31 +81,30 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 .selector .card b{font-size:1.75rem}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 
-/* Un sistema por idioma (design-md): ja=notion · es=claude · en=intercom · fr=airbnb */
-html[lang=ja]{--canvas:#ffffff;--soft:#fafaf9;--card:#f6f5f4;--strong:#ede9e4;--ink:#000;--body:#37352f;--muted:#6b6a67;--line:#e5e3df;--coral:#5645d4;--coral-d:#4534b3;--dark:#0a1530;--dark2:#1a2a52;--ondark:#fff;--ondark2:#b8c0d6;--serif:var(--sans)}
-html[lang=ja] h1,html[lang=ja] section.bloque h2,html[lang=ja] .card b{font-weight:700;letter-spacing:0}
-html[lang=ja] h1,html[lang=ja] .lead{word-break:auto-phrase;line-break:strict}html[lang=ja] h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
-html[lang=ja] .btn{border-radius:8px}html[lang=ja] .card{border-radius:16px}html[lang=ja] .retrato img{border-radius:24px}
-html[lang=en]{--canvas:#f5f1ec;--soft:#ebe7e1;--card:#ebe7e1;--strong:#d3cec6;--ink:#111;--body:#111;--muted:#626260;--line:#d3cec6;--coral:#111;--coral-d:#000;--dark:#111;--dark2:#2a2a28;--ondark:#f5f1ec;--ondark2:#9c9fa5;--serif:var(--sans)}
-html[lang=en] .saludo{color:#111}html[lang=en] h1,html[lang=en] section.bloque h2,html[lang=en] .card b{font-weight:500}
-html[lang=en] .btn{border-radius:9999px}html[lang=en] .btn.primary{color:#f5f1ec}html[lang=en] .contacto .btn.primary{background:#f5f1ec;color:#111;border-color:#f5f1ec}
-html[lang=en] .card{border-radius:24px}html[lang=en] .retrato img{border-radius:24px}
-html[lang=fr]{--canvas:#fff;--soft:#f7f7f7;--card:#f7f7f7;--strong:#ebebeb;--ink:#222;--body:#3f3f3f;--muted:#6a6a6a;--line:#ddd;--coral:#ff385c;--coral-d:#e00b41;--dark:#222;--dark2:#3f3f3f;--ondark:#fff;--ondark2:#b0b0b0;--serif:var(--sans)}
-html[lang=fr] h1,html[lang=fr] section.bloque h2,html[lang=fr] .card b{font-weight:700;letter-spacing:-.02em}
-html[lang=fr] .btn{border-radius:14px}html[lang=fr] .card{border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-html[lang=fr] .card:hover{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}html[lang=fr] .retrato img{border-radius:32px}
-
+/* Formato único (referencia igloo.inc): gris azulado, vidrio, tipografía mono en etiquetas. Un acento por idioma (design-md: ja=notion, es=claude, en=intercom, fr=airbnb). */
+:root{--canvas:#e9edf1;--soft:#dde3e9;--card:rgba(255,255,255,.55);--strong:#cfd7df;--ink:#141413;--body:#2b2f33;--muted:#56616b;--line:#c3ccd5;--dark:#141a20;--dark2:#232c35;--ondark:#eef2f5;--ondark2:#9fabb7;--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace;--serif:var(--sans);--coral:#cc785c;--coral-d:#a9583e}
+html[lang=ja]{--coral:#5645d4;--coral-d:#4534b3}html[lang=en]{--coral:#141413;--coral-d:#000}html[lang=fr]{--coral:#e0214a;--coral-d:#bf1f45}
+h1,section.bloque h2,.card b{font-weight:500;letter-spacing:-.02em}
+html[lang=ja] h1,html[lang=ja] .lead{word-break:auto-phrase;line-break:strict}
+.btn{border-radius:9999px}.btn.primary{color:#fff}html[lang=en] .btn.primary{color:#f5f1ec}
+.card{background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.65);border-radius:16px}
+.card:hover{background:rgba(255,255,255,.8)}
+.cred li{background:var(--card);border:1px solid rgba(255,255,255,.65);border-radius:16px}
+nav.lang a,.brand{font-family:var(--mono)}.brand{font-size:1rem;letter-spacing:.02em}
+section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
+.contacto .btn.primary{background:var(--coral);border-color:var(--coral)}html[lang=en] .contacto .btn.primary{background:#eef2f5;color:#141413;border-color:#eef2f5}
 /* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
 #mundo{position:relative;background:#a6afba;color:#141413;font-family:ui-monospace,"IBM Plex Mono",Menlo,monospace}
 #mundo canvas{display:none}
 #mundo .caps{padding:56px 0}
 #mundo .cap{max-width:1120px;margin:0 auto;padding:20px 24px}
-#mundo .cap h2,#mundo .cap h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
+#mundo .cap h2,#mundo .cap h1{font-family:var(--sans);font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
 #mundo .cap p{max-width:46ch;margin:0 0 16px;font-size:15px;line-height:1.6}
 #mundo .cap .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+#mundo .cap ul.cred{grid-template-columns:1fr;gap:6px;margin:0 0 12px;padding:0;list-style:none}#mundo .cap ul.cred li{background:none;border:0;padding:0;font-size:14px;color:#141413;border-radius:0}#mundo .cap .cta{margin-top:4px}#mundo .cap .btn{font-family:var(--sans);font-size:14px}
 #mundo .cap a.ir{display:inline-block;padding:10px 16px;border:1px solid #141413;border-radius:9999px;text-decoration:none;font-size:14px}
 #mundo .cap a.ir:hover{background:#141413;color:#fff}
-.mundo-3d #mundo{height:620vh}
+.mundo-3d #mundo{height:var(--alto,620vh)}
 .mundo-3d #mundo .fija{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
 .mundo-3d #mundo canvas{display:block;width:100%;height:100%}
 .mundo-3d #mundo .caps{position:absolute;inset:0;padding:0;pointer-events:none}
@@ -199,11 +198,14 @@ function pagina(p) {
   const hijas = PAGINAS.filter((x) => x.lang === p.lang && !x.hub)
   const lista = p.hub ? hijas : hermanas
   const tarjetas = lista.length ? `<section class="bloque"><div class="wrap"><h2>${esc(p.hub ? ui.servicios : ui.otros)}</h2><div class="cards">${lista.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.desc.split(/[。.]/)[0])}</span></a>`).join('')}</div></div></section>` : ''
-  const hero = `<section class="hero"><div class="wrap"><div>
-${p.hub ? `<p class="saludo" aria-hidden="true">${saludos(p.lang).map((s) => `<span>${s}</span>`).join('')}</p>` : ''}
-<h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
-<div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="#contacto">${esc(ui.contacto.split('.')[0])}</a></div>
-</div><figure class="retrato" style="margin:0"><img src="${FOTO}" alt="${p.lang === 'ja' ? 'しゅうへい' : 'Shuhei'}" width="300" height="315" loading="eager"><p>${esc(ui.nombre)} · 日本語 · Français · Español · English</p></figure></div></section>`
+  const hero = `<section id="mundo" class="m-pag" style="--alto:340vh" data-lang="${p.lang}" data-n="30" data-fin="${p.lang === 'ja' ? 'しゅうへい' : 'Shuhei'}" aria-label="${esc(ui.nombre)}"><div class="fija"><canvas aria-hidden="true"></canvas>
+<div class="mundo-barra" aria-hidden="true"><i></i></div><div class="pista" aria-hidden="true">scroll ↓</div>
+<div class="caps">
+<div class="cap on"><div class="wrap" style="padding:0"><p class="et">${esc(ui.nombre)} · ${p.hub ? saludos(p.lang)[0] : ETIQ[p.lang]}</p><h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="#contacto">${esc(ui.contacto.split('.')[0])}</a></div></div></div>
+<div class="cap"><div class="wrap" style="padding:0"><p class="et">${esc(ui.nombre)}</p><h2>${esc(ui.cred)}</h2><ul class="cred">${ui.credL.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div></div>
+<div class="cap"><div class="wrap" style="padding:0"><p class="et">LINE · WhatsApp</p><h2>${esc(ui.contacto.split('.')[0])}</h2><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${wa(ui.waTexto + p.h1)}" rel="noopener">${esc(ui.wa)}</a></div></div></div>
+</div></div></section>
+<script src="/shuhei/mundo.js" defer></script>`
   const html = `${head(p)}
 <body>
 ${cabecera(ui, p.lang)}
@@ -211,7 +213,6 @@ ${cabecera(ui, p.lang)}
 ${hero}
 ${bloquesHTML(p.blocks)}
 ${tarjetas}
-${credenciales(ui)}
 ${faqHTML(ui, p.faq)}
 </main>
 ${contacto(ui, p.h1)}
@@ -236,11 +237,6 @@ ${cabecera(ui, '')}
 ${RAIZ.tarjetas.map((t) => `<div class="cap"><div class="wrap" style="padding:0"><p class="et">${esc(t.lang)}</p><h2 lang="${t.lang}">${esc(t.t)}</h2><p lang="${t.lang}">${esc(t.d)}</p><a class="ir" href="${t.href}" hreflang="${t.lang}">${esc(t.t)} →</a></div></div>`).join('\n')}
 </div></div></section>
 <script src="/shuhei/mundo.js" defer></script>
-<section class="hero"><div class="wrap" style="grid-template-columns:1.25fr .75fr"><div>
-<p class="saludo" aria-hidden="true">${SALUDOS_ALL.map((s) => `<span>${s}</span>`).join('')}</p>
-<p class="lead" style="font-size:1.4rem;color:var(--ink)">${esc(p.h1)}</p><p class="lead">${esc(p.lead)}</p>
-<div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">LINE</a><a class="btn ghost" href="${wa(ui.waTexto)}" rel="noopener">WhatsApp</a></div>
-</div><figure class="retrato" style="margin:0"><img src="${FOTO}" alt="Shuhei" width="300" height="315" loading="eager"><p>Shuhei · 日本語 · Français · Español · English</p></figure></div></section>
 <section class="bloque"><div class="wrap"><h2>Choose your language · 言語を選ぶ</h2><div class="selector">${RAIZ.tarjetas.map((t) => `<a class="card" href="${t.href}" hreflang="${t.lang}" lang="${t.lang}"><b>${esc(t.t)}</b><span>${esc(t.d)}</span></a>`).join('')}</div></div></section>
 ${credenciales(ui)}
 </main>
