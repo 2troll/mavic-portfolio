@@ -1,1 +1,6 @@
-Imagenes de particulas y gemas: grabados y pinturas de dominio publico de Wikimedia Commons (Sebastiano del Piombo, Gustave Dore, Auguste-Louis Lepere, Hokusai, Hiroshige, retrato de Shakespeare) y figuras generadas con Nano Banana (Gemini).
+Imagenes del polvo flotante (solo idiomas): obras y retratos de dominio publico de Wikimedia Commons:
+Don Quijote (grabado de Gustave Dore) y pagina de El ingenioso hidalgo Don Quijote del Mancha; retrato de Shakespeare;
+Genji monogatari emaki (rollo, siglo 12; File:Genji emaki TAKEKAWA.jpg); Title page William Shakespeare's First Folio 1623;
+Victor Hugo por Etienne Carjat 1876; Moliere por Nicolas Mignard 1658.
+Tarjetas de glifos y saludos: texto real renderizado con Hiragino Mincho y Georgia (fuentes del sistema), sin dibujo a mano.
+Las gemas de las piedras (carpeta gemas) conservan su atribucion original: pinturas de dominio publico y figuras de Nano Banana (Gemini).
