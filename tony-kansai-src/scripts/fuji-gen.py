@@ -47,7 +47,7 @@ T = {
    ('Bajada','Descenso por Yoshida','Bajamos por el sendero de arena. Rodillas protegidas, bastones, tiempo para comer y el autobús de regreso.'),
   ],
   pasos_k='Reserva por pasos', pasos_h='Pagas cada cosa por separado.',
-  pasos_p='Importe fijo por paso, por Revolut. Cada pago confirma una parte real de la expedición: tu plaza, tu cama arriba, la tasa de paso y el guía.',
+  pasos_p='Importe fijo por paso. Primero envías tu solicitud y no pagas nada; al confirmar la fecha te mandamos el enlace. Cada pago confirma una parte real de la expedición: tu plaza, tu cama arriba, la tasa de paso y el guía.',
   paso=dict(plaza=('Tu plaza en el grupo','Bloquea tu fecha y tu sitio. Nos permite reservar la cabaña para todos.'),
             cabana=('Cama en la cabaña de altura','Reservamos tu cama y la cena y desayuno de la cabaña. Es lo que más rápido se agota.'),
             tasa=('Tasa de paso y conservación','La tasa de acceso a la ruta. Se paga por persona y la gestionamos nosotros.'),
@@ -61,7 +61,7 @@ T = {
        ('¿Y si hace mal tiempo?','La seguridad va primero. Si el parte lo impide, movemos la salida a otra fecha o devolvemos lo pagado de la cabaña según las condiciones de ella. Guía: cancelación gratis hasta 72 h antes de la salida; con menos de 72 h nos quedamos la mitad de la tarifa del guía. Cabaña y tasa siguen las condiciones de cada una, por escrito antes de pagar.'),
        ('¿Cuándo se puede subir?','La temporada oficial es de principios de julio a principios de septiembre. ⚠ Las fechas exactas y la tasa de cada año las confirma la prefectura.'),
        ('¿Qué llevo?','Ropa de capas, chaqueta impermeable, frontal, guantes y gorro. Te mandamos la lista completa al reservar.')],
-  cta_h='Hablemos de tu fecha.', cta_p='Cuéntanos cuántos sois y cuándo queréis ir. Te contestamos por WhatsApp.', cta='Consultar disponibilidad por WhatsApp',
+  cta_h='Hablemos de tu fecha.', cta_p='Cuéntanos cuántos sois y cuándo queréis ir. Te contestamos por WhatsApp.', cta='Rellenar solicitud de reserva',
   wa_msg='Hola, quiero subir el Monte Fuji con vosotros. Somos [N] personas y queremos ir en [fecha].',
   back='Tony Kansai Guide', alt_foto='Monte Fuji al amanecer', perfil_alt='Perfil de altura de la ruta Yoshida', km='km', m='m'),
  'en': dict(dir='ltr', loc='en_GB', url='/en/fuji', nombre='Fuji',
@@ -81,7 +81,7 @@ T = {
    ('Descent','Down the Yoshida trail','We come down the sand path. Protected knees, poles, time to eat and the bus back.'),
   ],
   pasos_k='Book by steps', pasos_h='Pay for each part separately.',
-  pasos_p='A fixed price per step, through Revolut. Each payment confirms a real part of the expedition: your place, your bed up high, the access fee and the guide.',
+  pasos_p='A fixed price per step. First you send a request and pay nothing; once the date is confirmed we send the link. Each payment confirms a real part of the expedition: your place, your bed up high, the access fee and the guide.',
   paso=dict(plaza=('Your place in the group','Holds your date and your spot. It lets us reserve the hut for everyone.'),
             cabana=('Bed in the high hut','We book your bed plus the hut dinner and breakfast. This is what sells out first.'),
             tasa=('Trail access and conservation fee','The fee to enter the route. Paid per person and handled by us.'),
@@ -95,7 +95,7 @@ T = {
        ('What if the weather is bad?','Safety comes first. If the forecast stops us, we move the departure to another date or refund what is refundable from the hut under its terms. Guide: free cancellation up to 72 hours before departure; under 72 hours we keep half of the guide fee. Hut and trail fee follow their own terms, in writing before you pay.'),
        ('When can I climb?','The official season runs from early July to early September. ⚠ Exact dates and the fee for each year are set by the prefecture.'),
        ('What should I bring?','Layers, a waterproof jacket, a headlamp, gloves and a hat. We send the full list when you book.')],
-  cta_h="Let's talk about your date.", cta_p='Tell us how many of you there are and when you want to go. We answer on WhatsApp.', cta='Check availability on WhatsApp',
+  cta_h="Let's talk about your date.", cta_p='Tell us how many of you there are and when you want to go. We answer on WhatsApp.', cta='Fill in the booking request',
   wa_msg='Hello, I want to climb Mount Fuji with you. There are [N] of us and we would like to go on [date].',
   back='Tony Kansai Guide', alt_foto='Mount Fuji at sunrise', perfil_alt='Elevation profile of the Yoshida trail', km='km', m='m'),
  'fr': dict(dir='ltr', loc='fr_FR', url='/fr/fuji', nombre='Fuji',
@@ -115,7 +115,7 @@ T = {
    ('Descente','Descente par la voie Yoshida','Nous redescendons par le sentier de sable. Genoux protégés, bâtons, temps pour manger et le bus du retour.'),
   ],
   pasos_k='Réservation par étapes', pasos_h='Vous payez chaque chose séparément.',
-  pasos_p='Un montant fixe par étape, via Revolut. Chaque paiement confirme une vraie partie de l’expédition : votre place, votre lit en altitude, la taxe d’accès et le guide.',
+  pasos_p='Un montant fixe par étape. Vous envoyez d’abord une demande sans rien payer ; une fois la date confirmée, nous envoyons le lien. Chaque paiement confirme une vraie partie de l’expédition : votre place, votre lit en altitude, la taxe d’accès et le guide.',
   paso=dict(plaza=('Votre place dans le groupe','Elle bloque votre date et votre place. Elle nous permet de réserver le refuge pour tous.'),
             cabana=('Lit au refuge d’altitude','Nous réservons votre lit, plus le dîner et le petit-déjeuner du refuge. C’est ce qui part en premier.'),
             tasa=('Taxe d’accès et de préservation','La taxe d’entrée sur le parcours. Payée par personne et gérée par nous.'),
@@ -129,7 +129,7 @@ T = {
        ('Et s’il fait mauvais temps ?','La sécurité passe avant tout. Si la météo l’empêche, nous reportons le départ ou remboursons ce qui est remboursable du refuge selon ses conditions. Guide : annulation gratuite jusqu’à 72 h avant le départ ; à moins de 72 h, nous gardons la moitié du tarif du guide. Refuge et taxe suivent leurs propres conditions, par écrit avant le paiement.'),
        ('Quand peut-on monter ?','La saison officielle va du début juillet au début septembre. ⚠ Les dates exactes et la taxe de chaque année sont fixées par la préfecture.'),
        ('Que dois-je emporter ?','Des vêtements en couches, une veste imperméable, une lampe frontale, des gants et un bonnet. Nous envoyons la liste complète à la réservation.')],
-  cta_h='Parlons de votre date.', cta_p='Dites-nous combien vous êtes et quand vous voulez partir. Nous répondons sur WhatsApp.', cta='Demander les disponibilités sur WhatsApp',
+  cta_h='Parlons de votre date.', cta_p='Dites-nous combien vous êtes et quand vous voulez partir. Nous répondons sur WhatsApp.', cta='Remplir la demande de réservation',
   wa_msg='Bonjour, je voudrais gravir le mont Fuji avec vous. Nous sommes [N] personnes et nous aimerions partir le [date].',
   back='Tony Kansai Guide', alt_foto='Le mont Fuji au lever du soleil', perfil_alt='Profil d’altitude de la voie Yoshida', km='km', m='m'),
 }
@@ -158,25 +158,25 @@ UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per g
 NEW = {'es': ('¿Qué tiempo hace en el Fuji?', 'En la cima hace casi 0 °C incluso en verano y el viento enfría aún más. En verano son habituales las tormentas de tarde: el guía decide el plan B según el parte.', '¿Qué normas hay para subir el Fuji?', 'La ruta Yoshida abre del 1 de julio al 10 de septiembre. La tasa de 4.000 ¥ se paga en las puertas de la 5.ª estación, con vigilancia las 24 horas, y la cabaña se reserva aparte. ⚠ Hay un tope diario de personas en la ruta Yoshida; te avisamos si afecta a tu fecha.'), 'en': ('What is the weather like on Fuji?', 'The summit is close to 0 °C even in summer, and wind makes it feel colder. Afternoon storms are common in summer: the guide decides the plan B from the forecast.', 'What are the rules for climbing Fuji?', 'The Yoshida trail is open from 1 July to 10 September. The ¥4,000 fee is paid at the gates of the 5th station, which are guarded 24 hours, and the hut is booked separately. ⚠ There is a daily cap on climbers on the Yoshida trail; we tell you if it affects your date.'), 'fr': ('Quel temps fait-il sur le Fuji ?', 'Au sommet, il fait près de 0 °C même en été, et le vent refroidit encore. Les orages d’après-midi sont fréquents en été : le guide décide du plan B selon la météo.', 'Quelles sont les règles pour gravir le Fuji ?', 'La voie Yoshida est ouverte du 1er juillet au 10 septembre. La taxe de 4 000 ¥ se paie aux portes de la 5e station, surveillées 24 h sur 24, et le refuge se réserve à part. ⚠ Il existe un plafond quotidien de randonneurs sur la voie Yoshida ; nous vous prévenons s’il touche votre date.')}
 EX = {
  'es': dict(total='Ejemplo: grupo de {n} personas', 
-   pasos_p='Importe fijo por paso, por Revolut. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
+   pasos_p='Importe fijo por paso; no pagas al enviar la solicitud. Se paga cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
    fechas_p='Salida sábado, vuelta domingo, nunca en viernes. Fechas previstas; se confirman cuando abren las reservas de cabañas. Si tu fecha no está, escríbenos.',
-   desc='Sube el Monte Fuji con guía profesional por la ruta Yoshida: cabaña reservada a 3.000 m, amanecer en la cima, tasa y transporte gestionados. Precios claros y reserva por pasos con Revolut.',
+   desc='Sube el Monte Fuji con guía profesional por la ruta Yoshida: cabaña reservada a 3.000 m, amanecer en la cima, tasa y transporte gestionados. Precios claros y solicitud de reserva sin pagar al enviarla.',
    faq=[('¿Cuánto cuesta subir el Monte Fuji con guía?','Guía privado 68.000 ¥ por grupo de hasta 6 personas, más la cabaña (⚠ unos 14.000 ¥ por persona con cena y desayuno) y la tasa de paso (✅ 4.000 ¥ por persona, cifra oficial 2026). Para 2 personas, ⚠ unos 104.000 ¥ en total.'),
         ('¿Con cuánta antelación hay que reservar?','Las cabañas del Fuji se agotan en días: en 2026 el sistema oficial de paso abrió el 27 de abril y muchas cabañas abren sus reservas hacia mayo. Para julio y agosto, escríbenos cuanto antes (idealmente 3 meses antes) y te guardamos cama en cuanto abran.'),
         ('¿Quién es el guía?','Tony, guía de senderismo profesional que va contigo toda la subida, marca el ritmo, decide el plan B y se ocupa de la cabaña, la tasa y el transporte.'),
         ('¿Y si hace mal tiempo o cancelo?','Si el parte impide subir, movemos la salida o devolvemos lo no consumido. La cabaña aplica sus propias condiciones de cancelación, que te damos por escrito antes de pagar. Guía: cancelación gratis hasta 72 h antes de la salida; con menos de 72 h nos quedamos la mitad de la tarifa del guía. Cabaña y tasa siguen las condiciones de cada una, por escrito antes de pagar.')]),
  'en': dict(total='Example: group of {n}', 
-   pasos_p='Fixed amount per step, through Revolut. You pay each thing separately: the booking deposit, your bed up high, the trail fee and the rest of the guide.',
+   pasos_p='Fixed amount per step; nothing is paid when you send the request. Each thing is paid separately: the booking deposit, your bed up high, the trail fee and the rest of the guide.',
    fechas_p='Leave Saturday, back Sunday, never on a Friday. Planned dates, confirmed when hut bookings open. If your date is not listed, message us.',
-   desc='Climb Mount Fuji with a professional guide on the Yoshida Trail: hut reserved at 3,000 m, summit sunrise, fee and transport handled. Clear prices, step-by-step booking with Revolut.',
+   desc='Climb Mount Fuji with a professional guide on the Yoshida Trail: hut reserved at 3,000 m, summit sunrise, fee and transport handled. Clear prices, booking request with nothing to pay upfront.',
    faq=[('How much does it cost to climb Mount Fuji with a guide?','Private guide ¥68,000 per group of up to 6, plus the hut (⚠ about ¥14,000 per person with dinner and breakfast) and the trail fee (✅ ¥4,000 per person, official 2026 figure). For 2 people, ⚠ about ¥104,000 in total.'),
         ('How far ahead should I book?','Fuji huts sell out within days: in 2026 the official trail-pass system opened on 27 April and many huts open bookings around May. For July and August, message us as early as possible (ideally 3 months ahead) and we hold your bed as soon as they open.'),
         ('Who is the guide?','Tony, a professional hiking guide who stays with you the whole climb, sets the pace, decides the plan B and handles the hut, the fee and the transport.'),
         ('What if the weather is bad or I cancel?','If the forecast stops us, we move the departure or refund what is unused. The hut applies its own cancellation terms, which we give you in writing before you pay. Guide: free cancellation up to 72 hours before departure; under 72 hours we keep half of the guide fee. Hut and trail fee follow their own terms, in writing before you pay.')]),
  'fr': dict(total='Exemple : groupe de {n} personnes',
-   pasos_p='Montant fixe par étape, via Revolut. Vous payez chaque chose séparément : l’acompte de la place, le lit en altitude, la taxe d’accès et le reste du guide.',
+   pasos_p='Montant fixe par étape ; rien n’est payé à l’envoi de la demande. Chaque chose se paie séparément : l’acompte de la place, le lit en altitude, la taxe d’accès et le reste du guide.',
    fechas_p='Départ le samedi, retour le dimanche, jamais le vendredi. Dates prévues, confirmées à l’ouverture des réservations des refuges. Si votre date n’y est pas, écrivez-nous.',
-   desc='Gravissez le mont Fuji avec un guide professionnel par la voie Yoshida : refuge réservé à 3 000 m, lever du soleil au sommet, taxe et transport gérés. Prix clairs, réservation étape par étape avec Revolut.',
+   desc='Gravissez le mont Fuji avec un guide professionnel par la voie Yoshida : refuge réservé à 3 000 m, lever du soleil au sommet, taxe et transport gérés. Prix clairs, demande de réservation sans rien payer d’avance.',
    faq=[('Combien coûte l’ascension du Fuji avec un guide ?','Guide privé 68 000 ¥ par groupe de 6 personnes maximum, plus le refuge (⚠ environ 14 000 ¥ par personne avec dîner et petit-déjeuner) et la taxe d’accès (✅ 4 000 ¥ par personne, chiffre officiel 2026). Pour 2 personnes, ⚠ environ 104 000 ¥ au total.'),
         ('Combien de temps à l’avance faut-il réserver ?','Les refuges du Fuji sont complets en quelques jours : en 2026, le système officiel de réservation du passage a ouvert le 27 avril et beaucoup de refuges ouvrent leurs réservations vers mai. Pour juillet et août, écrivez-nous au plus tôt (idéalement 3 mois avant) et nous bloquons votre lit dès l’ouverture.'),
         ('Qui est le guide ?','Tony, guide de randonnée professionnel qui reste avec vous pendant toute la montée, donne le rythme, décide du plan B et s’occupe du refuge, de la taxe et du transport.'),
@@ -202,7 +202,7 @@ def perfil_svg(t):
 
 import re, html as H, urllib.parse
 BASE_HTML = (RAIZ / 'scripts' / 'fuji-journal-base.html').read_text(encoding='utf-8')
-CRED = {'es': 'Diseño y guía: Tony Kansai Guide · tonykansaiguide.com', 'en': 'Design & guiding: Tony Kansai Guide · tonykansaiguide.com', 'fr': 'Design et guidage : Tony Kansai Guide · tonykansaiguide.com'}
+CRED = {'es': 'Hanma Studio', 'en': 'Hanma Studio', 'fr': 'Hanma Studio'}
 # Textos de interfaz del original, traducidos (ya no queda texto suyo a la vista)
 UI = {'es': {'Start': 'Empezar', 'Click and hold': 'Mantén pulsado', 'Close': 'Cerrar', 'Scroll ↓': 'Desliza ↓', 'Begin Journey': 'Empezar la subida', 'Sound': 'Sonido', 'Path': 'Ruta', 'Intro': 'Inicio',
             'Final thoughts': 'Reservar', 'Stations': 'estaciones', 'meters': 'metros', 'Station info / もっと読む': 'Más información', 'NEXT 次の駅': 'Siguiente estación', 'Start<br>over': 'Volver<br>al inicio', 'Start Over': 'Volver al inicio'},
@@ -216,15 +216,15 @@ STAMP = {'es': 'Aquí se estampa el sello de hierro en tu bastón de peregrino.'
 PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (30 % de señal, resto un mes antes).',
                'Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (rango 2026 publicado: 10.000–15.000 ¥ según cabaña; lo fijan ellas) y tasa ✅ 4.000 ¥ por persona (cifra oficial 2026 de la prefectura de Yamanashi; la de 2027 aún no se ha publicado).',
                'Cancelación del guía: gratis hasta 72 h antes de la salida; con menos de 72 h nos quedamos la mitad de la tarifa del guía. Cabaña y tasa siguen sus propias condiciones, que te damos por escrito antes de pagar.',
-               'Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos.'],
+               'Confirmamos el importe exacto antes de cobrarlo.'],
         'en': ["Guide ✅ ¥68,000 per group (30% deposit, balance one month before).",
                'Hut ⚠ ¥14,000 per person with dinner and breakfast (published 2026 range: ¥10,000–15,000 depending on the hut; set by the huts) and fee ✅ ¥4,000 per person (official 2026 figure from Yamanashi Prefecture; 2027 not yet published).',
                'Guide cancellation: free up to 72 hours before departure; under 72 hours we keep half of the guide fee. Hut and trail fee follow their own terms, given to you in writing before you pay.',
-               'We confirm the exact amount before charging. Each step link is for 1 person: for more, message us.'],
+               'We confirm the exact amount before charging.'],
         'fr': ['Guide ✅ 68 000 ¥ par groupe (acompte de 30 %, solde un mois avant).',
                'Refuge ⚠ 14 000 ¥ par personne avec dîner et petit-déjeuner (fourchette publiée 2026 : 10 000–15 000 ¥ selon le refuge ; fixée par les refuges) et taxe ✅ 4 000 ¥ par personne (chiffre officiel 2026 de la préfecture de Yamanashi ; celle de 2027 n’est pas encore publiée).',
                'Annulation du guide : gratuite jusqu’à 72 h avant le départ ; à moins de 72 h, nous gardons la moitié du tarif du guide. Refuge et taxe suivent leurs propres conditions, communiquées par écrit avant le paiement.',
-               'Nous confirmons le montant exact avant d’encaisser. Le lien de chaque étape est pour 1 personne : pour plus, écrivez-nous.']}
+               'Nous confirmons le montant exact avant d’encaisser.']}
 # Dato real «cómo se paga» (30 % de señal, resto un mes antes: ya está en PROV)
 PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'fr': 'Acompte 30 % · solde un mois avant'}
 BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'fr': ('Réserver et payer', 'Fermer')}
@@ -241,6 +241,10 @@ FONT_CSS = """
 .info__dates{font-size:13px!important}.info__price{font-size:19px!important}.tk-ficha .m{font-size:13px}.tk-ficha .f b{font-size:16px}
 .rsv-card h2{font-size:clamp(20px,2.1vw,30px)!important}.rsv-card .p>b{font-size:18px!important}.rsv-card .tot{font-size:14px!important}.rsv-card .p div b{font-size:13px!important}.rsv-fm h3{font-size:21px}
 @media (aspect-ratio <= 1){.info__dates,.info__price{display:none!important}html body .info__more .info__more-text+.info__more-text{display:none!important}}
+html body .outro{position:fixed;inset:0;z-index:99999;background:#0e1424;color:#f6f0e4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .5s}
+html body .outro.on{visibility:visible;cursor:pointer}html body .outro p{margin:0;font-family:'Dela Gothic One',sans-serif;font-size:clamp(24px,4.6vw,56px);line-height:1.15}html body .outro small{font:500 13px 'DM Sans',sans-serif;opacity:.7;letter-spacing:.04em}
+html body .ai-txt{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:normal}
+html body .info__dates,html body .info__price,html body .info__sub{display:none!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff8a6e;outline-offset:2px}
 @media (aspect-ratio<=1){html body .rsv-card{bottom:calc(64px + env(safe-area-inset-bottom))!important;max-height:min(54dvh,calc(100dvh - 140px))!important}
 html body .info__more{bottom:calc(100px + env(safe-area-inset-bottom))!important}
@@ -256,12 +260,13 @@ html body .rsv-card .p .b{min-height:40px;display:inline-flex;align-items:center
 @media (aspect-ratio <= 1){.info__more{top:auto!important;bottom:96px!important}.info__more-text{font-size:11.5px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;height:auto!important;max-height:62px;padding-bottom:4px}.info__dates{font-size:14px!important}.info__price{font-size:20px!important}}
 """
 
+OUTRO = {'es': ('Volveremos a vernos en la montaña.', 'Sube para volver a la reserva'), 'en': ('We will meet again on the mountain.', 'Scroll up to return to the booking'), 'fr': ('Nous nous retrouverons sur la montagne.', 'Remontez pour revenir à la réservation')}
 FORM = {
- 'es': dict(h='Tu reserva del Fuji', n='Nombre', p='Personas', d='Fecha de salida', l='Idioma del guía', x='Dieta, alergias o necesidades (halal, etc.)', o='Algo más', s='Enviar por WhatsApp', c='Cerrar', ls=['Español','English','Français'],
+ 'es': dict(h='Solicitud de reserva del Fuji', n='Nombre', p='Personas', d='Fecha de salida', l='Idioma del guía', x='Dieta, alergias o necesidades (halal, etc.)', o='Algo más', s='Enviar solicitud', c='Cerrar', ls=['Español','English','Français'],
    m='Hola, quiero reservar el Monte Fuji 2027.\nNombre: {n}\nPersonas: {p}\nSalida: {d}\nIdioma: {l}\nDieta/alergias: {x}\nNotas: {o}', sg='Tony Hanma · tu guía de montaña'),
- 'en': dict(h='Your Fuji booking', n='Name', p='People', d='Departure date', l='Guide language', x='Diet, allergies or needs (halal, etc.)', o='Anything else', s='Send on WhatsApp', c='Close', ls=['English','Español','Français'],
+ 'en': dict(h='Fuji booking request', n='Name', p='People', d='Departure date', l='Guide language', x='Diet, allergies or needs (halal, etc.)', o='Anything else', s='Send request', c='Close', ls=['English','Español','Français'],
    m='Hello, I would like to book Mount Fuji 2027.\nName: {n}\nPeople: {p}\nDeparture: {d}\nLanguage: {l}\nDiet/allergies: {x}\nNotes: {o}', sg='Tony Hanma · your mountain guide'),
- 'fr': dict(h='Votre réservation Fuji', n='Nom', p='Personnes', d='Date de départ', l='Langue du guide', x='Régime, allergies ou besoins (halal, etc.)', o='Autre chose', s='Envoyer par WhatsApp', c='Fermer', ls=['Français','English','Español'],
+ 'fr': dict(h='Demande de réservation Fuji', n='Nom', p='Personnes', d='Date de départ', l='Langue du guide', x='Régime, allergies ou besoins (halal, etc.)', o='Autre chose', s='Envoyer la demande', c='Fermer', ls=['Français','English','Español'],
    m='Bonjour, je voudrais réserver le mont Fuji 2027.\nNom : {n}\nPersonnes : {p}\nDépart : {d}\nLangue : {l}\nRégime/allergies : {x}\nNotes : {o}', sg='Tony Hanma · votre guide de montagne'),
 }
 FORM_CSS = """
@@ -463,7 +468,7 @@ def journal(lang):
     for k, v, u in PASOS:
         nm, ds = t['paso'][k]
         n_ = PASOS.index((k, v, u)) + 1
-        pasos += f'<div class="p"><div><span class="k">0{n_}</span><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{REVOLUT}?amount={v}&amp;currency=JPY&amp;note={urllib.parse.quote('Fuji 2027 ' + nm)}" rel="noopener" target="_blank"><span>Revolut</span></a></div>'
+        pasos += f'<div class="p"><div><span class="k">0{n_}</span><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
     nt = ''.join(f'<p class="nt">{H.escape(x)}</p>' for x in PROV[lang])
     card = (f'<div class="rsv-card"><div class="rsv-top"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p></div>'
@@ -496,7 +501,17 @@ var u=m.dataset.wa+"?text="+encodeURIComponent(t);if(!window.open(u,"_blank","no
     ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(isl(a))}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
     lg = '<div class="lg">' + ' · '.join(f'<a href="{T[l]["url"]}/" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{l.upper()}</a>' for l in T) + '</div>'
     ficha = ficha.replace('</aside>', lg + '</aside>')
-    body = body.replace('</body>', ficha + '</body>', 1)
+    exec(open(RAIZ / 'scripts' / 'fuji-ai-text.py', encoding='utf-8').read(), globals())
+    ordl = [lang] + [l for l in ('es', 'fr', 'ja', 'en') if l != lang]
+    ai = ''.join(f'<section lang="{l}"><h2>{H.escape(AI[l][0])}</h2>' + ''.join(f'<h3>{H.escape(q)}</h3><p>{H.escape(a)}</p>' for q, a in AI[l][1]) + '</section>' for l in ordl)
+    ou = OUTRO[lang]
+    body = body.replace('</body>', f'<div class="ai-txt">{ai}</div><div class="outro" aria-hidden="true"><p>{H.escape(ou[0])}</p><small>Hanma Studio</small><small>{H.escape(ou[1])}</small></div>' + ficha + '''<script>(function(){var o=document.querySelector(".outro"),a=0,y0=0,W=700;function bot(){return scrollY>=document.documentElement.scrollHeight-innerHeight-3}
+function set(v){a=Math.max(0,Math.min(W,v));o.style.opacity=a/W;o.classList.toggle("on",a>W*.35)}
+addEventListener("wheel",function(e){if(bot()||a>0)set(a+e.deltaY)},{passive:true});
+addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
+addEventListener("touchmove",function(e){if(bot()||a>0){set(a+(y0-e.touches[0].clientY)*.6);y0=e.touches[0].clientY}},{passive:true});
+addEventListener("keydown",function(e){if((e.key==="ArrowDown"||e.key==="PageDown"||e.key==="End")&&bot())set(a+260);else if(a>0&&(e.key==="ArrowUp"||e.key==="PageUp"||e.key==="Home"))set(0)});
+addEventListener("scroll",function(){if(a>0&&!bot())set(0)},{passive:true});o.addEventListener("click",function(){set(0)})})()</script></body>''', 1)
     ORD = {'es': {'5th Station': '5.ª estación', '7th Tomoe Kan': 'Tomoe Kan (7.ª)', '8th Tomoe Kan': 'Tomoe Kan (8.ª)'}, 'en': {}, 'fr': {'5th Station': '5e station', '7th Tomoe Kan': 'Tomoe Kan (7e)', '8th Tomoe Kan': 'Tomoe Kan (8e)'}}[lang]
     for k_, v_ in ORD.items(): body = body.replace(k_, v_)
     body = body.replace('<!doctype', '<!doctype')
