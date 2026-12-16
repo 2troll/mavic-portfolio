@@ -197,9 +197,14 @@ def perfil_svg(t):
 
 import re, html as H, urllib.parse
 BASE_HTML = (RAIZ / 'scripts' / 'fuji-journal-base.html').read_text(encoding='utf-8')
-CRED = {'es': 'Experiencia recreada a partir de ½8 Journal, de Anton Sokolov (fondos de Kri Danilina, desarrollo de PixelJam), con su permiso.',
-        'en': 'Experience adapted from ½8 Journal by Anton Sokolov (backgrounds by Kri Danilina, development by PixelJam), used with permission.',
-        'ar': 'التجربة مقتبسة من ½8 Journal للمصمم Anton Sokolov (الخلفيات Kri Danilina، التطوير PixelJam) بإذنه.'}
+CRED = {'es': 'Diseño y guía: Tony Kansai Guide · tonykansaiguide.com', 'en': 'Design & guiding: Tony Kansai Guide · tonykansaiguide.com', 'ar': 'التصميم والإرشاد: Tony Kansai Guide · tonykansaiguide.com'}
+# Textos de interfaz del original, traducidos (ya no queda texto suyo a la vista)
+UI = {'es': {'Start': 'Empezar', 'Click and hold': 'Mantén pulsado', 'Close': 'Cerrar', 'Scroll ↓': 'Desliza ↓', 'Begin Journey': 'Empezar la subida', 'Sound': 'Sonido', 'Path': 'Ruta', 'Intro': 'Inicio',
+            'Final thoughts': 'Reservar', 'Stations': 'estaciones', 'meters': 'metros', 'Station info / もっと読む': 'Más información', 'NEXT 次の駅': 'Siguiente estación', 'Start<br>over': 'Volver<br>al inicio', 'Start Over': 'Volver al inicio'},
+      'en': {'Start': 'Start', 'Click and hold': 'Click and hold', 'Close': 'Close', 'Scroll ↓': 'Scroll ↓', 'Begin Journey': 'Begin the climb', 'Sound': 'Sound', 'Path': 'Path', 'Intro': 'Intro',
+            'Final thoughts': 'Book', 'Stations': 'stations', 'meters': 'metres', 'Station info / もっと読む': 'More info', 'NEXT 次の駅': 'Next station', 'Start<br>over': 'Start<br>over', 'Start Over': 'Start over'},
+      'ar': {'Start': 'ابدأ', 'Click and hold': 'اضغط مطوّلًا', 'Close': 'إغلاق', 'Scroll ↓': 'مرّر ↓', 'Begin Journey': 'ابدأ الصعود', 'Sound': 'الصوت', 'Path': 'المسار', 'Intro': 'البداية',
+            'Final thoughts': 'الحجز', 'Stations': 'محطات', 'meters': 'متر', 'Station info / もっと読む': 'مزيد من المعلومات', 'NEXT 次の駅': 'المحطة التالية', 'Start<br>over': 'العودة<br>للبداية', 'Start Over': 'العودة للبداية'}}
 STAMP = {'es': 'Aquí se estampa el sello de hierro (焼印) en tu bastón de peregrino.',
          'en': 'Here the iron-brand stamp (焼印) is pressed onto your walking stick.',
          'ar': 'هنا يُختم ختم الحديد (焼印) على عصا المشي.'}
@@ -209,21 +214,20 @@ KICK = {'es': dict(ruta='La ruta', fechas='Fechas 2027', incl='Incluido', ant='R
         'ar': dict(ruta='المسار', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
 # Tipografía y distribución encima del CSS del creador: panel ancho a la derecha, letra más grande, tarjeta con borde.
 EST_CSS = """
-@media (aspect-ratio > 1){.info{grid-column:-9/span 7!important;padding:0 2vw}
-.info__item{text-align:left!important;padding:30px 34px!important;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:rgba(8,8,10,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.info__title{font-size:clamp(20px,2vw,28px)!important;line-height:1.2!important;margin-bottom:18px}
-.info__m{font-size:clamp(34px,3.4vw,52px)!important;margin-bottom:8px!important}
-.info__kick{font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;color:#ff8a6e;margin:0 0 10px!important}
-.info__text-block{font-size:clamp(16px,1.25vw,19px)!important;line-height:1.55!important;margin:0 0 14px!important}
-.info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:clamp(20px,1.9vw,28px)!important;line-height:1.2!important;color:#fff;margin:6px 0 0!important}}
-@media (aspect-ratio <= 1){.info__text-block{font-size:16px!important;line-height:1.5!important}.info__kick{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;color:#ff8a6e}.info__price{font-size:22px!important}}
-.rsv-card{display:block;text-align:left;font:16px/1.45 "DM Sans",sans-serif;padding:26px 28px;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:rgba(8,8,10,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-height:88vh;overflow:auto}
-.rsv-card h2{font:400 clamp(22px,2.4vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 6px}.rsv-card .l{opacity:.75;margin:0 0 14px;font-size:14px}
-.rsv-card .p{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
+/* Misma tipografía y columna que el original (DM Sans + Dela Gothic One, texto centrado a la derecha, sin tapar el bastón); solo se añaden rótulo y precio. */
+.info__kick{font-size:11px!important;letter-spacing:.16em;text-transform:uppercase;color:#ff8a6e;margin:0 0 10px!important;display:flex;align-items:center;justify-content:center;gap:10px}
+.info__kick:before,.info__kick:after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.info__main{font-size:15px!important;line-height:1.5!important;margin:0 0 14px!important}
+.info__sub{font-size:13px!important;line-height:1.45!important;opacity:.8;margin:0!important}
+.info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:22px!important;line-height:1.2!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
+@media (aspect-ratio <= 1){.info__main{font-size:16px!important}.info__price{font-size:22px!important}}
+.rsv-card{display:block;text-align:left;font:15px/1.45 "DM Sans",sans-serif;max-height:90vh;overflow:auto;padding:4px 6px}
+.rsv-card h2{font:400 clamp(22px,2.3vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 8px}.rsv-card .l{opacity:.8;margin:0 0 14px;font-size:14px}
+.rsv-card .p{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.3)}
 .rsv-card .p b{font-weight:700}.rsv-card .p small{display:block;opacity:.65;font-size:12px}
-.rsv-card .b{display:inline-block;background:#e2452f;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
-.rsv-card .tot{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.35);padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.6;font-size:12px;margin:0 0 14px}
-.final{overflow:auto}.final .final__text{grid-column:7/-2!important;text-align:left!important;margin:0!important;font-size:16px!important}
+.rsv-card .b{display:inline-block;border:1px solid #fff;color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}.rsv-card .b:hover{background:#fff;color:#000}
+.rsv-card .tot{display:flex;justify-content:space-between;border-top:1px solid #fff;padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.6;font-size:12px;margin:0 0 14px}
+.final{overflow:auto}.final .final__text{grid-column:10/-2!important;text-align:left!important;margin:0!important}
 @media (aspect-ratio <= 1){.final .final__text{grid-column:1/-1!important}.rsv-card .p{grid-template-columns:1fr auto}.rsv-card .p .b{grid-column:1/-1;text-align:center}}
 """
 
@@ -264,12 +268,19 @@ def journal(lang):
     # los párrafos en japonés de la portada: se sustituyen por el texto equivalente (cifras / datos clave)
     cif = ' · '.join(f'{a} {b}' for a, b in t['cifras'])
     ja_rx = [r'2022年、私は吉田.*?心打たれました。', r'これらの出会いに.*?お楽しみください。']
-    for rx, new in zip(ja_rx, [cif, CRED[lang]]):
+    for rx, new in zip(ja_rx, [cif, t['cta_p']]):
         body = re.sub(rx, H.escape(new), body, flags=re.S)
     body = body.replace('lang="ja" data-letter-splitter-block data-pointer-state="hidden">' + H.escape(cif), 'data-letter-splitter-block data-pointer-state="hidden">' + H.escape(cif))
-    body = re.sub(r'<div class="intro__awards".*?</div>', f'<div class="intro__awards" data-letter-splitter-block data-pointer-state="hidden"><span class="intro__award" data-letter-splitter-block>{H.escape(CRED[lang])}</span></div>', body, count=1, flags=re.S)
+    body = re.sub(r'<div class="intro__awards".*?</div>', '', body, count=1, flags=re.S)
+    body = re.sub(r'(<div class="intro__col-text-1-bottom">).*?(</div>)', lambda m: m.group(1) + f'<p class="intro__text" data-letter-splitter-block data-pointer-state="hidden">{H.escape(CRED[lang])}</p>' + m.group(2), body, count=1, flags=re.S)
+    body = re.sub(r'<p class="intro-mob__credits".*?</p>', f'<p class="intro-mob__credits" data-letter-splitter-block>{H.escape(CRED[lang])}</p>', body, count=1, flags=re.S)
+    body = body.replace('<p class="intro-mob__journal" data-letter-splitter-block>½8 Journal</p>', '<p class="intro-mob__journal" data-letter-splitter-block>Tony Kansai Guide</p>').replace('<p class="intro-mob__special" data-letter-splitter-block>Special entry</p>', '<p class="intro-mob__special" data-letter-splitter-block>Fuji 2027</p>')
     # ── estaciones: toda nuestra oferta repartida por la subida (kicker · texto · dato)
-    K = KICK[lang]; fq = t['faq']; est_ = t['est']; inc = t['incl']; P = t['paso']
+    def cut(x, n=170):
+        if len(x) <= n: return x
+        c = x[:n]; i = max(c.rfind('. '), c.rfind('.'))
+        return c[:i + 1] if i > 60 else c.rsplit(' ', 1)[0] + '…'
+    K = KICK[lang]; fq = [(q, cut(a_)) for q, a_ in t['faq']]; est_ = [(a_, b_, cut(c_)) for a_, b_, c_ in t['est']]; inc = t['incl']; P = t['paso']
     gtot = sum(v for k, v, u in PASOS if k in ('plaza', 'guia'))
     pr = {k: (v, u) for k, v, u in PASOS}
     def precio(k, warn=False):
@@ -315,8 +326,14 @@ def journal(lang):
             f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nt">{H.escape(t["prov"])}</p>'
             f'<a class="b" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div>')
     body = re.sub(r'<div class="final__text".*?</div><div class="final__nav"', lambda m: f'<div class="final__text">{card}</div><div class="final__nav"', body, count=1, flags=re.S)
-    body = body.replace('>halfof8.com</a>', '>½8 Journal · halfof8.com</a>')
-    body = body.replace('>Scroll to start<', '>Scroll ↓<')
+    body = re.sub(r'href="https://www.halfof8.com"( data-pointer-state="hidden")?>halfof8.com</a>', lambda m: f'href="/{lang}/"' + (m.group(1) or '') + '>tonykansaiguide.com</a>', body)
+    body = body.replace('>Scroll to start<', '>Scroll ↓<').replace('合目', '').replace('メートル', '')
+    for en, loc in UI[lang].items():
+        if en in ('Stations', 'meters'):
+            body = re.sub(r'>\s*' + en + r'\s*<', f'>{loc}<', body); body = body.replace('>' + en + '<br>', '>' + loc + '<br>')
+        else:
+            body = re.sub(r'(>\s*)' + re.escape(en) + r'(\s*<)', lambda m: m.group(1) + loc + m.group(2), body)
+    body = body.replace('<!doctype', '<!doctype')
     return head + body
 
 for lang in T:
