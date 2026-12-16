@@ -212,15 +212,17 @@ BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'ar'
 KICK = {'es': dict(ruta='La ruta', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
         'en': dict(ruta='The route', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
         'ar': dict(ruta='المسار', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
+RESERVA = {'es': 'Las cabañas del Fuji hay que reservarlas con meses de antelación: se agotan en días. Por eso reservamos la tuya en cuanto abren.',
+           'en': 'Fuji huts must be booked months ahead: they sell out in days. That is why we reserve yours the moment bookings open.',
+           'ar': 'يجب حجز أكواخ فوجي قبل أشهر: فهي تنفد خلال أيام. لذلك نحجز كوخك فور فتح الحجز.'}
 # Tipografía y distribución encima del CSS del creador: panel ancho a la derecha, letra más grande, tarjeta con borde.
 EST_CSS = """
 /* Misma tipografía y columna que el original (DM Sans + Dela Gothic One, texto centrado a la derecha, sin tapar el bastón); solo se añaden rótulo y precio. */
 .info__kick{font-size:11px!important;letter-spacing:.16em;text-transform:uppercase;color:#ff8a6e;margin:0 0 10px!important;display:flex;align-items:center;justify-content:center;gap:10px}
 .info__kick:before,.info__kick:after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
-.info__main{font-size:15px!important;line-height:1.5!important;margin:0 0 14px!important}
-.info__sub{font-size:13px!important;line-height:1.45!important;opacity:.8;margin:0!important}
+.info__main{margin:0 0 14px!important}
+.info__sub{opacity:.8;margin:0!important}
 .info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:22px!important;line-height:1.2!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
-@media (aspect-ratio <= 1){.info__main{font-size:16px!important}.info__price{font-size:22px!important}}
 .rsv-card{display:block;text-align:left;font:15px/1.45 "DM Sans",sans-serif;max-height:90vh;overflow:auto;padding:4px 6px}
 .rsv-card h2{font:400 clamp(22px,2.3vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 8px}.rsv-card .l{opacity:.8;margin:0 0 14px;font-size:14px}
 .rsv-card .p{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.3)}
@@ -261,7 +263,7 @@ def journal(lang):
     body = body.replace('½ Mt.&nbsp;Fuji.<br>Collecting Stamps on&nbsp;Yoshida Trail', h1)
     body = body.replace('Collecting iron stamps on&nbsp;Yoshida Trail, Mt.&nbsp;Fuji', h1.replace('<br>', ' '))
     sub = t['sub']; incl = ' · '.join(t['incl'][:4])
-    ps = [sub, incl]
+    ps = [sub, RESERVA[lang]]
     en_ps = [r'In 2022, I climbed Mount Fuji.*?hut owners\.', r'Motivated by these encounters.*?to the summit\.']
     for rx, new in zip(en_ps, ps):
         body = re.sub(rx, H.escape(new), body, flags=re.S)
@@ -295,7 +297,7 @@ def journal(lang):
       (K['incl'], inc[3], inc[4]),
       (K['ant'], fq[1][1], STAMP[lang]),
       (K['quien'], fq[2][1], STAMP[lang]),
-      (P['cabana'][0], P['cabana'][1], precio('cabana', True)),
+      (P['cabana'][0], RESERVA[lang], precio('cabana', True)),
       (K['ruta'], est_[2][2], STAMP[lang]),
       (P['tasa'][0], P['tasa'][1], precio('tasa', True)),
       (K['precio'], fq[0][1], STAMP[lang]),
@@ -322,7 +324,7 @@ def journal(lang):
         nm, ds = t['paso'][k]
         pasos += f'<div class="p"><div><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank">Wise</a></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
-    card = (f'<div class="rsv-card"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p>{pasos}'
+    card = (f'<div class="rsv-card"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p>{pasos}'
             f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nt">{H.escape(t["prov"])}</p>'
             f'<a class="b" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div>')
     body = re.sub(r'<div class="final__text".*?</div><div class="final__nav"', lambda m: f'<div class="final__text">{card}</div><div class="final__nav"', body, count=1, flags=re.S)
