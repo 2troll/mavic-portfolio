@@ -204,24 +204,28 @@ STAMP = {'es': 'Aquí se estampa el sello de hierro (焼印) en tu bastón de pe
          'en': 'Here the iron-brand stamp (焼印) is pressed onto your walking stick.',
          'ar': 'هنا يُختم ختم الحديد (焼印) على عصا المشي.'}
 BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'ar': ('احجز وادفع', 'إغلاق')}
-OV_CSS = """
-.rsv-open{position:fixed;top:14px;right:16px;z-index:9000;background:#e2452f;color:#fff;border:0;border-radius:999px;padding:11px 20px;font:700 14px "DM Sans",sans-serif;cursor:pointer}
-.rsv{position:fixed;inset:0;z-index:9500;background:rgba(10,10,12,.96);color:#f4f1ea;overflow:auto;display:none;font:16px/1.55 "DM Sans",sans-serif;cursor:auto}
-.rsv.on{display:block}.rsv *{cursor:auto}.rsv a,.rsv button,.rsv summary{cursor:pointer}
-.rsv .in{max-width:880px;margin:0 auto;padding:72px 22px 80px}.rsv h2{font:400 clamp(26px,5vw,44px)/1.1 "Dela Gothic One","DM Sans",sans-serif;margin:34px 0 10px}
-.rsv h3{font-size:17px}.rsv .x{position:fixed;top:14px;right:16px;background:none;border:1px solid #fff5;color:#fff;border-radius:999px;padding:9px 18px;font:700 14px "DM Sans"}
-.rsv .p{display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-top:1px solid #fff2}
-.rsv .p .n{width:36px;height:36px;border-radius:50%;border:1px solid #fff6;display:grid;place-items:center}.rsv .p small{display:block;opacity:.65}
-.rsv .b{display:inline-block;background:#e2452f;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
-.rsv .tot{display:flex;justify-content:space-between;border-top:1px solid #fff2;padding:16px 0;font-weight:700}.rsv .nt{opacity:.65;font-size:14px}
-.rsv ul{padding-inline-start:20px}.rsv details{border-top:1px solid #fff2;padding:12px 0}.rsv summary{font-weight:700}
-@media(max-width:600px){.rsv .p{grid-template-columns:30px 1fr}.rsv .p>div:last-child{grid-column:2}}
+KICK = {'es': dict(ruta='La ruta', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
+        'en': dict(ruta='The route', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
+        'ar': dict(ruta='المسار', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
+# Tipografía y distribución encima del CSS del creador: panel ancho a la derecha, letra más grande, tarjeta con borde.
+EST_CSS = """
+@media (aspect-ratio > 1){.info{grid-column:-9/span 7!important;padding:0 2vw}
+.info__item{text-align:left!important;padding:30px 34px!important;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:rgba(8,8,10,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.info__title{font-size:clamp(20px,2vw,28px)!important;line-height:1.2!important;margin-bottom:18px}
+.info__m{font-size:clamp(34px,3.4vw,52px)!important;margin-bottom:8px!important}
+.info__kick{font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;color:#ff8a6e;margin:0 0 10px!important}
+.info__text-block{font-size:clamp(16px,1.25vw,19px)!important;line-height:1.55!important;margin:0 0 14px!important}
+.info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:clamp(20px,1.9vw,28px)!important;line-height:1.2!important;color:#fff;margin:6px 0 0!important}}
+@media (aspect-ratio <= 1){.info__text-block{font-size:16px!important;line-height:1.5!important}.info__kick{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;color:#ff8a6e}.info__price{font-size:22px!important}}
+.rsv-card{display:block;text-align:left;font:16px/1.45 "DM Sans",sans-serif;padding:26px 28px;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:rgba(8,8,10,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-height:88vh;overflow:auto}
+.rsv-card h2{font:400 clamp(22px,2.4vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 6px}.rsv-card .l{opacity:.75;margin:0 0 14px;font-size:14px}
+.rsv-card .p{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
+.rsv-card .p b{font-weight:700}.rsv-card .p small{display:block;opacity:.65;font-size:12px}
+.rsv-card .b{display:inline-block;background:#e2452f;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.rsv-card .tot{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.35);padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.6;font-size:12px;margin:0 0 14px}
+.final{overflow:auto}.final .final__text{grid-column:7/-2!important;text-align:left!important;margin:0!important;font-size:16px!important}
+@media (aspect-ratio <= 1){.final .final__text{grid-column:1/-1!important}.rsv-card .p{grid-template-columns:1fr auto}.rsv-card .p .b{grid-column:1/-1;text-align:center}}
 """
-OV_JS = """<script>(()=>{const o=document.querySelector('.rsv'),op=()=>o.classList.add('on'),cl=()=>o.classList.remove('on');
-document.querySelectorAll('[data-rsv-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();op()}));
-o.querySelector('.x').addEventListener('click',cl);document.addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
-['wheel','touchstart','touchmove','pointerdown','pointermove','pointerup','keydown'].forEach(t=>o.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
-if(location.hash==='#reservar')op()})()</script>"""
 
 def journal(lang):
     t = T[lang]; url = BASE + t['url'] + '/'; ex = EX.get(lang, {})
@@ -245,7 +249,7 @@ def journal(lang):
     meta = (f'<title>{tt}</title><meta name="description" content="{d}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">{alt}'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{tt}"><meta property="og:description" content="{d}">'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji-cima-og.jpg"><meta name="twitter:card" content="summary_large_image">'
-            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{OV_CSS}</style>')
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{EST_CSS}</style>')
     head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + meta, 1)
     body = '<body' + body
     # ── portada: nuestros textos dentro de la del creador
@@ -264,41 +268,55 @@ def journal(lang):
         body = re.sub(rx, H.escape(new), body, flags=re.S)
     body = body.replace('lang="ja" data-letter-splitter-block data-pointer-state="hidden">' + H.escape(cif), 'data-letter-splitter-block data-pointer-state="hidden">' + H.escape(cif))
     body = re.sub(r'<div class="intro__awards".*?</div>', f'<div class="intro__awards" data-letter-splitter-block data-pointer-state="hidden"><span class="intro__award" data-letter-splitter-block>{H.escape(CRED[lang])}</span></div>', body, count=1, flags=re.S)
-    # ── estaciones: la información de Tony en cada una
-    nota = NOTAS[lang]
+    # ── estaciones: toda nuestra oferta repartida por la subida (kicker · texto · dato)
+    K = KICK[lang]; fq = t['faq']; est_ = t['est']; inc = t['incl']; P = t['paso']
+    gtot = sum(v for k, v, u in PASOS if k in ('plaza', 'guia'))
+    pr = {k: (v, u) for k, v, u in PASOS}
+    def precio(k, warn=False):
+        v, u = pr[k]; return ('⚠ ' if warn else '') + f'{yen(v, lang)} · {UN[lang][u]}'
+    fechas_ = ' · '.join(f'{d[8:]}/{d[5:7]}/{d[:4]}' for d in SALIDAS)
+    INFO = [
+      (K['ruta'], est_[0][2], f"{K['g']}: {yen(gtot, lang)} · {UN[lang]['g']}"),
+      (K['ruta'], est_[1][2], STAMP[lang]),
+      (P['plaza'][0], P['plaza'][1], precio('plaza')),
+      (K['fechas'], t['fechas_p'], fechas_),
+      (K['incl'], inc[0], inc[2]),
+      (K['incl'], inc[3], inc[4]),
+      (K['ant'], fq[1][1], STAMP[lang]),
+      (K['quien'], fq[2][1], STAMP[lang]),
+      (P['cabana'][0], P['cabana'][1], precio('cabana', True)),
+      (K['ruta'], est_[2][2], STAMP[lang]),
+      (P['tasa'][0], P['tasa'][1], precio('tasa', True)),
+      (K['precio'], fq[0][1], STAMP[lang]),
+      (K['incl'], inc[1], inc[5]),
+      (K['canc'], fq[3][1], STAMP[lang]),
+      (K['ruta'], est_[3][2], STAMP[lang]),
+      (P['guia'][0], P['guia'][1], precio('guia')),
+    ]
+    idx = [0]
     def estacion(m):
-        art = m.group(0); alt_m = int(re.search(r'data-station="(\d+)"', art).group(1))
-        txt = nota.get(alt_m, nota['*']); sello = STAMP[lang]
-        if alt_m == 3450:
-            sello += ' ' + t['paso']['cabana'][1]
-        art = re.sub(r'(<p class="info__text-block"[^>]*>)(.*?)(</p>)', lambda x, c=[0]: x.group(0), art)
+        art = m.group(0); kick, main, det = INFO[idx[0]]; idx[0] += 1
         ps_ = re.findall(r'<p class="info__text-block"[^>]*>.*?</p>', art, flags=re.S)
-        art = art.replace(ps_[0], re.sub(r'>.*</p>', '>' + H.escape(txt) + '</p>', ps_[0], flags=re.S))
-        art = art.replace(ps_[1], re.sub(r'>.*</p>', '>' + H.escape(sello) + '</p>', ps_[1], flags=re.S).replace(' lang="ja"', ''))
+        mk = lambda cls, x: f'<p class="info__text-block {cls}" data-letter-splitter-block>{H.escape(x)}</p>'
+        art = art.replace(ps_[0], mk('info__kick', kick) + mk('info__main', main))
+        art = art.replace(ps_[1], mk('info__price' if det not in (STAMP[lang],) else 'info__sub', det))
         spans = re.findall(r'<span class="info__more-text">.*?</span>', art, flags=re.S)
-        art = art.replace(spans[0], f'<span class="info__more-text">{H.escape(txt[:70])}</span>').replace(spans[1], f'<span class="info__more-text">{H.escape(sello[:70])}</span>')
+        art = art.replace(spans[0], f'<span class="info__more-text">{H.escape(main[:80])}</span>').replace(spans[1], f'<span class="info__more-text">{H.escape(det[:80])}</span>')
         return art
     body = re.sub(r'<article class="info__item".*?</article>', estacion, body, flags=re.S)
-    # ── final: cierre nuestro + botón de reserva dentro de la misma página
-    fin = [f"{ex.get('cierre', t['cta_p'])}", ' ']
-    body = re.sub(r'<p class="final__p" data-letter-splitter-block data-pointer-state="hidden">The stick.*?</p>', f'<p class="final__p" data-letter-splitter-block data-pointer-state="hidden">{H.escape(t["cta_p"])}</p>', body, flags=re.S)
-    body = re.sub(r'<p class="final__p" lang="ja"[^>]*>富士山で.*?</p>', f'<p class="final__p" data-letter-splitter-block data-pointer-state="hidden"><a class="final__back-link" href="#reservar" data-rsv-open data-pointer-state="hidden">{BTN[lang][0]} →</a></p>', body, flags=re.S)
-    body = re.sub(r'<a class="final__back-link" href="https://www.halfof8.com" data-pointer-state="hidden">halfof8.com</a>', '<a class="final__back-link" href="https://www.halfof8.com" data-pointer-state="hidden" target="_blank" rel="noopener">½8 Journal · halfof8.com</a>', body)
-    body = body.replace('>Scroll to start<', f'>{H.escape(t.get("v_mant", "Scroll"))}<'.replace(t.get("v_mant", "Scroll"), 'Scroll ↓'))
-    # ── panel de reserva (misma página)
+    assert idx[0] == len(INFO), idx
+    # ── final: la reserva, dentro de la misma página (único sitio donde se paga)
     pasos = ''
-    for i, (k, v, u) in enumerate(PASOS):
+    for k, v, u in PASOS:
         nm, ds = t['paso'][k]
-        pasos += f'<div class="p"><span class="n">{i+1}</span><div><h3>{nm}</h3><p>{ds}</p></div><div><b>{yen(v, lang)}</b><small>{UN[lang][u]}</small><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank">Wise</a></div></div>'
+        pasos += f'<div class="p"><div><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank">Wise</a></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
-    faq = ''.join(f'<details><summary>{H.escape(q)}</summary><p>{H.escape(a)}</p></details>' for q, a in t['faq'])
-    ov = (f'<div class="rsv" id="reservar" role="dialog" aria-modal="true"><button class="x" type="button">{BTN[lang][1]}</button><div class="in">'
-          f'<h2>{t["pasos_h"]}</h2><p>{t["pasos_p"]}</p>{pasos}<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nt">{t["prov"]}</p>'
-          f'<h2>{t["fechas_h"]}</h2><p>{t["fechas_p"]}</p><ul>{"".join(f"<li>{x}</li>" for x in SALIDAS)}</ul>'
-          f'<h2>{t["incl_k"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in t["incl"])}</ul><h2>{t["faq_h"]}</h2>{faq}'
-          f'<h2>{t["cta_h"]}</h2><p><a class="b" href="{wa}" rel="noopener">{t["cta"]}</a></p></div></div>'
-          f'<button class="rsv-open" type="button" data-rsv-open>{BTN[lang][0]}</button>')
-    body = body.replace('</body>', ov + OV_JS + '</body>')
+    card = (f'<div class="rsv-card"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p>{pasos}'
+            f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nt">{H.escape(t["prov"])}</p>'
+            f'<a class="b" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div>')
+    body = re.sub(r'<div class="final__text".*?</div><div class="final__nav"', lambda m: f'<div class="final__text">{card}</div><div class="final__nav"', body, count=1, flags=re.S)
+    body = body.replace('>halfof8.com</a>', '>½8 Journal · halfof8.com</a>')
+    body = body.replace('>Scroll to start<', '>Scroll ↓<')
     return head + body
 
 for lang in T:
