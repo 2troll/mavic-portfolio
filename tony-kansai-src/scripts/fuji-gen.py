@@ -217,7 +217,7 @@ def pagina(lang):
     h1 = t['h1'].replace('\n', '<br>')
     langs = ''.join(f'<a href="{T[l]["url"]}/" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{l.upper()}</a>' for l in T)
     return f'''<!doctype html>
-<html lang="{lang}" dir="{t['dir']}">
+<html lang="{lang}" dir="{t['dir']}" data-estatica="fuji">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t['title']}</title>
