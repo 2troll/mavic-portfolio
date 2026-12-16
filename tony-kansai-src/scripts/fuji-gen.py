@@ -231,6 +231,14 @@ RESERVA = {'es': 'Las cabañas del Fuji hay que reservarlas con meses de antelac
            'en': 'Fuji huts must be booked months ahead: they sell out in days. That is why we reserve yours the moment bookings open.',
            'fr': 'Les refuges du Fuji se réservent des mois à l’avance : ils sont complets en quelques jours. C’est pourquoi nous réservons le vôtre dès l’ouverture.'}
 
+# Tipografía del artista: Dela Gothic One (la suya) para títulos y cifras; DM Sans (la suya) para el texto corrido.
+FONT_CSS = """
+.info__dates,.info__price,.tk-ficha .m,.tk-ficha .f b,.rsv-card h2,.rsv-card .p>b,.rsv-card .tot,.rsv-fm h3,.rsv-card .p div b,.rsv-fm .acts button{font-family:"Dela Gothic One",sans-serif!important;font-weight:400!important;letter-spacing:0}
+.info__dates{font-size:13px!important}.info__price{font-size:19px!important}.tk-ficha .m{font-size:13px}.tk-ficha .f b{font-size:16px}
+.rsv-card h2{font-size:clamp(20px,2.1vw,30px)!important}.rsv-card .p>b{font-size:18px!important}.rsv-card .tot{font-size:14px!important}.rsv-card .p div b{font-size:13px!important}.rsv-fm h3{font-size:21px}
+@media (aspect-ratio <= 1){.info__dates{font-size:14px!important}.info__price{font-size:20px!important}}
+"""
+
 FORM = {
  'es': dict(h='Tu reserva del Fuji', n='Nombre', p='Personas', d='Fecha de salida', l='Idioma del guía', x='Dieta, alergias o necesidades (halal, etc.)', o='Algo más', s='Enviar por WhatsApp', c='Cerrar', ls=['Español','English','Français'],
    m='Hola, quiero reservar el Monte Fuji 2027.\nNombre: {n}\nPersonas: {p}\nSalida: {d}\nIdioma: {l}\nDieta/alergias: {x}\nNotas: {o}', sg='Tony Hanma · tu guía de montaña'),
@@ -352,7 +360,7 @@ def journal(lang):
     meta = (f'<title>{tt}</title><meta name="description" content="{d}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">{alt}'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{tt}"><meta property="og:description" content="{d}">'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji-cima-og.jpg"><meta name="twitter:card" content="summary_large_image">'
-            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{EST_CSS}{FORM_CSS}</style>')
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{EST_CSS}{FORM_CSS}{FONT_CSS}</style>')
     head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + meta, 1)
     body = '<body' + body
     # ── portada: nuestros textos dentro de la del creador
@@ -450,7 +458,11 @@ def journal(lang):
             body = re.sub(r'>\s*' + en + r'\s*<', f'>{loc}<', body); body = body.replace('>' + en + '<br>', '>' + loc + '<br>')
         else:
             body = re.sub(r'(>\s*)' + re.escape(en) + r'(\s*<)', lambda m: m.group(1) + loc + m.group(2), body)
-    body = body.replace('</body>', '''<script>(function(){var m=document.getElementById("rsvfm");if(!m)return;var b=document.querySelector(".js-fm");
+    body = body.replace('</body>', '''<script>(function(){var T=null,A=0,R=0;function st(){var c=window.scrollY,d=T-c;if(Math.abs(d)<1){window.scrollTo(0,T);A=0;return}window.scrollTo({top:c+d*.12+Math.sign(d)*.5,behavior:"instant"});A=requestAnimationFrame(st)}
+function go(dy){var m=document.documentElement.scrollHeight-innerHeight;T=Math.max(0,Math.min(m,(A?T:window.scrollY)+dy));if(!A)A=requestAnimationFrame(st)}
+["wheel","touchstart","pointerdown"].forEach(function(t){addEventListener(t,function(){if(A){cancelAnimationFrame(A);A=0}},{passive:true})});
+addEventListener("keydown",function(e){var x=e.target&&e.target.tagName;if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(x)||document.querySelector(".rsv-fm.on")||e.metaKey||e.ctrlKey||e.altKey)return;
+var k=e.key,h=innerHeight;if(k==="ArrowDown")go(Math.round(h*.7));else if(k==="ArrowUp")go(-Math.round(h*.7));else if(k==="PageDown"||(k===" "&&!e.shiftKey))go(Math.round(h*1.6));else if(k==="PageUp"||(k===" "&&e.shiftKey))go(-Math.round(h*1.6));else if(k==="Home"){T=0;go(0)}else if(k==="End"){T=document.documentElement.scrollHeight;go(0)}else return;e.preventDefault()})})()</script>''' + '''<script>(function(){var m=document.getElementById("rsvfm");if(!m)return;var b=document.querySelector(".js-fm");
 b.addEventListener("click",function(e){e.preventDefault();m.classList.add("on")});
 ["keydown","keyup","wheel","touchstart","touchmove","pointerdown"].forEach(function(t){m.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
 m.querySelector(".no").onclick=function(){m.classList.remove("on")};
@@ -470,5 +482,5 @@ window.open(m.dataset.wa+"?text="+encodeURIComponent(t),"_blank","noopener");m.c
 for lang in T:
     d = RAIZ / 'public' / lang / 'fuji'
     d.mkdir(parents=True, exist_ok=True)
-    (d / 'index.html').write_text(journal(lang), encoding='utf-8')
+    (d / 'index.html').write_text(re.sub(r'(?:✅|⚠️?)\s?', '', journal(lang)), encoding='utf-8')
     print('ok', d / 'index.html', 'indexable' if PUBLICAR else 'noindex')
