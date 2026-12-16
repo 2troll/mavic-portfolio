@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://tonykansaiguide.com/shuhei/ja/">
 <meta property="og:image" content="https://tonykansaiguide.com/shuhei/foto/shuhei.jpg">
 <meta name="twitter:card" content="summary">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
 /* Sistema: DESIGN.md "claude" (design-md) · estructura de hero+selector de idioma: Babbel · botón con relleno circular: Uiverse (irfnmdlptra) */
 :root{--canvas:#faf9f5;--soft:#f5f0e8;--card:#efe9de;--strong:#e8e0d2;--ink:#141413;--body:#3d3d3a;--muted:#6c6a64;--line:#e6dfd8;--coral:#cc785c;--coral-d:#a9583e;--dark:#181715;--dark2:#252320;--ondark:#faf9f5;--ondark2:#a09d96;--teal:#5db8a6;--amber:#e8a55a;
 --serif:Copernicus,"Tiempos Headline","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
@@ -86,53 +86,35 @@ nav.lang a,.brand{font-family:var(--mono)}.brand{font-size:1rem;letter-spacing:.
 section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
 .contacto .btn.primary{background:var(--coral);border-color:var(--coral)}html[lang=en] .contacto .btn.primary{background:#eef2f5;color:#141413;border-color:#eef2f5}
 /* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
-#mundo{position:relative;background:#a6afba;color:#141413;font-family:ui-monospace,"IBM Plex Mono",Menlo,monospace}
-#mundo canvas{display:none}
-#mundo .caps{padding:56px 0}
-#mundo .cap{max-width:1120px;margin:0 auto;padding:20px 24px}
-#mundo .cap h2,#mundo .cap h1{font-family:var(--sans);font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
-#mundo .cap p{max-width:46ch;margin:0 0 16px;font-size:15px;line-height:1.6}
-#mundo .cap .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-#mundo .cap ul.cred{grid-template-columns:1fr;gap:6px;margin:0 0 12px;padding:0;list-style:none}#mundo .cap ul.cred li{background:none;border:0;padding:0;font-size:14px;color:#141413;border-radius:0}#mundo .cap .cta{margin-top:4px}#mundo .cap .btn{font-family:var(--sans);font-size:14px}
-#mundo .cap a.ir{display:inline-block;padding:10px 16px;border:1px solid #141413;border-radius:9999px;text-decoration:none;font-size:14px}
-#mundo .cap a.ir:hover{background:#141413;color:#fff}
-.mundo-3d #mundo{height:var(--alto,620vh)}
-.mundo-3d #mundo .fija{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
-.mundo-3d #mundo canvas{display:block;width:100%;height:100%}
-.mundo-3d #mundo .caps{position:absolute;inset:0;padding:0;pointer-events:none}
-.mundo-3d #mundo .cap{position:absolute;left:0;right:0;bottom:12vh;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;margin:0 auto;pointer-events:none}
-.mundo-3d #mundo .cap .wrap{padding:20px 24px!important;margin:0;max-width:560px;width:fit-content;background:rgba(166,175,186,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:12px}
-.mundo-3d #mundo .cap.on{opacity:1;transform:none;pointer-events:auto}
-.mundo-3d #mundo .cap h1,.mundo-3d #mundo .cap h2{text-shadow:0 1px 24px rgba(255,255,255,.55)}
-.mundo-3d #mundo .mundo-barra{position:absolute;left:24px;right:24px;top:16px;height:2px;background:rgba(20,20,19,.15)}
-.mundo-3d #mundo .mundo-barra i{display:block;height:100%;background:#141413;transform-origin:left;transform:scaleX(0)}
-#mundo .mundo-barra{display:none}.mundo-3d #mundo .mundo-barra{display:block}
-#mundo .pista{display:none}.mundo-3d #mundo .pista{display:block;position:absolute;right:24px;top:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-@media (max-width:820px){.mundo-3d #mundo .fija{top:102px;height:calc(100vh - 102px)}.mundo-3d #mundo .cap{bottom:8vh}.mundo-3d #mundo .cap p{font-size:14px}}
+/* Portada igloo: con 3D el HTML semantico queda visualmente oculto (accesible); sin 3D se ve normal */
+.ig-skip{display:none}
+.con-3d:not(.sin-3d) .ig-skip{display:block;position:fixed;left:-9999px;top:0;z-index:99999}.con-3d:not(.sin-3d) .ig-skip:focus{left:16px;top:16px;padding:10px 16px;background:#141413;color:#fff;font:500 13px/1 monospace;text-decoration:none}
+.con-3d:not(.sin-3d) .ig-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.sin-3d #app,.sin-3d body>canvas{display:none!important}
+.sin-3d body{overflow:auto!important;height:auto!important;position:static!important}
+.hero-ig{padding:72px 0 40px}.hero-ig .et{font:500 12px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 @media (max-width:820px){.hero{padding:40px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.retrato{justify-self:start;max-width:220px}.cred{grid-template-columns:1fr}header.top .wrap{padding-top:8px;padding-bottom:8px;flex-wrap:wrap}section.bloque{padding:40px 0}.card{padding:22px}}
 @media (prefers-reduced-motion:reduce){.saludo{height:auto;overflow:visible}.saludo span{position:static;display:inline;opacity:1;animation:none;font-size:.4em;margin-right:.6em}*{transition:none!important}.btn::before{display:none}}
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tonykansaiguide.com/shuhei/#shuhei","name":"しゅうへい","image":"https://tonykansaiguide.com/shuhei/foto/shuhei.jpg","url":"https://tonykansaiguide.com/shuhei/","knowsLanguage":["ja","fr","es","en"],"nationality":{"@type":"Country","name":"Japan"},"description":"日本語：母語 · フランス語：C1（証明書あり） · スペイン語：B2（約2か月後に証明書取得予定） · 英語：TOEIC 880（スピーキング試験は未受験）"},{"@type":"Service","name":"フランス語・スペイン語・英語を、日本語で、わかりやすく。","description":"フランス語（C1）・スペイン語（B2）・英語（TOEIC 880）のレッスン、通訳・翻訳、外国人の生活サポート、企業向けの言語対応。オンラインも対面も相談できます。","inLanguage":"ja","provider":{"@id":"https://tonykansaiguide.com/shuhei/#shuhei"},"url":"https://tonykansaiguide.com/shuhei/ja/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"料金はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"内容（レッスンか通訳か、時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。"}},{"@type":"Question","name":"初心者でも大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。日本語で説明できるので、初心者の方にも向いています。"}},{"@type":"Question","name":"対面はどこでできますか？","acceptedAnswer":{"@type":"Answer","text":"お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。"}}]}]}</script>
+:root{--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tonykansaiguide.com/shuhei/#shuhei","name":"しゅうへい","image":"https://tonykansaiguide.com/shuhei/foto/shuhei.jpg","url":"https://tonykansaiguide.com/shuhei/","knowsLanguage":["ja","fr","es","en"],"nationality":{"@type":"Country","name":"Japan"},"description":"日本語：母語 · フランス語：C1（証明書あり） · スペイン語：B2（約2か月後に証明書取得予定） · 英語：TOEIC 880（スピーキング試験は未受験）"},{"@type":"Service","name":"フランス語・スペイン語・英語を、日本語で、わかりやすく。","description":"フランス語（C1）・スペイン語（B2）・英語（TOEIC 880）のレッスン、通訳・翻訳、外国人の生活サポート、企業向けの言語対応。オンラインも対面も相談できます。","inLanguage":"ja","provider":{"@id":"https://tonykansaiguide.com/shuhei/#shuhei"},"url":"https://tonykansaiguide.com/shuhei/ja/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"料金はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"レッスン（オンライン・対面）は1時間 6,000円です。通訳・翻訳・同行などは内容（時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。"}},{"@type":"Question","name":"初心者でも大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。日本語で説明できるので、初心者の方にも向いています。"}},{"@type":"Question","name":"対面はどこでできますか？","acceptedAnswer":{"@type":"Answer","text":"お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。"}}]}]}</script>
+<script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');var gl=c.getContext('webgl2')||c.getContext('webgl');var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(gl&&!rm&&!/[?&]sin3d/.test(location.search))d.classList.add('con-3d')}catch(e){}})()</script>
 </head>
 <body>
+<script>(function(){if(!document.documentElement.classList.contains('con-3d'))return;var h="\u003clink rel=\"modulepreload\" crossorigin href=\"/shuhei/igloo/assets/index-ja.js\">\n\u003clink rel=\"modulepreload\" crossorigin href=\"/shuhei/igloo/assets/App3D-ja.js\">\n\u003cscript type=\"module\" crossorigin src=\"/shuhei/igloo/assets/index-ja.js\">\u003c/script>\n\u003cscript src=\"/shuhei/igloo/assets/particulas-ja.js\" defer>\u003c/script>";var t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('script').forEach(function(o){var n=document.createElement('script');for(var i=0;i<o.attributes.length;i++)n.setAttribute(o.attributes[i].name,o.attributes[i].value);n.text=o.text;o.replaceWith(n)});document.body.prepend(t.content)})()</script>
+<a class="ig-skip" href="#contenido" onclick="document.documentElement.classList.add('sin-3d')">演出をスキップ · skip</a>
+<div class="ig-sr" id="contenido">
 <header class="top"><div class="wrap">
 <a class="brand" href="/shuhei/"><img src="/shuhei/foto/shuhei.jpg" alt="" width="34" height="34"><span>しゅうへい</span></a>
 <nav class="lang" aria-label="Languages"><a href="/shuhei/ja/" hreflang="ja" aria-current="page">日本語</a><a href="/shuhei/es/" hreflang="es">Español</a><a href="/shuhei/en/" hreflang="en">English</a><a href="/shuhei/fr/" hreflang="fr">Français</a></nav>
 </div></header>
 <main>
-<section id="mundo" class="m-pag" style="--alto:340vh" data-lang="ja" data-n="30" data-fin="しゅうへい" aria-label="しゅうへい"><div class="fija"><canvas aria-hidden="true"></canvas>
-<div class="mundo-barra" aria-hidden="true"><i></i></div><div class="pista" aria-hidden="true">scroll ↓</div>
-<div class="caps">
-<div class="cap on"><div class="wrap" style="padding:0"><p class="et">しゅうへい · こんにちは</p><h1>フランス語・スペイン語・英語を、日本語で、わかりやすく。</h1><p>しゅうへいは日本語が母語で、フランス語・スペイン語・英語を話します。語学レッスン、通訳・翻訳、外国の方の手続きや日常のサポート、企業の言語対応まで、「ことば」に関わることをまとめてお手伝いします。</p><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">LINEで相談</a><a class="btn ghost" href="#contacto">まずは気軽にご連絡ください</a></div></div></div>
-<div class="cap"><div class="wrap" style="padding:0"><p class="et">しゅうへい</p><h2>語学力</h2><ul class="cred"><li>日本語：母語</li><li>フランス語：C1（証明書あり）</li><li>スペイン語：B2（約2か月後に証明書取得予定）</li><li>英語：TOEIC 880（スピーキング試験は未受験）</li></ul></div></div>
-<div class="cap"><div class="wrap" style="padding:0"><p class="et">LINE · WhatsApp</p><h2>まずは気軽にご連絡ください</h2><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">LINEで相談</a><a class="btn ghost" href="https://wa.me/34634193106?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81%E3%81%97%E3%82%85%E3%81%86%E3%81%B8%E3%81%84%E3%81%95%E3%82%93%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%A6%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E5%86%85%E5%AE%B9%EF%BC%9A%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E8%AA%9E%E3%83%BB%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E8%AA%9E%E3%83%BB%E8%8B%B1%E8%AA%9E%E3%82%92%E3%80%81%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%80%81%E3%82%8F%E3%81%8B%E3%82%8A%E3%82%84%E3%81%99%E3%81%8F%E3%80%82" rel="noopener">WhatsApp</a></div></div></div>
-</div></div></section>
-<script src="/shuhei/mundo.js" defer></script>
+<section class="hero hero-ig"><div class="wrap"><p class="et">しゅうへい · 日本語</p><h1>フランス語・スペイン語・英語を、日本語で、わかりやすく。</h1><p class="lead">しゅうへいは日本語が母語で、フランス語・スペイン語・英語を話します。語学レッスン、通訳・翻訳、外国の方の手続きや日常のサポート、企業の言語対応まで、「ことば」に関わることをまとめてお手伝いします。</p><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">LINEで相談</a><a class="btn ghost" href="https://wa.me/34634193106?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81%E3%81%97%E3%82%85%E3%81%86%E3%81%B8%E3%81%84%E3%81%95%E3%82%93%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%A6%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E5%86%85%E5%AE%B9%EF%BC%9A%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E8%AA%9E%E3%83%BB%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E8%AA%9E%E3%83%BB%E8%8B%B1%E8%AA%9E%E3%82%92%E3%80%81%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%80%81%E3%82%8F%E3%81%8B%E3%82%8A%E3%82%84%E3%81%99%E3%81%8F%E3%80%82" rel="noopener">WhatsApp</a></div></div></section>
 <section class="bloque"><div class="wrap"><h2>できること</h2><ul class="lista"><li>フランス語のレッスン（初心者から会話・試験対策まで）</li><li>スペイン語のレッスン（旅行会話から日常会話まで）</li><li>英語のレッスン、TOEIC対策</li><li>オンライン、または対面（公園での会話練習など、場所は相談）</li><li>日本語⇄フランス語・スペイン語・英語の通訳・翻訳</li><li>外国の方の役所・銀行・病院などへの同行と通訳</li><li>企業・旅行会社・店舗の外国語対応</li></ul></div></section>
 <section class="bloque"><div class="wrap"><h2>こんな方へ</h2><p>フランス語やスペイン語を、自分のペースで話せるようになりたい方。海外旅行・留学・仕事の前に、実際に使える言葉を身につけたい方。外国人のお客様や取引先への対応で困っている企業の方。日本で暮らす外国の方で、手続きや電話の対応に不安がある方。</p></div></section>
 <section class="bloque"><div class="wrap"><h2>進め方</h2><p>1. LINEかWhatsAppで、目的・希望日時・現在のレベルを送ってください。2. 内容に合わせた進め方と料金をご提案します。3. 納得いただけたら開始。オンラインか対面かは相談で決めます。</p></div></section>
 <section class="bloque"><div class="wrap"><h2>サービス</h2><div class="cards"><a class="card" href="/shuhei/ja/furansugo-lesson/"><b>フランス語レッスン｜日本語で説明、実際に話せるように</b><span>フランス語C1の日本人講師によるレッスン</span></a><a class="card" href="/shuhei/ja/supeingo-lesson/"><b>スペイン語レッスン｜旅行から日常会話まで</b><span>スペイン語B2の日本人講師によるレッスン</span></a><a class="card" href="/shuhei/ja/eigo-toeic-lesson/"><b>英語レッスンとTOEIC対策</b><span>TOEIC 880の講師による英語レッスン</span></a><a class="card" href="/shuhei/ja/online-taimen-lesson/"><b>オンラインでも、対面でも。場所は相談で。</b><span>フランス語・スペイン語・英語のレッスンを、オンラインまたは対面で</span></a><a class="card" href="/shuhei/ja/tsuyaku-honyaku/"><b>通訳・翻訳｜日本語とフランス語・スペイン語・英語</b><span>日本語⇄フランス語・スペイン語・英語の通訳・翻訳</span></a><a class="card" href="/shuhei/ja/gaikokujin-sapoto/"><b>日本での手続きや連絡を、ことばの面からサポート</b><span>日本で暮らす・旅行する外国の方の、役所・銀行・病院・賃貸の手続き同行、電話や書類の通訳サポート</span></a></div></div></section>
-<section class="bloque"><div class="wrap"><h2>よくある質問</h2><details><summary>料金はいくらですか？</summary><p>内容（レッスンか通訳か、時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。</p></details><details><summary>初心者でも大丈夫ですか？</summary><p>はい。日本語で説明できるので、初心者の方にも向いています。</p></details><details><summary>対面はどこでできますか？</summary><p>お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。</p></details></div></section>
+<section class="bloque"><div class="wrap"><h2>語学力</h2><ul class="cred"><li>日本語：母語</li><li>フランス語：C1（証明書あり）</li><li>スペイン語：B2（約2か月後に証明書取得予定）</li><li>英語：TOEIC 880（スピーキング試験は未受験）</li></ul></div></section>
+<section class="bloque"><div class="wrap"><h2>よくある質問</h2><details><summary>料金はいくらですか？</summary><p>レッスン（オンライン・対面）は1時間 6,000円です。通訳・翻訳・同行などは内容（時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。</p></details><details><summary>初心者でも大丈夫ですか？</summary><p>はい。日本語で説明できるので、初心者の方にも向いています。</p></details><details><summary>対面はどこでできますか？</summary><p>お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。</p></details></div></section>
 </main>
 <section class="contacto" id="contacto"><div class="wrap">
 <h2>まずは気軽にご連絡ください</h2><p>内容・希望日時・レベルを書いてくだされば、折り返し調整します。料金は内容に応じてご相談です。</p>
@@ -140,4 +122,5 @@ section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
 </div></section>
 <footer><div class="wrap">このページは tonykansaiguide.com の一部です。 <a href="/">Tony Kansai Guide（日本ガイド）</a></div></footer>
 <a class="waflot" href="https://wa.me/34634193106?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81%E3%81%97%E3%82%85%E3%81%86%E3%81%B8%E3%81%84%E3%81%95%E3%82%93%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%81%A6%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E5%86%85%E5%AE%B9%EF%BC%9A" aria-label="WhatsApp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg></a>
+</div>
 </body></html>

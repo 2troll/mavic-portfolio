@@ -8,6 +8,11 @@
 import { mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+// La escena propia (canvas/hud/cargador) se retiro: las portadas son la experiencia igloo (shuhei-igloo.mjs).
+const FUENTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">'
+const CSS_UI = ':root{--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace}'
+let fragmentoIgloo = null
+try { ({ fragmentoIgloo } = await import('./shuhei-igloo.mjs')) } catch (e) { console.warn('shuhei: igloo aun no disponible, portadas solo HTML') }
 import { UI, PAGINAS, RAIZ, LINE_URL, WA_NUMERO } from './shuhei-contenido.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -94,29 +99,13 @@ nav.lang a,.brand{font-family:var(--mono)}.brand{font-size:1rem;letter-spacing:.
 section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
 .contacto .btn.primary{background:var(--coral);border-color:var(--coral)}html[lang=en] .contacto .btn.primary{background:#eef2f5;color:#141413;border-color:#eef2f5}
 /* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
-#mundo{position:relative;background:#a6afba;color:#141413;font-family:ui-monospace,"IBM Plex Mono",Menlo,monospace}
-#mundo canvas{display:none}
-#mundo .caps{padding:56px 0}
-#mundo .cap{max-width:1120px;margin:0 auto;padding:20px 24px}
-#mundo .cap h2,#mundo .cap h1{font-family:var(--sans);font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
-#mundo .cap p{max-width:46ch;margin:0 0 16px;font-size:15px;line-height:1.6}
-#mundo .cap .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-#mundo .cap ul.cred{grid-template-columns:1fr;gap:6px;margin:0 0 12px;padding:0;list-style:none}#mundo .cap ul.cred li{background:none;border:0;padding:0;font-size:14px;color:#141413;border-radius:0}#mundo .cap .cta{margin-top:4px}#mundo .cap .btn{font-family:var(--sans);font-size:14px}
-#mundo .cap a.ir{display:inline-block;padding:10px 16px;border:1px solid #141413;border-radius:9999px;text-decoration:none;font-size:14px}
-#mundo .cap a.ir:hover{background:#141413;color:#fff}
-.mundo-3d #mundo{height:var(--alto,620vh)}
-.mundo-3d #mundo .fija{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
-.mundo-3d #mundo canvas{display:block;width:100%;height:100%}
-.mundo-3d #mundo .caps{position:absolute;inset:0;padding:0;pointer-events:none}
-.mundo-3d #mundo .cap{position:absolute;left:0;right:0;bottom:12vh;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;margin:0 auto;pointer-events:none}
-.mundo-3d #mundo .cap .wrap{padding:20px 24px!important;margin:0;max-width:560px;width:fit-content;background:rgba(166,175,186,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:12px}
-.mundo-3d #mundo .cap.on{opacity:1;transform:none;pointer-events:auto}
-.mundo-3d #mundo .cap h1,.mundo-3d #mundo .cap h2{text-shadow:0 1px 24px rgba(255,255,255,.55)}
-.mundo-3d #mundo .mundo-barra{position:absolute;left:24px;right:24px;top:16px;height:2px;background:rgba(20,20,19,.15)}
-.mundo-3d #mundo .mundo-barra i{display:block;height:100%;background:#141413;transform-origin:left;transform:scaleX(0)}
-#mundo .mundo-barra{display:none}.mundo-3d #mundo .mundo-barra{display:block}
-#mundo .pista{display:none}.mundo-3d #mundo .pista{display:block;position:absolute;right:24px;top:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-@media (max-width:820px){.mundo-3d #mundo .fija{top:102px;height:calc(100vh - 102px)}.mundo-3d #mundo .cap{bottom:8vh}.mundo-3d #mundo .cap p{font-size:14px}}
+/* Portada igloo: con 3D el HTML semantico queda visualmente oculto (accesible); sin 3D se ve normal */
+.ig-skip{display:none}
+.con-3d:not(.sin-3d) .ig-skip{display:block;position:fixed;left:-9999px;top:0;z-index:99999}.con-3d:not(.sin-3d) .ig-skip:focus{left:16px;top:16px;padding:10px 16px;background:#141413;color:#fff;font:500 13px/1 monospace;text-decoration:none}
+.con-3d:not(.sin-3d) .ig-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.sin-3d #app,.sin-3d body>canvas{display:none!important}
+.sin-3d body{overflow:auto!important;height:auto!important;position:static!important}
+.hero-ig{padding:72px 0 40px}.hero-ig .et{font:500 12px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 @media (max-width:820px){.hero{padding:40px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.retrato{justify-self:start;max-width:220px}.cred{grid-template-columns:1fr}header.top .wrap{padding-top:8px;padding-bottom:8px;flex-wrap:wrap}section.bloque{padding:40px 0}.card{padding:22px}}
 @media (prefers-reduced-motion:reduce){.saludo{height:auto;overflow:visible}.saludo span{position:static;display:inline;opacity:1;animation:none;font-size:.4em;margin-right:.6em}*{transition:none!important}.btn::before{display:none}}
 `
@@ -144,8 +133,9 @@ const head = (p) => {
 <meta property="og:url" content="${u}">
 <meta property="og:image" content="${BASE}${FOTO}">
 <meta name="twitter:card" content="summary">
-<style>${CSS}</style>
+${FUENTES}<style>${CSS}${CSS_UI}</style>
 ${p.jsonld}
+${p.ig ? DECIDE : ''}
 </head>`
 }
 
@@ -198,14 +188,7 @@ function pagina(p) {
   const hijas = PAGINAS.filter((x) => x.lang === p.lang && !x.hub)
   const lista = p.hub ? hijas : hermanas
   const tarjetas = lista.length ? `<section class="bloque"><div class="wrap"><h2>${esc(p.hub ? ui.servicios : ui.otros)}</h2><div class="cards">${lista.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.desc.split(/[。.]/)[0])}</span></a>`).join('')}</div></div></section>` : ''
-  const hero = `<section id="mundo" class="m-pag" style="--alto:340vh" data-lang="${p.lang}" data-n="30" data-fin="${p.lang === 'ja' ? 'しゅうへい' : 'Shuhei'}" aria-label="${esc(ui.nombre)}"><div class="fija"><canvas aria-hidden="true"></canvas>
-<div class="mundo-barra" aria-hidden="true"><i></i></div><div class="pista" aria-hidden="true">scroll ↓</div>
-<div class="caps">
-<div class="cap on"><div class="wrap" style="padding:0"><p class="et">${esc(ui.nombre)} · ${p.hub ? saludos(p.lang)[0] : ETIQ[p.lang]}</p><h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="#contacto">${esc(ui.contacto.split('.')[0])}</a></div></div></div>
-<div class="cap"><div class="wrap" style="padding:0"><p class="et">${esc(ui.nombre)}</p><h2>${esc(ui.cred)}</h2><ul class="cred">${ui.credL.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div></div>
-<div class="cap"><div class="wrap" style="padding:0"><p class="et">LINE · WhatsApp</p><h2>${esc(ui.contacto.split('.')[0])}</h2><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${wa(ui.waTexto + p.h1)}" rel="noopener">${esc(ui.wa)}</a></div></div></div>
-</div></div></section>
-<script src="/shuhei/mundo.js" defer></script>`
+  const hero = `<section class="hero hero-ig"><div class="wrap"><p class="et">${esc(ui.nombre)} · ${ETIQ[p.lang]}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="#contacto">${esc(ui.contacto.split('.')[0])}</a></div></div></section>`
   const html = `${head(p)}
 <body>
 ${cabecera(ui, p.lang)}
@@ -222,40 +205,61 @@ ${pie(ui)}
   escribir(p.slug, html)
 }
 
-function raiz() {
-  const ui = UI.es
-  const p = { ...RAIZ, lang: 'es', raiz: true, url: url('') }
+// Decide 3D: JS + WebGL + sin prefers-reduced-motion. Si no, se ve el HTML normal.
+const DECIDE = `<script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');var gl=c.getContext('webgl2')||c.getContext('webgl');var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(gl&&!rm&&!/[?&]sin3d/.test(location.search))d.classList.add('con-3d')}catch(e){}})()</script>`
+
+// Monta el fragmento igloo solo si hay 3D (los <script> de un innerHTML no se ejecutan: se recrean).
+const montar = (frag) => `<script>(function(){if(!document.documentElement.classList.contains('con-3d'))return;var h=${JSON.stringify(frag).replace(/</g, '\\u003c')};var t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('script').forEach(function(o){var n=document.createElement('script');for(var i=0;i<o.attributes.length;i++)n.setAttribute(o.attributes[i].name,o.attributes[i].value);n.text=o.text;o.replaceWith(n)});document.body.prepend(t.content)})()</script>`
+
+async function fragmento(id) {
+  try {
+    const r = await fragmentoIgloo?.(id)
+    if (!r) return ''
+    return typeof r === 'string' ? r : [r.head, r.body].filter(Boolean).join('\n')
+  } catch (e) { console.warn('shuhei: fragmentoIgloo fallo para', id, e.message); return '' }
+}
+
+// Portada = igloo + HTML indexable. id: root | ja | es | en | fr
+async function portada(p, id) {
+  const lang = p.lang
+  const ui = UI[lang]
+  p.url = url(p.slug)
   p.jsonld = jsonld(p, ui)
+  const frag = await fragmento(id)
+  p.ig = !!frag // sin fragmento igloo no se oculta nada
+  const hijas = PAGINAS.filter((x) => !x.hub && (id === 'root' || x.lang === lang))
+  const cuerpoRaiz = id === 'root'
+    ? `<section class="bloque"><div class="wrap"><h2>Choose your language · 言語を選ぶ</h2><div class="selector">${RAIZ.tarjetas.map((t) => `<a class="card" href="${t.href}" hreflang="${t.lang}" lang="${t.lang}"><b>${esc(t.t)}</b><span>${esc(t.d)}</span></a>`).join('')}</div></div></section>
+${['ja', 'es', 'en', 'fr'].map((l) => `<section class="bloque" lang="${l}"><div class="wrap"><h2>${esc(UI[l].servicios)}</h2><ul class="lista">${PAGINAS.filter((x) => x.lang === l && !x.hub).map((x) => `<li><a href="/shuhei/${x.slug}/">${esc(x.h1)}</a></li>`).join('')}</ul></div></section>`).join('\n')}
+${credenciales(ui)}`
+    : `${bloquesHTML(p.blocks)}
+<section class="bloque"><div class="wrap"><h2>${esc(ui.servicios)}</h2><div class="cards">${hijas.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.desc.split(/[。.]/)[0])}</span></a>`).join('')}</div></div></section>
+${credenciales(ui)}
+${faqHTML(ui, p.faq)}`
+  const h1 = p.h1
   const html = `${head(p)}
 <body>
-${cabecera(ui, '')}
+${frag ? montar(frag) : ''}
+<a class="ig-skip" href="#contenido" onclick="document.documentElement.classList.add('sin-3d')">${lang === 'ja' ? '演出をスキップ · skip' : lang === 'fr' ? 'Passer l’animation · skip' : lang === 'es' ? 'Saltar la animación · skip' : 'Skip the animation'}</a>
+<div class="ig-sr" id="contenido">
+${cabecera(ui, id === 'root' ? '' : lang)}
 <main>
-<section id="mundo" aria-label="Shuhei · 日本語 · Français · Español · English"><div class="fija"><canvas aria-hidden="true"></canvas>
-<div class="mundo-barra" aria-hidden="true"><i></i></div><div class="pista" aria-hidden="true">scroll ↓</div>
-<div class="caps">
-<div class="cap on"><div class="wrap" style="padding:0"><p class="et">Shuhei · 語学 · langues · idiomas · languages</p><h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p></div></div>
-${RAIZ.tarjetas.map((t) => `<div class="cap"><div class="wrap" style="padding:0"><p class="et">${esc(t.lang)}</p><h2 lang="${t.lang}">${esc(t.t)}</h2><p lang="${t.lang}">${esc(t.d)}</p><a class="ir" href="${t.href}" hreflang="${t.lang}">${esc(t.t)} →</a></div></div>`).join('\n')}
-</div></div></section>
-<script src="/shuhei/mundo.js" defer></script>
-<section class="bloque"><div class="wrap"><h2>Choose your language · 言語を選ぶ</h2><div class="selector">${RAIZ.tarjetas.map((t) => `<a class="card" href="${t.href}" hreflang="${t.lang}" lang="${t.lang}"><b>${esc(t.t)}</b><span>${esc(t.d)}</span></a>`).join('')}</div></div></section>
-${credenciales(ui)}
+<section class="hero hero-ig"><div class="wrap"><p class="et">${id === 'root' ? 'Shuhei · 語学 · langues · idiomas · languages' : `${esc(ui.nombre)} · ${ETIQ[lang]}`}</p><h1>${esc(h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${wa(ui.waTexto + (id === 'root' ? '' : h1))}" rel="noopener">${esc(ui.wa)}</a></div></div></section>
+${cuerpoRaiz}
 </main>
-${contacto(ui, '')}
+${contacto(ui, id === 'root' ? '' : h1)}
 ${pie(ui)}
+</div>
 </body></html>
 `
-  escribir('', html)
+  escribir(p.slug, html)
 }
 
 mkdirSync(join(root, 'public', 'shuhei', 'foto'), { recursive: true })
 const origen = join(root, 'scripts', 'shuhei-foto', 'shuhei.jpg')
 if (existsSync(origen)) copyFileSync(origen, join(root, 'public', 'shuhei', 'foto', 'shuhei.jpg'))
-raiz()
-PAGINAS.forEach(pagina)
-// Escena 3D de la portada: three.js empaquetado con esbuild (el despliegue ya lo tiene instalado).
-const { build } = await import('esbuild')
-await build({ entryPoints: [join(root, 'scripts', 'shuhei-mundo-src.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', outfile: join(root, 'public', 'shuhei', 'mundo.js'), logLevel: 'error' })
-
+await portada({ ...RAIZ, lang: 'es', raiz: true, slug: '' }, 'root')
+for (const p of PAGINAS) { if (p.hub) await portada(p, p.lang); else pagina(p) }
 // Rutas para sitemap y llms.txt (otros scripts las importan).
 export const RUTAS = ['', ...PAGINAS.map((p) => p.slug)]
 console.log(`shuhei: ${RUTAS.length} páginas en public/shuhei/ (${HOY})`)

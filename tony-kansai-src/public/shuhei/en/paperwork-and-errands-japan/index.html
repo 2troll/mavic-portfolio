@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://tonykansaiguide.com/shuhei/en/paperwork-and-errands-japan/">
 <meta property="og:image" content="https://tonykansaiguide.com/shuhei/foto/shuhei.jpg">
 <meta name="twitter:card" content="summary">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
 /* Sistema: DESIGN.md "claude" (design-md) · estructura de hero+selector de idioma: Babbel · botón con relleno circular: Uiverse (irfnmdlptra) */
 :root{--canvas:#faf9f5;--soft:#f5f0e8;--card:#efe9de;--strong:#e8e0d2;--ink:#141413;--body:#3d3d3a;--muted:#6c6a64;--line:#e6dfd8;--coral:#cc785c;--coral-d:#a9583e;--dark:#181715;--dark2:#252320;--ondark:#faf9f5;--ondark2:#a09d96;--teal:#5db8a6;--amber:#e8a55a;
 --serif:Copernicus,"Tiempos Headline","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
@@ -86,33 +86,18 @@ nav.lang a,.brand{font-family:var(--mono)}.brand{font-size:1rem;letter-spacing:.
 section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
 .contacto .btn.primary{background:var(--coral);border-color:var(--coral)}html[lang=en] .contacto .btn.primary{background:#eef2f5;color:#141413;border-color:#eef2f5}
 /* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
-#mundo{position:relative;background:#a6afba;color:#141413;font-family:ui-monospace,"IBM Plex Mono",Menlo,monospace}
-#mundo canvas{display:none}
-#mundo .caps{padding:56px 0}
-#mundo .cap{max-width:1120px;margin:0 auto;padding:20px 24px}
-#mundo .cap h2,#mundo .cap h1{font-family:var(--sans);font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
-#mundo .cap p{max-width:46ch;margin:0 0 16px;font-size:15px;line-height:1.6}
-#mundo .cap .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-#mundo .cap ul.cred{grid-template-columns:1fr;gap:6px;margin:0 0 12px;padding:0;list-style:none}#mundo .cap ul.cred li{background:none;border:0;padding:0;font-size:14px;color:#141413;border-radius:0}#mundo .cap .cta{margin-top:4px}#mundo .cap .btn{font-family:var(--sans);font-size:14px}
-#mundo .cap a.ir{display:inline-block;padding:10px 16px;border:1px solid #141413;border-radius:9999px;text-decoration:none;font-size:14px}
-#mundo .cap a.ir:hover{background:#141413;color:#fff}
-.mundo-3d #mundo{height:var(--alto,620vh)}
-.mundo-3d #mundo .fija{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
-.mundo-3d #mundo canvas{display:block;width:100%;height:100%}
-.mundo-3d #mundo .caps{position:absolute;inset:0;padding:0;pointer-events:none}
-.mundo-3d #mundo .cap{position:absolute;left:0;right:0;bottom:12vh;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;margin:0 auto;pointer-events:none}
-.mundo-3d #mundo .cap .wrap{padding:20px 24px!important;margin:0;max-width:560px;width:fit-content;background:rgba(166,175,186,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:12px}
-.mundo-3d #mundo .cap.on{opacity:1;transform:none;pointer-events:auto}
-.mundo-3d #mundo .cap h1,.mundo-3d #mundo .cap h2{text-shadow:0 1px 24px rgba(255,255,255,.55)}
-.mundo-3d #mundo .mundo-barra{position:absolute;left:24px;right:24px;top:16px;height:2px;background:rgba(20,20,19,.15)}
-.mundo-3d #mundo .mundo-barra i{display:block;height:100%;background:#141413;transform-origin:left;transform:scaleX(0)}
-#mundo .mundo-barra{display:none}.mundo-3d #mundo .mundo-barra{display:block}
-#mundo .pista{display:none}.mundo-3d #mundo .pista{display:block;position:absolute;right:24px;top:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-@media (max-width:820px){.mundo-3d #mundo .fija{top:102px;height:calc(100vh - 102px)}.mundo-3d #mundo .cap{bottom:8vh}.mundo-3d #mundo .cap p{font-size:14px}}
+/* Portada igloo: con 3D el HTML semantico queda visualmente oculto (accesible); sin 3D se ve normal */
+.ig-skip{display:none}
+.con-3d:not(.sin-3d) .ig-skip{display:block;position:fixed;left:-9999px;top:0;z-index:99999}.con-3d:not(.sin-3d) .ig-skip:focus{left:16px;top:16px;padding:10px 16px;background:#141413;color:#fff;font:500 13px/1 monospace;text-decoration:none}
+.con-3d:not(.sin-3d) .ig-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.sin-3d #app,.sin-3d body>canvas{display:none!important}
+.sin-3d body{overflow:auto!important;height:auto!important;position:static!important}
+.hero-ig{padding:72px 0 40px}.hero-ig .et{font:500 12px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 @media (max-width:820px){.hero{padding:40px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.retrato{justify-self:start;max-width:220px}.cred{grid-template-columns:1fr}header.top .wrap{padding-top:8px;padding-bottom:8px;flex-wrap:wrap}section.bloque{padding:40px 0}.card{padding:22px}}
 @media (prefers-reduced-motion:reduce){.saludo{height:auto;overflow:visible}.saludo span{position:static;display:inline;opacity:1;animation:none;font-size:.4em;margin-right:.6em}*{transition:none!important}.btn::before{display:none}}
-</style>
+:root{--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tonykansaiguide.com/shuhei/#shuhei","name":"Shuhei","image":"https://tonykansaiguide.com/shuhei/foto/shuhei.jpg","url":"https://tonykansaiguide.com/shuhei/","knowsLanguage":["ja","fr","es","en"],"nationality":{"@type":"Country","name":"Japan"},"description":"Japanese: native · French: C1 (certified) · Spanish: B2 (certificate expected in about 2 months) · English: TOEIC 880 (no speaking test)"},{"@type":"Service","name":"Language help for paperwork and errands in Japan","description":"A Japanese speaker to come with you or help remotely with the city office, bank, hospital, rentals and phone calls in Japan. Language help, not legal advice.","inLanguage":"en","provider":{"@id":"https://tonykansaiguide.com/shuhei/#shuhei"},"url":"https://tonykansaiguide.com/shuhei/en/paperwork-and-errands-japan/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can Shuhei go with me?","acceptedAnswer":{"@type":"Answer","text":"It depends on the city. Tell us where you are and when, and we confirm."}}]}]}</script>
+
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -120,14 +105,7 @@ section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
 <nav class="lang" aria-label="Languages"><a href="/shuhei/ja/" hreflang="ja">日本語</a><a href="/shuhei/es/" hreflang="es">Español</a><a href="/shuhei/en/" hreflang="en" aria-current="page">English</a><a href="/shuhei/fr/" hreflang="fr">Français</a></nav>
 </div></header>
 <main>
-<section id="mundo" class="m-pag" style="--alto:340vh" data-lang="en" data-n="30" data-fin="Shuhei" aria-label="Shuhei"><div class="fija"><canvas aria-hidden="true"></canvas>
-<div class="mundo-barra" aria-hidden="true"><i></i></div><div class="pista" aria-hidden="true">scroll ↓</div>
-<div class="caps">
-<div class="cap on"><div class="wrap" style="padding:0"><p class="et">Shuhei · English</p><h1>Language help for paperwork and errands in Japan</h1><p>If you need to go to a counter, call a company or understand a Japanese document, Shuhei can come with you or help you remotely with the language.</p><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">Message on LINE</a><a class="btn ghost" href="#contacto">Tell me what you need</a></div></div></div>
-<div class="cap"><div class="wrap" style="padding:0"><p class="et">Shuhei</p><h2>Languages and certificates</h2><ul class="cred"><li>Japanese: native</li><li>French: C1 (certified)</li><li>Spanish: B2 (certificate expected in about 2 months)</li><li>English: TOEIC 880 (no speaking test)</li></ul></div></div>
-<div class="cap"><div class="wrap" style="padding:0"><p class="et">LINE · WhatsApp</p><h2>Tell me what you need</h2><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">Message on LINE</a><a class="btn ghost" href="https://wa.me/34634193106?text=Hello%2C%20I%20am%20writing%20from%20Shuhei's%20page%20(languages).%20I%20need%3A%20Language%20help%20for%20paperwork%20and%20errands%20in%20Japan" rel="noopener">WhatsApp</a></div></div></div>
-</div></div></section>
-<script src="/shuhei/mundo.js" defer></script>
+<section class="hero hero-ig"><div class="wrap"><p class="et">Shuhei · English</p><h1>Language help for paperwork and errands in Japan</h1><p class="lead">If you need to go to a counter, call a company or understand a Japanese document, Shuhei can come with you or help you remotely with the language.</p><div class="cta"><a class="btn primary" href="https://line.me/ti/p/HVsSYrtFPd" rel="noopener">Message on LINE</a><a class="btn ghost" href="#contacto">Tell me what you need</a></div></div></section>
 <section class="bloque"><div class="wrap"><h2>Examples</h2><ul class="lista"><li>City office, bank, mobile phone shop, hospital</li><li>Questions to real-estate agents and apartment viewings</li><li>Explaining a notice or a form</li><li>Phone calls with interpreting</li></ul></div></section>
 <section class="bloque"><div class="wrap"><h2>What this is not</h2><p>Shuhei is not a lawyer or an administrative scrivener (gyosei shoshi). Shuhei does not file procedures on your behalf or give legal advice. Shuhei helps with language and communication.</p></div></section>
 <section class="bloque"><div class="wrap"><h2>Other services</h2><div class="cards"><a class="card" href="/shuhei/en/japanese-conversation-lessons/"><b>Japanese conversation lessons with a native speaker</b><span>Learn Japanese with a native speaker: conversation, pronunciation and practical phrases for travel or life in Japan</span></a><a class="card" href="/shuhei/en/interpreter-translator-japan/"><b>Japanese interpreting and translation</b><span>Interpreting and translation between Japanese and English, French or Spanish for meetings, calls, emails, menus and documents</span></a></div></div></section>

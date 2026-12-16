@@ -1,6 +1,6 @@
 // Contenido de la sección de Shuhei (idiomas). Solo datos que constan (16-12-2026, por Tony):
 // japonés nativo; francés C1 (certificado); español B2 (certificado en ~2 meses);
-// inglés TOEIC 880 (sin prueba oral). Sin precios, reseñas, apellido ni experiencia inventada.
+// inglés TOEIC 880 (sin prueba oral). Único precio publicado: clases 6.000 ¥/hora (indicado por Luigi 16-12). Sin reseñas, apellido ni experiencia inventada.
 // Hasta que Shuhei dé su propio contacto, el LINE es el de trabajo de Tony y el WhatsApp es de prueba.
 
 export const LINE_URL = 'https://line.me/ti/p/HVsSYrtFPd'
@@ -55,7 +55,7 @@ export const PAGINAS = [
       { h: 'こんな方へ', ps: ['フランス語やスペイン語を、自分のペースで話せるようになりたい方。海外旅行・留学・仕事の前に、実際に使える言葉を身につけたい方。外国人のお客様や取引先への対応で困っている企業の方。日本で暮らす外国の方で、手続きや電話の対応に不安がある方。'] },
       { h: '進め方', ps: ['1. LINEかWhatsAppで、目的・希望日時・現在のレベルを送ってください。2. 内容に合わせた進め方と料金をご提案します。3. 納得いただけたら開始。オンラインか対面かは相談で決めます。'] }
     ],
-    faq: [['料金はいくらですか？', '内容（レッスンか通訳か、時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。'], ['初心者でも大丈夫ですか？', 'はい。日本語で説明できるので、初心者の方にも向いています。'], ['対面はどこでできますか？', 'お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。']] },
+    faq: [['料金はいくらですか？', 'レッスン（オンライン・対面）は1時間 6,000円です。通訳・翻訳・同行などは内容（時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。'], ['初心者でも大丈夫ですか？', 'はい。日本語で説明できるので、初心者の方にも向いています。'], ['対面はどこでできますか？', 'お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。']] },
   { lang: 'ja', slug: 'ja/furansugo-lesson', title: 'フランス語レッスン（日本語で説明）｜しゅうへい（フランス語C1）',
     desc: 'フランス語C1の日本人講師によるレッスン。初心者の入門、旅行・日常会話、留学準備まで。日本語でていねいに説明。オンライン・対面の相談可。',
     h1: 'フランス語レッスン｜日本語で説明、実際に話せるように',
@@ -121,7 +121,7 @@ export const PAGINAS = [
       { h: 'Qué ofrece', ul: ['Clases y conversación en japonés, online o en persona', 'Traducción e interpretación entre japonés y español, francés o inglés', 'Acompañamiento en trámites, llamadas y papeles', 'Apoyo de idiomas para empresas, tiendas, hoteles y agencias', 'Intermediario con compañías y proveedores japoneses'] },
       { h: 'Cómo se trabaja', ps: ['Escribes por LINE o WhatsApp con lo que necesitas y para cuándo. Se te propone cómo hacerlo y el precio antes de empezar. Online desde cualquier país; en persona, según la ciudad y a consultar.'] }
     ],
-    faq: [['¿Cuánto cuesta?', 'Depende del servicio, la duración y el lugar. Se acuerda por escrito antes de empezar.'], ['¿Puedo aprender japonés sin saber nada?', 'Sí. Hay clases desde cero y también conversación para quien ya tiene base.'], ['¿Es traductor jurado?', 'No. Las traducciones no son juradas ni oficiales. Si necesitas una traducción jurada, dilo antes.']] },
+    faq: [['¿Cuánto cuesta?', 'Las clases cuestan 6.000 ¥ por hora, online o en persona. Traducción, interpretación y acompañamiento dependen del servicio, la duración y el lugar, y se acuerdan por escrito antes de empezar.'], ['¿Puedo aprender japonés sin saber nada?', 'Sí. Hay clases desde cero y también conversación para quien ya tiene base.'], ['¿Es traductor jurado?', 'No. Las traducciones no son juradas ni oficiales. Si necesitas una traducción jurada, dilo antes.']] },
   { lang: 'es', slug: 'es/clases-de-japones', title: 'Clases de japonés con un japonés nativo (en español, francés o inglés) | Shuhei',
     desc: 'Aprende japonés con un hablante nativo: conversación, vocabulario para viajar o vivir en Japón, pronunciación. Online o en persona; explicaciones en español, francés o inglés.',
     h1: 'Clases de japonés con un hablante nativo',
@@ -169,11 +169,11 @@ export const PAGINAS = [
       { h: 'What Shuhei offers', ul: ['Japanese conversation lessons, online or in person', 'Interpreting and translation between Japanese and English, French or Spanish', 'Company for errands, calls and paperwork', 'Language support for businesses, shops, hotels and agencies'] },
       { h: 'How it works', ps: ['Send a message on LINE or WhatsApp with what you need and when. You get a proposal and a price before anything starts. Online from anywhere; in person depends on the city.'] }
     ],
-    faq: [['How much does it cost?', 'It depends on the service, length and place. It is agreed in writing before starting.'], ['Is Shuhei a sworn translator?', 'No. Translations are not sworn or official. Tell us first if you need a certified translation.'], ['Can I learn Japanese from zero?', 'Yes. There are beginner lessons and conversation practice for those who already have a base.']] },
+    faq: [['How much does it cost?', 'Lessons are 6,000 yen per hour, online or in person. Translation, interpreting and accompaniment depend on the service, length and place, and are agreed in writing before starting.'], ['Is Shuhei a sworn translator?', 'No. Translations are not sworn or official. Tell us first if you need a certified translation.'], ['Can I learn Japanese from zero?', 'Yes. There are beginner lessons and conversation practice for those who already have a base.']] },
   { lang: 'en', slug: 'en/japanese-conversation-lessons', title: 'Japanese lessons with a native speaker (explained in English, French or Spanish) | Shuhei',
     desc: 'Learn Japanese with a native speaker: conversation, pronunciation and practical phrases for travel or life in Japan. Online or in person.',
     h1: 'Japanese conversation lessons with a native speaker',
-    lead: 'Learning with someone who speaks Japanese from birth and has studied other languages himself helps you understand why things are said the way they are. Shuhei explains in English, French or Spanish.',
+    lead: 'Learning with someone who speaks Japanese from birth and has studied other languages helps you understand why things are said the way they are. Shuhei explains in English, French or Spanish.',
     blocks: [
       { h: 'What you can practise', ul: ['Conversation for travel or living in Japan', 'Natural pronunciation and intonation', 'Useful phrases: restaurants, transport, shopping, clinics', 'Preparing for an interview, a trip or a move', 'Walking conversation practice, if we meet in person'] },
       { h: 'What this is', ps: ['This is conversation practice with a native speaker, adapted to you. It is not an accredited Japanese-language school. Tell us your level and goal when you write.'] }
@@ -205,10 +205,10 @@ export const PAGINAS = [
     h1: 'Un japonais natif qui parle français, anglais et espagnol',
     lead: 'Shuhei est japonais et parle français (niveau C1), espagnol (B2 en cours) et anglais (TOEIC 880). Shuhei aide ceux qui veulent apprendre le japonais, parler à une entreprise japonaise ou être accompagnés pour une démarche au Japon.',
     blocks: [
-      { h: 'Ce qu\'il propose', ul: ['Cours et conversation en japonais, en ligne ou en personne', 'Interprétariat et traduction entre japonais et français, anglais ou espagnol', 'Accompagnement pour démarches, appels et papiers', 'Soutien linguistique pour entreprises, boutiques, hôtels et agences'] },
+      { h: 'Les services proposés', ul: ['Cours et conversation en japonais, en ligne ou en personne', 'Interprétariat et traduction entre japonais et français, anglais ou espagnol', 'Accompagnement pour démarches, appels et papiers', 'Soutien linguistique pour entreprises, boutiques, hôtels et agences'] },
       { h: 'Comment ça se passe', ps: ['Écrivez sur LINE ou WhatsApp avec votre besoin et vos dates. Vous recevez une proposition et un prix avant de commencer. En ligne de n\'importe où ; en personne selon la ville.'] }
     ],
-    faq: [['Combien ça coûte ?', 'Cela dépend du service, de la durée et du lieu. Le prix est convenu avant de commencer.'], ['Shuhei est-il traducteur assermenté ?', 'Non. Les traductions ne sont ni assermentées ni officielles. Précisez-le avant si vous avez besoin d\'une traduction certifiée.']] },
+    faq: [['Combien ça coûte ?', 'Les cours coûtent 6 000 ¥ de l\'heure, en ligne ou en personne. Traduction, interprétariat et accompagnement dépendent du service, de la durée et du lieu, et le prix est convenu avant de commencer.'], ['Shuhei est-il traducteur assermenté ?', 'Non. Les traductions ne sont ni assermentées ni officielles. Précisez-le avant si vous avez besoin d\'une traduction certifiée.']] },
   { lang: 'fr', slug: 'fr/cours-de-japonais', title: 'Cours de japonais avec un japonais natif (explications en français) | Shuhei',
     desc: 'Apprenez le japonais avec un locuteur natif qui parle français (C1) : conversation, prononciation, phrases utiles pour voyager ou vivre au Japon. En ligne ou en personne.',
     h1: 'Cours de japonais avec un locuteur natif',
