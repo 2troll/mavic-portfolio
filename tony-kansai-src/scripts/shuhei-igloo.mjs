@@ -17,6 +17,11 @@ const MIRROR = path.join(os.homedir(), 'projects/shuhei-idiomas/igloo/mirror/ass
 const DEST = path.join(RAIZ, 'public/shuhei/igloo/assets');
 const BASE = '/shuhei/igloo'; // prefijo público
 export const IDS = ['root', 'ja', 'es', 'en', 'fr'];
+// Sello de versión compartido entre el generador de assets y el de HTML (proceso distinto): se guarda en un archivo.
+const STAMP_FILE = path.join(DEST, 'stamp.txt');
+export const STAMP = process.argv[1] && process.argv[1].endsWith('shuhei-igloo.mjs')
+  ? Date.now().toString(36)
+  : (fs.existsSync(STAMP_FILE) ? fs.readFileSync(STAMP_FILE, 'utf8').trim() : '0');
 const ORIG_INDEX = 'index-2e130bc1.js', ORIG_APP = 'App3D-d68cb154.js';
 const WORKERS = ['audioworker-036a09db.js', 'bitmapworker-046527f8.js', 'exrworker-41cbee65.js', 'msdfworker-ac346fa7.js'];
 const FUENTES = ['IBMPlexMono-Medium-1e253194.woff', 'IBMPlexMono-Medium-897c8c30.woff2', 'IBMPlexMono-Regular-419d45f6.woff', 'IBMPlexMono-Regular-d3034935.woff2'];
@@ -50,7 +55,7 @@ function rutas(src, id) {
   s = s.replace('relativePath:t==null?void 0:t.relativePath', `relativePath:"${BASE.slice(1)}"`);
   s = s.replace(/"\/assets\/(\w+worker-[0-9a-f]+\.js)"/g, `"${BASE}/assets/$1"`);
   s = s.replaceAll('https://www.igloo.inc/assets/', `${BASE}/assets/`);
-  s = s.replaceAll('index-2e130bc1.js', `index-${id}.js`).replaceAll('App3D-d68cb154.js', `App3D-${id}.js`);
+  s = s.replaceAll('index-2e130bc1.js', `index-${id}.js`).replaceAll('App3D-d68cb154.js', `App3D-${id}.js?v=${STAMP}`).replaceAll(`./index-${id}.js`, `./index-${id}.js?v=${STAMP}`);
   return s;
 }
 
@@ -84,6 +89,7 @@ export async function generar() {
     fs.writeFileSync(path.join(DEST, `index-${id}.js`), salida.index);
     fs.writeFileSync(path.join(DEST, `App3D-${id}.js`), salida.App3D);
   }
+  fs.writeFileSync(STAMP_FILE, STAMP);
   return textos;
 }
 
@@ -92,10 +98,10 @@ export async function generar() {
 export function fragmentoIgloo(id = 'root') {
   if (!IDS.includes(id)) throw new Error('id de idioma desconocido: ' + id);
   const a = `${BASE}/assets`;
-  return `<link rel="modulepreload" crossorigin href="${a}/index-${id}.js">
-<link rel="modulepreload" crossorigin href="${a}/App3D-${id}.js">
-<script type="module" crossorigin src="${a}/index-${id}.js"></script>
-<script src="${a}/particulas-${id}.js?v=${Date.now().toString(36)}" defer></script>`;
+  return `<link rel="modulepreload" crossorigin href="${a}/index-${id}.js?v=${STAMP}">
+<link rel="modulepreload" crossorigin href="${a}/App3D-${id}.js?v=${STAMP}">
+<script type="module" crossorigin src="${a}/index-${id}.js?v=${STAMP}"></script>
+<script src="${a}/particulas-${id}.js?v=${STAMP}" defer></script>`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
