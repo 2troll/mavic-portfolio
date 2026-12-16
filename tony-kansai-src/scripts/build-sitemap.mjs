@@ -85,6 +85,8 @@ const paginas = [
   { loc: '/partners', priority: '0.9', changefreq: 'monthly', v7: 'partners' },
   // Oferta: guía musulmana freelance (scripts/empleo-guia.mjs, 21-11-2026). JobPosting para Google Empleos.
   ...['/en/careers/muslim-female-guide', '/es/empleo/guia-musulmana', '/ar/wazaif/murshida-muslima'].map((loc) => ({ loc, priority: '0.8', changefreq: 'monthly', v7: 'empleo' })),
+  // Oferta: guías en español en todo Japón, abierta a estudiantes (scripts/empleo-guias-espanol.mjs, 16-12-2026).
+  ...['/es/empleo/guia-espanol-japon', '/ja/kyujin/supeingo-gaido'].map((loc) => ({ loc, priority: '0.8', changefreq: 'monthly', v7: 'empleo' })),
   // Guías musulmanas mujeres para clientas y familias musulmanas (scripts/guias-musulmanas.mjs, 24-11-2026).
   ...Object.values(GUIAS_MUSULMANAS).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.95', changefreq: 'monthly', v7: 'guiasMusulmanas' })),
   // Hanma Travel Partners: guías musulmanas para AGENCIAS (scripts/partners-muslimah.mjs, 27-11-2026).
