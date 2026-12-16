@@ -1,2 +1,1 @@
-Iconos de particulas: Fluent Emoji 3D de Microsoft (https://github.com/microsoft/fluentui-emoji), licencia MIT.
-Copyright (c) Microsoft Corporation.
+Imagenes de particulas y gemas: grabados y pinturas de dominio publico de Wikimedia Commons (Sebastiano del Piombo, Gustave Dore, Auguste-Louis Lepere, Hokusai, Hiroshige, retrato de Shakespeare) y figuras generadas con Nano Banana (Gemini).

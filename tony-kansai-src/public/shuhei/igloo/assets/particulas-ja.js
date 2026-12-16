@@ -159,7 +159,7 @@ var bar=document.createElement('div');bar.className='ig-bar';
 function go(f){var k=window.__igCtl;if(!k)return;if(k.stopAutoCenter)k.stopAutoCenter();k.scroll.targetY2=f?window.__igMx:0;}
 b1.onclick=function(){go(0)};b2.onclick=function(){go(1)};
 d.appendChild(b1);d.appendChild(b2);document.body.appendChild(d);document.body.appendChild(bar);
-if(R&&R.hint){var hn=document.createElement('div');hn.className='ig-hint';hn.textContent='↕ '+R.hint;document.body.appendChild(hn);setTimeout(function(){hn.classList.add('off')},14000);var hq=document.createElement('button');hq.type='button';hq.textContent='?';hq.setAttribute('aria-label',R.hint);hq.onclick=function(){hn.classList.remove('off');setTimeout(function(){hn.classList.add('off')},9000)};d.insertBefore(hq,b1);}
+if(R&&R.hint){var hn=document.createElement('div');hn.className='ig-hint';hn.textContent=R.hint;document.body.appendChild(hn);setTimeout(function(){hn.classList.add('off')},14000);var hq=document.createElement('button');hq.type='button';hq.textContent='?';hq.setAttribute('aria-label',R.hint);hq.onclick=function(){hn.classList.remove('off');setTimeout(function(){hn.classList.add('off')},9000)};d.insertBefore(hq,b1);}
 // Créditos de película al llegar al final: una sola pasada, termina en una tarjeta con contacto
 var cr=null,shown=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
@@ -175,7 +175,7 @@ fin.appendChild(btn('LINE',function(){window.open(C.link,'_blank','noopener')}))
 fin.appendChild(btn('WhatsApp',function(){window.open('https://wa.me/34634193106','_blank','noopener')}));
 fin.appendChild(btn('↑ '+N[0],function(){cr.classList.remove('on');go(0)}));
 cr.appendChild(fin);
-var x=el('button','x','✕ '+R.close);x.type='button';x.onclick=function(){cr.classList.remove('on')};cr.appendChild(x);
+var x=el('button','x',R.close);x.type='button';x.onclick=function(){cr.classList.remove('on')};cr.appendChild(x);
 document.body.appendChild(cr);}
 function showCr(){if(!R)return;if(!cr)buildCr();cr.classList.remove('fin');var i=cr.querySelector('.ig-cr-in');i.style.animation='none';void i.offsetWidth;i.style.animation='';cr.classList.add('on');shown=true;}
 if(R){var cb=document.createElement('button');cb.type='button';cb.textContent=R.btn;cb.style.display='none';d.insertBefore(cb,b2);cb.onclick=showCr;}
