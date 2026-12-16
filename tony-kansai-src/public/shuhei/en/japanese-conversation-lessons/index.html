@@ -23,7 +23,7 @@
 body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--canvas) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;justify-content:space-between}
 .brand{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
 .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top}
@@ -72,10 +72,24 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 .selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:8px}
 .selector .card b{font-size:1.75rem}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* Un sistema por idioma (design-md): ja=notion · es=claude · en=intercom · fr=airbnb */
+html[lang=ja]{--canvas:#ffffff;--soft:#fafaf9;--card:#f6f5f4;--strong:#ede9e4;--ink:#000;--body:#37352f;--muted:#6b6a67;--line:#e5e3df;--coral:#5645d4;--coral-d:#4534b3;--dark:#0a1530;--dark2:#1a2a52;--ondark:#fff;--ondark2:#b8c0d6;--serif:var(--sans)}
+html[lang=ja] h1,html[lang=ja] section.bloque h2,html[lang=ja] .card b{font-weight:700;letter-spacing:0}
+html[lang=ja] h1,html[lang=ja] .lead{word-break:auto-phrase;line-break:strict}html[lang=ja] h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+html[lang=ja] .btn{border-radius:8px}html[lang=ja] .card{border-radius:16px}html[lang=ja] .retrato img{border-radius:24px}
+html[lang=en]{--canvas:#f5f1ec;--soft:#ebe7e1;--card:#ebe7e1;--strong:#d3cec6;--ink:#111;--body:#111;--muted:#626260;--line:#d3cec6;--coral:#111;--coral-d:#000;--dark:#111;--dark2:#2a2a28;--ondark:#f5f1ec;--ondark2:#9c9fa5;--serif:var(--sans)}
+html[lang=en] .saludo{color:#111}html[lang=en] h1,html[lang=en] section.bloque h2,html[lang=en] .card b{font-weight:500}
+html[lang=en] .btn{border-radius:9999px}html[lang=en] .btn.primary{color:#f5f1ec}html[lang=en] .contacto .btn.primary{background:#f5f1ec;color:#111;border-color:#f5f1ec}
+html[lang=en] .card{border-radius:24px}html[lang=en] .retrato img{border-radius:24px}
+html[lang=fr]{--canvas:#fff;--soft:#f7f7f7;--card:#f7f7f7;--strong:#ebebeb;--ink:#222;--body:#3f3f3f;--muted:#6a6a6a;--line:#ddd;--coral:#ff385c;--coral-d:#e00b41;--dark:#222;--dark2:#3f3f3f;--ondark:#fff;--ondark2:#b0b0b0;--serif:var(--sans)}
+html[lang=fr] h1,html[lang=fr] section.bloque h2,html[lang=fr] .card b{font-weight:700;letter-spacing:-.02em}
+html[lang=fr] .btn{border-radius:14px}html[lang=fr] .card{border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+html[lang=fr] .card:hover{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}html[lang=fr] .retrato img{border-radius:32px}
 @media (max-width:820px){.hero{padding:40px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.retrato{justify-self:start;max-width:220px}.cred{grid-template-columns:1fr}header.top .wrap{padding-top:8px;padding-bottom:8px;flex-wrap:wrap}section.bloque{padding:40px 0}.card{padding:22px}}
 @media (prefers-reduced-motion:reduce){.saludo{height:auto;overflow:visible}.saludo span{position:static;display:inline;opacity:1;animation:none;font-size:.4em;margin-right:.6em}*{transition:none!important}.btn::before{display:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tonykansaiguide.com/shuhei/#shuhei","name":"Shuhei","image":"https://tonykansaiguide.com/shuhei/foto/shuhei.jpg","url":"https://tonykansaiguide.com/shuhei/","knowsLanguage":["ja","fr","es","en"],"nationality":{"@type":"Country","name":"Japan"},"description":"Japanese: native · French: C1 (certified) · Spanish: B2 (certificate expected in about 2 months) · English: TOEIC 880 (no speaking test)"},{"@type":"Service","name":"Japanese conversation lessons with a native speaker","description":"Learn Japanese with a native speaker: conversation, pronunciation and practical phrases for travel or life in Japan. Online or in person.","inLanguage":"en","provider":{"@id":"https://tonykansaiguide.com/shuhei/#shuhei"},"url":"https://tonykansaiguide.com/shuhei/en/japanese-conversation-lessons/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you teach in English?","acceptedAnswer":{"@type":"Answer","text":"Yes. His English is TOEIC 880 (listening and reading, no speaking test). He can also explain in French or Spanish."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://tonykansaiguide.com/shuhei/#shuhei","name":"Shuhei","image":"https://tonykansaiguide.com/shuhei/foto/shuhei.jpg","url":"https://tonykansaiguide.com/shuhei/","knowsLanguage":["ja","fr","es","en"],"nationality":{"@type":"Country","name":"Japan"},"description":"Japanese: native · French: C1 (certified) · Spanish: B2 (certificate expected in about 2 months) · English: TOEIC 880 (no speaking test)"},{"@type":"Service","name":"Japanese conversation lessons with a native speaker","description":"Learn Japanese with a native speaker: conversation, pronunciation and practical phrases for travel or life in Japan. Online or in person.","inLanguage":"en","provider":{"@id":"https://tonykansaiguide.com/shuhei/#shuhei"},"url":"https://tonykansaiguide.com/shuhei/en/japanese-conversation-lessons/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you teach in English?","acceptedAnswer":{"@type":"Answer","text":"Yes. The English of Shuhei is TOEIC 880 (listening and reading, no speaking test). Shuhei can also explain in French or Spanish."}}]}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -92,7 +106,7 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 <section class="bloque"><div class="wrap"><h2>What this is</h2><p>This is conversation practice with a native speaker, adapted to you. It is not an accredited Japanese-language school. Tell us your level and goal when you write.</p></div></section>
 <section class="bloque"><div class="wrap"><h2>Other services</h2><div class="cards"><a class="card" href="/shuhei/en/interpreter-translator-japan/"><b>Japanese interpreting and translation</b><span>Interpreting and translation between Japanese and English, French or Spanish for meetings, calls, emails, menus and documents</span></a><a class="card" href="/shuhei/en/paperwork-and-errands-japan/"><b>Language help for paperwork and errands in Japan</b><span>A Japanese speaker to come with you or help remotely with the city office, bank, hospital, rentals and phone calls in Japan</span></a></div></div></section>
 <section class="bloque"><div class="wrap"><h2>Languages and certificates</h2><ul class="cred"><li>Japanese: native</li><li>French: C1 (certified)</li><li>Spanish: B2 (certificate expected in about 2 months)</li><li>English: TOEIC 880 (no speaking test)</li></ul></div></section>
-<section class="bloque"><div class="wrap"><h2>FAQ</h2><details><summary>Do you teach in English?</summary><p>Yes. His English is TOEIC 880 (listening and reading, no speaking test). He can also explain in French or Spanish.</p></details></div></section>
+<section class="bloque"><div class="wrap"><h2>FAQ</h2><details><summary>Do you teach in English?</summary><p>Yes. The English of Shuhei is TOEIC 880 (listening and reading, no speaking test). Shuhei can also explain in French or Spanish.</p></details></div></section>
 </main>
 <section class="contacto" id="contacto"><div class="wrap">
 <h2>Tell me what you need</h2><p>Write what you need, the dates and your Japanese level. You get a proposal back. The price depends on the service and is agreed before we start.</p>

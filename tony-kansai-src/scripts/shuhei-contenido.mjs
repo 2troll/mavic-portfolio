@@ -164,12 +164,12 @@ export const PAGINAS = [
     title: 'Shuhei: native Japanese speaker for lessons, interpreting and help in Japan (EN, FR, ES)',
     desc: 'Shuhei is a native Japanese speaker who also speaks French (C1), Spanish (B2) and English (TOEIC 880): Japanese lessons, interpreting, translation and help with errands and paperwork in Japan.',
     h1: 'A native Japanese speaker who also speaks English, French and Spanish',
-    lead: 'Shuhei is Japanese and speaks French (C1), Spanish (B2, in progress) and English (TOEIC 880). He helps people who want to learn Japanese, who need to talk to a Japanese company, or who need language help with something in Japan.',
+    lead: 'Shuhei is Japanese and speaks French (C1), Spanish (B2, in progress) and English (TOEIC 880). Shuhei helps people who want to learn Japanese, who need to talk to a Japanese company, or who need language help with something in Japan.',
     blocks: [
-      { h: 'What he offers', ul: ['Japanese conversation lessons, online or in person', 'Interpreting and translation between Japanese and English, French or Spanish', 'Company for errands, calls and paperwork', 'Language support for businesses, shops, hotels and agencies'] },
+      { h: 'What Shuhei offers', ul: ['Japanese conversation lessons, online or in person', 'Interpreting and translation between Japanese and English, French or Spanish', 'Company for errands, calls and paperwork', 'Language support for businesses, shops, hotels and agencies'] },
       { h: 'How it works', ps: ['Send a message on LINE or WhatsApp with what you need and when. You get a proposal and a price before anything starts. Online from anywhere; in person depends on the city.'] }
     ],
-    faq: [['How much does it cost?', 'It depends on the service, length and place. It is agreed in writing before starting.'], ['Is he a sworn translator?', 'No. Translations are not sworn or official. Tell us first if you need a certified translation.'], ['Can I learn Japanese from zero?', 'Yes. There are beginner lessons and conversation practice for those who already have a base.']] },
+    faq: [['How much does it cost?', 'It depends on the service, length and place. It is agreed in writing before starting.'], ['Is Shuhei a sworn translator?', 'No. Translations are not sworn or official. Tell us first if you need a certified translation.'], ['Can I learn Japanese from zero?', 'Yes. There are beginner lessons and conversation practice for those who already have a base.']] },
   { lang: 'en', slug: 'en/japanese-conversation-lessons', title: 'Japanese lessons with a native speaker (explained in English, French or Spanish) | Shuhei',
     desc: 'Learn Japanese with a native speaker: conversation, pronunciation and practical phrases for travel or life in Japan. Online or in person.',
     h1: 'Japanese conversation lessons with a native speaker',
@@ -178,7 +178,7 @@ export const PAGINAS = [
       { h: 'What you can practise', ul: ['Conversation for travel or living in Japan', 'Natural pronunciation and intonation', 'Useful phrases: restaurants, transport, shopping, clinics', 'Preparing for an interview, a trip or a move', 'Walking conversation practice, if we meet in person'] },
       { h: 'What this is', ps: ['This is conversation practice with a native speaker, adapted to you. It is not an accredited Japanese-language school. Tell us your level and goal when you write.'] }
     ],
-    faq: [['Do you teach in English?', 'Yes. His English is TOEIC 880 (listening and reading, no speaking test). He can also explain in French or Spanish.']] },
+    faq: [['Do you teach in English?', 'Yes. The English of Shuhei is TOEIC 880 (listening and reading, no speaking test). Shuhei can also explain in French or Spanish.']] },
   { lang: 'en', slug: 'en/interpreter-translator-japan', title: 'Japanese interpreter and translator (EN, FR, ES) for travel and business | Shuhei',
     desc: 'Interpreting and translation between Japanese and English, French or Spanish for meetings, calls, emails, menus and documents. Not sworn translation.',
     h1: 'Japanese interpreting and translation',
@@ -194,21 +194,21 @@ export const PAGINAS = [
     lead: 'If you need to go to a counter, call a company or understand a Japanese document, Shuhei can come with you or help you remotely with the language.',
     blocks: [
       { h: 'Examples', ul: ['City office, bank, mobile phone shop, hospital', 'Questions to real-estate agents and apartment viewings', 'Explaining a notice or a form', 'Phone calls with interpreting'] },
-      { h: 'What this is not', ps: ['Shuhei is not a lawyer or an administrative scrivener (gyosei shoshi). He does not file procedures on your behalf or give legal advice. He helps with language and communication.'] }
+      { h: 'What this is not', ps: ['Shuhei is not a lawyer or an administrative scrivener (gyosei shoshi). Shuhei does not file procedures on your behalf or give legal advice. Shuhei helps with language and communication.'] }
     ],
-    faq: [['Where can he go with me?', 'It depends on the city. Tell us where you are and when, and we confirm.']] },
+    faq: [['Where can Shuhei go with me?', 'It depends on the city. Tell us where you are and when, and we confirm.']] },
 
   // ───────────── Français ─────────────
   { lang: 'fr', slug: 'fr', hub: true,
     title: 'Shuhei : japonais natif pour cours, interprétariat et aide au Japon (FR, EN, ES)',
     desc: 'Shuhei, japonais natif parlant français (C1), espagnol (B2) et anglais (TOEIC 880) : cours de japonais, interprétariat, traduction et accompagnement pour les démarches au Japon.',
     h1: 'Un japonais natif qui parle français, anglais et espagnol',
-    lead: 'Shuhei est japonais et parle français (niveau C1), espagnol (B2 en cours) et anglais (TOEIC 880). Il aide ceux qui veulent apprendre le japonais, parler à une entreprise japonaise ou être accompagnés pour une démarche au Japon.',
+    lead: 'Shuhei est japonais et parle français (niveau C1), espagnol (B2 en cours) et anglais (TOEIC 880). Shuhei aide ceux qui veulent apprendre le japonais, parler à une entreprise japonaise ou être accompagnés pour une démarche au Japon.',
     blocks: [
       { h: 'Ce qu\'il propose', ul: ['Cours et conversation en japonais, en ligne ou en personne', 'Interprétariat et traduction entre japonais et français, anglais ou espagnol', 'Accompagnement pour démarches, appels et papiers', 'Soutien linguistique pour entreprises, boutiques, hôtels et agences'] },
       { h: 'Comment ça se passe', ps: ['Écrivez sur LINE ou WhatsApp avec votre besoin et vos dates. Vous recevez une proposition et un prix avant de commencer. En ligne de n\'importe où ; en personne selon la ville.'] }
     ],
-    faq: [['Combien ça coûte ?', 'Cela dépend du service, de la durée et du lieu. Le prix est convenu avant de commencer.'], ['Est-il traducteur assermenté ?', 'Non. Les traductions ne sont ni assermentées ni officielles. Précisez-le avant si vous avez besoin d\'une traduction certifiée.']] },
+    faq: [['Combien ça coûte ?', 'Cela dépend du service, de la durée et du lieu. Le prix est convenu avant de commencer.'], ['Shuhei est-il traducteur assermenté ?', 'Non. Les traductions ne sont ni assermentées ni officielles. Précisez-le avant si vous avez besoin d\'une traduction certifiée.']] },
   { lang: 'fr', slug: 'fr/cours-de-japonais', title: 'Cours de japonais avec un japonais natif (explications en français) | Shuhei',
     desc: 'Apprenez le japonais avec un locuteur natif qui parle français (C1) : conversation, prononciation, phrases utiles pour voyager ou vivre au Japon. En ligne ou en personne.',
     h1: 'Cours de japonais avec un locuteur natif',
@@ -217,14 +217,14 @@ export const PAGINAS = [
       { h: 'Ce qu\'on peut travailler', ul: ['Conversation pour voyager ou vivre au Japon', 'Prononciation et intonation naturelles', 'Phrases utiles : restaurant, transports, achats, médecin', 'Préparer un entretien, un voyage ou un déménagement'] },
       { h: 'À savoir', ps: ['Il s\'agit de pratique et de conversation avec un natif, adaptées à votre niveau. Ce n\'est pas une école de langue accréditée. Indiquez votre niveau et votre objectif en écrivant.'] }
     ],
-    faq: [['Les cours sont-ils en français ?', 'Oui : le français de Shuhei est certifié C1. Il peut aussi expliquer en anglais ou en espagnol.']] },
+    faq: [['Les cours sont-ils en français ?', 'Oui : le français de Shuhei est certifié C1. Shuhei peut aussi expliquer en anglais ou en espagnol.']] },
   { lang: 'fr', slug: 'fr/interprete-traducteur-japon', title: 'Interprète et traducteur japonais (FR, EN, ES) pour voyage et affaires | Shuhei',
     desc: 'Interprétariat et traduction entre japonais et français, anglais ou espagnol : réunions, appels, courriels, menus et documents. Traductions non assermentées.',
     h1: 'Interprétariat et traduction japonais',
     lead: 'Pour parler à une entreprise japonaise, comprendre un document ou vous faire comprendre lors d\'une démarche. Shuhei est japonais natif et travaille en français, anglais et espagnol.',
     blocks: [
       { h: 'Cas fréquents', ul: ['Réunions et visites avec des entreprises japonaises', 'Courriels et messages à des fournisseurs ou hébergements', 'Menus, brochures, sites web et documents', 'Appels à des hôtels, restaurants ou boutiques', 'Accompagnement pour mairie, banque, hôpital ou location (langue seulement, pas de conseil juridique)'] },
-      { h: 'Important', ps: ['Les traductions ne sont pas assermentées et n\'ont pas de valeur officielle. Shuhei n\'est ni avocat ni conseiller administratif : il aide pour la langue et la communication.'] }
+      { h: 'Important', ps: ['Les traductions ne sont pas assermentées et n\'ont pas de valeur officielle. Shuhei n\'est ni avocat ni conseiller administratif : Shuhei aide pour la langue et la communication.'] }
     ],
     faq: [['Quelles langues ?', 'Japonais avec français, anglais ou espagnol.']] }
 ]

@@ -31,7 +31,7 @@ const CSS = `
 body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--canvas) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;justify-content:space-between}
 .brand{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
 .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top}
@@ -80,11 +80,27 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 .selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:8px}
 .selector .card b{font-size:1.75rem}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* Un sistema por idioma (design-md): ja=notion · es=claude · en=intercom · fr=airbnb */
+html[lang=ja]{--canvas:#ffffff;--soft:#fafaf9;--card:#f6f5f4;--strong:#ede9e4;--ink:#000;--body:#37352f;--muted:#6b6a67;--line:#e5e3df;--coral:#5645d4;--coral-d:#4534b3;--dark:#0a1530;--dark2:#1a2a52;--ondark:#fff;--ondark2:#b8c0d6;--serif:var(--sans)}
+html[lang=ja] h1,html[lang=ja] section.bloque h2,html[lang=ja] .card b{font-weight:700;letter-spacing:0}
+html[lang=ja] h1,html[lang=ja] .lead{word-break:auto-phrase;line-break:strict}html[lang=ja] h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+html[lang=ja] .btn{border-radius:8px}html[lang=ja] .card{border-radius:16px}html[lang=ja] .retrato img{border-radius:24px}
+html[lang=en]{--canvas:#f5f1ec;--soft:#ebe7e1;--card:#ebe7e1;--strong:#d3cec6;--ink:#111;--body:#111;--muted:#626260;--line:#d3cec6;--coral:#111;--coral-d:#000;--dark:#111;--dark2:#2a2a28;--ondark:#f5f1ec;--ondark2:#9c9fa5;--serif:var(--sans)}
+html[lang=en] .saludo{color:#111}html[lang=en] h1,html[lang=en] section.bloque h2,html[lang=en] .card b{font-weight:500}
+html[lang=en] .btn{border-radius:9999px}html[lang=en] .btn.primary{color:#f5f1ec}html[lang=en] .contacto .btn.primary{background:#f5f1ec;color:#111;border-color:#f5f1ec}
+html[lang=en] .card{border-radius:24px}html[lang=en] .retrato img{border-radius:24px}
+html[lang=fr]{--canvas:#fff;--soft:#f7f7f7;--card:#f7f7f7;--strong:#ebebeb;--ink:#222;--body:#3f3f3f;--muted:#6a6a6a;--line:#ddd;--coral:#ff385c;--coral-d:#e00b41;--dark:#222;--dark2:#3f3f3f;--ondark:#fff;--ondark2:#b0b0b0;--serif:var(--sans)}
+html[lang=fr] h1,html[lang=fr] section.bloque h2,html[lang=fr] .card b{font-weight:700;letter-spacing:-.02em}
+html[lang=fr] .btn{border-radius:14px}html[lang=fr] .card{border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+html[lang=fr] .card:hover{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}html[lang=fr] .retrato img{border-radius:32px}
 @media (max-width:820px){.hero{padding:40px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.retrato{justify-self:start;max-width:220px}.cred{grid-template-columns:1fr}header.top .wrap{padding-top:8px;padding-bottom:8px;flex-wrap:wrap}section.bloque{padding:40px 0}.card{padding:22px}}
 @media (prefers-reduced-motion:reduce){.saludo{height:auto;overflow:visible}.saludo span{position:static;display:inline;opacity:1;animation:none;font-size:.4em;margin-right:.6em}*{transition:none!important}.btn::before{display:none}}
 `
 
-const SALUDOS = ['こんにちは', 'Bonjour', 'Hola', 'Hello']
+const SALUDOS_ALL = ['こんにちは', 'Bonjour', 'Hola', 'Hello']
+const PRIMERO = { ja: 'こんにちは', fr: 'Bonjour', es: 'Hola', en: 'Hello' }
+const saludos = (lang) => [PRIMERO[lang], ...SALUDOS_ALL.filter((x) => x !== PRIMERO[lang])]
 const SVG_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg>'
 
 const head = (p) => {
@@ -160,7 +176,7 @@ function pagina(p) {
   const lista = p.hub ? hijas : hermanas
   const tarjetas = lista.length ? `<section class="bloque"><div class="wrap"><h2>${esc(p.hub ? ui.servicios : ui.otros)}</h2><div class="cards">${lista.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.desc.split(/[。.]/)[0])}</span></a>`).join('')}</div></div></section>` : ''
   const hero = `<section class="hero"><div class="wrap"><div>
-${p.hub ? `<p class="saludo" aria-hidden="true">${SALUDOS.map((s) => `<span>${s}</span>`).join('')}</p>` : ''}
+${p.hub ? `<p class="saludo" aria-hidden="true">${saludos(p.lang).map((s) => `<span>${s}</span>`).join('')}</p>` : ''}
 <h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
 <div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="#contacto">${esc(ui.contacto.split('.')[0])}</a></div>
 </div><figure class="retrato" style="margin:0"><img src="${FOTO}" alt="${p.lang === 'ja' ? 'しゅうへい' : 'Shuhei'}" width="300" height="315" loading="eager"><p>${esc(ui.nombre)} · 日本語 · Français · Español · English</p></figure></div></section>`
@@ -190,7 +206,7 @@ function raiz() {
 ${cabecera(ui, '')}
 <main>
 <section class="hero"><div class="wrap" style="grid-template-columns:1.25fr .75fr"><div>
-<p class="saludo" aria-hidden="true">${SALUDOS.map((s) => `<span>${s}</span>`).join('')}</p>
+<p class="saludo" aria-hidden="true">${SALUDOS_ALL.map((s) => `<span>${s}</span>`).join('')}</p>
 <h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
 <div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">LINE</a><a class="btn ghost" href="${wa(ui.waTexto)}" rel="noopener">WhatsApp</a></div>
 </div><figure class="retrato" style="margin:0"><img src="${FOTO}" alt="Shuhei" width="300" height="315" loading="eager"><p>Shuhei · 日本語 · Français · Español · English</p></figure></div></section>
