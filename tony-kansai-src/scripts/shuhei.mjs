@@ -14,6 +14,7 @@ const CSS_UI = ':root{--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace}'
 let fragmentoIgloo = null
 try { ({ fragmentoIgloo } = await import('./shuhei-igloo.mjs')) } catch (e) { console.warn('shuhei: igloo aun no disponible, portadas solo HTML') }
 import { UI, PAGINAS, RAIZ, LINE_URL, WA_NUMERO } from './shuhei-contenido.mjs'
+import { generarReserva } from './shuhei-reserva.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -261,5 +262,6 @@ if (existsSync(origen)) copyFileSync(origen, join(root, 'public', 'shuhei', 'fot
 await portada({ ...RAIZ, lang: 'es', raiz: true, slug: '' }, 'root')
 for (const p of PAGINAS) { if (p.hub) await portada(p, p.lang); else pagina(p) }
 // Rutas para sitemap y llms.txt (otros scripts las importan).
-export const RUTAS = ['', ...PAGINAS.map((p) => p.slug)]
+const RESERVA = generarReserva({ root, base: BASE, foto: FOTO, lineUrl: LINE_URL, fuentes: FUENTES, etiq: ETIQ })
+export const RUTAS = ['', ...PAGINAS.map((p) => p.slug), ...RESERVA]
 console.log(`shuhei: ${RUTAS.length} páginas en public/shuhei/ (${HOY})`)

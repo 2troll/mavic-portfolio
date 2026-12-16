@@ -36,7 +36,9 @@ const SIN_IGLOO = [
   ['le.load("ui/logo-datatexture.ktx2","datatexture")', 'le.load("ui/logo-shuhei-datatexture.ktx2","datatexture")'],
   ['zt.load(`${this.options.innerobject}.drc`)', 'zt.load("cubes/cube3.drc")'],
   ['map:le.load(`cubes/${this.options.innerobject}_color.ktx2`)', 'map:le.load("cubes/cube1_roughness.ktx2")'],
-  ['this.mesh3.renderOrder=10,this.add(this.mesh3)', 'this.mesh3.renderOrder=10,this.mesh3.visible=!1,this.add(this.mesh3),this.options.gem&&(()=>{const im=new Image,tx=new Rt(im),N=44,grp=new Ce(new kt(.001,.001),new or({visible:!1}));im.onload=()=>{tx.needsUpdate=!0;const c=document.createElement("canvas");c.width=c.height=N;const q=c.getContext("2d");q.drawImage(im,0,0,N,N);const d=q.getImageData(0,0,N,N).data;let al=new Float32Array(N*N);for(let i=0;i<N*N;i++)al[i]=d[i*4+3]/255;let h=al;for(let it=0;it<4;it++){const n=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0,k=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<N&&yy<N){s+=h[yy*N+xx];k++}}n[y*N+x]=s/k}h=n}const pos=[],uv=[],col=[],idx=[],W=1.5;const H=(x,y)=>Math.sqrt(Math.max(0,h[Math.min(N-1,Math.max(0,y))*N+Math.min(N-1,Math.max(0,x))]))*.34;for(const sd of[1,-1]){const o=pos.length/3;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const z=H(x,y)*sd;pos.push((x/(N-1)-.5)*W,(.5-y/(N-1))*W,z);uv.push(x/(N-1),1-y/(N-1));const gx=H(x+1,y)-H(x-1,y),gy=H(x,y+1)-H(x,y-1);const nl=Math.hypot(gx,gy,.12),lit=Math.max(0,(-gx*.5+gy*-.6)*sd*.0+(.12*sd*.8+(-gx*.55-gy*-.7)*sd*.5)/nl);const v=Math.min(1.15,.62+.55*lit+.2*Math.abs(.12/nl));col.push(v,v,v)}for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){if(al[y*N+x]<.45&&al[y*N+x+1]<.45&&al[(y+1)*N+x]<.45)continue;const a=o+y*N+x,b=a+1,c2=a+N,e=c2+1;sd>0?idx.push(a,c2,b,b,c2,e):idx.push(a,b,c2,b,e,c2)}}const g=new ot;g.setAttribute("position",new We(new Float32Array(pos),3));g.setAttribute("uv",new We(new Float32Array(uv),2));g.setAttribute("color",new We(new Float32Array(col),3));g.setIndex(idx);const m=new Ce(g,new or({map:tx,vertexColors:!0,alphaTest:.4,side:2}));m.renderOrder=10;m.name="gema";m.scale.setScalar(.95);this.add(m);m.onBeforeRender=()=>{const T=performance.now()/1000+this.options.index;m.rotation.y=Math.sin(T*.5)*.75;m.rotation.x=Math.sin(T*.37)*.12;m.position.y=Math.sin(T*1.1)*.05}};im.src="/shuhei/igloo/assets/gemas/"+this.options.gem+".png";tx.colorSpace="srgb"})()'],
+  ['this.mesh3.renderOrder=10,this.add(this.mesh3)', 'this.mesh3.renderOrder=10,this.mesh3.visible=!1,this.add(this.mesh3)'],
+  // Interior: el texto se parte por § en minipiedras (titulo, cuerpo, titulo, cuerpo...), cada una un bloque que se ilumina al entrar con el mismo show() escalonado
+  ['new Yh({parent:this,text:e.content,options:{...t,color:Be.colorProjectText}}),', '...e.content.split("§").map((x,i)=>new Yh({parent:this,text:x,options:{...t,color:i%2?Be.colorProjectText:Be.colorProjectTitle}})),'],
   ['console.log("🧊 by https://abeto.co")', 'console.log("by https://abeto.co")'],
   [' 😰 ', ' '],
   ['innerobject:"pudgy"', 'innerobject:"cubo"'],
@@ -59,8 +61,9 @@ const HUE = { root: 0, ja: 0, es: 3, en: 9, fr: 6 }
 const GEMA = ['#b36bff', '#ff5fae', '#34f08a', '#35c9ff', '#ffb02e', '#ff4d5e', '#5b7bff', '#c8ff3a', '#ff8a3d', '#9b5cff', '#2ee6c4', '#ff7ad9']
 // Obra que va "congelada" dentro de cada gema (grabados/pinturas: dominio público o generadas con Nano Banana)
 const GEMAS = { ja: ['ja_nami', 'ja_samurai', 'ja_hiroshige', 'ja_himeji'], es: ['es_colon', 'es_sagrada', 'es_quijote', 'es_flamenco'], fr: ['fr_eiffel', 'fr_notredame', 'fr_jeanne'], en: ['en_shake', 'en_bigben', 'en_tower'] }
-const tintar = (t, n) => t.hue == null ? '' : `,tint:${q(GEMA[(t.hue + n) % GEMA.length])}`
-const cuboNuevo = (t, c, n) => `{title:${q(c.title)},hash:${q(c.hash)}${tintar(t, n)},date:"16/12/2026",temp:${n % 2 ? -3 : 0},obj:${q(n % 2 ? 'cube1' : 'cube3')},innerobject:"cubo",interior:{enabled:!0,title:${q(t.sum)},content:${bt(c.body)},socialTitle:${q(t.discover)},social:[{name:"LINE",link:${q(LINE)}},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:${q(t.visit)},links:[{name:${q(t.book)},link:${q(LINE)}}],obj:${q(RING)},objScale:1.2}}`
+// Piedras limpias (orden de Luigi 16-12): sin tinte, sin gemas ni figuras
+const tintar = () => ''
+const cuboNuevo = (t, c, n) => `{title:${q(c.title)},hash:${q(c.hash)}${tintar(t, n)},date:"16/12/2026",temp:${n % 2 ? -3 : 0},obj:${q(n % 2 ? 'cube1' : 'cube3')},innerobject:"cubo",interior:{enabled:!0,title:${q(t.sum)},content:${bt(c.body)},socialTitle:${q(t.discover)},social:[{name:"LINE",link:${q(LINE)}}],linkTitle:${q(t.visit)},links:[{name:${q(t.book)},link:${q(LINE)}}],obj:${q(RING)},objScale:1.2}}`
 
 // Construye los reemplazos de texto de un idioma
 function textos(t) {
@@ -336,6 +339,47 @@ for (const l of ['ja', 'es', 'en', 'fr']) {
   cs.splice(cs.length - 1, 0, ...nuevos)
 }
 
+// ---- Piedras LIMPIAS (orden de Luigi 16-12): 4 piedras grandes, cada una con 3-4 minipiedras de texto ----
+// Minipiedra = bloque de texto (titulo + cuerpo) que el interior muestra y enciende escalonado. Separador § (se quita al medir glifos).
+// Fuente de texto: scripts/data/faq-<idioma>.mjs (ja/es/fr, escritos por otros agentes; no se editan aqui). Si falta o falla, se usa el material ya presente.
+const SEP = '§'
+const FAQ = {}
+for (const l of ['ja', 'es', 'fr']) {
+  try { const d = (await import(`./data/faq-${l}.mjs`)).default; FAQ[l] = Array.isArray(d) && d.length ? d : null } catch { FAQ[l] = null }
+}
+const PREF = { ja: 'サービス_', es: 'SERVICIO_', fr: 'SERVICE_', en: 'SERVICE_' }
+const qa = items => items.map(i => i.q + '\n' + i.a).join('\n\n')
+// Un solo canal de contacto: LINE (sin WhatsApp)
+const sinWA = b => b.split('\n').filter(x => !/WhatsApp/.test(x)).join('\n')
+DATOS.root.cubes = DATOS.en.cubes.map(c => [...c])
+for (const l of ['root', 'ja', 'es', 'en', 'fr']) {
+  const C = DATOS[l].cubes.map(c => [c[0], c[1], sinWA(c[2])])
+  const pref = PREF[l === 'root' ? 'en' : l]
+  const mini = c => ({ h: '/// ' + c[0].replace(/^\S+\s/, ''), b: c[2] })
+  const reserva = C[C.length - 1]
+  const hist = C.filter(c => c[1].startsWith('historia-'))
+  const precios = C.find(c => c[1] === 'precios'), contacto = C.find(c => c[1] === 'contacto')
+  let grupos
+  const F = FAQ[l]
+  if (F) {
+    const n = F.length, base = Math.floor(n / 4)
+    const tam = [0, 1, 2, 3].map(i => Math.min(4, base + (i < n % 4 ? 1 : 0)))
+    const extras = [precios, contacto, hist[0], hist[1], hist[3], hist[5], hist[2], reserva].filter(Boolean).map(mini)
+    let k = 0
+    grupos = tam.map(m => { const g = F.slice(k, k + m).map(x => ({ h: '/// ' + x.t, b: qa(x.items) })); k += m; return g })
+    // se rellena cada piedra hasta 4 minipiedras con material ya existente
+    grupos.forEach(g => { while (g.length < 4 && extras.length) g.push(extras.shift()) })
+    grupos.forEach((g, i) => { g.nombre = F[tam.slice(0, i).reduce((a, b) => a + b, 0)].t })
+  } else {
+    const svc = C.filter(c => c !== reserva && c !== precios && c !== contacto && !c[1].startsWith('historia-') && c[1] !== 'datos').slice(0, 6)
+    const datos = C.find(c => c[1] === 'datos')
+    const todo = [...svc, precios, datos, contacto, reserva, ...hist].filter(Boolean).slice(0, 16).map(mini)
+    grupos = [0, 1, 2, 3].map(i => todo.slice(i * 4, i * 4 + 4))
+    grupos.forEach((g, i) => { g.nombre = g[0].h.slice(4) })
+  }
+  DATOS[l].cubes = grupos.filter(g => g.length).map((g, i) => [`${pref}0${i + 1} ${g.nombre}`, ['piedra-1', 'piedra-2', 'piedra-3', 'piedra-4'][i], g.map(m => m.h + SEP + m.b).join(SEP)])
+}
+
 // Sin fuente ampliada: ASCII (ES/FR/EN/root). El japonés no tiene versión ASCII: con la bandera en false se verá con glifos vacíos.
 export function plano(s) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿¡]/g, '').replace(/[«»“”]/g, '"').replace(/[‘’]/g, "'")
@@ -362,7 +406,7 @@ for (const l of ['ja', 'es', 'en', 'fr']) {
 }
 // Lista de textos visibles (para el generador de la fuente y la verificacion)
 export const TEXTO_VISIBLE = Object.fromEntries(Object.entries(T_).map(([id, t]) =>
-  [id, [t.sum, t.discover, t.visit, t.book, t.manTitle, t.manText, t.scroll, t.follow, t.click, t.close, ...t.links, ...t.cubes.flatMap(c => [c.title, c.body])].join('')]))
+  [id, [t.sum, t.discover, t.visit, t.book, t.manTitle, t.manText, t.scroll, t.follow, t.click, t.close, ...t.links, ...t.cubes.flatMap(c => [c.title, c.body.split(SEP).join('')])].join('')]))
 // Fondo del cargador (ig.html, hoy #A0A5B1) por idioma
 export const CARGADOR = { root: '#A0A5B1', ja: IDIOMAS.ja.loader, es: IDIOMAS.es.loader, en: IDIOMAS.en.loader, fr: IDIOMAS.fr.loader }
 export const CARGADOR_ORIGINAL = '#A0A5B1'
