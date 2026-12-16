@@ -36,7 +36,7 @@ const SIN_IGLOO = [
   ['le.load("ui/logo-datatexture.ktx2","datatexture")', 'le.load("ui/logo-shuhei-datatexture.ktx2","datatexture")'],
   ['zt.load(`${this.options.innerobject}.drc`)', 'zt.load("cubes/cube3.drc")'],
   ['map:le.load(`cubes/${this.options.innerobject}_color.ktx2`)', 'map:le.load("cubes/cube1_roughness.ktx2")'],
-  ['this.mesh3.renderOrder=10,this.add(this.mesh3)', 'this.mesh3.renderOrder=10,this.mesh3.visible=!1,this.add(this.mesh3)'],
+  ['this.mesh3.renderOrder=10,this.add(this.mesh3)', 'this.mesh3.renderOrder=10,this.mesh3.visible=!1,this.add(this.mesh3),this.options.gem&&(()=>{const im=new Image,tx=new Rt(im);im.onload=()=>{tx.needsUpdate=!0};im.src="/shuhei/igloo/assets/gemas/"+this.options.gem+".png";tx.colorSpace="srgb";const g=new Ce(new kt(1.6,1.6),new or({map:tx,transparent:!0,depthWrite:!1,depthTest:!1,opacity:.92,side:2}));g.renderOrder=10;g.name="gema";this.add(g);g.onBeforeRender=(r,sc,cam)=>{g.quaternion.copy(this.quaternion).invert().multiply(cam.quaternion);g.position.y=Math.sin(performance.now()/900+this.options.index)*.06}})()'],
   ['innerobject:"pudgy"', 'innerobject:"cubo"'],
   ['innerobject:"overpass_logo"', 'innerobject:"cubo"'],
   // Final real: el scroll ya no da la vuelta; se queda en la escena de reserva (arriba tope en 0)
@@ -52,9 +52,13 @@ const bt = s => '`' + s + '`'
 const RING = '../images/ui/shuhei_ring'
 // Un cubo nuevo con el mismo formato que los dos originales (modelo cube1/cube3 alternos; sin objeto interior propio)
 // Tinte por pieza: el tono base depende del idioma y gira según el servicio (n); root = sin tinte (original)
-const HUE = { ja: 248, es: 16, en: 208, fr: 345 }
-const tinte = (t, n) => t.hue == null ? '' : hsl2hex(((t.hue + ((n * 47) % 180) - 90) % 360 + 360) % 360, 0.5, 0.82)
-const tintar = (t, n) => t.hue == null ? '' : `,tint:${q(tinte(t, n))}`
+const HUE = { root: 0, ja: 0, es: 3, en: 9, fr: 6 }
+// Gemas: lila, rosa, verde fosforescente, cian, ámbar, rubí, zafiro, lima, naranja, violeta, turquesa, fucsia
+const GEMA = ['#b36bff', '#ff5fae', '#34f08a', '#35c9ff', '#ffb02e', '#ff4d5e', '#5b7bff', '#c8ff3a', '#ff8a3d', '#9b5cff', '#2ee6c4', '#ff7ad9']
+// Icono que va "congelado" dentro de cada gema (Fluent Emoji 3D, MIT)
+const GEMAS = { ja: ['1f338', '1f5fb', '1f38f', '1f30a', '1f3ee', '1f375', '1f390', '1f41f', '1f38b'], es: ['1f483', '1f3b8', '1faad', '1f34a', '1f339', '2600', '1f34b', '1f33a'],
+  fr: ['1f950', '1fabb', '1f956', '1f9c0', '1f337', '1f339', '1f4d6'], en: ['1fad6', '1f68c', '1f4ee', '2b50', '1f4ac', '2602', '1f3a1', '1f4d6'] }
+const tintar = (t, n) => t.hue == null ? '' : `,tint:${q(GEMA[(t.hue + n) % GEMA.length])},gem:${q(t.gemas[n % t.gemas.length])}`
 const cuboNuevo = (t, c, n) => `{title:${q(c.title)},hash:${q(c.hash)}${tintar(t, n)},date:"16/12/2026",temp:${n % 2 ? -3 : 0},obj:${q(n % 2 ? 'cube1' : 'cube3')},innerobject:"cubo",interior:{enabled:!0,title:${q(t.sum)},content:${bt(c.body)},socialTitle:${q(t.discover)},social:[{name:"LINE",link:${q(LINE)}},{name:"WA",link:"https://wa.me/34634193106"}],linkTitle:${q(t.visit)},links:[{name:${q(t.book)},link:${q(LINE)}}],obj:${q(RING)},objScale:1.2}}`
 
 // Construye los reemplazos de texto de un idioma
@@ -76,7 +80,7 @@ function textos(t) {
     ...cube(D.c2head, D.c2body, D.c2soc, 1),
     ['obj:"overpass_logo",objScale:1.2', `obj:${q(RING)},objScale:1.2}},${extra}`],
     // Esfera final: los tres volumenes llevan el texto grande de reserva y abren LINE (no hay paginas internas)
-    [D.links, `links:[{title:${q(t.links[0])},url:${q(LINE)},vdb:"../ui/vol_line",scale:1.2},{title:${q(t.links[1])},url:${q(LINE)},vdb:"../ui/vol_shuhei",scale:1.3},{title:${q(t.links[2])},url:${q(LINE)},vdb:"../ui/vol_tk",scale:1.25}]`],
+    [D.links, `links:[{title:${q(t.links[0])},url:${q(LINE)},vdb:"../ui/vol_${t.vi}1",scale:1.2},{title:${q(t.links[1])},url:${q(LINE)},vdb:"../ui/vol_${t.vi}2",scale:1.3},{title:${q(t.links[2])},url:${q(LINE)},vdb:"../ui/vol_${t.vi}3",scale:1.25}]`],
     ...SIN_IGLOO
   ]
 }
@@ -341,7 +345,7 @@ const T_ = {}
 for (const [id, d] of Object.entries(DATOS)) {
   const f = fx(id)
   T_[id] = {
-    hue: HUE[id], sum: f(d.sum), discover: f(d.discover), visit: f(d.visit), book: f(d.book), home: id === 'root' ? '/shuhei/' : `/shuhei/${id}/`,
+    hue: HUE[id], vi: id === 'root' ? 'ja' : id, gemas: GEMAS[id === 'root' ? 'ja' : id], sum: f(d.sum), discover: f(d.discover), visit: f(d.visit), book: f(d.book), home: id === 'root' ? '/shuhei/' : `/shuhei/${id}/`,
     manTitle: f(d.man[0]), manText: f(d.man[1]), scroll: f(d.scroll), follow: f(d.follow), click: f(d.click), close: f(d.close),
     links: d.links.map(f), cubes: d.cubes.map(([title, hash, body]) => ({ title: f(title), hash, body: f(body) }))
   }

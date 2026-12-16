@@ -46,10 +46,9 @@ def logo(txt='SHUHEI'):
                 if 0 <= py + yy < S and 0 <= px + xx < S: out[py + yy, px + xx, :3] = cell[yy, xx]
     write_ktx(tpl, UI + '/logo-shuhei-datatexture.ktx2', S, S, 0, out)
 
-def volume(letra, nombre, font='/System/Library/Fonts/Supplemental/Arial Bold.ttf'):
-    N = 64; tpl = open(MIR + '/images/volumes/x_64.ktx2', 'rb').read()
-    im = Image.new('L', (N, N), 0); dr = ImageDraw.Draw(im); f = ImageFont.truetype(font, 52)
-    bb = dr.textbbox((0, 0), letra, font=f); dr.text(((N - (bb[2] - bb[0])) / 2 - bb[0], (N - (bb[3] - bb[1])) / 2 - bb[1]), letra, fill=255, font=f)
+N = 64
+def _guardar(im, nombre):
+    tpl = open(MIR + '/images/volumes/x_64.ktx2', 'rb').read()
     m2 = np.array(im)[::-1] > 127                                  # fila 0 = abajo (como el resto de datatextures)
     ins = np.zeros((N, N, N), bool); ins[25:39] = m2               # [z][y][x], grosor 14 como x_64
     sd = nd.distance_transform_edt(~ins) - nd.distance_transform_edt(ins)
@@ -60,10 +59,30 @@ def volume(letra, nombre, font='/System/Library/Fonts/Supplemental/Arial Bold.tt
     v[..., :3] = np.clip((g * .5 + .5) * 255, 0, 255).round(); v[..., 3] = np.clip((0.5 + 0.241 * sd / N) * 255, 0, 255).round()
     write_ktx(tpl, f'{UI}/{nombre}.ktx2', N, N, N, v)
 
+def volume(letra, nombre, font='/System/Library/Fonts/Supplemental/Arial Bold.ttf'):
+    im = Image.new('L', (N, N), 0); dr = ImageDraw.Draw(im); f = ImageFont.truetype(font, 52)
+    bb = dr.textbbox((0, 0), letra, font=f); dr.text(((N - (bb[2] - bb[0])) / 2 - bb[0], (N - (bb[3] - bb[1])) / 2 - bb[1]), letra, fill=255, font=f)
+    _guardar(im, nombre)
+
+def volumen_icono(png, nombre):
+    """Silueta (canal alfa) de un icono Fluent Emoji 3D como volumen de partículas."""
+    a = Image.open(png).convert('RGBA').split()[3]
+    a.thumbnail((56, 56), Image.LANCZOS)
+    im = Image.new('L', (N, N), 0); im.paste(a, ((N - a.width) // 2, (N - a.height) // 2)); _guardar(im, nombre)
+
+# Siluetas por idioma (3 por idioma): ⚜ de Apple Symbols para Francia; el resto, iconos Fluent
+SILUETAS = {'ja': ['1f338', '1f5fb', '1f38f'], 'es': ['1faad', '1f3b8', '1f483'],
+            'fr': ['glifo:\u269c', '1f5fc', '1f950'], 'en': ['1fad6', '1f68c', '1f4ac']}
+
 if __name__ == '__main__':
     os.makedirs(UI, exist_ok=True)
     logo()
     for l, n in [('L', 'vol_line'), ('S', 'vol_shuhei'), ('T', 'vol_tk')]: volume(l, n)
+    ICONOS = os.environ.get('ICONOS_DIR', '')                       # carpeta con <codigo>.png (Fluent Emoji 3D, MIT)
+    for idioma, lst in SILUETAS.items():
+        for k, c in enumerate(lst, 1):
+            if c.startswith('glifo:'): volume(c[6:], f'vol_{idioma}{k}', '/System/Library/Fonts/Apple Symbols.ttf')
+            else: volumen_icono(f'{ICONOS}/{c}.png', f'vol_{idioma}{k}')
     shutil.copyfile(A + '/geometries/shattered_ring.drc', UI + '/shuhei_ring.drc')
     shutil.copyfile(A + '/images/shattered_ring_color.ktx2', UI + '/shuhei_ring_dark_color.ktx2')
     print('ok', sorted(os.listdir(UI)))
