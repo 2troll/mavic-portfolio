@@ -1,0 +1,12 @@
+Shuhei · créditos y licencias
+
+Figura en partículas (poses.json): puntos extraídos de fotos de Shuhei (foto original aportada por él) y de poses
+generadas con Nano Banana (Gemini Pro, uso en Chrome). Sin modelo 3D de terceros.
+
+Movimiento de la figura (respiración, balanceo, saludo, paso entre poses): código propio de Hanma Labs
+(tony-kansai-src/scripts/shuhei/figura-mov.js), sin librerías externas.
+
+Render «dither»: tramado ordenado con matriz de Bayer 8x8 (algoritmo clásico de dominio público, B. Bayer, 1973),
+implementado desde cero. Estilo de referencia: vídeo «Dither shader» de thedesignely (solo inspiración, sin código copiado).
+
+Base del escenario (igloo): clon de igloo.inc con three.js (MIT), ver ATRIBUCION.txt en igloo/assets/particulas/.
