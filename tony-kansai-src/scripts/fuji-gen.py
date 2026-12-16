@@ -194,130 +194,115 @@ def perfil_svg(t):
     return f'''<svg viewBox="0 0 {W} {H}" role="img" aria-label="{t['perfil_alt']}" class="perfil">
 <polygon class="area" points="{area}"/><polyline class="linea" points="{pts}" pathLength="1"/>{pins}</svg>'''
 
-VCSS = (RAIZ / 'scripts' / 'fuji-viaje.css').read_text(encoding='utf-8')
-VJS = (RAIZ / 'scripts' / 'fuji-viaje.js').read_text(encoding='utf-8')
 
-def pagina(lang):
-    t = T[lang]
-    url = BASE + t['url'] + '/'
+import re, html as H, urllib.parse
+BASE_HTML = (RAIZ / 'scripts' / 'fuji-journal-base.html').read_text(encoding='utf-8')
+CRED = {'es': 'Experiencia recreada a partir de ½8 Journal, de Anton Sokolov (fondos de Kri Danilina, desarrollo de PixelJam), con su permiso.',
+        'en': 'Experience adapted from ½8 Journal by Anton Sokolov (backgrounds by Kri Danilina, development by PixelJam), used with permission.',
+        'ar': 'التجربة مقتبسة من ½8 Journal للمصمم Anton Sokolov (الخلفيات Kri Danilina، التطوير PixelJam) بإذنه.'}
+STAMP = {'es': 'Aquí se estampa el sello de hierro (焼印) en tu bastón de peregrino.',
+         'en': 'Here the iron-brand stamp (焼印) is pressed onto your walking stick.',
+         'ar': 'هنا يُختم ختم الحديد (焼印) على عصا المشي.'}
+BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'ar': ('احجز وادفع', 'إغلاق')}
+OV_CSS = """
+.rsv-open{position:fixed;top:14px;right:16px;z-index:9000;background:#e2452f;color:#fff;border:0;border-radius:999px;padding:11px 20px;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.rsv{position:fixed;inset:0;z-index:9500;background:rgba(10,10,12,.96);color:#f4f1ea;overflow:auto;display:none;font:16px/1.55 "DM Sans",sans-serif;cursor:auto}
+.rsv.on{display:block}.rsv *{cursor:auto}.rsv a,.rsv button,.rsv summary{cursor:pointer}
+.rsv .in{max-width:880px;margin:0 auto;padding:72px 22px 80px}.rsv h2{font:400 clamp(26px,5vw,44px)/1.1 "Dela Gothic One","DM Sans",sans-serif;margin:34px 0 10px}
+.rsv h3{font-size:17px}.rsv .x{position:fixed;top:14px;right:16px;background:none;border:1px solid #fff5;color:#fff;border-radius:999px;padding:9px 18px;font:700 14px "DM Sans"}
+.rsv .p{display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-top:1px solid #fff2}
+.rsv .p .n{width:36px;height:36px;border-radius:50%;border:1px solid #fff6;display:grid;place-items:center}.rsv .p small{display:block;opacity:.65}
+.rsv .b{display:inline-block;background:#e2452f;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
+.rsv .tot{display:flex;justify-content:space-between;border-top:1px solid #fff2;padding:16px 0;font-weight:700}.rsv .nt{opacity:.65;font-size:14px}
+.rsv ul{padding-inline-start:20px}.rsv details{border-top:1px solid #fff2;padding:12px 0}.rsv summary{font-weight:700}
+@media(max-width:600px){.rsv .p{grid-template-columns:30px 1fr}.rsv .p>div:last-child{grid-column:2}}
+"""
+OV_JS = """<script>(()=>{const o=document.querySelector('.rsv'),op=()=>o.classList.add('on'),cl=()=>o.classList.remove('on');
+document.querySelectorAll('[data-rsv-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();op()}));
+o.querySelector('.x').addEventListener('click',cl);document.addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+['wheel','touchstart','touchmove','pointerdown','pointermove','pointerup','keydown'].forEach(t=>o.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+if(location.hash==='#reservar')op()})()</script>"""
+
+def journal(lang):
+    t = T[lang]; url = BASE + t['url'] + '/'; ex = EX.get(lang, {})
     total = sum(v * (EJEMPLO_PERSONAS if u == 'p' else 1) for _, v, u in PASOS)
     robots = 'index, follow, max-image-preview:large' if PUBLICAR else 'noindex, nofollow'
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{T[l]["url"]}/">' for l in T) + f'<link rel="alternate" hreflang="x-default" href="{BASE}/en/fuji/">'
-    ld = [
-     {'@context': 'https://schema.org', '@type': 'TouristTrip', 'name': t['title'].split('|')[0].strip(), 'description': t['desc'], 'url': url, 'inLanguage': lang,
-      'touristType': 'Hiking', 'image': f'{BASE}/v7/fotos/fuji-cima-1200.webp',
-      'provider': {'@type': 'Organization', 'name': 'Tony Kansai Guide', 'url': BASE},
-      'itinerary': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': e[0]} for i, e in enumerate(t['est'])]}},
-     {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]},
-     {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-       {'@type': 'ListItem', 'position': 1, 'name': 'Tony Kansai Guide', 'item': f'{BASE}/{lang}/'},
-       {'@type': 'ListItem', 'position': 2, 'name': 'Fuji', 'item': url}]},
-    ]
-    IA = {'es': 'Imagen ilustrativa creada con IA.', 'en': 'Illustrative image created with AI.', 'ar': 'صورة توضيحية مُنشأة بالذكاء الاصطناعي.'}[lang]
-    FT = {'es': ('Subida nocturna con frontales hacia la cima.', 'Cabaña de altura al atardecer.'),
-          'en': ('Night climb by headlamp towards the summit.', 'High mountain hut at sunset.'),
-          'ar': ('صعود ليلي بمصابيح الرأس نحو القمة.', 'كوخ جبلي مرتفع عند الغروب.')}[lang]
-    fotos = (f'<div class="fotos reveal"><figure><img src="/v7/fotos/fuji-noche-1200.webp" alt="{FT[0]}" width="1200" height="675" loading="lazy"><figcaption>{FT[0]}</figcaption></figure>'
-             f'<figure><img src="/v7/fotos/fuji-cabana-1200.webp" alt="{FT[1]}" width="1200" height="675" loading="lazy"><figcaption>{FT[1]}</figcaption></figure></div><p class="nota ia">{IA}</p>')
-    est = ''.join(f'<article class="est reveal"><div class="n">{i+1}</div><div><p class="k">{e[0]}</p><h3>{e[1]}</h3><p>{e[2]}</p></div></article>' for i, e in enumerate(t['est']))
+    ld = [{'@context': 'https://schema.org', '@type': 'TouristTrip', 'name': t['title'].split('|')[0].strip(), 'description': t['desc'], 'url': url, 'inLanguage': lang,
+           'touristType': 'Hiking', 'image': f'{BASE}/v7/fotos/fuji-cima-1200.webp', 'provider': {'@type': 'Organization', 'name': 'Tony Kansai Guide', 'url': BASE},
+           'itinerary': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': e[0]} for i, e in enumerate(t['est'])]}},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Tony Kansai Guide', 'item': f'{BASE}/{lang}/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Fuji', 'item': url}]}]
+    s = BASE_HTML
+    # ── cabecera: título, descripción, robots, canonical, hreflang, JSON-LD
+    head, body = s.split('<body', 1)
+    head = re.sub(r'<meta name="robots"[^>]*>', '', head).replace('<base target="_top">', '')
+    head = re.sub(r'<title>.*?</title>', '', head, flags=re.S)
+    head = re.sub(r'<meta name="(description|og:title|og:description|og:image|og:type|twitter:card)"[^>]*>', '', head)
+    head = re.sub(r'<meta name="og:type"[^>]*>', '', head)
+    head = head.replace('<html lang="en" class="__preloader">', f'<html lang="{lang}" dir="{t["dir"]}" class="__preloader" data-estatica="fuji">')
+    d = H.escape(t['desc'], quote=True); tt = H.escape(t['title'], quote=True)
+    meta = (f'<title>{tt}</title><meta name="description" content="{d}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">{alt}'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{tt}"><meta property="og:description" content="{d}">'
+            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji-cima-og.jpg"><meta name="twitter:card" content="summary_large_image">'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{OV_CSS}</style>')
+    head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + meta, 1)
+    body = '<body' + body
+    # ── portada: nuestros textos dentro de la del creador
+    h1 = t['h1'].replace('\n', '<br>')
+    body = body.replace('½ Mt.&nbsp;Fuji.<br>Collecting Stamps on&nbsp;Yoshida Trail', h1)
+    body = body.replace('Collecting iron stamps on&nbsp;Yoshida Trail, Mt.&nbsp;Fuji', h1.replace('<br>', ' '))
+    sub = t['sub']; incl = ' · '.join(t['incl'][:4])
+    ps = [sub, incl]
+    en_ps = [r'In 2022, I climbed Mount Fuji.*?hut owners\.', r'Motivated by these encounters.*?to the summit\.']
+    for rx, new in zip(en_ps, ps):
+        body = re.sub(rx, H.escape(new), body, flags=re.S)
+    # los párrafos en japonés de la portada: se sustituyen por el texto equivalente (cifras / datos clave)
+    cif = ' · '.join(f'{a} {b}' for a, b in t['cifras'])
+    ja_rx = [r'2022年、私は吉田.*?心打たれました。', r'これらの出会いに.*?お楽しみください。']
+    for rx, new in zip(ja_rx, [cif, CRED[lang]]):
+        body = re.sub(rx, H.escape(new), body, flags=re.S)
+    body = body.replace('lang="ja" data-letter-splitter-block data-pointer-state="hidden">' + H.escape(cif), 'data-letter-splitter-block data-pointer-state="hidden">' + H.escape(cif))
+    body = re.sub(r'<div class="intro__awards".*?</div>', f'<div class="intro__awards" data-letter-splitter-block data-pointer-state="hidden"><span class="intro__award" data-letter-splitter-block>{H.escape(CRED[lang])}</span></div>', body, count=1, flags=re.S)
+    # ── estaciones: la información de Tony en cada una
+    nota = NOTAS[lang]
+    def estacion(m):
+        art = m.group(0); alt_m = int(re.search(r'data-station="(\d+)"', art).group(1))
+        txt = nota.get(alt_m, nota['*']); sello = STAMP[lang]
+        if alt_m == 3450:
+            sello += ' ' + t['paso']['cabana'][1]
+        art = re.sub(r'(<p class="info__text-block"[^>]*>)(.*?)(</p>)', lambda x, c=[0]: x.group(0), art)
+        ps_ = re.findall(r'<p class="info__text-block"[^>]*>.*?</p>', art, flags=re.S)
+        art = art.replace(ps_[0], re.sub(r'>.*</p>', '>' + H.escape(txt) + '</p>', ps_[0], flags=re.S))
+        art = art.replace(ps_[1], re.sub(r'>.*</p>', '>' + H.escape(sello) + '</p>', ps_[1], flags=re.S).replace(' lang="ja"', ''))
+        spans = re.findall(r'<span class="info__more-text">.*?</span>', art, flags=re.S)
+        art = art.replace(spans[0], f'<span class="info__more-text">{H.escape(txt[:70])}</span>').replace(spans[1], f'<span class="info__more-text">{H.escape(sello[:70])}</span>')
+        return art
+    body = re.sub(r'<article class="info__item".*?</article>', estacion, body, flags=re.S)
+    # ── final: cierre nuestro + botón de reserva dentro de la misma página
+    fin = [f"{ex.get('cierre', t['cta_p'])}", ' ']
+    body = re.sub(r'<p class="final__p" data-letter-splitter-block data-pointer-state="hidden">The stick.*?</p>', f'<p class="final__p" data-letter-splitter-block data-pointer-state="hidden">{H.escape(t["cta_p"])}</p>', body, flags=re.S)
+    body = re.sub(r'<p class="final__p" lang="ja"[^>]*>富士山で.*?</p>', f'<p class="final__p" data-letter-splitter-block data-pointer-state="hidden"><a class="final__back-link" href="#reservar" data-rsv-open data-pointer-state="hidden">{BTN[lang][0]} →</a></p>', body, flags=re.S)
+    body = re.sub(r'<a class="final__back-link" href="https://www.halfof8.com" data-pointer-state="hidden">halfof8.com</a>', '<a class="final__back-link" href="https://www.halfof8.com" data-pointer-state="hidden" target="_blank" rel="noopener">½8 Journal · halfof8.com</a>', body)
+    body = body.replace('>Scroll to start<', f'>{H.escape(t.get("v_mant", "Scroll"))}<'.replace(t.get("v_mant", "Scroll"), 'Scroll ↓'))
+    # ── panel de reserva (misma página)
     pasos = ''
     for i, (k, v, u) in enumerate(PASOS):
         nm, ds = t['paso'][k]
-        link = f'{WISE}?amount={v}&amp;currency=JPY'
-        pasos += f'<li class="paso reveal"><span class="pn">{i+1}</span><div><h3>{nm}</h3><p>{ds}</p></div><div class="pr"><b>{yen(v, lang)}</b><small>{UN[lang][u]}</small><a class="btn" href="{link}" rel="noopener" target="_blank">{t["pagar"]}</a></div></li>'
-    fechas = ''.join(f'<li>{d}</li>' for d in SALIDAS)
-    incl = ''.join(f'<li>{x}</li>' for x in t['incl'])
-    faq = ''.join(f'<details class="reveal"><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
-    cifras = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in t['cifras'])
-    import urllib.parse
+        pasos += f'<div class="p"><span class="n">{i+1}</span><div><h3>{nm}</h3><p>{ds}</p></div><div><b>{yen(v, lang)}</b><small>{UN[lang][u]}</small><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank">Wise</a></div></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
-    stj = json.dumps([{'a': a, 'n': n, 'ja': ja, 'k': f"{t['v_k']} {i+1}", 't': NOTAS[lang].get(a, NOTAS[lang]['*'])} for i, (a, n, ja) in enumerate(ESTACIONES)], ensure_ascii=False)
-    lista = ''.join(f'<li><b>{a:,} m</b> · {n} ({ja}). {NOTAS[lang].get(a, NOTAS[lang]["*"])}</li>' for a, n, ja in ESTACIONES)
-    h1 = t['h1'].replace('\n', '<br>')
-    langs = ''.join(f'<a href="{T[l]["url"]}/" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{l.upper()}</a>' for l in T)
-    return f'''<!doctype html>
-<html lang="{lang}" dir="{t['dir']}" data-estatica="fuji">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t['title']}</title>
-<meta name="description" content="{t['desc']}">
-<meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">{alt}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji-cima-og.jpg"><meta property="og:locale" content="{t['loc']}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Dela+Gothic+One&display=swap"><meta name="theme-color" content="#0e0f12"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>
-:root{{--tinta:#0e0f12;--papel:#f4f1ea;--sol:#e2452f;--ceniza:#9b978e;--linea:rgba(244,241,234,.16)}}
-*{{box-sizing:border-box;margin:0}}html{{scroll-behavior:smooth}}
-body{{background:var(--tinta);color:var(--papel);font:17px/1.6 "Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;-webkit-font-smoothing:antialiased}}
-a{{color:inherit}}img{{max-width:100%;display:block}}
-.wrap{{max-width:1080px;margin:0 auto;padding:0 24px}}
-header{{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:linear-gradient(var(--tinta),transparent)}}
-header .l{{display:flex;gap:14px;align-items:center;font-size:14px}}header .l a{{text-decoration:none;opacity:.7}}header .l a[aria-current]{{opacity:1;border-bottom:1px solid var(--sol)}}
-.btn{{display:inline-block;background:var(--sol);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}}
-.btn:hover{{transform:translateY(-2px)}}.btn.o{{background:none;border:1px solid var(--linea)}}
-.hero{{min-height:min(100svh,880px);display:grid;align-items:end;position:relative;padding:120px 0 56px;isolation:isolate}}
-.hero img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85) brightness(.82)}}
-.hero:after{{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,var(--tinta))}}
-.k{{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sol);font-weight:700}}
-h1{{font-size:clamp(44px,9vw,112px);line-height:.98;letter-spacing:-.03em;margin:14px 0 22px;font-weight:800}}
-.sub{{max-width:620px;font-size:19px;color:#dcd8cf}}
-.cifras{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:40px;background:var(--linea);border:1px solid var(--linea)}}
-.cifras div{{background:var(--tinta);padding:18px}}.cifras b{{display:block;font-size:26px}}.cifras span{{font-size:14px;color:var(--ceniza)}}
-section{{padding:96px 0}}h2{{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 14px}}
-.lead{{max-width:620px;color:#cfcbc2}}
-.perfil{{width:100%;margin:40px 0 8px;overflow:visible}}.perfil .area{{fill:rgba(226,69,47,.16)}}.perfil .linea{{fill:none;stroke:var(--sol);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1}}
-.in .perfil .linea{{animation:dibuja 2.4s ease forwards}}@keyframes dibuja{{to{{stroke-dashoffset:0}}}}
-.pin circle{{fill:var(--tinta);stroke:var(--papel);stroke-width:2}}.pin text{{fill:var(--papel);font-size:20px;font-weight:700}}
-.est{{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--linea)}}
-.est .n{{width:56px;height:56px;border:2px solid var(--sol);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--sol);transform:rotate(-8deg)}}
-.est h3,.paso h3{{font-size:24px;margin:4px 0 6px}}.est p:last-child,.paso p{{color:#cfcbc2}}
-.fotos{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 8px}}.fotos img{{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}}figcaption{{font-size:14px;color:var(--ceniza);margin-top:8px}}.ia{{margin-bottom:24px;color:var(--ceniza)}}
-.claro{{background:var(--papel);color:var(--tinta)}}.claro .lead,.claro .paso p{{color:#4a4741}}
-.pasos{{list-style:none;padding:0;margin-top:36px}}
-.paso{{display:grid;grid-template-columns:48px 1fr auto;gap:20px;align-items:center;padding:24px 0;border-top:1px solid rgba(14,15,18,.15)}}
-.pn{{font-weight:800;font-size:30px;color:var(--sol)}}.pr{{text-align:end;display:grid;gap:10px;justify-items:end}}.pr b{{font-size:26px}}
-.tot{{display:flex;justify-content:space-between;padding:22px 0;border-top:2px solid var(--tinta);font-size:22px;font-weight:700}}
-.pr small{{display:block;font-size:13px;color:#7a766d;font-weight:400}}.nota{{font-size:14px;color:#7a766d}}
-.cols{{display:grid;grid-template-columns:1fr 1fr;gap:56px}}ul.l{{list-style:none;padding:0}}ul.l li{{padding:12px 0;border-top:1px solid var(--linea)}}ul.l li:before{{content:"✓";color:var(--sol);margin-inline-end:10px;font-weight:700}}
-ul.f li:before{{content:"▲"}}
-details{{border-top:1px solid var(--linea);padding:18px 0}}summary{{cursor:pointer;font-weight:700;font-size:19px}}details p{{margin-top:10px;color:#cfcbc2}}
-.cta{{text-align:center}}.cta .lead{{margin:0 auto 28px}}
-footer{{padding:32px 0;border-top:1px solid var(--linea);font-size:14px;color:var(--ceniza)}}
-.reveal{{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}}.reveal.in{{opacity:1;transform:none}}
-@media(max-width:760px){{.fotos{{grid-template-columns:1fr}}.cols{{grid-template-columns:1fr}}.paso{{grid-template-columns:36px 1fr}}.pr{{grid-column:1/-1;justify-items:start;text-align:start}}.est{{grid-template-columns:56px 1fr}}.est .n{{width:44px;height:44px;font-size:18px}}}}
-@media(prefers-reduced-motion:reduce){{.reveal{{opacity:1;transform:none;transition:none}}.perfil .linea{{stroke-dashoffset:0;animation:none!important}}html{{scroll-behavior:auto}}}}
-{VCSS}
-.marco{{width:100%;height:min(86vh,780px);background:#000;margin-top:24px}}.marco iframe{{width:100%;height:100%;border:0;display:block}}</style>
-</head>
-<body>
-<header><a href="/{lang}/" style="text-decoration:none;font-weight:700">{t['back']}</a><div class="l">{langs}<a class="btn" href="#pasos" style="opacity:1">{t['nav_cta']}</a></div></header>
-<main>
-<div class="hero"><img src="/v7/fotos/fuji-cima-1200.webp" srcset="/v7/fotos/fuji-cima-1200.webp 1200w,/v7/fotos/fuji-cima.webp 2720w" sizes="100vw" alt="{t['alt_foto']}" width="2720" height="1530" fetchpriority="high"><div class="wrap"><p class="k">{t['kicker']}</p><h1>{h1}</h1><p class="sub">{t['sub']}</p><div class="cifras">{cifras}</div><button class="mantener" type="button" aria-label="{t['v_mant']}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="b" cx="60" cy="60" r="54"/><circle class="r" cx="60" cy="60" r="54"/></svg><span>{t['v_mant']}</span></button></div></div>
-<section id="ruta"><div class="wrap viaje-cab"><p class="k">{t['v_cab_k']}</p><h2>{t['v_cab_h']}</h2><p class="lead">{t['v_cab_p']}</p></div>
-<div class="marco"><iframe src="/v7/fuji-viaje/" title="{t['v_cab_h']}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-<ol class="lista-seo">{lista}</ol><script type="application/json" id="st-data">{stj}</script><p class="wrap fuente">{t['v_fuente']}</p></section>
-<section id="plan"><div class="wrap"><p class="k">{t['v_plan_k']}</p><h2>{t['v_plan_h']}</h2><p class="lead">{t['v_plan_p']}</p>{perfil_svg(t)}{fotos}{est}</div></section>
-<section id="pasos" class="claro"><div class="wrap"><p class="k">{t['pasos_k']}</p><h2>{t['pasos_h']}</h2><p class="lead">{t['pasos_p']}</p>
-<ol class="pasos">{pasos}</ol><div class="tot"><span>{t['total'].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nota">{t['prov']}</p></div></section>
-<section><div class="wrap cols"><div><p class="k">{t['fechas_k']}</p><h2>{t['fechas_h']}</h2><p class="lead">{t['fechas_p']}</p><ul class="l f" style="margin-top:20px">{fechas}</ul></div>
-<div><p class="k">{t['incl_k']}</p><h2>{t['incl_h']}</h2><ul class="l" style="margin-top:20px">{incl}</ul></div></div></section>
-<section><div class="wrap"><h2>{t['faq_h']}</h2>{faq}</div></section>
-<section class="cta"><div class="wrap"><h2>{t['cta_h']}</h2><p class="lead">{t['cta_p']}</p><a class="btn" href="{wa}" rel="noopener">{t['cta']}</a></div></section>
-</main>
-<footer><div class="wrap">© Tony Kansai Guide · <a href="/{lang}/">tonykansaiguide.com</a></div></footer>
-<script>document.querySelector(".mantener")?.addEventListener("click",()=>document.getElementById("ruta").scrollIntoView({{behavior:"smooth"}}))</script>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.15}});
-document.querySelectorAll('.reveal,#plan').forEach(x=>io.observe(x));
-</script>
-</body>
-</html>
-'''
+    faq = ''.join(f'<details><summary>{H.escape(q)}</summary><p>{H.escape(a)}</p></details>' for q, a in t['faq'])
+    ov = (f'<div class="rsv" id="reservar" role="dialog" aria-modal="true"><button class="x" type="button">{BTN[lang][1]}</button><div class="in">'
+          f'<h2>{t["pasos_h"]}</h2><p>{t["pasos_p"]}</p>{pasos}<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nt">{t["prov"]}</p>'
+          f'<h2>{t["fechas_h"]}</h2><p>{t["fechas_p"]}</p><ul>{"".join(f"<li>{x}</li>" for x in SALIDAS)}</ul>'
+          f'<h2>{t["incl_k"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in t["incl"])}</ul><h2>{t["faq_h"]}</h2>{faq}'
+          f'<h2>{t["cta_h"]}</h2><p><a class="b" href="{wa}" rel="noopener">{t["cta"]}</a></p></div></div>'
+          f'<button class="rsv-open" type="button" data-rsv-open>{BTN[lang][0]}</button>')
+    body = body.replace('</body>', ov + OV_JS + '</body>')
+    return head + body
 
 for lang in T:
     d = RAIZ / 'public' / lang / 'fuji'
     d.mkdir(parents=True, exist_ok=True)
-    (d / 'index.html').write_text(pagina(lang), encoding='utf-8')
+    (d / 'index.html').write_text(journal(lang), encoding='utf-8')
     print('ok', d / 'index.html', 'indexable' if PUBLICAR else 'noindex')
