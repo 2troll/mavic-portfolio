@@ -253,6 +253,30 @@ EST_CSS = """
 .rsv-card .b{display:inline-block;border:1px solid #fff;color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}.rsv-card .b:hover{background:#fff;color:#000}
 .rsv-card .tot{display:flex;margin-top:8px;justify-content:space-between;border-top:1px solid #fff;padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.8;font-size:12px;margin:0 0 6px}.rsv-card .nt:last-of-type{margin-bottom:14px}
 .final{overflow:auto}.final .final__text{grid-column:10/-2!important;text-align:left!important;margin:0!important}
+/* estilo del creador: sin cajas, texto blanco con halo, Dela Gothic en cifras, kicker naranja con filetes, botones redondos con anillo punteado como el círculo de «Empezar» */
+.rsv-top,.rsv-bot,.rsv-nt{background:none!important;padding:0!important;text-shadow:0 0 14px rgba(20,12,24,.55),0 1px 2px rgba(20,12,24,.6)}
+.rsv-top{max-width:36vw}.rsv-card h2{font-size:clamp(24px,2.6vw,38px);text-transform:none}
+.rsv-card .l{font-size:14px;opacity:.92}
+.rsv-card .p{grid-template-columns:1fr auto auto;gap:14px;padding:8px 0!important;border-top:1px solid rgba(255,255,255,.4)}
+.rsv-card .p .k{display:block;color:#ff8a6e;font-size:11px;letter-spacing:.14em;margin-bottom:2px}
+.rsv-card .p>b{font:400 22px/1 "Dela Gothic One","DM Sans",sans-serif}
+.rsv-card .p div b{font-size:14px;font-weight:600}
+.rsv-card .b{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;margin:6px;border:1px solid #fff;border-radius:50%;background:none;font:400 12px "DM Sans",sans-serif;letter-spacing:.04em;text-shadow:inherit}
+.rsv-card .b::before{content:"";position:absolute;inset:-6px;border:1px dotted rgba(255,255,255,.7);border-radius:50%;transition:transform .6s}
+.rsv-card .b:hover::before{transform:rotate(90deg) scale(1.08)}
+.rsv-card .tot{border-top:1px solid #fff;font:400 18px/1.2 "Dela Gothic One","DM Sans",sans-serif;padding-top:10px}
+.rsv-card .tot .b{width:auto;height:auto;border-radius:999px;padding:10px 18px;margin:0;font:600 13px "DM Sans",sans-serif}.rsv-card .tot .b::before{display:none}
+.rsv-nt .nt{opacity:.92!important}
+.rsv-top,.rsv-bot,.rsv-nt{opacity:0;transform:translateY(8px);transition:opacity .9s .5s,transform .9s .5s}
+.__final .rsv-top,.__final .rsv-bot,.__final .rsv-nt{opacity:1;transform:none}
+.rsv-top,.rsv-bot,.rsv-nt{text-shadow:0 0 5px rgba(20,12,24,.85),0 0 14px rgba(20,12,24,.65),0 1px 2px rgba(20,12,24,.8)!important}
+.rsv-grid{grid-template-columns:1fr!important}
+.rsv-card .p{grid-template-columns:1fr auto auto;gap:12px;padding:3px 0!important}
+.rsv-card .p .k{display:inline;margin:0 8px 0 0}.rsv-card .p div small{display:inline!important;margin-left:6px}
+.rsv-card .p>b{font-size:19px}
+.rsv-card .b{width:42px;height:42px;margin:5px;font-size:11px}.rsv-card .b::before{inset:-5px}
+.rsv-card .tot{margin-top:6px;padding-top:8px;font-size:16px}
+.rsv-card .tot{font-size:14px!important;flex-wrap:nowrap!important;justify-content:space-between}.rsv-bot{bottom:2vh!important;right:9vw!important}.rsv-card .tot .b{white-space:nowrap}
 @media (aspect-ratio <= 1){.rsv-card{display:block}.rsv-top,.rsv-bot{position:static;background:none;padding:4px 6px}.rsv-grid{display:block}.rsv-nt{position:static;background:none;width:auto}.final .final__text{grid-column:1/-1!important}.rsv-card .p{grid-template-columns:1fr auto}.rsv-card .p .b{grid-column:1/-1;text-align:center}}
 """
 
@@ -362,7 +386,8 @@ def journal(lang):
     pasos = ''
     for k, v, u in PASOS:
         nm, ds = t['paso'][k]
-        pasos += f'<div class="p"><div><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank">Wise</a></div>'
+        n_ = PASOS.index((k, v, u)) + 1
+        pasos += f'<div class="p"><div><span class="k">0{n_}</span><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank"><span>Wise</span></a></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
     nt = ''.join(f'<p class="nt">{H.escape(x)}</p>' for x in PROV[lang])
     card = (f'<div class="rsv-card"><div class="rsv-top"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p></div>'
