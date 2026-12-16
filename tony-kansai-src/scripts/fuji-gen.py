@@ -24,6 +24,7 @@ PASOS = [  # (clave, importe en yenes, multiplicador: 'g' por grupo, 'p' por per
     ('guia', 47600, 'g'),
 ]
 EJEMPLO_PERSONAS = 2
+MES0 = {'es': 'ene feb mar abr may jun jul ago sep oct nov dic', 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec', 'fr': 'janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.'}
 SALIDAS = ['2027-07-17', '2027-07-31', '2027-08-07', '2027-08-21']  # sábado→domingo
 # Altitudes en m. Cima y 5.ª estación son oficiales; el resto ≈ aproximado.
 PERFIL = [(0, 2305), (1.0, 2390), (3.2, 2700), (5.0, 3100), (6.5, 3400), (7.6, 3776), (14, 2305)]
@@ -84,7 +85,7 @@ T = {
   paso=dict(plaza=('Your place in the group','Holds your date and your spot. It lets us reserve the hut for everyone.'),
             cabana=('Bed in the high hut','We book your bed plus the hut dinner and breakfast. This is what sells out first.'),
             tasa=('Trail access and conservation fee','The fee to enter the route. Paid per person and handled by us.'),
-            guia=('Guide and transport','A mountain guide with you the whole climb, plus return transport. This one comes last.')),
+            guia=('Guide and transport','A mountain guide with you the whole climb, plus return transport. Paid last.')),
   pagar='Pay with Revolut', total='Total per person', prov='⚠ Prices are provisional until dates are published.',
   fechas_k='Departures', fechas_h='2027 dates.', fechas_p='Leave Saturday, back Sunday. If your date is not here, write to us.',
   incl_k='All ready', incl_h='What we take care of.',
@@ -115,10 +116,10 @@ T = {
   ],
   pasos_k='Réservation par étapes', pasos_h='Vous payez chaque chose séparément.',
   pasos_p='Un montant fixe par étape, via Revolut. Chaque paiement confirme une vraie partie de l’expédition : votre place, votre lit en altitude, la taxe d’accès et le guide.',
-  paso=dict(plaza=('Votre place dans le groupe','Bloque votre date et votre place. Elle nous permet de réserver le refuge pour tous.'),
+  paso=dict(plaza=('Votre place dans le groupe','Elle bloque votre date et votre place. Elle nous permet de réserver le refuge pour tous.'),
             cabana=('Lit au refuge d’altitude','Nous réservons votre lit, plus le dîner et le petit-déjeuner du refuge. C’est ce qui part en premier.'),
             tasa=('Taxe d’accès et de préservation','La taxe d’entrée sur le parcours. Payée par personne et gérée par nous.'),
-            guia=('Guide et transport','Un guide de montagne avec vous pendant toute l’ascension et le transport aller-retour. Cette étape vient en dernier.')),
+            guia=('Guide et transport','Un guide de montagne avec vous pendant toute l’ascension et le transport aller-retour. À régler en dernier.')),
   pagar='Payer avec Revolut', total='Total par personne', prov='⚠ Montants provisoires jusqu’à la publication des dates.',
   fechas_k='Départs', fechas_h='Dates 2027.', fechas_p='Départ le samedi, retour le dimanche. Si votre date n’y est pas, écrivez-nous.',
   incl_k='Tout est prêt', incl_h='Ce dont nous nous occupons.',
@@ -154,7 +155,7 @@ VIAJE = {
 for _l in VIAJE: T[_l].update({'v_' + a: b for a, b in VIAJE[_l].items()})
 
 UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'fr': {'g': 'par groupe (jusqu’à 6)', 'p': 'par personne'}}
-NEW = {'es': ('¿Qué tiempo hace en el Fuji?', 'En la cima hace casi 0 °C incluso en verano y el viento enfría aún más. En verano son habituales las tormentas de tarde: el guía decide el plan B según el parte.', '¿Qué normas hay para subir el Fuji?', 'La ruta Yoshida abre del 1 de julio al 10 de septiembre. La tasa de 4.000 ¥ se paga en las puertas de la 5.ª estación, con vigilancia las 24 horas, y la cabaña se reserva aparte. ⚠ Hay un tope diario de personas (unas 4.000 según un documento anterior).'), 'en': ('What is the weather like on Fuji?', 'The summit is close to 0 °C even in summer, and wind makes it feel colder. Afternoon storms are common in summer: the guide decides the plan B from the forecast.', 'What are the rules for climbing Fuji?', 'The Yoshida trail is open from 1 July to 10 September. The ¥4,000 fee is paid at the gates of the 5th station, which are guarded 24 hours, and the hut is booked separately. ⚠ There is a daily cap on climbers (about 4,000 per an earlier document).'), 'fr': ('Quel temps fait-il sur le Fuji ?', 'Au sommet, il fait près de 0 °C même en été, et le vent refroidit encore. Les orages d’après-midi sont fréquents en été : le guide décide du plan B selon la météo.', 'Quelles sont les règles pour gravir le Fuji ?', 'La voie Yoshida est ouverte du 1er juillet au 10 septembre. La taxe de 4 000 ¥ se paie aux portes de la 5e station, surveillées 24 h sur 24, et le refuge se réserve à part. ⚠ Il existe un plafond quotidien de randonneurs (environ 4 000 selon un document antérieur).')}
+NEW = {'es': ('¿Qué tiempo hace en el Fuji?', 'En la cima hace casi 0 °C incluso en verano y el viento enfría aún más. En verano son habituales las tormentas de tarde: el guía decide el plan B según el parte.', '¿Qué normas hay para subir el Fuji?', 'La ruta Yoshida abre del 1 de julio al 10 de septiembre. La tasa de 4.000 ¥ se paga en las puertas de la 5.ª estación, con vigilancia las 24 horas, y la cabaña se reserva aparte. ⚠ Hay un tope diario de personas en la ruta Yoshida; te avisamos si afecta a tu fecha.'), 'en': ('What is the weather like on Fuji?', 'The summit is close to 0 °C even in summer, and wind makes it feel colder. Afternoon storms are common in summer: the guide decides the plan B from the forecast.', 'What are the rules for climbing Fuji?', 'The Yoshida trail is open from 1 July to 10 September. The ¥4,000 fee is paid at the gates of the 5th station, which are guarded 24 hours, and the hut is booked separately. ⚠ There is a daily cap on climbers on the Yoshida trail; we tell you if it affects your date.'), 'fr': ('Quel temps fait-il sur le Fuji ?', 'Au sommet, il fait près de 0 °C même en été, et le vent refroidit encore. Les orages d’après-midi sont fréquents en été : le guide décide du plan B selon la météo.', 'Quelles sont les règles pour gravir le Fuji ?', 'La voie Yoshida est ouverte du 1er juillet au 10 septembre. La taxe de 4 000 ¥ se paie aux portes de la 5e station, surveillées 24 h sur 24, et le refuge se réserve à part. ⚠ Il existe un plafond quotidien de randonneurs sur la voie Yoshida ; nous vous prévenons s’il touche votre date.')}
 EX = {
  'es': dict(total='Ejemplo: grupo de {n} personas', 
    pasos_p='Importe fijo por paso, por Revolut. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
@@ -212,14 +213,17 @@ UI = {'es': {'Start': 'Empezar', 'Click and hold': 'Mantén pulsado', 'Close': '
 STAMP = {'es': 'Aquí se estampa el sello de hierro en tu bastón de peregrino.',
          'en': 'Here the iron-brand stamp is pressed onto your walking stick.',
          'fr': 'Ici, le tampon de fer est pressé sur votre bâton de marche.'}
-PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web; 30 % de señal, resto un mes antes).',
+PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (30 % de señal, resto un mes antes).',
                'Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (rango 2026 publicado: 10.000–15.000 ¥ según cabaña; lo fijan ellas) y tasa ✅ 4.000 ¥ por persona (cifra oficial 2026 de la prefectura de Yamanashi; la de 2027 aún no se ha publicado).',
+               'Cancelación del guía: gratis hasta 72 h antes de la salida; con menos de 72 h nos quedamos la mitad de la tarifa del guía. Cabaña y tasa siguen sus propias condiciones, que te damos por escrito antes de pagar.',
                'Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos.'],
-        'en': ["Guide ✅ ¥68,000 per group (this site's hiking rate; 30% deposit, balance one month before).",
+        'en': ["Guide ✅ ¥68,000 per group (30% deposit, balance one month before).",
                'Hut ⚠ ¥14,000 per person with dinner and breakfast (published 2026 range: ¥10,000–15,000 depending on the hut; set by the huts) and fee ✅ ¥4,000 per person (official 2026 figure from Yamanashi Prefecture; 2027 not yet published).',
+               'Guide cancellation: free up to 72 hours before departure; under 72 hours we keep half of the guide fee. Hut and trail fee follow their own terms, given to you in writing before you pay.',
                'We confirm the exact amount before charging. Each step link is for 1 person: for more, message us.'],
-        'fr': ['Guide ✅ 68 000 ¥ par groupe (tarif randonnée de ce site ; acompte de 30 %, solde un mois avant).',
-               'Refuge ⚠ 14 000 ¥ par personne avec dîner et petit-déjeuner (fourchette publiée 2026 : 10 000–15 000 ¥ selon le refuge ; fixée par eux) et taxe ✅ 4 000 ¥ par personne (chiffre officiel 2026 de la préfecture de Yamanashi ; 2027 pas encore publié).',
+        'fr': ['Guide ✅ 68 000 ¥ par groupe (acompte de 30 %, solde un mois avant).',
+               'Refuge ⚠ 14 000 ¥ par personne avec dîner et petit-déjeuner (fourchette publiée 2026 : 10 000–15 000 ¥ selon le refuge ; fixée par les refuges) et taxe ✅ 4 000 ¥ par personne (chiffre officiel 2026 de la préfecture de Yamanashi ; celle de 2027 n’est pas encore publiée).',
+               'Annulation du guide : gratuite jusqu’à 72 h avant le départ ; à moins de 72 h, nous gardons la moitié du tarif du guide. Refuge et taxe suivent leurs propres conditions, communiquées par écrit avant le paiement.',
                'Nous confirmons le montant exact avant d’encaisser. Le lien de chaque étape est pour 1 personne : pour plus, écrivez-nous.']}
 # Dato real «cómo se paga» (30 % de señal, resto un mes antes: ya está en PROV)
 PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'fr': 'Acompte 30 % · solde un mois avant'}
@@ -237,6 +241,14 @@ FONT_CSS = """
 .info__dates{font-size:13px!important}.info__price{font-size:19px!important}.tk-ficha .m{font-size:13px}.tk-ficha .f b{font-size:16px}
 .rsv-card h2{font-size:clamp(20px,2.1vw,30px)!important}.rsv-card .p>b{font-size:18px!important}.rsv-card .tot{font-size:14px!important}.rsv-card .p div b{font-size:13px!important}.rsv-fm h3{font-size:21px}
 @media (aspect-ratio <= 1){.info__dates,.info__price{display:none!important}html body .info__more .info__more-text+.info__more-text{display:none!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff8a6e;outline-offset:2px}
+@media (aspect-ratio<=1){html body .rsv-card{bottom:calc(64px + env(safe-area-inset-bottom))!important;max-height:min(54dvh,calc(100dvh - 140px))!important}
+html body .info__more{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+.rsv-fm{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom))}
+.rsv-fm form{max-height:none!important;margin:auto}
+.rsv-fm input,.rsv-fm select,.rsv-fm .acts button{min-height:44px}
+.rsv-fm .row{flex-wrap:wrap}.rsv-fm .row>div{flex:1 1 140px}
+html body .rsv-card .p .b{min-height:40px;display:inline-flex;align-items:center;justify-content:center}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.rsv-card,.rsv-fm,.info__item{transition:none!important;animation:none!important}}
 @media (aspect-ratio <= 1){html body .rsv-card{position:fixed!important;left:8px;right:8px;bottom:64px;max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(246,240,228,.95)!important;color:#1c1b19!important;border:1px solid rgba(28,27,25,.25);border-radius:14px;padding:12px 14px;margin:0;z-index:5}html body .rsv-card>*,html body .rsv-card .rsv-top,html body .rsv-card .rsv-bot,html body .rsv-card .rsv-grid,html body .rsv-card .rsv-nt{width:100%!important;max-width:none!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}html body .rsv-card *{color:inherit!important;border-color:rgba(28,27,25,.22)!important}html body .rsv-card .p{display:grid!important;grid-template-columns:1fr auto auto!important;align-items:center;gap:6px 8px;padding:7px 0}html body .rsv-card .p>b,html body .rsv-card .p div b{font-size:15px!important}html body .rsv-card .p .b{grid-column:auto!important;width:auto!important;height:auto!important;padding:6px 12px!important;margin:0!important;font-size:11px!important;background:#b3261e!important;color:#fff!important;border:0!important;border-radius:999px!important}html body .rsv-card .b{background:#b3261e!important;color:#fff!important;border:0!important}html body .rsv-card .tot .b{padding:10px 16px!important}html body .rsv-sg img.f{filter:none!important;width:min(150px,40vw)}html body .rsv-sg .sl{background:#fff}html body .rsv-nt{font-size:11px!important;line-height:1.35!important}}
 @media (aspect-ratio <= 1){html body .info__more{left:10px!important;right:auto!important;width:min(200px,52vw)!important;bottom:100px!important;display:flex!important;flex-direction:column!important;gap:4px;background:rgba(8,12,22,.2)!important;border-radius:14px;padding:10px 14px!important;box-sizing:border-box}html body .info__more .info__more-text{width:auto!important;max-height:none!important;font-size:13px!important;line-height:1.4!important;-webkit-line-clamp:4!important;color:#fff!important;padding:0!important;position:static!important}html body .info__more .info__more-text+.info__more-text{font-family:"Dela Gothic One",sans-serif;font-size:13px!important;-webkit-line-clamp:1!important;color:#f3c7bd!important}}
@@ -336,7 +348,7 @@ def limpia(x):
 
 def form_html(lang, wa):
     f = FORM[lang]
-    fechas = ''.join(f'<option>{d[8:]}/{d[5:7]}/{d[:4]}</option>' for d in SALIDAS)
+    fechas = ''.join(f'<option>{int(d[8:])} {MES0[lang].split()[int(d[5:7])-1]} {d[:4]}</option>' for d in SALIDAS)
     langs = ''.join(f'<option>{x}</option>' for x in f['ls'])
     return (f'<div class="rsv-fm" id="rsvfm" data-wa="https://wa.me/{WA}" data-m="{H.escape(f["m"], quote=True)}"><form onsubmit="return false"><h3>{f["h"]}</h3>'
             f'<label>{f["n"]}</label><input name="n" required autocomplete="name">'
@@ -408,8 +420,10 @@ def journal(lang):
         v, u = pr[k]; return ('⚠ ' if warn else '') + f'{yen(v, lang)} · {UN[lang][u]}'
     # en árabe cada fecha va aislada de izquierda a derecha (LRI…PDI) para que dd/mm/aaaa no se invierta
     iso = lambda x: x
-    fechas_ = ' · '.join(iso(f'{d[8:]}/{d[5:7]}/{d[:4]}') for d in SALIDAS)
-    d0 = SALIDAS[0]; prim = iso(f'{d0[8:]}/{d0[5:7]}/{d0[:4]}')
+    MES = {'es': 'ene feb mar abr may jun jul ago sep oct nov dic', 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec', 'fr': 'janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.'}
+    fd = lambda d: f'{int(d[8:])} {MES[lang].split()[int(d[5:7])-1]} {d[:4]}'  # sin dd/mm ambiguo
+    fechas_ = ' · '.join(fd(d) for d in SALIDAS)
+    d0 = SALIDAS[0]; prim = fd(d0)
     cif_ = t['cifras']; tot_ej = f"{t['total'].format(n=EJEMPLO_PERSONAS)}: {yen(total, lang)}"
     cf = lambda i: f'{cif_[i][0]} · {cif_[i][1]}'  # dato real de las cifras de portada (con su ⚠ si lo lleva)
     # (kicker, texto principal, dato). El sello solo en la estación 2; en el resto, un dato real de los datos.
@@ -467,15 +481,17 @@ def journal(lang):
             body = re.sub(r'(>\s*)' + re.escape(en) + r'(\s*<)', lambda m: m.group(1) + loc + m.group(2), body)
     body = body.replace('</body>', '''<script>(function(){var T=null,A=0,R=0;function st(){var c=window.scrollY,d=T-c;if(Math.abs(d)<1){window.scrollTo(0,T);A=0;return}window.scrollTo({top:c+d*.12+Math.sign(d)*.5,behavior:"instant"});A=requestAnimationFrame(st)}
 function go(dy){var m=document.documentElement.scrollHeight-innerHeight;T=Math.max(0,Math.min(m,(A?T:window.scrollY)+dy));if(!A)A=requestAnimationFrame(st)}
-["wheel","touchstart","pointerdown"].forEach(function(t){addEventListener(t,function(){if(A){cancelAnimationFrame(A);A=0}},{passive:true})});
-addEventListener("keydown",function(e){var x=e.target&&e.target.tagName;if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(x)||document.querySelector(".rsv-fm.on")||e.metaKey||e.ctrlKey||e.altKey)return;
+["wheel","touchstart","pointerdown","hashchange"].forEach(function(t){addEventListener(t,function(){if(A){cancelAnimationFrame(A);A=0}},{passive:true})});
+addEventListener("keydown",function(e){var x=e.target&&e.target.tagName;if(/INPUT|TEXTAREA|SELECT|BUTTON|^A$|SUMMARY/.test(x)||e.defaultPrevented||(e.target&&e.target.isContentEditable)||matchMedia("(prefers-reduced-motion:reduce)").matches||document.querySelector(".rsv-fm.on")||e.metaKey||e.ctrlKey||e.altKey)return;
 var k=e.key,h=innerHeight;if(k==="ArrowDown")go(Math.round(h*.7));else if(k==="ArrowUp")go(-Math.round(h*.7));else if(k==="PageDown"||(k===" "&&!e.shiftKey))go(Math.round(h*1.6));else if(k==="PageUp"||(k===" "&&e.shiftKey))go(-Math.round(h*1.6));else if(k==="Home"){T=0;go(0)}else if(k==="End"){T=document.documentElement.scrollHeight;go(0)}else return;e.preventDefault()})})()</script>''' + '''<script>(function(){var m=document.getElementById("rsvfm");if(!m)return;var b=document.querySelector(".js-fm");
-b.addEventListener("click",function(e){e.preventDefault();m.classList.add("on")});
+var pv=null;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+b.addEventListener("click",function(e){e.preventDefault();pv=document.activeElement;m.classList.add("on");var i=m.querySelector("input");if(i)i.focus()});
+m.addEventListener("keydown",function(e){if(e.key==="Escape"){m.classList.remove("on");if(pv)pv.focus()}});
 ["keydown","keyup","wheel","touchstart","touchmove","pointerdown"].forEach(function(t){m.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
 m.querySelector(".no").onclick=function(){m.classList.remove("on")};
 m.querySelector("form").onsubmit=function(e){e.preventDefault();var f=e.target,v=function(k){return (f.elements[k].value||"-")};
-var t=m.dataset.m.replace("{n}",v("n")).replace("{p}",v("p")).replace("{d}",v("d")).replace("{l}",v("l")).replace("{x}",v("x")).replace("{o}",v("o"));
-window.open(m.dataset.wa+"?text="+encodeURIComponent(t),"_blank","noopener");m.classList.remove("on")}})()</script>''' + '<script>(function(){var h=document.documentElement,f=function(){h.dataset.st=/^#\\d/.test(location.hash)?"1":"0"};setInterval(f,400);f()})()</script></body>', 1)
+var t=m.dataset.m.replace(/\{([npdlxo])\}/g,function(_,k){return v(k)});
+var u=m.dataset.wa+"?text="+encodeURIComponent(t);if(!window.open(u,"_blank","noopener"))location.href=u;m.classList.remove("on")}})()</script>''' + '<script>(function(){var h=document.documentElement,f=function(){h.dataset.st=/^#\\d/.test(location.hash)?"1":"0"};setInterval(f,400);f()})()</script></body>', 1)
     isl = lambda x: x
     ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(isl(a))}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
     lg = '<div class="lg">' + ' · '.join(f'<a href="{T[l]["url"]}/" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{l.upper()}</a>' for l in T) + '</div>'
