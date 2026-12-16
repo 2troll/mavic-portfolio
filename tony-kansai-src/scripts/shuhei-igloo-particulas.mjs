@@ -61,41 +61,45 @@ const CONF = {
 // Créditos finales por idioma (solo datos dados por Luigi; precios: clases 6.000 ¥/h, resto acordado antes)
 const CRED = {
   ja: { hint: 'スクロールかスワイプで進む · 石をタップすると開きます', title: 'しゅうへい', sub: '日本語・フランス語・スペイン語・英語のサポート', btn: 'クレジット', close: '閉じる', end: 'ご相談はLINEまたはWhatsAppへ',
+    rv: { t: 'ご予約', n: 'お名前', s: 'ご希望', so: ['レッスン', '通訳・翻訳', '手続き・同行', 'その他'], f: '形式', fo: ['オンライン', '対面', '公園を歩きながら'], l: '言語', lo: ['日本語', 'フランス語', 'スペイン語', '英語'], d: '希望日・時間', m: 'ご用件・レベルなど', go: 'LINEで送る', ok: 'メッセージをコピーしました。LINEのトークに貼り付けて送信してください。', hi: 'こんにちは、しゅうへいさんに予約したいです。', c: '閉じる' },
     rows: [['言語', '日本語（母語）', 'フランス語 C1', 'スペイン語 B2（学習中）', '英語 TOEIC 880（会話は未評価）'],
       ['レッスン', 'オンラインまたは対面（公園を歩きながらも可）', '1時間 6,000円'],
       ['通訳・翻訳', '個人のお客様も企業も'],
       ['手続き・仲介', '役所などの手続き、企業や代理店との橋渡し', '料金は開始前に合意'],
       ['お支払い', 'Wise · Revolut · 現金'],
       ['対象外', '宣誓翻訳と法律相談は行いません'],
-      ['ご連絡', 'LINE', 'WhatsApp +34 634 193 106'],
-      ['制作', 'Tony Hanma', '3Dシーン: igloo.inc を所有者の許可を得て改変', '画像: Wikimedia Commons（パブリックドメイン）']] },
+      ['ご連絡', 'LINE'],
+      ['制作', 'デザイン・開発: Hanma Labs']] },
   es: { hint: 'Desliza o usa la rueda para avanzar · toca una piedra para abrirla', title: 'Shuhei', sub: 'Idiomas y gestiones en Japón', btn: 'Créditos', close: 'Cerrar', end: 'Escribe por LINE o WhatsApp',
+    rv: { t: 'Reserva', n: 'Nombre', s: 'Servicio', so: ['Clase', 'Interpretación o traducción', 'Gestiones y acompañamiento', 'Otro'], f: 'Formato', fo: ['En línea', 'En persona', 'Caminando por un parque'], l: 'Idioma', lo: ['Japonés', 'Francés', 'Español', 'Inglés'], d: 'Fecha y hora deseadas', m: 'Qué necesitas, tu nivel…', go: 'Enviar por LINE', ok: 'Mensaje copiado. Pégalo en el chat de LINE y envíalo.', hi: 'Hola, quiero reservar con Shuhei.', c: 'Cerrar' },
     rows: [['Idiomas', '日本語 nativo', 'Français C1', 'Español B2 (en curso)', 'English TOEIC 880 (sin oral)'],
       ['Clases', 'Online o presencial (también paseando por el parque)', '6.000 ¥ la hora'],
       ['Interpretación y traducción', 'Para personas y para empresas'],
       ['Trámites y mediación', 'Gestiones y puente con empresas y agentes', 'Precio acordado antes de empezar'],
       ['Pago', 'Wise · Revolut · efectivo'],
       ['No incluido', 'Traducción jurada y asesoría legal'],
-      ['Contacto', 'LINE', 'WhatsApp +34 634 193 106'],
-      ['Créditos', 'Producción: Tony Hanma', 'Escena 3D: igloo.inc, adaptada con permiso de sus titulares', 'Imágenes: Wikimedia Commons, dominio público']] },
+      ['Contacto', 'LINE'],
+      ['Créditos', 'Diseño y desarrollo: Hanma Labs']] },
   fr: { hint: 'Faites défiler pour avancer · touchez une pierre pour l’ouvrir', title: 'Shuhei', sub: 'Langues et démarches au Japon', btn: 'Générique', close: 'Fermer', end: 'Écrivez sur LINE ou WhatsApp',
+    rv: { t: 'Réserver', n: 'Nom', s: 'Service', so: ['Cours', 'Interprétariat ou traduction', 'Démarches et accompagnement', 'Autre'], f: 'Format', fo: ['En ligne', 'En présentiel', 'En marchant dans un parc'], l: 'Langue', lo: ['Japonais', 'Français', 'Espagnol', 'Anglais'], d: 'Date et heure souhaitées', m: 'Votre besoin, votre niveau…', go: 'Envoyer par LINE', ok: 'Message copié. Collez-le dans la discussion LINE puis envoyez-le.', hi: 'Bonjour, je souhaite réserver avec Shuhei.', c: 'Fermer' },
     rows: [['Langues', '日本語 langue maternelle', 'Français C1', 'Español B2 (en cours)', 'English TOEIC 880 (sans oral)'],
       ['Cours', 'En ligne ou en personne (même en marchant au parc)', '6 000 ¥ de l’heure'],
       ['Interprétation et traduction', 'Pour les particuliers et les entreprises'],
       ['Démarches et médiation', 'Formalités, lien avec entreprises et agents', 'Tarif convenu avant de commencer'],
       ['Paiement', 'Wise · Revolut · espèces'],
       ['Non inclus', 'Traduction assermentée et conseil juridique'],
-      ['Contact', 'LINE', 'WhatsApp +34 634 193 106'],
-      ['Générique', 'Production : Tony Hanma', 'Scène 3D : igloo.inc, adaptée avec l’accord de ses titulaires', 'Images : Wikimedia Commons, domaine public']] },
+      ['Contact', 'LINE'],
+      ['Générique', 'Conception et développement : Hanma Labs']] },
   en: { hint: 'Scroll or swipe to move on · tap a stone to open it', title: 'Shuhei', sub: 'Languages and errands in Japan', btn: 'Credits', close: 'Close', end: 'Message us on LINE or WhatsApp',
+    rv: { t: 'Book', n: 'Name', s: 'Service', so: ['Lesson', 'Interpreting or translation', 'Errands and accompaniment', 'Other'], f: 'Format', fo: ['Online', 'In person', 'Walking in a park'], l: 'Language', lo: ['Japanese', 'French', 'Spanish', 'English'], d: 'Preferred date and time', m: 'What you need, your level…', go: 'Send on LINE', ok: 'Message copied. Paste it in the LINE chat and send it.', hi: 'Hello, I would like to book with Shuhei.', c: 'Close' },
     rows: [['Languages', '日本語 native', 'Français C1', 'Español B2 (in progress)', 'English TOEIC 880 (no speaking test)'],
       ['Lessons', 'Online or in person (even walking in the park)', '6,000 yen per hour'],
       ['Interpreting and translation', 'For individuals and companies'],
       ['Paperwork and mediation', 'Errands, and a bridge to companies and agents', 'Price agreed before starting'],
       ['Payment', 'Wise · Revolut · cash'],
       ['Not included', 'Sworn translation and legal advice'],
-      ['Contact', 'LINE', 'WhatsApp +34 634 193 106'],
-      ['Credits', 'Production: Tony Hanma', '3D scene: igloo.inc, adapted with its owners’ permission', 'Images: Wikimedia Commons, public domain']] }
+      ['Contact', 'LINE'],
+      ['Credits', 'Design and development: Hanma Labs']] }
 };
 
 // ---- Exposición de la escena de igloo (T3 = intro_particles; `this.scene` es la escena F3) ----
@@ -285,6 +289,7 @@ st.textContent='.ig-nav{position:fixed;right:16px;bottom:18px;z-index:50;display
 +'.ig-lang{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:18px;background:rgba(28,34,64,.72);border:0;border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.18);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .2s ease;font:600 14px/1 "IBM Plex Mono",ui-monospace,monospace}.ig-lang a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 14px;border-radius:12px;text-shadow:0 1px 6px rgba(0,0,0,.35);letter-spacing:.05em;opacity:1}.ig-lang a:hover{background:rgba(255,255,255,.2);opacity:1}.ig-lang a[aria-current]{background:rgba(255,255,255,.88);color:#10131c;text-shadow:none;opacity:1}'
 +'.ig-cr{position:fixed;inset:0;z-index:80;background:rgba(6,8,16,.97);color:#fff;overflow:hidden;font-family:"IBM Plex Mono",ui-monospace,monospace;text-align:center;display:none}.ig-cr.on{display:block}.ig-cr-in{position:absolute;left:50%;width:min(760px,90vw);transform:translate(-50%,100vh);animation:igcr 52s linear forwards}.ig-cr h3{font:600 clamp(26px,4vw,40px)/1.2 inherit;margin:70px 0 14px;letter-spacing:.04em}.ig-cr h4{font:500 clamp(13px,1.6vw,16px)/1 inherit;margin:60px 0 12px;letter-spacing:.3em;opacity:.65;text-transform:uppercase}.ig-cr p{font-size:clamp(18px,2.4vw,26px);line-height:1.5;margin:6px 0}.ig-cr .fin{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}.ig-cr.fin .ig-cr-in{display:none}.ig-cr.fin .fin{display:flex}.ig-cr .fin h3{margin:0 0 8px}.ig-cr .btn{all:unset;cursor:pointer;padding:16px 28px;color:#fff;font-size:18px;letter-spacing:.06em;background:rgba(28,34,64,.72);border:0;border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.18);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .2s ease}.ig-cr .btn:hover,.ig-cr .btn:focus-visible{background:rgba(255,255,255,.3);}.ig-cr .x{all:unset;position:absolute;top:16px;right:18px;z-index:2;cursor:pointer;padding:12px 16px;color:#fff;font-size:15px;background:rgba(255,255,255,.12);border:0;border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.18);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .2s ease}@keyframes igcr{to{transform:translate(-50%,-100%)}}@media (prefers-reduced-motion:reduce){.ig-cr-in{animation:none;transform:translate(-50%,40px);position:relative;margin:0 auto;top:0;overflow:auto;height:100%}.ig-cr{overflow:auto}}';
 st.textContent+='body.ig-cr-open .ig-snow{display:none}.ig-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}body .ig-nav button,body .ig-hint,body .ig-lang{color:#0f2238;text-shadow:none;border:1px solid rgba(255,255,255,.85);border-top-color:#fff;background:linear-gradient(160deg,rgba(240,248,255,.86),rgba(168,200,230,.64));box-shadow:0 8px 24px rgba(40,70,110,.26),inset 0 1px 0 #fff,inset 0 -10px 18px rgba(131,161,197,.38)}body .ig-lang a{color:#0f2238}body .ig-lang a[aria-current]{background:#fff;color:#0f2238;box-shadow:0 1px 6px rgba(40,70,110,.3)}body .ig-nav button:hover,body .ig-lang a:hover{background:rgba(255,255,255,.9)}body .ig-cr .btn,body .ig-cr .x{color:#0f2238;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(240,248,255,.9),rgba(168,200,230,.7));box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 #fff,inset 0 -8px 14px rgba(131,161,197,.4)}';
+st.textContent+='.ig-rv{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(150,185,220,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ig-rv.on{display:flex}.ig-rv-box{width:min(440px,100%);max-height:92vh;overflow:auto;box-sizing:border-box;padding:24px;border-radius:20px;color:#0f2238;font-family:IBM Plex Mono,ui-monospace,monospace;border:1px solid rgba(255,255,255,.9);background:linear-gradient(160deg,rgba(244,250,255,.94),rgba(176,206,234,.82));box-shadow:0 24px 60px rgba(30,60,100,.4),inset 0 1px 0 #fff,inset 0 -18px 30px rgba(131,161,197,.35)}.ig-rv-box h3{margin:0 0 16px;font:600 20px/1.2 IBM Plex Mono,ui-monospace,monospace}.ig-rv-box label{display:block;margin:0 0 12px;font:500 13px/1.3 IBM Plex Mono,ui-monospace,monospace}.ig-rv-box input,.ig-rv-box select,.ig-rv-box textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.62);color:#0f2238;font:500 15px/1.3 IBM Plex Mono,ui-monospace,monospace}.ig-rv-box input:focus-visible,.ig-rv-box select:focus-visible,.ig-rv-box textarea:focus-visible,.ig-rv-go:focus-visible,.ig-rv-x:focus-visible{outline:3px solid #10131c;outline-offset:2px}.ig-rv-go,.ig-rv-x{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:12px;cursor:pointer;font:600 15px/1 IBM Plex Mono,ui-monospace,monospace;color:#0f2238;border:1px solid rgba(255,255,255,.95)}.ig-rv-go{background:#fff;box-shadow:0 6px 18px rgba(30,60,100,.3)}.ig-rv-x{background:rgba(255,255,255,.35)}.ig-rv-note{margin:10px 0 0;font:500 13px/1.45 IBM Plex Mono,ui-monospace,monospace;white-space:pre-wrap}body.ig-rv-open .ig-nav,body.ig-rv-open .ig-hint,body.ig-rv-open .ig-lang{display:none}';
 st.textContent+='body.ig-cr-open .ig-lang,body.ig-cr-open .ig-nav,body.ig-cr-open .ig-hint{display:none}.ig-nav button,.ig-cr .x{min-height:44px;min-width:44px;box-sizing:border-box}.ig-nav button:focus-visible,.ig-lang a:focus-visible,.ig-cr .btn:focus-visible,.ig-cr .x:focus-visible{outline:3px solid #10131c;outline-offset:2px;box-shadow:0 0 0 5px #fff}.ig-lang a:hover{background:rgba(255,255,255,.2)}@media(prefers-reduced-motion:reduce){.ig-nav button,.ig-hint,.ig-lang,.ig-cr .btn{transition:none}}@media(max-width:430px){.ig-lang a{font-size:13px;padding:0 10px}.ig-lang{max-width:96vw}.ig-nav{left:12px;right:12px;gap:8px;justify-content:flex-end;flex-wrap:wrap}.ig-nav button{padding:0 14px;font-size:14px}.ig-hint{max-width:80vw;font-size:13px;padding:10px 14px}}.ig-nav{bottom:max(18px,env(safe-area-inset-bottom))}.ig-hint{bottom:calc(78px + env(safe-area-inset-bottom))}';
 document.head.appendChild(st);
 var path=location.pathname,cur=['ja','es','fr','en'].filter(function(l){return path.indexOf('/shuhei/'+l+'/')===0})[0]||'ja';
@@ -293,10 +298,10 @@ var lb=document.createElement('nav');lb.className='ig-lang';lb.setAttribute('ari
 document.body.appendChild(lb);
 var d=document.createElement('div');d.className='ig-nav';d.setAttribute('role','navigation');
 var b1=document.createElement('button');b1.type='button';b1.textContent='↑ '+N[0];
-var b2=document.createElement('button');b2.type='button';b2.textContent=N[1]+' ↓';
+var b2=document.createElement('button');b2.type='button';b2.textContent=N[1];
 var bar=document.createElement('div');bar.className='ig-bar';
 function go(f){var k=window.__igCtl;if(!k)return;if(k.stopAutoCenter)k.stopAutoCenter();k.scroll.targetY2=f?window.__igMx:0;}
-b1.onclick=function(){go(0)};b2.onclick=function(){go(1)};
+b1.onclick=function(){go(0)};b2.onclick=function(){openRv()};
 d.appendChild(b1);d.appendChild(b2);document.body.appendChild(d);document.body.appendChild(bar);
 if(R&&R.hint){var hn=document.createElement('div');hn.className='ig-hint';hn.textContent=R.hint;document.body.appendChild(hn);setTimeout(function(){hn.classList.add('off')},14000);var hq=document.createElement('button');hq.type='button';hq.textContent='?';hq.setAttribute('aria-label',R.hint);hq.onclick=function(){hn.classList.remove('off');setTimeout(function(){hn.classList.add('off')},9000)};d.insertBefore(hq,b1);}
 // Créditos de película al llegar al final: una sola pasada, termina en una tarjeta con contacto
@@ -311,12 +316,31 @@ cr.appendChild(inn);
 var fin=el('div','fin');fin.appendChild(el('h3','',R.end));
 function btn(t,f){var b=el('button','btn',t);b.type='button';b.onclick=f;return b;}
 fin.appendChild(btn('LINE',function(){window.open(C.link,'_blank','noopener')}));
-fin.appendChild(btn('WhatsApp',function(){window.open('https://wa.me/34634193106','_blank','noopener')}));
+fin.appendChild(btn(R.rv?R.rv.t:N[1],function(){cr.classList.remove('on');document.body.classList.remove('ig-cr-open');openRv();}));
 fin.appendChild(btn('↑ '+N[0],function(){cr.classList.remove('on');document.body.classList.remove('ig-cr-open');go(0)}));
 cr.appendChild(fin);
 var x=el('button','x',R.close);x.type='button';x.onclick=function(){cr.classList.remove('on');document.body.classList.remove('ig-cr-open');if(window.__igCollapse)window.__igCollapse(false);};cr.appendChild(x);
 document.body.appendChild(cr);}
 function showCr(){if(!R)return;if(!cr)buildCr();cr.classList.remove('fin');var i=cr.querySelector('.ig-cr-in');i.style.animation='none';void i.offsetWidth;i.style.animation='';cr.classList.add('on');document.body.classList.add('ig-cr-open');shown=true;var xb=cr.querySelector('.x');if(xb)xb.focus();}
+var rv=null;
+function buildRv(){var Q=R&&R.rv;if(!Q)return;rv=el('div','ig-rv');rv.setAttribute('role','dialog');rv.setAttribute('aria-label',Q.t);
+var bx=el('form','ig-rv-box');bx.setAttribute('novalidate','');bx.appendChild(el('h3','',Q.t));
+function fld(lab,node){var w=el('label','',lab);w.appendChild(node);bx.appendChild(w);return node;}
+function sel(a){var z=document.createElement('select');a.forEach(function(t){var o=document.createElement('option');o.textContent=t;z.appendChild(o);});return z;}
+var inp=document.createElement('input');inp.type='text';inp.autocomplete='off';fld(Q.n,inp);
+var s1=fld(Q.s,sel(Q.so)),s2=fld(Q.f,sel(Q.fo)),s3=fld(Q.l,sel(Q.lo));
+var dd=document.createElement('input');dd.type='text';dd.autocomplete='off';fld(Q.d,dd);
+var mm=document.createElement('textarea');mm.rows=3;fld(Q.m,mm);
+var note=el('p','ig-rv-note','');var go=el('button','ig-rv-go',Q.go);go.type='submit';
+var cl=el('button','ig-rv-x',Q.c);cl.type='button';
+bx.appendChild(go);bx.appendChild(note);bx.appendChild(cl);rv.appendChild(bx);document.body.appendChild(rv);
+function shut(){rv.classList.remove('on');document.body.classList.remove('ig-rv-open');}
+cl.onclick=shut;rv.addEventListener('click',function(e){if(e.target===rv)shut();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rv.classList.contains('on'))shut();});
+bx.onsubmit=function(e){e.preventDefault();var t=Q.hi+String.fromCharCode(10)+(inp.value?Q.n+': '+inp.value+String.fromCharCode(10):'')+Q.s+': '+s1.value+String.fromCharCode(10)+Q.f+': '+s2.value+String.fromCharCode(10)+Q.l+': '+s3.value+String.fromCharCode(10)+(dd.value?Q.d+': '+dd.value+String.fromCharCode(10):'')+(mm.value?mm.value:'');
+var done=function(){note.textContent=Q.ok;window.open(C.link,'_blank','noopener');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){note.textContent=t;});}else{note.textContent=t;}};}
+function openRv(){if(!R||!R.rv)return go(1);if(!rv)buildRv();rv.classList.add('on');document.body.classList.add('ig-rv-open');var f=rv.querySelector('input');if(f)f.focus();}
 if(R){var cb=document.createElement('button');cb.type='button';cb.textContent=R.btn;cb.style.display='none';d.insertBefore(cb,b2);cb.onclick=showCr;}
 var sn=document.createElement('canvas');sn.className='ig-snow';document.body.appendChild(sn);
 (function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){sn.style.display='none';return;}

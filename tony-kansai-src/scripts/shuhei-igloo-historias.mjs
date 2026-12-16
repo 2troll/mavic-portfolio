@@ -46,7 +46,8 @@ export const HISTORIAS = {
         '日本語の勉強で、文法も単語も分かるのに、いざ話そうとすると言葉が出てこない。多くの学習者が通る道です。理由はかんたんで、話す練習の回数が足りないからです。',
         'そこで、机の上だけでなく、外で話す練習もおすすめです。たとえば、天気のよい日に公園を歩きながら、季節の話、食べ物の話、きょうの予定を、日本語でゆっくり話します。会話は自然に続き、緊張も少なくなります。',
         'レッスンの内容は、レベルと目的に合わせて決めます。旅行で使う日本語、生活の日本語、仕事の場面など、必要なものから練習できます。説明は、日本語だけでなく、フランス語・スペイン語・英語を使うこともできます。',
-        '対面は場所や日程を相談して決めます。オンラインも相談できます。まずはレベルと目的を教えてください。') },
+        '対面は場所や日程を相談して決めます。オンラインも相談できます。まずはレベルと目的を教えてください。',
+        'おまけに、日本語の豆知識です。日本語は、ひらがな、カタカナ、漢字の3種類の文字をまぜて書きます。また、ものを数えるときは、薄いものは「枚」、細長いものは「本」のように、形で数え方が変わります。ここが面白いところで、学ぶとすぐ使えます。') },
     { id: 'kisetsu', titulo: '季節で変わる、日本の暮らし',
       resumen: 'お花見、梅雨、夏の暑さ、台風、お正月。季節ごとの行事と暮らしの準備を、住む人の目線で紹介します。',
       cuerpo: P(
@@ -105,7 +106,8 @@ export const HISTORIAS = {
         'Connaître la grammaire et le vocabulaire sans réussir à parler : beaucoup d’apprenants vivent cela. La raison est simple, on ne pratique pas assez l’oral.',
         'D’où l’intérêt de sortir du bureau. Un jour de beau temps, on marche dans un parc et on parle en japonais, lentement : la saison, la nourriture, les projets de la journée. La conversation devient naturelle et le stress diminue.',
         'Le contenu s’adapte à votre niveau et à votre but : japonais de voyage, de vie quotidienne, de travail. Les explications peuvent se faire en japonais, en français, en espagnol ou en anglais.',
-        'Les cours en présentiel se décident selon le lieu et les dates ; le format en ligne est à discuter. Dites simplement votre niveau et votre objectif.') },
+        'Les cours en présentiel se décident selon le lieu et les dates ; le format en ligne est à discuter. Dites simplement votre niveau et votre objectif.',
+        'Quelques curiosités sur le français : 80 se dit « quatre-vingts », littéralement quatre fois vingt. Beaucoup de lettres finales ne se prononcent pas, mais la liaison les réveille devant une voyelle. Et l’Académie française veille sur la langue depuis 1635.') },
     { id: 'saisons', titulo: 'Les saisons rythment la vie',
       resumen: 'Hanami, saison des pluies, chaleur, typhons, Nouvel An : ce que chaque saison change dans le quotidien.',
       cuerpo: P(
@@ -164,7 +166,8 @@ export const HISTORIAS = {
         'Conocer la gramática y el vocabulario y aun así no saber hablar: a muchos estudiantes les pasa. La razón es simple, falta práctica oral.',
         'Por eso conviene salir de la mesa de estudio. Un día de buen tiempo, se camina por un parque y se conversa en japonés, despacio: la estación del año, la comida, los planes del día. La charla fluye y la tensión baja.',
         'El contenido se adapta a tu nivel y objetivo: japonés para viajar, para la vida diaria o para el trabajo. Las explicaciones pueden darse en japonés, español, francés o inglés.',
-        'Las clases presenciales se acuerdan según lugar y fechas; el formato en línea se puede consultar. Cuéntame tu nivel y lo que buscas.') },
+        'Las clases presenciales se acuerdan según lugar y fechas; el formato en línea se puede consultar. Cuéntame tu nivel y lo que buscas.',
+        'Algunas curiosidades del español: es de las pocas lenguas que abre las preguntas y las exclamaciones con ¿ y ¡. La ñ es una letra propia. Y palabras como azúcar, aceituna o almohada vienen del árabe.') },
     { id: 'estaciones', titulo: 'Las estaciones marcan la vida diaria',
       resumen: 'Hanami, época de lluvias, calor, tifones y Año Nuevo: qué cambia en la rutina con cada estación.',
       cuerpo: P(
@@ -211,7 +214,8 @@ export const HISTORIAS = {
       resumen: 'Textbooks are not enough to speak. In-person lessons, sometimes outdoors, to practise real conversation.',
       cuerpo: P(
         'Many learners know the grammar yet freeze when speaking: they simply lack speaking practice. On a nice day, walking in a park and talking slowly in Japanese about the season, food or plans makes conversation natural.',
-        'Lessons follow your level and goal. In person is arranged by place and dates; online can be discussed.') },
+        'Lessons follow your level and goal. In person is arranged by place and dates; online can be discussed.',
+        'A few curiosities about English: it has no formal and informal “you”, which makes it easy to be polite. Many everyday words come from French after 1066, like “beef” and “pork” next to “cow” and “pig”. And it borrows from Japanese too: tsunami, karaoke, emoji.') },
     { id: 'seasons', titulo: 'Seasons shape daily life',
       resumen: 'Hanami, rainy season, summer heat, typhoons and New Year: what each season changes in everyday life.',
       cuerpo: P(
