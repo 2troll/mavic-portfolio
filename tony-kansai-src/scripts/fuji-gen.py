@@ -35,7 +35,7 @@ T = {
   nav_cta='Reservar plaza', kicker='Ruta Yoshida · 3.776 m',
   h1='Subir el Fuji,\nestación por estación.',
   sub='Dormimos arriba, en la montaña, y vemos salir el sol desde la cima. Nosotros reservamos la cabaña, preparamos la subida y vamos contigo. Tú pagas cada paso por separado, con importe fijo.',
-  cifras=[('3.776 m','altura de la cima'),('2 días','1 noche en altura'),('4–8','personas por guía'),('⚠ julio–sept.','temporada de ascenso')],
+  cifras=[('3.776 m','altura de la cima'),('2 días','1 noche en altura'),('hasta 6','personas por guía'),('⚠ julio–sept.','temporada de ascenso')],
   ruta_k='El recorrido', ruta_h='Cinco estaciones, cinco sellos.',
   ruta_p='Cada estación tiene su sello en tu cuaderno de ruta y su momento. Así se prepara y se vive la subida.',
   est=[
@@ -69,7 +69,7 @@ T = {
   nav_cta='Book a place', kicker='Yoshida trail · 3,776 m',
   h1='Climbing Fuji,\none station at a time.',
   sub='We sleep up on the mountain and watch the sun rise from the summit. We book the hut, prepare the climb and walk with you. You pay each step separately, at a fixed price.',
-  cifras=[('3,776 m','summit height'),('2 days','1 night up high'),('4–8','people per guide'),('⚠ Jul–Sep','climbing season')],
+  cifras=[('3,776 m','summit height'),('2 days','1 night up high'),('up to 6','people per guide'),('⚠ Jul–Sep','climbing season')],
   ruta_k='The route', ruta_h='Five stations, five stamps.',
   ruta_p='Each station has its stamp in your route book and its own moment. This is how the climb is prepared and lived.',
   est=[
@@ -103,7 +103,7 @@ T = {
   nav_cta='احجز مقعدك', kicker='مسار يوشيدا · 3٬776 م',
   h1='تسلّق فوجي،\nمحطة بعد محطة.',
   sub='ننام على الجبل ونشاهد الشمس تشرق من القمة. نحن نحجز الكوخ ونجهّز الرحلة ونمشي معك. وأنت تدفع كل خطوة على حدة بمبلغ ثابت.',
-  cifras=[('3٬776 م','ارتفاع القمة'),('يومان','ليلة واحدة في الأعلى'),('4–8','أشخاص لكل مرشد'),('⚠ يوليو–سبتمبر','موسم التسلّق')],
+  cifras=[('3٬776 م','ارتفاع القمة'),('يومان','ليلة واحدة في الأعلى'),('حتى 6','أشخاص لكل مرشد'),('⚠ يوليو–سبتمبر','موسم التسلّق')],
   ruta_k='المسار', ruta_h='خمس محطات وخمسة أختام.',
   ruta_p='لكل محطة ختمها في دفتر رحلتك ولحظتها الخاصة. هكذا تُجهَّز الرحلة وتُعاش.',
   est=[
@@ -221,9 +221,9 @@ PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web;
 # Dato real «cómo se paga» (30 % de señal, resto un mes antes: ya está en PROV)
 PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'ar': 'عربون 30٪ · الباقي قبل شهر'}
 BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'ar': ('احجز وادفع', 'إغلاق')}
-KICK = {'es': dict(ruta='La ruta', salida='La salida', tramo='Primer tramo', cabana='La cabaña', cima='La cima', sal1='Primera salida', pago='Cómo se paga', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
-        'en': dict(ruta='The route', salida='The start', tramo='First stretch', cabana='The hut', cima='The summit', sal1='First departure', pago='How you pay', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
-        'ar': dict(ruta='المسار', salida='الانطلاق', tramo='أول مرحلة', cabana='الكوخ', cima='القمة', sal1='أول رحلة', pago='طريقة الدفع', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
+KICK = {'es': dict(marca='Guía de montaña · Fuji 2027', ruta='La ruta', salida='La salida', tramo='Primer tramo', cabana='La cabaña', cima='La cima', sal1='Primera salida', pago='Cómo se paga', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
+        'en': dict(marca='Mountain guide · Fuji 2027', ruta='The route', salida='The start', tramo='First stretch', cabana='The hut', cima='The summit', sal1='First departure', pago='How you pay', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
+        'ar': dict(marca='مرشد جبلي · فوجي 2027', ruta='المسار', salida='الانطلاق', tramo='أول مرحلة', cabana='الكوخ', cima='القمة', sal1='أول رحلة', pago='طريقة الدفع', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
 RESERVA = {'es': 'Las cabañas del Fuji hay que reservarlas con meses de antelación: se agotan en días. Por eso reservamos la tuya en cuanto abren.',
            'en': 'Fuji huts must be booked months ahead: they sell out in days. That is why we reserve yours the moment bookings open.',
            'ar': 'يجب حجز أكواخ فوجي قبل أشهر: فهي تنفد خلال أيام. لذلك نحجز كوخك فور فتح الحجز.'}
@@ -235,6 +235,11 @@ EST_CSS = """
 .info__main{margin:0 0 14px!important}
 .info__sub{opacity:.8;margin:0!important}
 .info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:22px!important;line-height:1.2!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
+.tk-ficha{position:fixed;left:clamp(20px,3vw,52px);bottom:clamp(20px,5vh,56px);width:190px;z-index:5;pointer-events:none;color:#fff;opacity:0;transition:opacity .6s;font:12px/1.3 "DM Sans",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.__journey-scroll:not(.__final) .tk-ficha{opacity:.95}
+.tk-ficha .m{font:400 15px/1.1 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 4px}.tk-ficha .s{opacity:.8;margin:0 0 14px;letter-spacing:.02em}
+.tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:400 19px/1.1 "Dela Gothic One","DM Sans",sans-serif;margin-bottom:2px}
+@media (aspect-ratio <= 1){.tk-ficha{display:none}}
 .__final .info,.__final .info__item,.__final .intro{opacity:0!important;visibility:hidden!important;pointer-events:none}
 .rsv-card{display:block;text-align:left;font:15px/1.45 "DM Sans",sans-serif;max-height:90vh;overflow:auto;padding:16px 18px;border-radius:14px;background:linear-gradient(180deg,rgba(18,14,24,.62),rgba(18,14,24,.5));text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .rsv-card h2{font:400 clamp(22px,2.3vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 8px}.rsv-card .l{opacity:.8;margin:0 0 14px;font-size:14px}
@@ -366,6 +371,8 @@ def journal(lang):
             body = re.sub(r'>\s*' + en + r'\s*<', f'>{loc}<', body); body = body.replace('>' + en + '<br>', '>' + loc + '<br>')
         else:
             body = re.sub(r'(>\s*)' + re.escape(en) + r'(\s*<)', lambda m: m.group(1) + loc + m.group(2), body)
+    ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(a)}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
+    body = body.replace('</body>', ficha + '</body>', 1)
     body = body.replace('<!doctype', '<!doctype')
     return head + body
 
