@@ -230,6 +230,36 @@ KICK = {'es': dict(marca='Guía de montaña · Fuji 2027', ruta='La ruta', salid
 RESERVA = {'es': 'Las cabañas del Fuji hay que reservarlas con meses de antelación: se agotan en días. Por eso reservamos la tuya en cuanto abren.',
            'en': 'Fuji huts must be booked months ahead: they sell out in days. That is why we reserve yours the moment bookings open.',
            'fr': 'Les refuges du Fuji se réservent des mois à l’avance : ils sont complets en quelques jours. C’est pourquoi nous réservons le vôtre dès l’ouverture.'}
+
+FORM = {
+ 'es': dict(h='Tu reserva del Fuji', n='Nombre', p='Personas', d='Fecha de salida', l='Idioma del guía', x='Dieta, alergias o necesidades (halal, etc.)', o='Algo más', s='Enviar por WhatsApp', c='Cerrar', ls=['Español','English','Français'],
+   m='Hola, quiero reservar el Monte Fuji 2027.\nNombre: {n}\nPersonas: {p}\nSalida: {d}\nIdioma: {l}\nDieta/alergias: {x}\nNotas: {o}', sg='Tony Hanma · tu guía de montaña'),
+ 'en': dict(h='Your Fuji booking', n='Name', p='People', d='Departure date', l='Guide language', x='Diet, allergies or needs (halal, etc.)', o='Anything else', s='Send on WhatsApp', c='Close', ls=['English','Español','Français'],
+   m='Hello, I would like to book Mount Fuji 2027.\nName: {n}\nPeople: {p}\nDeparture: {d}\nLanguage: {l}\nDiet/allergies: {x}\nNotes: {o}', sg='Tony Hanma · your mountain guide'),
+ 'fr': dict(h='Votre réservation Fuji', n='Nom', p='Personnes', d='Date de départ', l='Langue du guide', x='Régime, allergies ou besoins (halal, etc.)', o='Autre chose', s='Envoyer par WhatsApp', c='Fermer', ls=['Français','English','Español'],
+   m='Bonjour, je voudrais réserver le mont Fuji 2027.\nNom : {n}\nPersonnes : {p}\nDépart : {d}\nLangue : {l}\nRégime/allergies : {x}\nNotes : {o}', sg='Tony Hanma · votre guide de montagne'),
+}
+FORM_CSS = """
+.rsv-sg{position:fixed;left:3vw;bottom:3vh;z-index:6;display:flex;align-items:center;gap:16px;opacity:0;transition:opacity .9s .8s;pointer-events:none}
+.__final .rsv-sg{opacity:1}
+.rsv-sg img.f{width:min(210px,15vw);display:block;filter:brightness(0) invert(1)}
+.rsv-sg .sl{position:relative;width:74px;height:74px;border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.82)}
+.rsv-sg .sl:before{content:"";position:absolute;inset:-6px;border:1px dotted rgba(255,255,255,.8);border-radius:50%}
+.rsv-sg .sl img{width:52px}
+.rsv-sg small{display:block;font:12px/1.3 "DM Sans",sans-serif;color:#fff;max-width:150px}
+.rsv-fm{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(8,12,22,.55);font:15px/1.4 "DM Sans",sans-serif;color:#fff}
+.rsv-fm.on{display:flex}
+.rsv-fm form{width:min(440px,92vw);max-height:92vh;overflow:auto;background:rgba(18,22,34,.92);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:22px}
+.rsv-fm h3{font:700 24px/1.1 "DM Sans",sans-serif;margin:0 0 14px}
+.rsv-fm label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a6e;margin:10px 0 4px}
+.rsv-fm input,.rsv-fm select,.rsv-fm textarea{width:100%;box-sizing:border-box;font:16px "DM Sans",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:9px 10px}
+.rsv-fm select option{color:#000}
+.rsv-fm .row{display:flex;gap:10px}.rsv-fm .row>div{flex:1}
+.rsv-fm .acts{display:flex;gap:10px;margin-top:18px}
+.rsv-fm .acts button{flex:1;font:700 14px "DM Sans",sans-serif;padding:11px;border-radius:999px;border:1px solid #fff;color:#fff;background:none;cursor:pointer}
+.rsv-fm .acts button.go{background:#fff;color:#111}
+@media (aspect-ratio <= 1){.rsv-sg{position:static;margin:18px 6px 0;opacity:1;flex-wrap:wrap}.rsv-sg img.f{width:150px}}
+"""
 # Tipografía y distribución encima del CSS del creador: panel ancho a la derecha, letra más grande, tarjeta con borde.
 EST_CSS = """
 /* Misma tipografía y columna que el original (DM Sans + Dela Gothic One, texto centrado a la derecha, sin tapar el bastón); solo se añaden rótulo y precio. */
@@ -289,6 +319,17 @@ def limpia(x):
     # En el JSON-LD (lo que leen buscadores e IAs) no van las marcas ⚠/✅ de la página visible.
     return re.sub(r'\s{2,}', ' ', x.replace('⚠', '').replace('✅', '')).strip()
 
+def form_html(lang, wa):
+    f = FORM[lang]
+    fechas = ''.join(f'<option>{d[8:]}/{d[5:7]}/{d[:4]}</option>' for d in SALIDAS)
+    langs = ''.join(f'<option>{x}</option>' for x in f['ls'])
+    return (f'<div class="rsv-fm" id="rsvfm" data-wa="https://wa.me/{WA}" data-m="{H.escape(f["m"], quote=True)}"><form onsubmit="return false"><h3>{f["h"]}</h3>'
+            f'<label>{f["n"]}</label><input name="n" required autocomplete="name">'
+            f'<div class="row"><div><label>{f["p"]}</label><input name="p" type="number" min="1" max="6" value="2"></div><div><label>{f["d"]}</label><select name="d">{fechas}</select></div></div>'
+            f'<label>{f["l"]}</label><select name="l">{langs}</select>'
+            f'<label>{f["x"]}</label><input name="x"><label>{f["o"]}</label><textarea name="o" rows="2"></textarea>'
+            f'<div class="acts"><button type="button" class="no">{f["c"]}</button><button type="submit" class="go">{f["s"]}</button></div></form></div>')
+
 def journal(lang):
     t = T[lang]; url = BASE + t['url'] + '/'; ex = EX.get(lang, {})
     total = sum(v * (EJEMPLO_PERSONAS if u == 'p' else 1) for _, v, u in PASOS)
@@ -311,7 +352,7 @@ def journal(lang):
     meta = (f'<title>{tt}</title><meta name="description" content="{d}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">{alt}'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{tt}"><meta property="og:description" content="{d}">'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji-cima-og.jpg"><meta name="twitter:card" content="summary_large_image">'
-            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{EST_CSS}</style>')
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{EST_CSS}{FORM_CSS}</style>')
     head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + meta, 1)
     body = '<body' + body
     # ── portada: nuestros textos dentro de la del creador
@@ -398,8 +439,9 @@ def journal(lang):
     nt = ''.join(f'<p class="nt">{H.escape(x)}</p>' for x in PROV[lang])
     card = (f'<div class="rsv-card"><div class="rsv-top"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p></div>'
             f'<div class="rsv-bot"><div class="rsv-grid">{pasos}</div>'
-            f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}: {yen(total, lang)}</span><a class="b" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div></div>'
-            f'<div class="rsv-nt">{nt}</div></div>')
+            f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}: {yen(total, lang)}</span><a class="b js-fm" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div></div>'
+            f'<div class="rsv-nt">{nt}</div>'
+            f'<div class="rsv-sg"><img class="f" src="/v7/fuji-viaje/firma-tony-hanma-azul.png" alt="Tony Hanma"><span class="sl"><img src="/v7/fuji-viaje/iniciales-th-azul.png" alt="TH"></span><small>{FORM[lang]["sg"]}</small></div></div>' + form_html(lang, wa))
     body = re.sub(r'<div class="final__text".*?</div><div class="final__nav"', lambda m: f'<div class="final__text">{card}</div><div class="final__nav"', body, count=1, flags=re.S)
     body = re.sub(r'href="https://www.halfof8.com"( data-pointer-state="hidden")?>halfof8.com</a>', lambda m: f'href="/{lang}/"' + (m.group(1) or '') + '>tonykansaiguide.com</a>', body)
     body = body.replace('>Scroll to start<', '>Scroll ↓<').replace('合目', '').replace('メートル', '')
@@ -408,7 +450,13 @@ def journal(lang):
             body = re.sub(r'>\s*' + en + r'\s*<', f'>{loc}<', body); body = body.replace('>' + en + '<br>', '>' + loc + '<br>')
         else:
             body = re.sub(r'(>\s*)' + re.escape(en) + r'(\s*<)', lambda m: m.group(1) + loc + m.group(2), body)
-    body = body.replace('</body>', '<script>(function(){var h=document.documentElement,f=function(){h.dataset.st=/^#\\d/.test(location.hash)?"1":"0"};setInterval(f,400);f()})()</script></body>', 1)
+    body = body.replace('</body>', '''<script>(function(){var m=document.getElementById("rsvfm");if(!m)return;var b=document.querySelector(".js-fm");
+b.addEventListener("click",function(e){e.preventDefault();m.classList.add("on")});
+["keydown","keyup","wheel","touchstart","touchmove","pointerdown"].forEach(function(t){m.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+m.querySelector(".no").onclick=function(){m.classList.remove("on")};
+m.querySelector("form").onsubmit=function(e){e.preventDefault();var f=e.target,v=function(k){return (f.elements[k].value||"-")};
+var t=m.dataset.m.replace("{n}",v("n")).replace("{p}",v("p")).replace("{d}",v("d")).replace("{l}",v("l")).replace("{x}",v("x")).replace("{o}",v("o"));
+window.open(m.dataset.wa+"?text="+encodeURIComponent(t),"_blank","noopener");m.classList.remove("on")}})()</script>''' + '<script>(function(){var h=document.documentElement,f=function(){h.dataset.st=/^#\\d/.test(location.hash)?"1":"0"};setInterval(f,400);f()})()</script></body>', 1)
     isl = lambda x: x
     ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(isl(a))}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
     lg = '<div class="lg">' + ' · '.join(f'<a href="{T[l]["url"]}/" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{l.upper()}</a>' for l in T) + '</div>'
