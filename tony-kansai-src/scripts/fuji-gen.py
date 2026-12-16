@@ -145,9 +145,9 @@ NOTAS = {
  'ar': {2305:'نلتقي هنا ونبدأ المشي ببطء للتأقلم مع الارتفاع.',3100:'منطقة الأكواخ حيث يبيت المتسلقون عادةً. نختار الكوخ عند الحجز.',3450:'«غورايكو» تعني مشاهدة الشروق: سبب الصعود قبل الفجر.',3715:'ضريح بجوار القمة على بُعد دقائق من أعلى نقطة.',3776:'كينغامين، أعلى نقطة في اليابان. شروق وصورة جماعية وشاي ساخن.','*':'محطة عند الكوخ: استراحة ماء وختم حديدي لعصا المشي.'},
 }
 VIAJE = {
- 'es': dict(k='Estación', alt='metros sobre el mar', mant='Mantén pulsado para empezar a subir', cab_k='El viaje', cab_h='De la 5.ª estación a la cima, cabaña por cabaña.', cab_p='Desliza hacia abajo y sube con nosotros. Cada cabaña tiene su sello de hierro para el bastón: aquí los coleccionas todos.', plan_k='El plan', plan_h='Cómo es la subida, hora a hora.', plan_p='Lo que haremos nosotros por ti en cada tramo.', fuente='Inspirado en <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a>, de Anton Sokolov.'),
- 'en': dict(k='Station', alt='metres above sea level', mant='Press and hold to start climbing', cab_k='The journey', cab_h='From the 5th station to the summit, hut by hut.', cab_p='Scroll down and climb with us. Every hut has its own iron-brand stamp for your walking stick: here you collect them all.', plan_k='The plan', plan_h='How the climb goes, hour by hour.', plan_p='What we do for you on each stretch.', fuente='Inspired by <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> by Anton Sokolov.'),
- 'ar': dict(k='محطة', alt='متر فوق سطح البحر', mant='اضغط مطوّلًا لتبدأ الصعود', cab_k='الرحلة', cab_h='من المحطة الخامسة إلى القمة، كوخًا بعد كوخ.', cab_p='مرّر للأسفل واصعد معنا. لكل كوخ ختمه الحديدي لعصا المشي، وهنا تجمعها كلها.', plan_k='الخطة', plan_h='كيف يسير الصعود ساعةً بساعة.', plan_p='ما نفعله نيابةً عنك في كل مرحلة.', fuente='مستوحى من <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> لأنطون سوكولوف.'),
+ 'es': dict(k='Estación', alt='metros sobre el mar', mant='Mantén pulsado para empezar a subir', cab_k='El viaje', cab_h='De la 5.ª estación a la cima, cabaña por cabaña.', cab_p='Pulsa «Start», mantén pulsado y sube con nosotros (la experiencia está en inglés). Cada cabaña tiene su sello de hierro para el bastón: aquí los coleccionas todos.', plan_k='El plan', plan_h='Cómo es la subida, hora a hora.', plan_p='Lo que haremos nosotros por ti en cada tramo.', fuente='Inspirado en <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a>, de Anton Sokolov.'),
+ 'en': dict(k='Station', alt='metres above sea level', mant='Press and hold to start climbing', cab_k='The journey', cab_h='From the 5th station to the summit, hut by hut.', cab_p='Press Start, hold and climb with us. Every hut has its own iron-brand stamp for your walking stick: here you collect them all.', plan_k='The plan', plan_h='How the climb goes, hour by hour.', plan_p='What we do for you on each stretch.', fuente='Inspired by <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> by Anton Sokolov.'),
+ 'ar': dict(k='محطة', alt='متر فوق سطح البحر', mant='اضغط مطوّلًا لتبدأ الصعود', cab_k='الرحلة', cab_h='من المحطة الخامسة إلى القمة، كوخًا بعد كوخ.', cab_p='اضغط «Start» مطوّلًا واصعد معنا (التجربة بالإنجليزية). لكل كوخ ختمه الحديدي لعصا المشي، وهنا تجمعها كلها.', plan_k='الخطة', plan_h='كيف يسير الصعود ساعةً بساعة.', plan_p='ما نفعله نيابةً عنك في كل مرحلة.', fuente='مستوحى من <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> لأنطون سوكولوف.'),
 }
 for _l in VIAJE: T[_l].update({'v_' + a: b for a, b in VIAJE[_l].items()})
 
@@ -288,15 +288,15 @@ footer{{padding:32px 0;border-top:1px solid var(--linea);font-size:14px;color:va
 .reveal{{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}}.reveal.in{{opacity:1;transform:none}}
 @media(max-width:760px){{.fotos{{grid-template-columns:1fr}}.cols{{grid-template-columns:1fr}}.paso{{grid-template-columns:36px 1fr}}.pr{{grid-column:1/-1;justify-items:start;text-align:start}}.est{{grid-template-columns:56px 1fr}}.est .n{{width:44px;height:44px;font-size:18px}}}}
 @media(prefers-reduced-motion:reduce){{.reveal{{opacity:1;transform:none;transition:none}}.perfil .linea{{stroke-dashoffset:0;animation:none!important}}html{{scroll-behavior:auto}}}}
-{VCSS}</style>
+{VCSS}
+.marco{{width:100%;height:min(86vh,780px);background:#000;margin-top:24px}}.marco iframe{{width:100%;height:100%;border:0;display:block}}</style>
 </head>
 <body>
 <header><a href="/{lang}/" style="text-decoration:none;font-weight:700">{t['back']}</a><div class="l">{langs}<a class="btn" href="#pasos" style="opacity:1">{t['nav_cta']}</a></div></header>
 <main>
 <div class="hero"><img src="/v7/fotos/fuji-cima-1200.webp" srcset="/v7/fotos/fuji-cima-1200.webp 1200w,/v7/fotos/fuji-cima.webp 2720w" sizes="100vw" alt="{t['alt_foto']}" width="2720" height="1530" fetchpriority="high"><div class="wrap"><p class="k">{t['kicker']}</p><h1>{h1}</h1><p class="sub">{t['sub']}</p><div class="cifras">{cifras}</div><button class="mantener" type="button" aria-label="{t['v_mant']}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="b" cx="60" cy="60" r="54"/><circle class="r" cx="60" cy="60" r="54"/></svg><span>{t['v_mant']}</span></button></div></div>
 <section id="ruta"><div class="wrap viaje-cab"><p class="k">{t['v_cab_k']}</p><h2>{t['v_cab_h']}</h2><p class="lead">{t['v_cab_p']}</p></div>
-<div class="pista" style="--n:{len(ESTACIONES)}"><div class="escena"><canvas aria-hidden="true"></canvas><div class="alt"><b>2305</b><span>{t['v_alt']}</span></div>
-<div class="cuerpo"><div class="card"><p class="k"></p><h3></h3><p class="ja" lang="ja"></p><p></p></div><div class="sello" aria-hidden="true"><b></b><i></i></div></div><div class="sellos" aria-hidden="true"></div></div></div>
+<div class="marco"><iframe src="/v7/fuji-viaje/" title="{t['v_cab_h']}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
 <ol class="lista-seo">{lista}</ol><script type="application/json" id="st-data">{stj}</script><p class="wrap fuente">{t['v_fuente']}</p></section>
 <section id="plan"><div class="wrap"><p class="k">{t['v_plan_k']}</p><h2>{t['v_plan_h']}</h2><p class="lead">{t['v_plan_p']}</p>{perfil_svg(t)}{fotos}{est}</div></section>
 <section id="pasos" class="claro"><div class="wrap"><p class="k">{t['pasos_k']}</p><h2>{t['pasos_h']}</h2><p class="lead">{t['pasos_p']}</p>
@@ -307,7 +307,7 @@ footer{{padding:32px 0;border-top:1px solid var(--linea);font-size:14px;color:va
 <section class="cta"><div class="wrap"><h2>{t['cta_h']}</h2><p class="lead">{t['cta_p']}</p><a class="btn" href="{wa}" rel="noopener">{t['cta']}</a></div></section>
 </main>
 <footer><div class="wrap">© Tony Kansai Guide · <a href="/{lang}/">tonykansaiguide.com</a></div></footer>
-<script type="module">{VJS}</script>
+<script>document.querySelector(".mantener")?.addEventListener("click",()=>document.getElementById("ruta").scrollIntoView({{behavior:"smooth"}}))</script>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.15}});
 document.querySelectorAll('.reveal,#plan').forEach(x=>io.observe(x));
