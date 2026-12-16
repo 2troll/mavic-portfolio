@@ -32,13 +32,100 @@ const D = {
 //  - logo grande: textura MSDF "SHUHEI" en lugar de la de IGLOO (mismo shader/animacion)
 //  - cubos: el objeto interior (pinguino pudgy / overpass_logo) ya no se muestra dentro del cubo (mesh3 oculto, sin cargar sus archivos)
 //    y el objeto del visor interior es la forma cristalina shattered_ring (copiada a ui/ para no tocar el resto de assets)
+// Piedrecitas 3D del interior (orden de Luigi 17-12): por cada trozo de texto (titulo+cuerpo separados por §) una piedrecita
+// que es un CLON de la malla del cubo con su MISMO material (hielo/piedra + tinte propio). Brillo suave = malla clonada
+// en aditivo que sube al entrar (en cascada), al pasar el puntero y al fijarla con clic; el texto de ese trozo se resalta y el resto se atenua.
+// Sin figuras, sin imagenes, sin backticks ni barras invertidas en el codigo cliente.
+const PIEDRECITAS_JS = `function __pb(cu){
+var sc=cu.scene,ix=cu.options.index,cf=Be.cubes[ix]&&Be.cubes[ix].interior,parts=cf&&cf.content?String(cf.content).split("§"):[];
+var n=Math.max(0,Math.min(4,Math.floor(parts.length/2)));
+if(!n)return null;
+var tint=cu.options.tint||"#cfe6ff",grp=new Gi(),its=[],st={hov:-1,pin:-1,t0:-1,mx:-1e4,my:-1e4,open:!1,cur:!1},PI=Math.PI,fw=new b(),P=new b(),i,m,g;
+grp.visible=!1;
+for(i=0;i<n;i++){
+m=cu.mesh.clone();m.frustumCulled=!1;
+m.material=pebMat(cu.mesh.material,tint);
+m.onBeforeRender=sync(m.material,cu.mesh.material);
+g=new Ce(cu.mesh.geometry,new or({color:tint,transparent:!0,opacity:0,blending:2,depthWrite:!1,side:1}));
+g.renderOrder=4;g.frustumCulled=!1;m.add(g);
+m.rotation.set(i*1.7+0.4,i*2.3,i*0.9);
+grp.add(m);its.push({m:m,g:g,gl:0,hv:0,px:0,py:0});
+}
+sc.add(grp);
+function pebMat(cm,col){var pm;try{pm=cm.clone();pm.defines.AWESOME_SAMPLES=cm.defines.AWESOME_SAMPLES;pm.emissive.set(col);pm.emissiveIntensity=0.2}catch(e){pm=cm}return pm}
+function sync(pm,cm){return function(){if(pm===cm)return;var k;pm.side=cm.side;for(k in cm.uniforms)if(pm.uniforms[k])pm.uniforms[k].value=cm.uniforms[k].value}}
+function cl(v,a,z){return Math.max(a,Math.min(z,v))}
+function chunkHead(z,k){var j,e;for(j=0;j<z.elements.length;j++){e=z.elements[j];if(e.__p===k)return e}return null}
+window.addEventListener("pointermove",function(e){st.mx=e.clientX;st.my=e.clientY},!0);window.addEventListener("mousemove",function(e){st.mx=e.clientX;st.my=e.clientY},!0);
+window.addEventListener("click",function(){
+if(!st.open||st.hov<0)return;
+st.pin=st.pin===st.hov?-1:st.hov;
+var z=window.__igZf,hd=z&&st.pin>=0?chunkHead(z,st.pin):null;
+if(hd&&hd.mesh)z.scrollTargetY=Math.max(0,-hd.mesh.position.y-z.scrollMargin*2);
+});
+return{upd:function(){
+var c=sc.controller,z=window.__igZf,open=!!(c&&c.isDetailOpen&&c.detailIndex===ix&&z&&z.index===ix&&!z.__hid);
+var k=open?cl(-sc.cameraZoom.value/3.5,0,1):0,v=cl((k-0.6)/0.4,0,1);v=v*v*(3-2*v);
+st.open=open&&v>0.5;
+if(v<0.01){
+if(grp.visible){grp.visible=!1;st.hov=-1;st.pin=-1;st.t0=-1;if(st.cur){document.body.style.cursor="";st.cur=!1}}
+return}
+grp.visible=!0;
+var now=performance.now()/1000;if(st.t0<0)st.t0=now;var tt=now-st.t0;
+var cam=sc.camera,w=window.innerWidth,h=window.innerHeight,pw=Math.min(w-40,500),x0=Math.max(20,(w-pw)/2),rf=w-(x0+pw);
+var D=cl(h*0.14,60,110),d=1.3,upp=2*d*Math.tan(cam.fov*PI/360)/cam.zoom/h;
+var side=Math.max(rf,x0)>=D+50,cx=rf>=x0?x0+pw+Math.min(rf*0.5,110):x0-Math.min(x0*0.5,110);
+cam.updateMatrixWorld();cam.getWorldDirection(fw);
+var best=-1,bd=D*0.62,it,f,tg,en,wv,act,u,el,j,dx,dy,dd;
+for(i=0;i<n;i++){
+it=its[i];
+it.px=side?cx:w*0.2+w*0.6*(n>1?i/(n-1):0.5);
+it.py=side?h*0.26+h*0.44*(n>1?i/(n-1):0.5):h-D*0.5-88;
+dx=st.mx-it.px;dy=st.my-it.py;dd=Math.sqrt(dx*dx+dy*dy);
+if(st.open&&dd<bd){bd=dd;best=i}
+}
+st.hov=best;
+if(best>=0&&!st.cur){document.body.style.cursor="pointer";st.cur=!0}
+if(best<0&&st.cur){document.body.style.cursor="";st.cur=!1}
+for(i=0;i<n;i++){
+it=its[i];
+P.set(it.px/w*2-1,-(it.py/h*2-1),0.5).unproject(cam);P.sub(cam.position).normalize();
+P.multiplyScalar(d/P.dot(fw)).add(cam.position);
+it.m.position.copy(P);
+act=st.hov===i||st.pin===i?1:0;
+it.hv+=(act-it.hv)*0.2;
+f=D*upp/1.9*(1+0.2*it.hv)*v;
+it.m.scale.set(f,f,f);
+it.m.rotation.y+=0.004+0.012*it.hv;
+en=cl((tt-0.15-i*0.3)/0.5,0,1);wv=Math.sin(en*PI)*0.85;
+tg=Math.max(0.3*en,wv,act);
+it.gl+=(tg-it.gl)*0.2;
+it.g.material.opacity=it.gl*0.3;
+if(it.m.material!==cu.mesh.material)it.m.material.emissiveIntensity=0.15+1.5*it.gl;
+}
+f=st.hov>=0?st.hov:st.pin;
+if(z&&z.elements)for(j=0;j<z.elements.length;j++){
+el=z.elements[j];
+if(el.__p===undefined||!el.mesh||!el.mesh.material)continue;
+u=el.mesh.material.uniforms.uOpacity;
+if(u.value>0.02){tg=f<0||el.__p===f?1:0.28;u.value+=(tg-u.value)*0.2}
+}
+}}}
+`
+
 const SIN_IGLOO = [
   ['le.load("ui/logo-datatexture.ktx2","datatexture")', 'le.load("ui/logo-shuhei-datatexture.ktx2","datatexture")'],
   ['zt.load(`${this.options.innerobject}.drc`)', 'zt.load("cubes/cube3.drc")'],
   ['map:le.load(`cubes/${this.options.innerobject}_color.ktx2`)', 'map:le.load("cubes/cube1_roughness.ktx2")'],
   ['this.mesh3.renderOrder=10,this.add(this.mesh3)', 'this.mesh3.renderOrder=10,this.mesh3.visible=!1,this.add(this.mesh3)'],
   // Interior: el texto se parte por § en minipiedras (titulo, cuerpo, titulo, cuerpo...), cada una un bloque que se ilumina al entrar con el mismo show() escalonado
-  ['new Yh({parent:this,text:e.content,options:{...t,color:Be.colorProjectText}}),', '...e.content.split("§").map((x,i)=>new Yh({parent:this,text:x,options:{...t,color:i%2?Be.colorProjectText:Be.colorProjectTitle}})),'],
+  ['new Yh({parent:this,text:e.content,options:{...t,color:Be.colorProjectText}}),', '...e.content.split("§").map((x,i)=>{const y=new Yh({parent:this,text:x,options:{...t,color:i%2?Be.colorProjectText:Be.colorProjectTitle}});y.__p=i>>1;return y}),'],
+  // Piedrecitas interiores: clones de la malla del cubo (mismo material), una por trozo de texto; ver PIEDRECITAS_JS
+  ['class nF extends Gi{', PIEDRECITAS_JS + 'class nF extends Gi{'],
+  ['this.plexus=new sF(this),this.texts=new KL(this),', 'this.pb=__pb(this),this.plexus=new sF(this),this.texts=new KL(this),'],
+  ['this.texts.update(s,n,r),this.plexus.update(s,n,r)', 'this.texts.update(s,n,r),this.plexus.update(s,n,r),this.pb&&this.pb.upd()'],
+  ['hide(){Promise.all(this.elements.map', 'hide(){this.__hid=!0,Promise.all(this.elements.map'],
+  ['show(){this.group.visible=!0,this.scrollY=0', 'show(){window.__igZf=this,this.__hid=!1,this.group.visible=!0,this.scrollY=0'],
   ['console.log("🧊 by https://abeto.co")', 'console.log("by https://abeto.co")'],
   [' 😰 ', ' '],
   ['innerobject:"pudgy"', 'innerobject:"cubo"'],
