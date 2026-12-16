@@ -241,14 +241,19 @@ EST_CSS = """
 .tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:400 19px/1.1 "Dela Gothic One","DM Sans",sans-serif;margin-bottom:2px}
 @media (aspect-ratio <= 1){.tk-ficha{display:none}}
 .__final .info,.__final .info__item,.__final .intro{opacity:0!important;visibility:hidden!important;pointer-events:none}
-.rsv-card{display:block;text-align:left;font:15px/1.45 "DM Sans",sans-serif;max-height:90vh;overflow:auto;padding:16px 18px;border-radius:14px;background:linear-gradient(180deg,rgba(18,14,24,.62),rgba(18,14,24,.5));text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.rsv-card{display:contents;font:15px/1.45 "DM Sans",sans-serif}
+.rsv-top,.rsv-bot{position:fixed;left:57vw;right:3vw;z-index:6;text-align:left;border-radius:14px;background:rgba(18,14,24,.5);text-shadow:0 1px 3px rgba(0,0,0,.45);padding:14px 18px}
+.rsv-top{top:3vh}.rsv-bot{bottom:3vh}
+.rsv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.rsv-card .tot{align-items:center;gap:12px;flex-wrap:wrap}
+.rsv-nt{position:fixed;left:3vw;top:3vh;width:min(250px,22vw);z-index:6;border-radius:14px;background:rgba(18,14,24,.5);text-shadow:0 1px 3px rgba(0,0,0,.45);padding:12px 14px;text-align:left}.rsv-nt .nt{margin:0 0 6px!important;font-size:11px!important;opacity:.9!important}
 .rsv-card h2{font:400 clamp(22px,2.3vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 8px}.rsv-card .l{opacity:.8;margin:0 0 14px;font-size:14px}
 .rsv-card .p{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.3)}
-.rsv-card .p b{font-weight:700}.rsv-card .p small{display:block;opacity:.65;font-size:12px}
+.rsv-card .p b{font-weight:700}.rsv-card .p>b{white-space:nowrap}.rsv-card .p small{display:block;opacity:.65;font-size:12px}
 .rsv-card .b{display:inline-block;border:1px solid #fff;color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}.rsv-card .b:hover{background:#fff;color:#000}
-.rsv-card .tot{display:flex;justify-content:space-between;border-top:1px solid #fff;padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.8;font-size:12px;margin:0 0 6px}.rsv-card .nt:last-of-type{margin-bottom:14px}
+.rsv-card .tot{display:flex;margin-top:8px;justify-content:space-between;border-top:1px solid #fff;padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.8;font-size:12px;margin:0 0 6px}.rsv-card .nt:last-of-type{margin-bottom:14px}
 .final{overflow:auto}.final .final__text{grid-column:10/-2!important;text-align:left!important;margin:0!important}
-@media (aspect-ratio <= 1){.final .final__text{grid-column:1/-1!important}.rsv-card .p{grid-template-columns:1fr auto}.rsv-card .p .b{grid-column:1/-1;text-align:center}}
+@media (aspect-ratio <= 1){.rsv-card{display:block}.rsv-top,.rsv-bot{position:static;background:none;padding:4px 6px}.rsv-grid{display:block}.rsv-nt{position:static;background:none;width:auto}.final .final__text{grid-column:1/-1!important}.rsv-card .p{grid-template-columns:1fr auto}.rsv-card .p .b{grid-column:1/-1;text-align:center}}
 """
 
 def limpia(x):
@@ -360,9 +365,10 @@ def journal(lang):
         pasos += f'<div class="p"><div><b>{nm}</b><small>{UN[lang][u]}</small></div><b>{yen(v, lang)}</b><a class="b" href="{WISE}?amount={v}&amp;currency=JPY" rel="noopener" target="_blank">Wise</a></div>'
     wa = f'https://wa.me/{WA}?text={urllib.parse.quote(t["wa_msg"])}'
     nt = ''.join(f'<p class="nt">{H.escape(x)}</p>' for x in PROV[lang])
-    card = (f'<div class="rsv-card"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p>{pasos}'
-            f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div>{nt}'
-            f'<a class="b" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div>')
+    card = (f'<div class="rsv-card"><div class="rsv-top"><h2>{t["pasos_h"]}</h2><p class="l">{t["pasos_p"]}</p><p class="l"><b>{RESERVA[lang]}</b></p></div>'
+            f'<div class="rsv-bot"><div class="rsv-grid">{pasos}</div>'
+            f'<div class="tot"><span>{t["total"].format(n=EJEMPLO_PERSONAS)}: {yen(total, lang)}</span><a class="b" href="{wa}" rel="noopener" target="_blank">{t["cta"]}</a></div></div>'
+            f'<div class="rsv-nt">{nt}</div></div>')
     body = re.sub(r'<div class="final__text".*?</div><div class="final__nav"', lambda m: f'<div class="final__text">{card}</div><div class="final__nav"', body, count=1, flags=re.S)
     body = re.sub(r'href="https://www.halfof8.com"( data-pointer-state="hidden")?>halfof8.com</a>', lambda m: f'href="/{lang}/"' + (m.group(1) or '') + '>tonykansaiguide.com</a>', body)
     body = body.replace('>Scroll to start<', '>Scroll ↓<').replace('合目', '').replace('メートル', '')
