@@ -245,7 +245,7 @@ def pagina(lang):
 <link rel="canonical" href="{url}">{alt}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji-cima-og.jpg"><meta property="og:locale" content="{t['loc']}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e0f12"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Dela+Gothic+One&display=swap"><meta name="theme-color" content="#0e0f12"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
 :root{{--tinta:#0e0f12;--papel:#f4f1ea;--sol:#e2452f;--ceniza:#9b978e;--linea:rgba(244,241,234,.16)}}
