@@ -134,7 +134,7 @@ def yen(n, lang):
     s = f'{n:,}'.replace(',', '٬' if lang == 'ar' else ',')
     return f'¥{s}' if lang != 'ar' else f'{s} ¥'
 
-def perfil_svg(t, lang):
+def perfil_svg(t):
     W, H, P = 1000, 360, 40
     dmax, amin, amax = 14, 2200, 3850
     X = lambda d: P + d / dmax * (W - 2 * P)
@@ -154,7 +154,7 @@ def pagina(lang):
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{T[l]["url"]}/">' for l in T) + f'<link rel="alternate" hreflang="x-default" href="{BASE}/en/fuji/">'
     ld = [
      {'@context': 'https://schema.org', '@type': 'TouristTrip', 'name': t['title'].split('|')[0].strip(), 'description': t['desc'], 'url': url, 'inLanguage': lang,
-      'touristType': 'Hiking', 'image': f'{BASE}/v7/fotos/fuji-900.webp',
+      'touristType': 'Hiking', 'image': f'{BASE}/v7/fotos/fuji-cima-1200.webp',
       'provider': {'@type': 'Organization', 'name': 'Tony Kansai Guide', 'url': BASE},
       'itinerary': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': e[0]} for i, e in enumerate(t['est'])]}},
      {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]},
@@ -162,6 +162,12 @@ def pagina(lang):
        {'@type': 'ListItem', 'position': 1, 'name': 'Tony Kansai Guide', 'item': f'{BASE}/{lang}/'},
        {'@type': 'ListItem', 'position': 2, 'name': 'Fuji', 'item': url}]},
     ]
+    IA = {'es': 'Imagen ilustrativa creada con IA.', 'en': 'Illustrative image created with AI.', 'ar': 'صورة توضيحية مُنشأة بالذكاء الاصطناعي.'}[lang]
+    FT = {'es': ('Subida nocturna con frontales hacia la cima.', 'Cabaña de altura al atardecer.'),
+          'en': ('Night climb by headlamp towards the summit.', 'High mountain hut at sunset.'),
+          'ar': ('صعود ليلي بمصابيح الرأس نحو القمة.', 'كوخ جبلي مرتفع عند الغروب.')}[lang]
+    fotos = (f'<div class="fotos reveal"><figure><img src="/v7/fotos/fuji-noche-1200.webp" alt="{FT[0]}" width="1200" height="675" loading="lazy"><figcaption>{FT[0]}</figcaption></figure>'
+             f'<figure><img src="/v7/fotos/fuji-cabana-1200.webp" alt="{FT[1]}" width="1200" height="675" loading="lazy"><figcaption>{FT[1]}</figcaption></figure></div><p class="nota ia">{IA}</p>')
     est = ''.join(f'<article class="est reveal"><div class="n">{i+1}</div><div><p class="k">{e[0]}</p><h3>{e[1]}</h3><p>{e[2]}</p></div></article>' for i, e in enumerate(t['est']))
     pasos = ''
     for i, (k, v) in enumerate(PASOS):
@@ -184,7 +190,7 @@ def pagina(lang):
 <meta name="description" content="{t['desc']}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">{alt}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji.jpg"><meta property="og:locale" content="{t['loc']}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/v7/fotos/fuji-cima-og.jpg"><meta property="og:locale" content="{t['loc']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e0f12"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -198,8 +204,8 @@ header{{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:spa
 header .l{{display:flex;gap:14px;align-items:center;font-size:14px}}header .l a{{text-decoration:none;opacity:.7}}header .l a[aria-current]{{opacity:1;border-bottom:1px solid var(--sol)}}
 .btn{{display:inline-block;background:var(--sol);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}}
 .btn:hover{{transform:translateY(-2px)}}.btn.o{{background:none;border:1px solid var(--linea)}}
-.hero{{min-height:100svh;display:grid;align-items:end;position:relative;padding:120px 0 56px;isolation:isolate}}
-.hero img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85) brightness(.7)}}
+.hero{{min-height:min(100svh,880px);display:grid;align-items:end;position:relative;padding:120px 0 56px;isolation:isolate}}
+.hero img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85) brightness(.82)}}
 .hero:after{{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,var(--tinta))}}
 .k{{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sol);font-weight:700}}
 h1{{font-size:clamp(44px,9vw,112px);line-height:.98;letter-spacing:-.03em;margin:14px 0 22px;font-weight:800}}
@@ -214,6 +220,7 @@ section{{padding:96px 0}}h2{{font-size:clamp(32px,5vw,56px);line-height:1.05;let
 .est{{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--linea)}}
 .est .n{{width:56px;height:56px;border:2px solid var(--sol);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--sol);transform:rotate(-8deg)}}
 .est h3,.paso h3{{font-size:24px;margin:4px 0 6px}}.est p:last-child,.paso p{{color:#cfcbc2}}
+.fotos{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 8px}}.fotos img{{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}}figcaption{{font-size:14px;color:var(--ceniza);margin-top:8px}}.ia{{margin-bottom:24px;color:var(--ceniza)}}
 .claro{{background:var(--papel);color:var(--tinta)}}.claro .lead,.claro .paso p{{color:#4a4741}}
 .pasos{{list-style:none;padding:0;margin-top:36px}}
 .paso{{display:grid;grid-template-columns:48px 1fr auto;gap:20px;align-items:center;padding:24px 0;border-top:1px solid rgba(14,15,18,.15)}}
@@ -226,15 +233,15 @@ details{{border-top:1px solid var(--linea);padding:18px 0}}summary{{cursor:point
 .cta{{text-align:center}}.cta .lead{{margin:0 auto 28px}}
 footer{{padding:32px 0;border-top:1px solid var(--linea);font-size:14px;color:var(--ceniza)}}
 .reveal{{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}}.reveal.in{{opacity:1;transform:none}}
-@media(max-width:760px){{.cols{{grid-template-columns:1fr}}.paso{{grid-template-columns:36px 1fr}}.pr{{grid-column:1/-1;justify-items:start;text-align:start}}.est{{grid-template-columns:56px 1fr}}.est .n{{width:44px;height:44px;font-size:18px}}}}
+@media(max-width:760px){{.fotos{{grid-template-columns:1fr}}.cols{{grid-template-columns:1fr}}.paso{{grid-template-columns:36px 1fr}}.pr{{grid-column:1/-1;justify-items:start;text-align:start}}.est{{grid-template-columns:56px 1fr}}.est .n{{width:44px;height:44px;font-size:18px}}}}
 @media(prefers-reduced-motion:reduce){{.reveal{{opacity:1;transform:none;transition:none}}.perfil .linea{{stroke-dashoffset:0;animation:none!important}}html{{scroll-behavior:auto}}}}
 </style>
 </head>
 <body>
 <header><a href="/{lang}/" style="text-decoration:none;font-weight:700">{t['back']}</a><div class="l">{langs}<a class="btn" href="#pasos" style="opacity:1">{t['nav_cta']}</a></div></header>
 <main>
-<div class="hero"><img src="/v7/fotos/fuji.webp" alt="{t['alt_foto']}" width="1600" height="1000" fetchpriority="high"><div class="wrap"><p class="k">{t['kicker']}</p><h1>{h1}</h1><p class="sub">{t['sub']}</p><div class="cifras">{cifras}</div></div></div>
-<section id="ruta"><div class="wrap"><p class="k">{t['ruta_k']}</p><h2>{t['ruta_h']}</h2><p class="lead">{t['ruta_p']}</p>{perfil_svg(t, lang)}{est}</div></section>
+<div class="hero"><img src="/v7/fotos/fuji-cima-1200.webp" srcset="/v7/fotos/fuji-cima-1200.webp 1200w,/v7/fotos/fuji-cima.webp 2720w" sizes="100vw" alt="{t['alt_foto']}" width="2720" height="1530" fetchpriority="high"><div class="wrap"><p class="k">{t['kicker']}</p><h1>{h1}</h1><p class="sub">{t['sub']}</p><div class="cifras">{cifras}</div></div></div>
+<section id="ruta"><div class="wrap"><p class="k">{t['ruta_k']}</p><h2>{t['ruta_h']}</h2><p class="lead">{t['ruta_p']}</p>{perfil_svg(t)}{fotos}{est}</div></section>
 <section id="pasos" class="claro"><div class="wrap"><p class="k">{t['pasos_k']}</p><h2>{t['pasos_h']}</h2><p class="lead">{t['pasos_p']}</p>
 <ol class="pasos">{pasos}</ol><div class="tot"><span>{t['total']}</span><span>{yen(total, lang)}</span></div><p class="nota">{t['prov']}</p></div></section>
 <section><div class="wrap cols"><div><p class="k">{t['fechas_k']}</p><h2>{t['fechas_h']}</h2><p class="lead">{t['fechas_p']}</p><ul class="l f" style="margin-top:20px">{fechas}</ul></div>
