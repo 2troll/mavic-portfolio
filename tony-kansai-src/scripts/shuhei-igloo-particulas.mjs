@@ -119,7 +119,7 @@ function rnd(s){var x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x);
 listo(function(G){
   var img=new Image();
   img.onload=function(){montar(G,img);};
-  img.src=(SRC?SRC.replace(/particulas-[a-z]+\.js.*$/,''):'/shuhei/igloo/assets/')+'particulas/atlas.png';
+  img.src=(SRC?SRC.replace(/particulas-[a-z]+\.js.*$/,''):'/shuhei/igloo/assets/')+'particulas/atlas.png'+(SRC&&SRC.indexOf('?')>0?SRC.slice(SRC.indexOf('?')):'');
 });
 function montar(G,img){
   var T=G.THREE,scene=G.scene,cam=G.camera,cv=G.renderer&&G.renderer.domElement;

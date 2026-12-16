@@ -95,7 +95,7 @@ export function fragmentoIgloo(id = 'root') {
   return `<link rel="modulepreload" crossorigin href="${a}/index-${id}.js">
 <link rel="modulepreload" crossorigin href="${a}/App3D-${id}.js">
 <script type="module" crossorigin src="${a}/index-${id}.js"></script>
-<script src="${a}/particulas-${id}.js" defer></script>`;
+<script src="${a}/particulas-${id}.js?v=${Date.now().toString(36)}" defer></script>`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
