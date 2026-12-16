@@ -38,7 +38,7 @@ async function cargarTextos() {
     }
     return T;
   } catch (e) {
-    console.warn('AVISO: sin shuhei-igloo-textos.mjs (' + e.code + '); variantes idénticas al original.');
+    console.warn('AVISO: sin shuhei-igloo-textos.mjs (' + (e.code || e.message) + '); variantes idénticas al original.');
     return {};
   }
 }

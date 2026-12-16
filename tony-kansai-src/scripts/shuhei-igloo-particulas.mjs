@@ -27,34 +27,69 @@ const ATLAS = JSON.parse(fs.readFileSync(path.join(DEST, 'particulas/atlas.json'
 const CONF = {
   ja: {
     nav: ['最初へ', '予約へ'],
-    pal: ['#2f3e8f', '#f4a6bd', '#d8566e', '#5b86c9'], lab: ['LINEで相談', 'LINE'], jp: true,
-    ic: [['1f338', 'fall', 16, 0.55], ['1f38f', 'glide', 3, 1.5], ['1f3ee', 'sway', 4, 0.9], ['1f30a', 'wave', 5, 1.3],
-      ['1f5fb', 'orbit', 2, 2.2], ['1f390', 'sway', 3, 0.8], ['1f41f', 'glide', 3, 0.8], ['1f38b', 'sway', 2, 1.3], ['1f375', 'orbit', 2, 0.7]]
+    pal: ['#2f3e8f', '#f4a6bd', '#d8566e', '#5b86c9'], lab: [], jp: true,
+    ic: [['ja_nami','sway',11,1.6],['ja_hiroshige','glide',11,1.6]]
   },
   es: {
     nav: ['Inicio', 'Reserva'],
-    pal: ['#c4623b', '#e8a15a', '#f2d9b4', '#9c3d2a'], lab: ['Escribir por LINE', 'LINE'],
-    ic: [['1f4ae', 'fall', 12, 0.55], ['1f34a', 'fall', 8, 0.75], ['1faad', 'sway', 4, 1.1], ['1f3b8', 'glide', 3, 1.2],
-      ['1f483', 'sway', 3, 1.1], ['1f339', 'fall', 5, 0.6], ['1f34b', 'fall', 3, 0.65], ['2600', 'twinkle', 3, 1.2], ['1f33a', 'fall', 4, 0.7]]
+    pal: ['#c4623b', '#e8a15a', '#f2d9b4', '#9c3d2a'], lab: [],
+    ic: [['es_colon','sway',11,1.6],['es_quijote','glide',11,1.6]]
   },
   fr: {
     nav: ['Début', 'Réserver'],
-    pal: ['#b8364f', '#8f7bc4', '#d9a6bd', '#4a5a9a'], lab: ['Écrire sur LINE', 'LINE'],
-    ic: [['1fabb', 'fall', 14, 0.7], ['1f33a', 'fall', 4, 0.7], ['1f950', 'glide', 4, 1.0], ['1f956', 'glide', 3, 1.3],
-      ['1f4d6', 'sway', 2, 0.9], ['1f339', 'fall', 5, 0.6], ['1f9c0', 'sway', 2, 0.8], ['1f337', 'fall', 4, 0.6]]
+    pal: ['#b8364f', '#8f7bc4', '#d9a6bd', '#4a5a9a'], lab: [],
+    ic: [['fr_eiffel','sway',17,1.6]]
   },
   en: {
     nav: ['Start', 'Book'],
-    pal: ['#34455c', '#7d92a6', '#b9c6d3', '#5a6f86'], lab: ['Message on LINE', 'LINE'],
-    ic: [['1fad6', 'sway', 3, 1.0], ['1f68c', 'glide', 3, 1.4], ['1f4ee', 'orbit', 3, 1.0], ['2b50', 'twinkle', 10, 0.7],
-      ['1f4ac', 'rise', 7, 0.9], ['1fae7', 'rise', 9, 0.6], ['2602', 'fall', 3, 0.9], ['1f3a1', 'orbit', 2, 1.4], ['1f4d6', 'sway', 2, 0.8]]
+    pal: ['#34455c', '#7d92a6', '#b9c6d3', '#5a6f86'], lab: [],
+    ic: [['en_shake','sway',17,1.6]]
   },
   root: {
-    pal: ['#2f3e8f', '#f4a6bd', '#c4623b', '#8f7bc4', '#34455c'], lab: ['LINE', 'LINE'], jp: true,
-    ic: [['1f338', 'fall', 5, 0.55], ['1f38f', 'glide', 2, 1.4], ['1f3ee', 'sway', 2, 0.9], ['1f30a', 'wave', 3, 1.2], ['1f4ae', 'fall', 3, 0.55],
-      ['1f34a', 'fall', 3, 0.75], ['1faad', 'sway', 2, 1.1], ['1f3b8', 'glide', 1, 1.2], ['1fabb', 'fall', 3, 0.65],
-      ['1f950', 'glide', 2, 1.0], ['1f5fc', 'orbit', 1, 1.8], ['2b50', 'twinkle', 4, 0.7], ['1f4ac', 'rise', 3, 0.9], ['1fae7', 'rise', 3, 0.6], ['1f68c', 'glide', 1, 1.3]]
+    pal: ['#2f3e8f', '#f4a6bd', '#c4623b', '#8f7bc4', '#34455c'], lab: [], jp: true,
+    ic: [['ja_nami','sway',2,1.5],['es_colon','glide',2,1.5],['fr_eiffel','sway',2,1.5],['en_shake','glide',2,1.5]]
   }
+};
+
+
+// Créditos finales por idioma (solo datos dados por Luigi; precios: clases 6.000 ¥/h, resto acordado antes)
+const CRED = {
+  ja: { title: 'しゅうへい', sub: '日本語・フランス語・スペイン語・英語のサポート', btn: 'クレジット', close: '閉じる', end: 'ご相談はLINEまたはWhatsAppへ',
+    rows: [['言語', '日本語（母語）', 'フランス語 C1', 'スペイン語 B2（学習中）', '英語 TOEIC 880（会話は未評価）'],
+      ['レッスン', 'オンラインまたは対面（公園を歩きながらも可）', '1時間 6,000円'],
+      ['通訳・翻訳', '個人のお客様も企業も'],
+      ['手続き・仲介', '役所などの手続き、企業や代理店との橋渡し', '料金は開始前に合意'],
+      ['お支払い', 'Wise · Revolut · 現金'],
+      ['対象外', '宣誓翻訳と法律相談は行いません'],
+      ['ご連絡', 'LINE', 'WhatsApp +34 634 193 106'],
+      ['制作', 'Tony Hanma', '3Dシーン: igloo.inc を所有者の許可を得て改変', '画像: Wikimedia Commons（パブリックドメイン）']] },
+  es: { title: 'Shuhei', sub: 'Idiomas y gestiones en Japón', btn: 'Créditos', close: 'Cerrar', end: 'Escribe por LINE o WhatsApp',
+    rows: [['Idiomas', '日本語 nativo', 'Français C1', 'Español B2 (en curso)', 'English TOEIC 880 (sin oral)'],
+      ['Clases', 'Online o presencial (también paseando por el parque)', '6.000 ¥ la hora'],
+      ['Interpretación y traducción', 'Para personas y para empresas'],
+      ['Trámites y mediación', 'Gestiones y puente con empresas y agentes', 'Precio acordado antes de empezar'],
+      ['Pago', 'Wise · Revolut · efectivo'],
+      ['No incluido', 'Traducción jurada y asesoría legal'],
+      ['Contacto', 'LINE', 'WhatsApp +34 634 193 106'],
+      ['Créditos', 'Producción: Tony Hanma', 'Escena 3D: igloo.inc, adaptada con permiso de sus titulares', 'Imágenes: Wikimedia Commons, dominio público']] },
+  fr: { title: 'Shuhei', sub: 'Langues et démarches au Japon', btn: 'Générique', close: 'Fermer', end: 'Écrivez sur LINE ou WhatsApp',
+    rows: [['Langues', '日本語 langue maternelle', 'Français C1', 'Español B2 (en cours)', 'English TOEIC 880 (sans oral)'],
+      ['Cours', 'En ligne ou en personne (même en marchant au parc)', '6 000 ¥ de l’heure'],
+      ['Interprétation et traduction', 'Pour les particuliers et les entreprises'],
+      ['Démarches et médiation', 'Formalités, lien avec entreprises et agents', 'Tarif convenu avant de commencer'],
+      ['Paiement', 'Wise · Revolut · espèces'],
+      ['Non inclus', 'Traduction assermentée et conseil juridique'],
+      ['Contact', 'LINE', 'WhatsApp +34 634 193 106'],
+      ['Générique', 'Production : Tony Hanma', 'Scène 3D : igloo.inc, adaptée avec l’accord de ses titulaires', 'Images : Wikimedia Commons, domaine public']] },
+  en: { title: 'Shuhei', sub: 'Languages and errands in Japan', btn: 'Credits', close: 'Close', end: 'Message us on LINE or WhatsApp',
+    rows: [['Languages', '日本語 native', 'Français C1', 'Español B2 (in progress)', 'English TOEIC 880 (no speaking test)'],
+      ['Lessons', 'Online or in person (even walking in the park)', '6,000 yen per hour'],
+      ['Interpreting and translation', 'For individuals and companies'],
+      ['Paperwork and mediation', 'Errands, and a bridge to companies and agents', 'Price agreed before starting'],
+      ['Payment', 'Wise · Revolut · cash'],
+      ['Not included', 'Sworn translation and legal advice'],
+      ['Contact', 'LINE', 'WhatsApp +34 634 193 106'],
+      ['Credits', 'Production: Tony Hanma', '3D scene: igloo.inc, adapted with its owners’ permission', 'Images: Wikimedia Commons, public domain']] }
 };
 
 // ---- Exposición de la escena de igloo (T3 = intro_particles; `this.scene` es la escena F3) ----
@@ -64,8 +99,8 @@ const HASTA = 'this.scene.add(this.mesh),window.__igloo={scene:this.scene,camera
   'window.dispatchEvent(new Event("igloo-ready")),this.isReady()}}var Zo=';
 
 // ---- Script de cliente (se serializa con JSON; sin dependencias; sin comillas invertidas) ----
-function cliente(conf) {
-  const cfg = { ...conf, atlas: ATLAS, link: LINE };
+function cliente(conf, id) {
+  const cfg = { ...conf, atlas: ATLAS, link: LINE, cred: CRED[id === 'root' ? 'ja' : id] };
   return `(()=>{
 'use strict';
 var C=${JSON.stringify(cfg)};
@@ -82,7 +117,7 @@ listo(function(G){
 });
 function montar(G,img){
   var T=G.THREE,scene=G.scene,cam=G.camera,cv=G.renderer&&G.renderer.domElement;
-  var CELL=96,cols=C.atlas.cols,rows=C.atlas.rows,LH=64,NL=C.lab.length;
+  var CELL=256,cols=C.atlas.cols,rows=C.atlas.rows,LH=64,NL=C.lab.length;
   var CW=cols*CELL,CHH=rows*CELL+NL*LH;
   // Lienzo = atlas de iconos + una fila por etiqueta de LINE (pastilla con texto).
   var c=document.createElement('canvas');c.width=CW;c.height=CHH;var x=c.getContext('2d');
@@ -107,7 +142,7 @@ function montar(G,img){
     for(var j=0;j<cnt;j++){var s=P.length*17+j*3+cell;
       P.push({u:cell%cols,v:Math.floor(cell/cols),m:d[1],sz:d[3]*1.35*(0.8+rnd(s)*0.5)*(movil?1.15:1),
         a:rnd(s+1)*6.2832,R:5.5+rnd(s+2)*10.5,y:0.6+rnd(s+3)*9,ph:rnd(s+4)*6.2832,
-        sp:(0.6+rnd(s+5)*0.8)*(rnd(s+6)<.5?-1:1),tint:pal[(s+j)%pal.length],mix:0.28,w:1,h:1,link:null});
+        sp:(0.6+rnd(s+5)*0.8)*(rnd(s+6)<.5?-1:1),tint:pal[(s+j)%pal.length],mix:0,w:1,h:1,link:null});
     }
   });
   // Etiquetas de LINE (únicas partículas de texto)
@@ -208,11 +243,17 @@ function montar(G,img){
   addEventListener('pointermove',function(e){if(cv)cv.style.cursor=hit(e)>=0?'pointer':'';},{passive:true});
 }
 
-// Botones de navegación: inicio y final (el recorrido ya no da la vuelta)
-(function(){var N=C.nav;if(!N)return;
+// Botones de navegación, barra de idiomas y créditos finales (el recorrido no da la vuelta)
+(function(){var N=C.nav,R=C.cred;if(!N)return;
 var st=document.createElement('style');
-st.textContent='.ig-nav{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:8px;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace}.ig-nav button{all:unset;cursor:pointer;padding:11px 14px;border:1px solid rgba(255,255,255,.75);background:rgba(20,20,30,.4);color:#fff;letter-spacing:.06em;backdrop-filter:blur(6px)}.ig-nav button:hover,.ig-nav button:focus-visible{background:#fff;color:#111}.ig-bar{position:fixed;left:0;bottom:0;height:3px;background:#fff;width:0;z-index:50;opacity:.85}';
+st.textContent='.ig-nav{position:fixed;right:16px;bottom:18px;z-index:50;display:flex;gap:10px;font:600 15px/1 "IBM Plex Mono",ui-monospace,monospace}.ig-nav button{all:unset;cursor:pointer;padding:14px 18px;border:1px solid rgba(255,255,255,.8);background:rgba(20,20,30,.5);color:#fff;letter-spacing:.06em;backdrop-filter:blur(6px)}.ig-nav button:hover,.ig-nav button:focus-visible{background:#fff;color:#111}.ig-bar{position:fixed;left:0;bottom:0;height:4px;background:#fff;width:0;z-index:50;opacity:.9}'
++'.ig-lang{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:5px;border:1px solid rgba(255,255,255,.55);background:rgba(15,15,25,.55);backdrop-filter:blur(8px);font:600 14px/1 "IBM Plex Mono",ui-monospace,monospace}.ig-lang a{color:#fff;text-decoration:none;padding:9px 13px;letter-spacing:.05em;opacity:.8}.ig-lang a:hover{background:rgba(255,255,255,.2);opacity:1}.ig-lang a[aria-current]{background:#fff;color:#111;opacity:1}'
++'.ig-cr{position:fixed;inset:0;z-index:80;background:rgba(6,8,16,.97);color:#fff;overflow:hidden;font-family:"IBM Plex Mono",ui-monospace,monospace;text-align:center;display:none}.ig-cr.on{display:block}.ig-cr-in{position:absolute;left:50%;width:min(760px,90vw);transform:translate(-50%,100vh);animation:igcr 52s linear forwards}.ig-cr h3{font:600 clamp(26px,4vw,40px)/1.2 inherit;margin:70px 0 14px;letter-spacing:.04em}.ig-cr h4{font:500 clamp(13px,1.6vw,16px)/1 inherit;margin:60px 0 12px;letter-spacing:.3em;opacity:.65;text-transform:uppercase}.ig-cr p{font-size:clamp(18px,2.4vw,26px);line-height:1.5;margin:6px 0}.ig-cr .fin{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}.ig-cr.fin .ig-cr-in{display:none}.ig-cr.fin .fin{display:flex}.ig-cr .fin h3{margin:0 0 8px}.ig-cr .btn{all:unset;cursor:pointer;padding:16px 26px;border:1px solid #fff;font-size:18px;letter-spacing:.06em}.ig-cr .btn:hover,.ig-cr .btn:focus-visible{background:#fff;color:#111}.ig-cr .x{all:unset;position:absolute;top:16px;right:18px;z-index:2;cursor:pointer;padding:12px 16px;border:1px solid rgba(255,255,255,.7);font-size:15px}@keyframes igcr{to{transform:translate(-50%,-100%)}}@media (prefers-reduced-motion:reduce){.ig-cr-in{animation:none;transform:translate(-50%,40px);position:relative;margin:0 auto;top:0;overflow:auto;height:100%}.ig-cr{overflow:auto}}';
 document.head.appendChild(st);
+var path=location.pathname,cur=['ja','es','fr','en'].filter(function(l){return path.indexOf('/shuhei/'+l+'/')===0})[0]||'ja';
+var lb=document.createElement('nav');lb.className='ig-lang';lb.setAttribute('aria-label','Language');
+[['ja','日本語'],['es','Español'],['fr','Français'],['en','English']].forEach(function(l){var a=document.createElement('a');a.href='/shuhei/'+l[0]+'/';a.textContent=l[1];a.lang=l[0];if(l[0]===cur)a.setAttribute('aria-current','page');lb.appendChild(a);});
+document.body.appendChild(lb);
 var d=document.createElement('div');d.className='ig-nav';d.setAttribute('role','navigation');
 var b1=document.createElement('button');b1.type='button';b1.textContent='↑ '+N[0];
 var b2=document.createElement('button');b2.type='button';b2.textContent=N[1]+' ↓';
@@ -220,7 +261,27 @@ var bar=document.createElement('div');bar.className='ig-bar';
 function go(f){var k=window.__igCtl;if(!k)return;if(k.stopAutoCenter)k.stopAutoCenter();k.scroll.targetY2=f?window.__igMx:0;}
 b1.onclick=function(){go(0)};b2.onclick=function(){go(1)};
 d.appendChild(b1);d.appendChild(b2);document.body.appendChild(d);document.body.appendChild(bar);
-setInterval(function(){var k=window.__igCtl;if(!k||!window.__igMx)return;var v=Math.max(0,Math.min(1,k.scroll.y/window.__igMx));bar.style.width=(v*100)+'%';b1.style.visibility=v<0.04?'hidden':'visible';b2.style.visibility=v>0.9?'hidden':'visible';},200);
+// Créditos de película al llegar al final: una sola pasada, termina en una tarjeta con contacto
+var cr=null,shown=false;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
+function buildCr(){if(!R)return;cr=el('div','ig-cr');cr.setAttribute('role','dialog');cr.setAttribute('aria-label',R.title);
+var inn=el('div','ig-cr-in');inn.appendChild(el('h3','',R.title));inn.appendChild(el('p','',R.sub));
+R.rows.forEach(function(r){inn.appendChild(el('h4','',r[0]));r.slice(1).forEach(function(t){inn.appendChild(el('p','',t));});});
+inn.appendChild(el('h3','',R.end));
+inn.addEventListener('animationend',function(){cr.classList.add('fin');});
+cr.appendChild(inn);
+var fin=el('div','fin');fin.appendChild(el('h3','',R.end));
+function btn(t,f){var b=el('button','btn',t);b.type='button';b.onclick=f;return b;}
+fin.appendChild(btn('LINE',function(){window.open(C.link,'_blank','noopener')}));
+fin.appendChild(btn('WhatsApp',function(){window.open('https://wa.me/34634193106','_blank','noopener')}));
+fin.appendChild(btn('↑ '+N[0],function(){cr.classList.remove('on');go(0)}));
+cr.appendChild(fin);
+var x=el('button','x','✕ '+R.close);x.type='button';x.onclick=function(){cr.classList.remove('on')};cr.appendChild(x);
+document.body.appendChild(cr);}
+function showCr(){if(!R)return;if(!cr)buildCr();cr.classList.remove('fin');var i=cr.querySelector('.ig-cr-in');i.style.animation='none';void i.offsetWidth;i.style.animation='';cr.classList.add('on');shown=true;}
+if(R){var cb=document.createElement('button');cb.type='button';cb.textContent=R.btn;cb.style.display='none';d.insertBefore(cb,b2);cb.onclick=showCr;}
+setInterval(function(){var k=window.__igCtl;if(!k||!window.__igMx)return;var v=Math.max(0,Math.min(1,k.scroll.y/window.__igMx));bar.style.width=(v*100)+'%';b1.style.visibility=v<0.04?'hidden':'visible';b2.style.visibility=v>0.9?'hidden':'visible';if(cb)cb.style.display=v>0.9?'':'none';
+if(v>0.985&&!shown&&!(window.matchMedia&&0))showCr();if(v<0.8)shown=false;},200);
 })();
 })();`;
 }
@@ -230,7 +291,7 @@ export const PARTICULAS = {
   reemplazos: [[DESDE, HASTA]],
   script: (id) => {
     if (!IDS.includes(id)) throw new Error('id desconocido: ' + id);
-    return cliente(CONF[id]);
+    return cliente(CONF[id], id);
   }
 };
 

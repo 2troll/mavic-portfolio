@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-var C={"nav":["Inicio","Reserva"],"pal":["#c4623b","#e8a15a","#f2d9b4","#9c3d2a"],"lab":["Escribir por LINE","LINE"],"ic":[["1f4ae","fall",12,0.55],["1f34a","fall",8,0.75],["1faad","sway",4,1.1],["1f3b8","glide",3,1.2],["1f483","sway",3,1.1],["1f339","fall",5,0.6],["1f34b","fall",3,0.65],["2600","twinkle",3,1.2],["1f33a","fall",4,0.7]],"atlas":{"cols":6,"rows":6,"names":["1f30a","1f337","1f338","1f339","1f33a","1f34a","1f34b","1f375","1f38b","1f38f","1f390","1f3a1","1f3b8","1f3ee","1f41f","1f483","1f4ac","1f4ae","1f4d6","1f4ee","1f5fb","1f5fc","1f68c","1f950","1f956","1f9c0","1faad","1fabb","1fad6","1fae7","2600","2602","2b50"]},"link":"https://line.me/ti/p/HVsSYrtFPd"};
+var C={"nav":["Inicio","Reserva"],"pal":["#c4623b","#e8a15a","#f2d9b4","#9c3d2a"],"lab":[],"ic":[["es_colon","sway",11,1.6],["es_quijote","glide",11,1.6]],"atlas":{"cols":4,"rows":2,"names":["es_colon","es_quijote","fr_eiffel","ja_hiroshige","ja_nami","en_shake"]},"link":"https://line.me/ti/p/HVsSYrtFPd","cred":{"title":"Shuhei","sub":"Idiomas y gestiones en Japón","btn":"Créditos","close":"Cerrar","end":"Escribe por LINE o WhatsApp","rows":[["Idiomas","日本語 nativo","Français C1","Español B2 (en curso)","English TOEIC 880 (sin oral)"],["Clases","Online o presencial (también paseando por el parque)","6.000 ¥ la hora"],["Interpretación y traducción","Para personas y para empresas"],["Trámites y mediación","Gestiones y puente con empresas y agentes","Precio acordado antes de empezar"],["Pago","Wise · Revolut · efectivo"],["No incluido","Traducción jurada y asesoría legal"],["Contacto","LINE","WhatsApp +34 634 193 106"],["Créditos","Producción: Tony Hanma","Escena 3D: igloo.inc, adaptada con permiso de sus titulares","Imágenes: Wikimedia Commons, dominio público"]]}};
 var SRC=document.currentScript&&document.currentScript.src;
 // Sin partículas si el sistema pide menos movimiento.
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -14,7 +14,7 @@ listo(function(G){
 });
 function montar(G,img){
   var T=G.THREE,scene=G.scene,cam=G.camera,cv=G.renderer&&G.renderer.domElement;
-  var CELL=96,cols=C.atlas.cols,rows=C.atlas.rows,LH=64,NL=C.lab.length;
+  var CELL=256,cols=C.atlas.cols,rows=C.atlas.rows,LH=64,NL=C.lab.length;
   var CW=cols*CELL,CHH=rows*CELL+NL*LH;
   // Lienzo = atlas de iconos + una fila por etiqueta de LINE (pastilla con texto).
   var c=document.createElement('canvas');c.width=CW;c.height=CHH;var x=c.getContext('2d');
@@ -39,7 +39,7 @@ function montar(G,img){
     for(var j=0;j<cnt;j++){var s=P.length*17+j*3+cell;
       P.push({u:cell%cols,v:Math.floor(cell/cols),m:d[1],sz:d[3]*1.35*(0.8+rnd(s)*0.5)*(movil?1.15:1),
         a:rnd(s+1)*6.2832,R:5.5+rnd(s+2)*10.5,y:0.6+rnd(s+3)*9,ph:rnd(s+4)*6.2832,
-        sp:(0.6+rnd(s+5)*0.8)*(rnd(s+6)<.5?-1:1),tint:pal[(s+j)%pal.length],mix:0.28,w:1,h:1,link:null});
+        sp:(0.6+rnd(s+5)*0.8)*(rnd(s+6)<.5?-1:1),tint:pal[(s+j)%pal.length],mix:0,w:1,h:1,link:null});
     }
   });
   // Etiquetas de LINE (únicas partículas de texto)
@@ -140,11 +140,17 @@ function montar(G,img){
   addEventListener('pointermove',function(e){if(cv)cv.style.cursor=hit(e)>=0?'pointer':'';},{passive:true});
 }
 
-// Botones de navegación: inicio y final (el recorrido ya no da la vuelta)
-(function(){var N=C.nav;if(!N)return;
+// Botones de navegación, barra de idiomas y créditos finales (el recorrido no da la vuelta)
+(function(){var N=C.nav,R=C.cred;if(!N)return;
 var st=document.createElement('style');
-st.textContent='.ig-nav{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:8px;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace}.ig-nav button{all:unset;cursor:pointer;padding:11px 14px;border:1px solid rgba(255,255,255,.75);background:rgba(20,20,30,.4);color:#fff;letter-spacing:.06em;backdrop-filter:blur(6px)}.ig-nav button:hover,.ig-nav button:focus-visible{background:#fff;color:#111}.ig-bar{position:fixed;left:0;bottom:0;height:3px;background:#fff;width:0;z-index:50;opacity:.85}';
+st.textContent='.ig-nav{position:fixed;right:16px;bottom:18px;z-index:50;display:flex;gap:10px;font:600 15px/1 "IBM Plex Mono",ui-monospace,monospace}.ig-nav button{all:unset;cursor:pointer;padding:14px 18px;border:1px solid rgba(255,255,255,.8);background:rgba(20,20,30,.5);color:#fff;letter-spacing:.06em;backdrop-filter:blur(6px)}.ig-nav button:hover,.ig-nav button:focus-visible{background:#fff;color:#111}.ig-bar{position:fixed;left:0;bottom:0;height:4px;background:#fff;width:0;z-index:50;opacity:.9}'
++'.ig-lang{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:5px;border:1px solid rgba(255,255,255,.55);background:rgba(15,15,25,.55);backdrop-filter:blur(8px);font:600 14px/1 "IBM Plex Mono",ui-monospace,monospace}.ig-lang a{color:#fff;text-decoration:none;padding:9px 13px;letter-spacing:.05em;opacity:.8}.ig-lang a:hover{background:rgba(255,255,255,.2);opacity:1}.ig-lang a[aria-current]{background:#fff;color:#111;opacity:1}'
++'.ig-cr{position:fixed;inset:0;z-index:80;background:rgba(6,8,16,.97);color:#fff;overflow:hidden;font-family:"IBM Plex Mono",ui-monospace,monospace;text-align:center;display:none}.ig-cr.on{display:block}.ig-cr-in{position:absolute;left:50%;width:min(760px,90vw);transform:translate(-50%,100vh);animation:igcr 52s linear forwards}.ig-cr h3{font:600 clamp(26px,4vw,40px)/1.2 inherit;margin:70px 0 14px;letter-spacing:.04em}.ig-cr h4{font:500 clamp(13px,1.6vw,16px)/1 inherit;margin:60px 0 12px;letter-spacing:.3em;opacity:.65;text-transform:uppercase}.ig-cr p{font-size:clamp(18px,2.4vw,26px);line-height:1.5;margin:6px 0}.ig-cr .fin{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}.ig-cr.fin .ig-cr-in{display:none}.ig-cr.fin .fin{display:flex}.ig-cr .fin h3{margin:0 0 8px}.ig-cr .btn{all:unset;cursor:pointer;padding:16px 26px;border:1px solid #fff;font-size:18px;letter-spacing:.06em}.ig-cr .btn:hover,.ig-cr .btn:focus-visible{background:#fff;color:#111}.ig-cr .x{all:unset;position:absolute;top:16px;right:18px;z-index:2;cursor:pointer;padding:12px 16px;border:1px solid rgba(255,255,255,.7);font-size:15px}@keyframes igcr{to{transform:translate(-50%,-100%)}}@media (prefers-reduced-motion:reduce){.ig-cr-in{animation:none;transform:translate(-50%,40px);position:relative;margin:0 auto;top:0;overflow:auto;height:100%}.ig-cr{overflow:auto}}';
 document.head.appendChild(st);
+var path=location.pathname,cur=['ja','es','fr','en'].filter(function(l){return path.indexOf('/shuhei/'+l+'/')===0})[0]||'ja';
+var lb=document.createElement('nav');lb.className='ig-lang';lb.setAttribute('aria-label','Language');
+[['ja','日本語'],['es','Español'],['fr','Français'],['en','English']].forEach(function(l){var a=document.createElement('a');a.href='/shuhei/'+l[0]+'/';a.textContent=l[1];a.lang=l[0];if(l[0]===cur)a.setAttribute('aria-current','page');lb.appendChild(a);});
+document.body.appendChild(lb);
 var d=document.createElement('div');d.className='ig-nav';d.setAttribute('role','navigation');
 var b1=document.createElement('button');b1.type='button';b1.textContent='↑ '+N[0];
 var b2=document.createElement('button');b2.type='button';b2.textContent=N[1]+' ↓';
@@ -152,6 +158,26 @@ var bar=document.createElement('div');bar.className='ig-bar';
 function go(f){var k=window.__igCtl;if(!k)return;if(k.stopAutoCenter)k.stopAutoCenter();k.scroll.targetY2=f?window.__igMx:0;}
 b1.onclick=function(){go(0)};b2.onclick=function(){go(1)};
 d.appendChild(b1);d.appendChild(b2);document.body.appendChild(d);document.body.appendChild(bar);
-setInterval(function(){var k=window.__igCtl;if(!k||!window.__igMx)return;var v=Math.max(0,Math.min(1,k.scroll.y/window.__igMx));bar.style.width=(v*100)+'%';b1.style.visibility=v<0.04?'hidden':'visible';b2.style.visibility=v>0.9?'hidden':'visible';},200);
+// Créditos de película al llegar al final: una sola pasada, termina en una tarjeta con contacto
+var cr=null,shown=false;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
+function buildCr(){if(!R)return;cr=el('div','ig-cr');cr.setAttribute('role','dialog');cr.setAttribute('aria-label',R.title);
+var inn=el('div','ig-cr-in');inn.appendChild(el('h3','',R.title));inn.appendChild(el('p','',R.sub));
+R.rows.forEach(function(r){inn.appendChild(el('h4','',r[0]));r.slice(1).forEach(function(t){inn.appendChild(el('p','',t));});});
+inn.appendChild(el('h3','',R.end));
+inn.addEventListener('animationend',function(){cr.classList.add('fin');});
+cr.appendChild(inn);
+var fin=el('div','fin');fin.appendChild(el('h3','',R.end));
+function btn(t,f){var b=el('button','btn',t);b.type='button';b.onclick=f;return b;}
+fin.appendChild(btn('LINE',function(){window.open(C.link,'_blank','noopener')}));
+fin.appendChild(btn('WhatsApp',function(){window.open('https://wa.me/34634193106','_blank','noopener')}));
+fin.appendChild(btn('↑ '+N[0],function(){cr.classList.remove('on');go(0)}));
+cr.appendChild(fin);
+var x=el('button','x','✕ '+R.close);x.type='button';x.onclick=function(){cr.classList.remove('on')};cr.appendChild(x);
+document.body.appendChild(cr);}
+function showCr(){if(!R)return;if(!cr)buildCr();cr.classList.remove('fin');var i=cr.querySelector('.ig-cr-in');i.style.animation='none';void i.offsetWidth;i.style.animation='';cr.classList.add('on');shown=true;}
+if(R){var cb=document.createElement('button');cb.type='button';cb.textContent=R.btn;cb.style.display='none';d.insertBefore(cb,b2);cb.onclick=showCr;}
+setInterval(function(){var k=window.__igCtl;if(!k||!window.__igMx)return;var v=Math.max(0,Math.min(1,k.scroll.y/window.__igMx));bar.style.width=(v*100)+'%';b1.style.visibility=v<0.04?'hidden':'visible';b2.style.visibility=v>0.9?'hidden':'visible';if(cb)cb.style.display=v>0.9?'':'none';
+if(v>0.985&&!shown&&!(window.matchMedia&&0))showCr();if(v<0.8)shown=false;},200);
 })();
 })();
