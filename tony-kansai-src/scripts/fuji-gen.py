@@ -15,13 +15,16 @@ WA = '34634193106'
 WISE = 'https://wise.com/pay/me/amirk1643'
 
 # ── DATOS PROVISIONALES ⚠ (cambiar aquí y regenerar) ───────────────────────────────
-PASOS = [  # (clave, importe en yenes ⚠)
-    ('plaza', 20000),
-    ('cabana', 14000),
-    ('tasa', 4000),
-    ('guia', 38000),
+# Guía: 68.000 ¥ por grupo (tarifa de senderismo de la web ✅), 30 % de señal = 20.400 ¥.
+# Cabaña ⚠ 14.000 ¥/pers. con cena y desayuno (rango 10.000–15.000 según cabaña). Tasa ⚠ 4.000 ¥/pers. (2026; 2027 sin publicar).
+PASOS = [  # (clave, importe en yenes, multiplicador: 'g' por grupo, 'p' por persona)
+    ('plaza', 20400, 'g'),
+    ('cabana', 14000, 'p'),
+    ('tasa', 4000, 'p'),
+    ('guia', 47600, 'g'),
 ]
-SALIDAS = ['⚠ 2027-07-17', '⚠ 2027-07-31', '⚠ 2027-08-07', '⚠ 2027-08-21']  # sábado→domingo
+EJEMPLO_PERSONAS = 2
+SALIDAS = ['2027-07-17', '2027-07-31', '2027-08-07', '2027-08-21']  # sábado→domingo
 # Altitudes en m. Cima y 5.ª estación son oficiales; el resto ≈ aproximado.
 PERFIL = [(0, 2305), (1.0, 2390), (3.2, 2700), (5.0, 3100), (6.5, 3400), (7.6, 3776), (14, 2305)]
 
@@ -134,6 +137,37 @@ def yen(n, lang):
     s = f'{n:,}'.replace(',', '٬' if lang == 'ar' else ',')
     return f'¥{s}' if lang != 'ar' else f'{s} ¥'
 
+UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'ar': {'g': 'للمجموعة (حتى 6)', 'p': 'للشخص'}}
+EX = {
+ 'es': dict(total='Ejemplo: grupo de {n} personas', prov='Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web; 30 % de señal, resto un mes antes). Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (según cabaña, 10.000–15.000 ¥) y tasa ⚠ 4.000 ¥ por persona (la de 2026; la de 2027 aún no se ha publicado). Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos y te mandamos el importe exacto.',
+   pasos_p='Importe fijo por paso, por Wise. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía. Así reservamos la cabaña a tiempo y nada se paga a ciegas.',
+   fechas_p='Salida sábado, vuelta domingo, nunca en viernes. Fechas previstas; se confirman cuando abren las reservas de cabañas. Si tu fecha no está, escríbenos.',
+   desc='Sube el Monte Fuji con guía profesional por la ruta Yoshida: cabaña reservada a 3.000 m, amanecer en la cima, tasa y transporte gestionados. Precios claros y reserva por pasos con Wise.',
+   faq=[('¿Cuánto cuesta subir el Monte Fuji con guía?','Guía privado 68.000 ¥ por grupo de hasta 6 personas, más la cabaña (⚠ unos 14.000 ¥ por persona con cena y desayuno) y la tasa de paso (⚠ 4.000 ¥ por persona en 2026). Para 2 personas, ⚠ unos 104.000 ¥ en total.'),
+        ('¿Con cuánta antelación hay que reservar?','Las cabañas del Fuji se agotan en días: en 2026 abrieron las reservas el 27 de abril. Para julio y agosto, escríbenos cuanto antes (idealmente 3 meses antes) y te guardamos cama en cuanto abran.'),
+        ('¿Quién es el guía?','Tony, guía de senderismo profesional que va contigo toda la subida, marca el ritmo, decide el plan B y se ocupa de la cabaña, la tasa y el transporte.'),
+        ('¿Y si hace mal tiempo o cancelo?','Si el parte impide subir, movemos la salida o devolvemos lo no consumido. La cabaña aplica sus propias condiciones de cancelación, que te damos por escrito antes de pagar. ⚠ Política exacta por confirmar.')]),
+ 'en': dict(total='Example: group of {n}', prov='Guide ✅ ¥68,000 per group (this site\'s hiking rate; 30% deposit, balance one month before). Hut ⚠ ¥14,000 per person with dinner and breakfast (¥10,000–15,000 depending on the hut) and fee ⚠ ¥4,000 per person (the 2026 figure; 2027 not yet published). We confirm the exact amount before charging. Each step link is for 1 person: for more, message us and we send the exact amount.',
+   pasos_p='Fixed amount per step, through Wise. You pay each thing separately: the booking deposit, your bed up high, the trail fee and the rest of the guide. This way we book the hut in time and nothing is paid blind.',
+   fechas_p='Leave Saturday, back Sunday, never on a Friday. Planned dates, confirmed when hut bookings open. If your date is not listed, message us.',
+   desc='Climb Mount Fuji with a professional guide on the Yoshida Trail: hut reserved at 3,000 m, summit sunrise, fee and transport handled. Clear prices, step-by-step booking with Wise.',
+   faq=[('How much does it cost to climb Mount Fuji with a guide?','Private guide ¥68,000 per group of up to 6, plus the hut (⚠ about ¥14,000 per person with dinner and breakfast) and the trail fee (⚠ ¥4,000 per person in 2026). For 2 people, ⚠ about ¥104,000 in total.'),
+        ('How far ahead should I book?','Fuji huts sell out within days: in 2026 bookings opened on 27 April. For July and August, message us as early as possible (ideally 3 months ahead) and we hold your bed as soon as they open.'),
+        ('Who is the guide?','Tony, a professional hiking guide who stays with you the whole climb, sets the pace, decides the plan B and handles the hut, the fee and the transport.'),
+        ('What if the weather is bad or I cancel?','If the forecast stops us, we move the departure or refund what is unused. The hut applies its own cancellation terms, which we give you in writing before you pay. ⚠ Exact policy to be confirmed.')]),
+ 'ar': dict(total='مثال: مجموعة من {n} أشخاص', prov='المرشد ✅ 68٬000 ين للمجموعة (تعرفة المشي في هذا الموقع؛ عربون 30٪ والباقي قبل شهر). الكوخ ⚠ نحو 14٬000 ين للشخص مع العشاء والفطور (10٬000–15٬000 حسب الكوخ) والرسم ⚠ 4٬000 ين للشخص (رقم 2026، ورسم 2027 لم يُنشر بعد). نؤكد المبلغ الدقيق قبل التحصيل. رابط كل خطوة لشخص واحد؛ للأكثر راسلنا لنرسل المبلغ الدقيق.',
+   pasos_p='مبلغ ثابت لكل خطوة عبر Wise. تدفع كل شيء على حدة: عربون المقعد، سريرك في الأعلى، رسم المسار وباقي المرشد. هكذا نحجز الكوخ في وقته.',
+   fechas_p='الذهاب السبت والعودة الأحد، ولا رحلات يوم الجمعة. مواعيد مخطّطة تُؤكَّد عند فتح حجوزات الأكواخ. إن لم تجد موعدك راسلنا.',
+   desc='اصعد جبل فوجي مع مرشد محترف عبر مسار يوشيدا: كوخ محجوز على ارتفاع 3٬000 م، شروق الشمس من القمة، والرسوم والنقل علينا. أسعار واضحة وحجز على خطوات عبر Wise.',
+   faq=[('كم تكلفة تسلّق جبل فوجي مع مرشد؟','مرشد خاص 68٬000 ين لمجموعة حتى 6 أشخاص، إضافةً إلى الكوخ (⚠ نحو 14٬000 ين للشخص مع العشاء والفطور) ورسم المسار (⚠ 4٬000 ين للشخص في 2026). لشخصين ⚠ نحو 104٬000 ين.'),
+        ('قبل كم من الوقت يجب الحجز؟','تنفد أكواخ فوجي خلال أيام: في 2026 فُتح الحجز في 27 أبريل. ليوليو وأغسطس راسلنا مبكرًا (ويُفضّل قبل 3 أشهر) ونحجز لك سريرًا فور الفتح.'),
+        ('من هو المرشد؟','توني، مرشد مشي محترف يرافقك طوال الصعود ويضبط الإيقاع ويقرّر الخطة البديلة ويتولى الكوخ والرسم والنقل.'),
+        ('ماذا لو كان الطقس سيئًا أو ألغيت؟','إن منعنا الطقس نؤجّل الرحلة أو نردّ ما لم يُستهلك. للكوخ شروط إلغاء خاصة نعطيك إياها كتابةً قبل الدفع. ⚠ السياسة الدقيقة قيد التأكيد.')]),
+}
+for _l, _d in EX.items():
+    T[_l].update(_d)
+    T[_l]['faq'] = _d['faq'] + T[_l]['faq'][3:]  # conserva «¿Qué llevo?»
+
 def perfil_svg(t):
     W, H, P = 1000, 360, 40
     dmax, amin, amax = 14, 2200, 3850
@@ -149,7 +183,7 @@ def perfil_svg(t):
 def pagina(lang):
     t = T[lang]
     url = BASE + t['url'] + '/'
-    total = sum(v for _, v in PASOS)
+    total = sum(v * (EJEMPLO_PERSONAS if u == 'p' else 1) for _, v, u in PASOS)
     robots = 'index, follow, max-image-preview:large' if PUBLICAR else 'noindex, nofollow'
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{T[l]["url"]}/">' for l in T) + f'<link rel="alternate" hreflang="x-default" href="{BASE}/en/fuji/">'
     ld = [
@@ -170,10 +204,10 @@ def pagina(lang):
              f'<figure><img src="/v7/fotos/fuji-cabana-1200.webp" alt="{FT[1]}" width="1200" height="675" loading="lazy"><figcaption>{FT[1]}</figcaption></figure></div><p class="nota ia">{IA}</p>')
     est = ''.join(f'<article class="est reveal"><div class="n">{i+1}</div><div><p class="k">{e[0]}</p><h3>{e[1]}</h3><p>{e[2]}</p></div></article>' for i, e in enumerate(t['est']))
     pasos = ''
-    for i, (k, v) in enumerate(PASOS):
+    for i, (k, v, u) in enumerate(PASOS):
         nm, ds = t['paso'][k]
         link = f'{WISE}?amount={v}&amp;currency=JPY'
-        pasos += f'<li class="paso reveal"><span class="pn">{i+1}</span><div><h3>{nm}</h3><p>{ds}</p></div><div class="pr"><b>{yen(v, lang)}</b><a class="btn" href="{link}" rel="noopener" target="_blank">{t["pagar"]}</a></div></li>'
+        pasos += f'<li class="paso reveal"><span class="pn">{i+1}</span><div><h3>{nm}</h3><p>{ds}</p></div><div class="pr"><b>{yen(v, lang)}</b><small>{UN[lang][u]}</small><a class="btn" href="{link}" rel="noopener" target="_blank">{t["pagar"]}</a></div></li>'
     fechas = ''.join(f'<li>{d}</li>' for d in SALIDAS)
     incl = ''.join(f'<li>{x}</li>' for x in t['incl'])
     faq = ''.join(f'<details class="reveal"><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
@@ -226,7 +260,7 @@ section{{padding:96px 0}}h2{{font-size:clamp(32px,5vw,56px);line-height:1.05;let
 .paso{{display:grid;grid-template-columns:48px 1fr auto;gap:20px;align-items:center;padding:24px 0;border-top:1px solid rgba(14,15,18,.15)}}
 .pn{{font-weight:800;font-size:30px;color:var(--sol)}}.pr{{text-align:end;display:grid;gap:10px;justify-items:end}}.pr b{{font-size:26px}}
 .tot{{display:flex;justify-content:space-between;padding:22px 0;border-top:2px solid var(--tinta);font-size:22px;font-weight:700}}
-.nota{{font-size:14px;color:#7a766d}}
+.pr small{{display:block;font-size:13px;color:#7a766d;font-weight:400}}.nota{{font-size:14px;color:#7a766d}}
 .cols{{display:grid;grid-template-columns:1fr 1fr;gap:56px}}ul.l{{list-style:none;padding:0}}ul.l li{{padding:12px 0;border-top:1px solid var(--linea)}}ul.l li:before{{content:"✓";color:var(--sol);margin-inline-end:10px;font-weight:700}}
 ul.f li:before{{content:"▲"}}
 details{{border-top:1px solid var(--linea);padding:18px 0}}summary{{cursor:pointer;font-weight:700;font-size:19px}}details p{{margin-top:10px;color:#cfcbc2}}
@@ -243,7 +277,7 @@ footer{{padding:32px 0;border-top:1px solid var(--linea);font-size:14px;color:va
 <div class="hero"><img src="/v7/fotos/fuji-cima-1200.webp" srcset="/v7/fotos/fuji-cima-1200.webp 1200w,/v7/fotos/fuji-cima.webp 2720w" sizes="100vw" alt="{t['alt_foto']}" width="2720" height="1530" fetchpriority="high"><div class="wrap"><p class="k">{t['kicker']}</p><h1>{h1}</h1><p class="sub">{t['sub']}</p><div class="cifras">{cifras}</div></div></div>
 <section id="ruta"><div class="wrap"><p class="k">{t['ruta_k']}</p><h2>{t['ruta_h']}</h2><p class="lead">{t['ruta_p']}</p>{perfil_svg(t)}{fotos}{est}</div></section>
 <section id="pasos" class="claro"><div class="wrap"><p class="k">{t['pasos_k']}</p><h2>{t['pasos_h']}</h2><p class="lead">{t['pasos_p']}</p>
-<ol class="pasos">{pasos}</ol><div class="tot"><span>{t['total']}</span><span>{yen(total, lang)}</span></div><p class="nota">{t['prov']}</p></div></section>
+<ol class="pasos">{pasos}</ol><div class="tot"><span>{t['total'].format(n=EJEMPLO_PERSONAS)}</span><span>{yen(total, lang)}</span></div><p class="nota">{t['prov']}</p></div></section>
 <section><div class="wrap cols"><div><p class="k">{t['fechas_k']}</p><h2>{t['fechas_h']}</h2><p class="lead">{t['fechas_p']}</p><ul class="l f" style="margin-top:20px">{fechas}</ul></div>
 <div><p class="k">{t['incl_k']}</p><h2>{t['incl_h']}</h2><ul class="l" style="margin-top:20px">{incl}</ul></div></div></section>
 <section><div class="wrap"><h2>{t['faq_h']}</h2>{faq}</div></section>
