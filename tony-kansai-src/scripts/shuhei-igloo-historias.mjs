@@ -54,13 +54,13 @@ export const HISTORIAS = {
         '初夏には梅雨（つゆ）があり、雨の日が続きます。そのあとの夏は、高温と湿気がきびしい時期です。水分をとり、日ざしをさけることが大切です。夏から秋にかけては台風も来ます。天気予報や自治体の情報をこまめに見て、電車の運休にも気をつけましょう。', // ⚠ verificar
         '8月には、お盆の休みがあります。年末年始は、多くの会社やお店が休みになることがあります。大みそかのあとは、初詣（はつもうで）に出かけたり、おせち料理を食べたり、年賀状を送ったりする習慣があります。', // ⚠ verificar (休業日は店ごとに違う)
         '季節の行事を知ると、日本の生活がもっと楽しくなります。分からないことは、気軽に聞いてください。') },
-    { id: 'shuhei-to', titulo: 'しゅうへいに相談するには',
-      resumen: 'LINEで連絡。内容・希望日・レベルを書いてください。料金は、内容を聞いてから、はじめる前に決めます。',
+    { id: 'shuhei-to', titulo: 'サービスと料金',
+      resumen: 'レッスンは1時間6,000円。通訳・翻訳・手続きの同行は、内容を聞いてから、はじめる前に料金を決めます。支払いはWise、Revolut、現金。',
       cuerpo: P(
-        '連絡は、LINEが基本です。WhatsAppも使えます。最初のメッセージには、次のことを書いてもらえると話が早くなります。（1）何をしたいか　（2）いつごろか　（3）日本語や外国語のレベル　（4）対面かオンラインか。',
-        '対応できる言語は、日本語（母語）、フランス語（C1・証明書あり）、スペイン語（B2・約2か月後に証明書取得予定）、英語（TOEIC 880・スピーキングは未受験）です。',
-        '料金は内容によって変わるため、ここには書いていません。依頼を聞いたうえで、はじめる前に、お互いに合意してから進めます。対面の場所や、オンラインでできるかどうかも相談です。',
-        'できないこともはっきりお伝えします。しゅうへいは、公的な証明つきの翻訳者ではなく、弁護士でも、行政書士でもありません。法律や正式な書類の判断が必要なときは、専門家へ相談をおすすめします。') },
+        'レッスン（フランス語・スペイン語・英語・日本語）は、1時間6,000円です。オンラインでも、対面でもできます。天気のよい日は、公園を歩きながらの会話レッスンも選べます。初心者から、会話、試験対策まで、目的に合わせて内容を決めます。',
+        '通訳・翻訳は、商談、会社の見学、メールや資料、お店や宿との連絡など、場面ごとに対応します。公的な宣誓翻訳や、法律の助言はできません。料金は、時間と内容を聞いてから、はじめる前に合意します。',
+        '手続きの同行や、会社・担当者との間に入る連絡役も相談できます。たとえば、市区町村の窓口、銀行口座、スマホの契約、部屋探しなどです。必要な書類は場所ごとに違うので、先に確認してから動きます。',
+        '支払いは、Wise、Revolut、現金のどれかです。レッスンは1回ごと、そのほかは事前に決めた金額で、はじめる前に確認します。予約は、このページ下の連絡先からどうぞ。') },
   ],
 
   fr: [
@@ -113,13 +113,13 @@ export const HISTORIAS = {
         'Vient ensuite la saison des pluies (tsuyu), puis un été chaud et très humide : il faut boire souvent et éviter le soleil. De la fin de l’été à l’automne, des typhons peuvent traverser le pays ; on consulte les prévisions et les annonces de la commune, et on s’attend à des trains suspendus.', // ⚠ verificar
         'En août, la période d’Obon fait partir beaucoup de gens en vacances. Pendant les fêtes de fin d’année, de nombreuses entreprises et boutiques ferment quelques jours. On visite un sanctuaire (hatsumōde), on mange l’osechi et on envoie des cartes de vœux (nengajō).', // ⚠ verificar (jours de fermeture variables)
         'Connaître le calendrier rend le quotidien bien plus agréable. N’hésitez pas à poser vos questions.') },
-    { id: 'avec-shuhei', titulo: 'Travailler avec Shuhei',
-      resumen: 'Contact par LINE. Indiquez votre besoin, vos dates et votre niveau ; le prix est convenu avant de commencer.',
+    { id: 'avec-shuhei', titulo: 'Services et tarifs',
+      resumen: 'Cours à 6 000 ¥ l’heure. Interprétariat, traduction et démarches : prix convenu avant de commencer. Paiement Wise, Revolut ou espèces.',
       cuerpo: P(
-        'Le plus simple est d’écrire par LINE (WhatsApp est aussi possible). Dans votre premier message, précisez : (1) ce dont vous avez besoin ; (2) les dates approximatives ; (3) votre niveau de japonais ; (4) présentiel ou en ligne.',
-        'Langues : japonais (langue maternelle), français C1 (certifié), espagnol B2 (certificat prévu dans environ 2 mois), anglais TOEIC 880 (sans épreuve orale).',
-        'Le tarif dépend du service, il n’est donc pas affiché ici : il est convenu avec vous avant le début. Le lieu en présentiel et la possibilité de faire en ligne se discutent.',
-        'Ce que Shuhei ne fait pas : ce n’est ni un traducteur assermenté, ni un avocat, ni un gyōsei shoshi (rédacteur administratif agréé). Si une décision juridique ou un document officiel est en jeu, mieux vaut s’adresser à un professionnel habilité.') },
+        'Les cours (français, espagnol, anglais, japonais) coûtent 6 000 ¥ l’heure, en ligne ou en présentiel. Quand il fait beau, on peut aussi faire le cours en marchant dans un parc. Le contenu suit votre but : débutant, conversation, préparation d’examen.',
+        'Interprétariat et traduction : réunions, visites d’entreprise, e-mails, documents, échanges avec un hôtel ou un commerce. Le prix est convenu avant de commencer, selon la durée et le contenu. Pas de traduction assermentée ni de conseil juridique.',
+        'Démarches et accompagnement : mairie, compte bancaire, forfait mobile, recherche de logement. Shuhei peut aussi servir d’intermédiaire avec une entreprise ou un agent. Les pièces demandées changent selon le lieu : on vérifie d’abord.',
+        'Paiement par Wise, Revolut ou en espèces. Les cours se règlent à la séance ; le reste, selon le montant convenu avant le début. Les coordonnées sont en bas de la page.') },
   ],
 
   es: [
@@ -172,13 +172,13 @@ export const HISTORIAS = {
         'Después llega la temporada de lluvias (tsuyu) y un verano caluroso y muy húmedo: conviene beber agua con frecuencia y evitar el sol. Desde finales de verano hasta otoño pueden llegar tifones; se miran las previsiones y los avisos del municipio, y hay que contar con posibles suspensiones de trenes.', // ⚠ verificar
         'En agosto está el periodo de Obon, con muchos desplazamientos. En fin de año, numerosas empresas y tiendas cierran unos días. Se visita un santuario (hatsumōde), se come osechi y se envían tarjetas de Año Nuevo (nengajō).', // ⚠ verificar (los días de cierre varían por negocio)
         'Conocer el calendario hace la vida mucho más agradable. Pregunta lo que quieras.') },
-    { id: 'con-shuhei', titulo: 'Cómo trabajar con Shuhei',
-      resumen: 'Contacto por LINE. Cuenta qué necesitas, cuándo y tu nivel; el precio se acuerda antes de empezar.',
+    { id: 'con-shuhei', titulo: 'Servicios y precios',
+      resumen: 'Clases a 6.000 ¥ la hora. Interpretación, traducción y gestiones: precio acordado antes de empezar. Pago por Wise, Revolut o efectivo.',
       cuerpo: P(
-        'Lo más sencillo es escribir por LINE (también hay WhatsApp). En el primer mensaje, indica: (1) qué necesitas; (2) fechas aproximadas; (3) tu nivel de japonés; (4) si prefieres presencial o en línea.',
-        'Idiomas: japonés (lengua materna), francés C1 (certificado), español B2 (certificado previsto en unos 2 meses) e inglés TOEIC 880 (sin prueba oral).',
-        'El precio depende del servicio, por eso no aparece aquí: se acuerda contigo antes de empezar. El lugar de las clases presenciales y la opción en línea se consultan.',
-        'Lo que Shuhei no es: traductor jurado, abogado ni gyōsei shoshi (gestor administrativo habilitado). Si hay una decisión legal o un documento oficial de por medio, lo mejor es acudir a un profesional habilitado.') },
+        'Las clases (francés, español, inglés y japonés) cuestan 6.000 ¥ la hora, en línea o en persona. Si hace buen tiempo, también se puede dar la clase caminando por un parque. El contenido depende de tu objetivo: principiante, conversación o preparar un examen.',
+        'Interpretación y traducción: reuniones, visitas a empresas, correos, documentos, trato con un hotel o una tienda. El precio se acuerda antes de empezar, según duración y contenido. No hay traducción jurada ni asesoría legal.',
+        'Gestiones y acompañamiento: ayuntamiento, cuenta bancaria, contrato de móvil, búsqueda de vivienda. Shuhei también puede hacer de intermediario con una empresa o un agente. Los documentos cambian según el lugar, así que se comprueban primero.',
+        'El pago se hace por Wise, Revolut o en efectivo. Las clases se pagan por sesión; lo demás, por el importe acordado antes de empezar. Los contactos están al final de la página.') },
   ],
 
   en: [
@@ -216,10 +216,12 @@ export const HISTORIAS = {
       resumen: 'Hanami, rainy season, summer heat, typhoons and New Year: what each season changes in everyday life.',
       cuerpo: P(
         'Cherry blossom in Kansai is often late March to early April, but dates vary each year. After the rainy season comes a hot, humid summer, and typhoons can arrive from late summer to autumn. Around New Year many shops and companies close for a few days.') }, // ⚠ verificar (fechas variables)
-    { id: 'with-shuhei', titulo: 'Working with Shuhei',
-      resumen: 'Contact via LINE. Say what you need, when and your level; the price is agreed before starting.',
+    { id: 'with-shuhei', titulo: 'Services and prices',
+      resumen: 'Lessons are ¥6,000 per hour. Interpreting, translation and errands: price agreed before starting. Pay by Wise, Revolut or cash.',
       cuerpo: P(
-        'Write on LINE (WhatsApp also works) with: what you need, approximate dates, your Japanese level, and in person or online. Languages: Japanese (native), French C1, Spanish B2 (certificate expected in about 2 months), English TOEIC 880 (no speaking test).',
-        'The price depends on the service and is agreed before starting. Shuhei is not a sworn translator, lawyer or gyosei shoshi.') },
+        'Lessons (French, Spanish, English and Japanese) are ¥6,000 per hour, online or in person. On a nice day the lesson can be a walk in a park. The content follows your goal: beginner, conversation or exam preparation.',
+        'Interpreting and translation: meetings, company visits, emails, documents, dealing with a hotel or a shop. The price is agreed before starting, based on time and content. No sworn translation and no legal advice.',
+        'Errands and accompaniment: city hall, a bank account, a phone contract, finding a flat. Shuhei can also act as go-between with a company or an agent. Required papers change by place, so they are checked first.',
+        'Payment is by Wise, Revolut or cash. Lessons are paid per session; everything else at the amount agreed before starting. Contact details are at the end of the page.') },
   ],
 }
