@@ -147,7 +147,7 @@ const paginas = [
   { loc: '/ar/hiking', priority: '0.9', changefreq: 'monthly', v7: 'montana' },
   { loc: '/ru/hiking', priority: '0.9', changefreq: 'monthly', v7: 'montana' },
   // Monte Fuji: páginas estáticas (public/<idioma>/fuji/, generadas con scripts/fuji-gen.py).
-  ...['es', 'en', 'ar'].map((l) => ({ loc: `/${l}/fuji`, priority: '0.9', changefreq: 'weekly', v7: 'fuji' })),
+  ...['es', 'en', 'fr'].map((l) => ({ loc: `/${l}/fuji`, priority: '0.9', changefreq: 'weekly', v7: 'fuji' })),
   // Páginas de ciudad (v8).
   ...['osaka', 'kyoto', 'nara', 'kobe', 'himeji', 'hiroshima', 'beyond'].flatMap((c) => ['es', 'en', 'ar'].map((l) => ({ loc: `/${l}/${c}`, priority: '0.9', changefreq: 'monthly', v7: `ciudadTony:${c}` }))),
   ...['hiroshima', 'kyoto', 'nara', 'osaka', 'himeji'].flatMap((c) => ['ru', 'larion'].map((l) => ({ loc: `/${l}/${c}`, priority: '0.85', changefreq: 'monthly', v7: `ciudadLarion:${c}` }))),
@@ -271,7 +271,7 @@ const V7 = {
   rusia: [['ru', '/ru/from-russia/']],
   osakaKioto: [['es', '/es/osaka-kioto/'], ['en', '/en/osaka-to-kyoto/']],
   aeropuerto: [['es', '/es/aeropuerto-kansai/'], ['en', '/en/kansai-airport/']],
-  fuji: [['es', '/es/fuji/'], ['en', '/en/fuji/'], ['ar', '/ar/fuji/']],
+  fuji: [['es', '/es/fuji/'], ['en', '/en/fuji/'], ['fr', '/fr/fuji/']],
   ventajas: [['es', '/es/ventajas/'], ['en', '/en/perks/'], ['ar', '/ar/perks/'], ['ru', '/ru/perks/']],
   mezquitas: [['ar', '/ar/mosques-kansai/']],
   halal: [['ar', '/ar/halal-kyoto-osaka/'], ['en', '/en/halal-kyoto-osaka/']],

@@ -1064,7 +1064,7 @@ function datosEstructurados(p: Pagina) {
 const PUERTA_FUJI: Record<PaginaId, { ruta: string; titulo: string; sub: string }> = {
   es: { ruta: '/es/fuji/', titulo: 'Sube el Monte Fuji con guía', sub: 'Cabaña a 3.000 m, amanecer en la cima y reserva por pasos.' },
   en: { ruta: '/en/fuji/', titulo: 'Climb Mount Fuji with a guide', sub: 'Hut at 3,000 m, summit sunrise and step-by-step booking.' },
-  ar: { ruta: '/ar/fuji/', titulo: 'اصعد جبل فوجي مع مرشد', sub: 'كوخ على ارتفاع 3٬000 م وشروق من القمة وحجز على خطوات.' },
+  ar: { ruta: '/en/fuji/', titulo: 'Climb Mount Fuji with a guide', sub: 'Hut at 3,000 m, summit sunrise and step-by-step booking.' },
   ru: { ruta: '/en/fuji/', titulo: 'Climb Mount Fuji with a guide', sub: 'Hut at 3,000 m, summit sunrise and step-by-step booking.' },
   larion: { ruta: '/en/fuji/', titulo: 'Climb Mount Fuji with a guide', sub: 'Hut at 3,000 m, summit sunrise and step-by-step booking.' },
 }

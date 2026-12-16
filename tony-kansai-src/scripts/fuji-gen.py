@@ -97,62 +97,63 @@ T = {
   cta_h="Let's talk about your date.", cta_p='Tell us how many of you there are and when you want to go. We answer on WhatsApp.', cta='Write on WhatsApp',
   wa_msg='Hello, I want to climb Mount Fuji with you. There are [N] of us and we would like to go on [date].',
   back='Tony Kansai Guide', alt_foto='Mount Fuji at sunrise', perfil_alt='Elevation profile of the Yoshida trail', km='km', m='m'),
- 'ar': dict(dir='rtl', loc='ar_AR', url='/ar/fuji', nombre='Fuji',
-  title='تسلّق جبل فوجي مع مرشد ومبيت في كوخ مرتفع | Tony Kansai Guide',
-  desc='تسلّق مُرشَد لجبل فوجي عبر مسار يوشيدا: انطلاق مساءً، سرير في كوخ على ارتفاع عالٍ، شروق الشمس من القمة ثم النزول. احجز خطوة بخطوة وادفع كل جزء على حدة.',
-  nav_cta='احجز مقعدك', kicker='مسار يوشيدا · 3٬776 م',
-  h1='تسلّق فوجي،\nمحطة بعد محطة.',
-  sub='ننام على الجبل ونشاهد الشمس تشرق من القمة. نحن نحجز الكوخ ونجهّز الرحلة ونمشي معك. وأنت تدفع كل خطوة على حدة بمبلغ ثابت.',
-  cifras=[('3٬776 م','ارتفاع القمة'),('يومان','ليلة واحدة في الأعلى'),('حتى 6','أشخاص لكل مرشد'),('⚠ يوليو–سبتمبر','موسم التسلّق')],
-  ruta_k='المسار', ruta_h='خمس محطات وخمسة أختام.',
-  ruta_p='لكل محطة ختمها في دفتر رحلتك ولحظتها الخاصة. هكذا تُجهَّز الرحلة وتُعاش.',
+ 'fr': dict(dir='ltr', loc='fr_FR', url='/fr/fuji', nombre='Fuji',
+  title='Gravir le mont Fuji avec un guide et une nuit en refuge d’altitude | Tony Kansai Guide',
+  desc='Ascension guidée du mont Fuji par la voie Yoshida : départ en soirée, lit en refuge d’altitude, lever du soleil au sommet et descente. Réservez étape par étape et payez chaque élément séparément.',
+  nav_cta='Réserver une place', kicker='Voie Yoshida · 3 776 m',
+  h1='Gravir le Fuji,\nstation après station.',
+  sub='Nous dormons là-haut, sur la montagne, et regardons le soleil se lever depuis le sommet. Nous réservons le refuge, préparons l’ascension et marchons avec vous. Vous payez chaque étape séparément, à prix fixe.',
+  cifras=[('3 776 m','altitude du sommet'),('2 jours','1 nuit en altitude'),('jusqu’à 6','personnes par guide'),('⚠ juil.–sept.','saison d’ascension')],
+  ruta_k='Le parcours', ruta_h='Cinq stations, cinq tampons.',
+  ruta_p='Chaque station a son tampon dans votre carnet de route et son moment. Voici comment l’ascension se prépare et se vit.',
   est=[
-   ('المحطة الخامسة · 2٬305 م','الانطلاق والتأقلم','نلتقي ظهرًا عند المحطة الخامسة. ساعة للتأقلم وضبط الحقيبة والعصا وفحص المعدات. من هنا يبدأ الإيقاع البطيء الذي يقي من دوار المرتفعات.'),
-   ('المحطة السادسة','يتّسع الطريق','مقطع أول عبر غابة منخفضة ورمال بركانية. نصعد ببطء مع استراحات للماء يحددها المرشد.'),
-   ('المحطة السابعة–الثامنة','عشاء وسرير في الأعلى','نصل إلى الكوخ مع ضوء العصر. عشاء ساخن وسرير نحجزه لك وساعتان أو ثلاث من النوم قبل الانطلاق فجرًا.'),
-   ('القمة · 3٬776 م','شروق الشمس من كنغاميني','ننطلق بمصابيح الرأس نحو الساعة 2:00. شروق الشمس من القمة هو سبب الرحلة. صورة جماعية وختم القمة وشاي ساخن.'),
-   ('النزول','النزول عبر مسار يوشيدا','ننزل عبر مسار الرمال. حماية للركب وعصي للمشي ووقت للأكل ثم الحافلة للعودة.'),
+   ('5e station · 2 305 m','Départ et acclimatation','Rendez-vous à midi à la 5e station. Une heure d’acclimatation, réglage du sac et du bâton, contrôle du matériel. Le rythme lent qui évite le mal des montagnes commence ici.'),
+   ('6e station','Le chemin s’ouvre','Premier tronçon dans une forêt basse et du sable volcanique. Nous montons lentement, avec des pauses d’eau fixées par le guide.'),
+   ('7e–8e station','Dîner et lit en altitude','Nous arrivons au refuge dans la lumière de l’après-midi. Dîner chaud, lit réservé par nous et deux ou trois heures de sommeil avant le départ nocturne.'),
+   ('Sommet · 3 776 m','Lever du soleil à Kengamine','Départ à la frontale vers 2 h. Lever du soleil au sommet, la raison de la montée. Photo de groupe, tampon du sommet et thé chaud.'),
+   ('Descente','Descente par la voie Yoshida','Nous redescendons par le sentier de sable. Genoux protégés, bâtons, temps pour manger et le bus du retour.'),
   ],
-  pasos_k='الحجز بالخطوات', pasos_h='تدفع كل جزء على حدة.',
-  pasos_p='مبلغ ثابت لكل خطوة عبر Wise. كل دفعة تؤكد جزءًا حقيقيًا من الرحلة: مقعدك وسريرك في الأعلى ورسم الدخول والمرشد.',
-  paso=dict(plaza=('مقعدك في المجموعة','يحجز تاريخك ومكانك ويسمح لنا بحجز الكوخ للجميع.'),
-            cabana=('سرير في الكوخ المرتفع','نحجز سريرك مع عشاء وفطور الكوخ. وهو أول ما ينفد.'),
-            tasa=('رسم الدخول والحفاظ على المسار','رسم دخول المسار. يُدفع عن كل شخص ونتولى نحن تسويته.'),
-            guia=('المرشد والنقل','مرشد جبلي معك طوال الرحلة مع النقل ذهابًا وإيابًا. وهو آخر خطوة.')),
-  pagar='ادفع عبر Wise', total='المجموع للشخص', prov='⚠ المبالغ مؤقتة إلى حين نشر المواعيد.',
-  fechas_k='المواعيد', fechas_h='مواعيد 2027.', fechas_p='الانطلاق يوم السبت والعودة يوم الأحد. إن لم تجد تاريخك فراسلنا.',
-  incl_k='كل شيء جاهز', incl_h='ما نتكفّل به.',
-  incl=['مرشد جبلي معك طوال الوقت','حجز الكوخ مع العشاء والفطور','ضبط المعدات والعصا عند المحطة الخامسة','خطة للتأقلم واستراحات الماء','خطة بديلة إن أغلق الطقس القمة','دفتر رحلة بالأختام الخمسة'],
-  faq_h='أسئلة',
-  faq=[('هل أحتاج إلى خبرة؟','لا حاجة لخبرة جبلية لكن اللياقة الجيدة ضرورية: نحو 10 ساعات مشي إجمالًا مع صعود شديد. نرسل لك خطة تدريب.'),
-       ('ماذا لو كان الطقس سيئًا؟','السلامة أولًا. إن منعنا الطقس نؤجّل الرحلة إلى تاريخ آخر أو نسترد ما يمكن استرداده من الكوخ وفق شروطه. ⚠ السياسة الدقيقة قيد التأكيد.'),
-       ('متى يمكن التسلّق؟','الموسم الرسمي من بداية يوليو إلى بداية سبتمبر. ⚠ المواعيد الدقيقة والرسم لكل عام تحددها المحافظة.'),
-       ('ماذا أحمل؟','ملابس بطبقات وسترة مضادة للماء ومصباح رأس وقفازات وقبعة. نرسل القائمة كاملة عند الحجز.')],
-  cta_h='لنتحدث عن تاريخك.', cta_p='أخبرنا كم عددكم ومتى تريدون الذهاب. نرد عليك عبر واتساب.', cta='راسلنا على واتساب',
-  wa_msg='مرحبًا، أريد تسلّق جبل فوجي معكم. نحن [العدد] أشخاص ونرغب بالذهاب في [التاريخ].',
-  back='Tony Kansai Guide', alt_foto='جبل فوجي عند الشروق', perfil_alt='مقطع ارتفاع مسار يوشيدا', km='كم', m='م'),
+  pasos_k='Réservation par étapes', pasos_h='Vous payez chaque chose séparément.',
+  pasos_p='Un montant fixe par étape, via Wise. Chaque paiement confirme une vraie partie de l’expédition : votre place, votre lit en altitude, la taxe d’accès et le guide.',
+  paso=dict(plaza=('Votre place dans le groupe','Bloque votre date et votre place. Elle nous permet de réserver le refuge pour tous.'),
+            cabana=('Lit au refuge d’altitude','Nous réservons votre lit, plus le dîner et le petit-déjeuner du refuge. C’est ce qui part en premier.'),
+            tasa=('Taxe d’accès et de préservation','La taxe d’entrée sur le parcours. Payée par personne et gérée par nous.'),
+            guia=('Guide et transport','Un guide de montagne avec vous pendant toute l’ascension et le transport aller-retour. Cette étape vient en dernier.')),
+  pagar='Payer avec Wise', total='Total par personne', prov='⚠ Montants provisoires jusqu’à la publication des dates.',
+  fechas_k='Départs', fechas_h='Dates 2027.', fechas_p='Départ le samedi, retour le dimanche. Si votre date n’y est pas, écrivez-nous.',
+  incl_k='Tout est prêt', incl_h='Ce dont nous nous occupons.',
+  incl=['Un guide de montagne avec vous en permanence','Refuge réservé, dîner et petit-déjeuner','Réglage du matériel et du bâton à la 5e station','Plan d’acclimatation et pauses d’eau','Plan B si la météo ferme le sommet','Carnet de route avec les cinq tampons'],
+  faq_h='Questions',
+  faq=[('Faut-il de l’expérience ?','Aucune expérience de montagne n’est nécessaire, mais une bonne condition physique oui : environ 10 heures de marche au total avec un fort dénivelé. Nous vous envoyons un plan d’entraînement.'),
+       ('Et s’il fait mauvais temps ?','La sécurité passe avant tout. Si la météo l’empêche, nous reportons le départ ou remboursons ce qui est remboursable du refuge selon ses conditions. ⚠ Politique exacte à confirmer.'),
+       ('Quand peut-on monter ?','La saison officielle va du début juillet au début septembre. ⚠ Les dates exactes et la taxe de chaque année sont fixées par la préfecture.'),
+       ('Que dois-je emporter ?','Des vêtements en couches, une veste imperméable, une lampe frontale, des gants et un bonnet. Nous envoyons la liste complète à la réservation.')],
+  cta_h='Parlons de votre date.', cta_p='Dites-nous combien vous êtes et quand vous voulez partir. Nous répondons sur WhatsApp.', cta='Écrire sur WhatsApp',
+  wa_msg='Bonjour, je voudrais gravir le mont Fuji avec vous. Nous sommes [N] personnes et nous aimerions partir le [date].',
+  back='Tony Kansai Guide', alt_foto='Le mont Fuji au lever du soleil', perfil_alt='Profil d’altitude de la voie Yoshida', km='km', m='m'),
 }
 
 def yen(n, lang):
     # Un solo formato por idioma: es «68.000 ¥», en «¥68,000», ar «68٬000 ¥»
     if lang == 'en': return f'¥{n:,}'
-    return f'{n:,}'.replace(',', '٬' if lang == 'ar' else '.') + ' ¥'
+    if lang == 'fr': return f'{n:,}'.replace(',', '\u202f') + '\u00a0¥'
+    return f'{n:,}'.replace(',', '.') + ' ¥'
 
 # Estaciones de la ruta Yoshida (altitudes y nombres de cabañas: dato público de la ruta; cada cabaña tiene su sello de hierro para el bastón).
 ESTACIONES = [(2305,'Fuji-san 5th Station','富士山五合目'),(2700,'Hanage-ya','花小屋'),(2720,'Hinode-kan','日の出館'),(2740,'Tomoe-kan (7th)','七合目トモエ館'),(2790,'Kamaiwa-kan','鎌岩館'),(2800,'Fuji Ichi-kan','富士一館'),(2805,'Torii-sō','鳥居荘'),(3000,'Tōyō-kan','東洋館'),(3100,'Taishi-kan','太子館'),(3150,'Hōrai-kan','蓬莱館'),(3200,'Hakuun-sō','白雲荘'),(3250,'Ganso-muro','元祖室'),(3400,'Fujisan Hotel','富士山ホテル'),(3405,'Tomoe-kan (8th)','本八合目トモエ館'),(3450,'Goraikō-kan','御来光館'),(3715,'Kusushi Shrine','久須志神社'),(3776,'Kengamine · Summit','剣ヶ峰')]
 NOTAS = {
  'es': {2305:'Aquí nos encontramos y empezamos a caminar despacio para aclimatar.',3100:'Zona de cabañas donde se suele pasar la noche. Elegimos cabaña al reservar.',3450:'«Goraikō» es ver salir el sol: el motivo de subir de madrugada.',3715:'Santuario junto a la cima, a pocos minutos del punto más alto.',3776:'Kengamine, el punto más alto de Japón. Amanecer, foto de grupo y té caliente.','*':'Paso por la cabaña: pausa de agua y sello de hierro para el bastón.'},
  'en': {2305:'We meet here and start walking slowly to acclimatise.',3100:'Hut zone where climbers usually sleep. We choose the hut when booking.',3450:'“Goraikō” means watching the sunrise: the reason for the pre-dawn climb.',3715:'Shrine next to the summit, a few minutes from the highest point.',3776:'Kengamine, the highest point in Japan. Sunrise, group photo and hot tea.','*':'Hut stop: water break and an iron-brand stamp for your walking stick.'},
- 'ar': {2305:'نلتقي هنا ونبدأ المشي ببطء للتأقلم مع الارتفاع.',3100:'منطقة الأكواخ حيث يبيت المتسلقون عادةً. نختار الكوخ عند الحجز.',3450:'«غورايكو» تعني مشاهدة الشروق: سبب الصعود قبل الفجر.',3715:'ضريح بجوار القمة على بُعد دقائق من أعلى نقطة.',3776:'كينغامين، أعلى نقطة في اليابان. شروق وصورة جماعية وشاي ساخن.','*':'محطة عند الكوخ: استراحة ماء وختم حديدي لعصا المشي.'},
+ 'fr': {2305:'Rendez-vous ici ; nous partons lentement pour nous acclimater.',3100:'Zone de refuges où l’on dort en général. Nous choisissons le refuge à la réservation.',3450:'« Goraikō » veut dire voir le soleil se lever : la raison de la montée avant l’aube.',3715:'Sanctuaire près du sommet, à quelques minutes du point le plus haut.',3776:'Kengamine, le point culminant du Japon. Lever du soleil, photo de groupe et thé chaud.','*':'Halte au refuge : pause d’eau et tampon de fer pour votre bâton.'},
 }
 VIAJE = {
  'es': dict(k='Estación', alt='metros sobre el mar', mant='Mantén pulsado para empezar a subir', cab_k='El viaje', cab_h='De la 5.ª estación a la cima, cabaña por cabaña.', cab_p='Pulsa «Start», mantén pulsado y sube con nosotros (la experiencia está en inglés). Cada cabaña tiene su sello de hierro para el bastón: aquí los coleccionas todos.', plan_k='El plan', plan_h='Cómo es la subida, hora a hora.', plan_p='Lo que haremos nosotros por ti en cada tramo.', fuente='Inspirado en <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a>, de Anton Sokolov.'),
  'en': dict(k='Station', alt='metres above sea level', mant='Press and hold to start climbing', cab_k='The journey', cab_h='From the 5th station to the summit, hut by hut.', cab_p='Press Start, hold and climb with us. Every hut has its own iron-brand stamp for your walking stick: here you collect them all.', plan_k='The plan', plan_h='How the climb goes, hour by hour.', plan_p='What we do for you on each stretch.', fuente='Inspired by <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> by Anton Sokolov.'),
- 'ar': dict(k='محطة', alt='متر فوق سطح البحر', mant='اضغط مطوّلًا لتبدأ الصعود', cab_k='الرحلة', cab_h='من المحطة الخامسة إلى القمة، كوخًا بعد كوخ.', cab_p='اضغط «Start» مطوّلًا واصعد معنا (التجربة بالإنجليزية). لكل كوخ ختمه الحديدي لعصا المشي، وهنا تجمعها كلها.', plan_k='الخطة', plan_h='كيف يسير الصعود ساعةً بساعة.', plan_p='ما نفعله نيابةً عنك في كل مرحلة.', fuente='مستوحى من <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> لأنطون سوكولوف.'),
+ 'fr': dict(k='Station', alt='mètres au-dessus de la mer', mant='Maintenez pour commencer à monter', cab_k='Le voyage', cab_h='De la 5e station au sommet, refuge après refuge.', cab_p='Appuyez sur Start, maintenez et montez avec nous. Chaque refuge a son tampon de fer pour votre bâton : ici vous les collectionnez tous.', plan_k='Le plan', plan_h='Comment se passe la montée, heure par heure.', plan_p='Ce que nous faisons pour vous à chaque étape.', fuente='Inspired by <a href="https://fuji.halfof8.com/" rel="noopener">½8 Journal · Collecting Stamps on Yoshida Trail</a> by Anton Sokolov.'),
 }
 for _l in VIAJE: T[_l].update({'v_' + a: b for a, b in VIAJE[_l].items()})
 
-UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'ar': {'g': 'للمجموعة (حتى 6)', 'p': 'للشخص'}}
+UN = {'es': {'g': 'por grupo (hasta 6)', 'p': 'por persona'}, 'en': {'g': 'per group (up to 6)', 'p': 'per person'}, 'fr': {'g': 'par groupe (jusqu’à 6)', 'p': 'par personne'}}
 EX = {
  'es': dict(total='Ejemplo: grupo de {n} personas', 
    pasos_p='Importe fijo por paso, por Wise. Pagas cada cosa por separado: la señal de la plaza, la cama arriba, la tasa de paso y el resto del guía.',
@@ -170,14 +171,14 @@ EX = {
         ('How far ahead should I book?','Fuji huts sell out within days: in 2026 bookings opened on 27 April. For July and August, message us as early as possible (ideally 3 months ahead) and we hold your bed as soon as they open.'),
         ('Who is the guide?','Tony, a professional hiking guide who stays with you the whole climb, sets the pace, decides the plan B and handles the hut, the fee and the transport.'),
         ('What if the weather is bad or I cancel?','If the forecast stops us, we move the departure or refund what is unused. The hut applies its own cancellation terms, which we give you in writing before you pay. ⚠ Exact policy to be confirmed.')]),
- 'ar': dict(total='مثال: مجموعة من {n} أشخاص', 
-   pasos_p='مبلغ ثابت لكل خطوة عبر Wise. تدفع كل شيء على حدة: عربون المقعد، سريرك في الأعلى، رسم المسار وباقي المرشد.',
-   fechas_p='الذهاب السبت والعودة الأحد، ولا رحلات يوم الجمعة. مواعيد مخطّطة تُؤكَّد عند فتح حجوزات الأكواخ. إن لم تجد موعدك راسلنا.',
-   desc='اصعد جبل فوجي مع مرشد محترف عبر مسار يوشيدا: كوخ محجوز على ارتفاع 3٬000 م، شروق الشمس من القمة، والرسوم والنقل علينا. أسعار واضحة وحجز على خطوات عبر Wise.',
-   faq=[('كم تكلفة تسلّق جبل فوجي مع مرشد؟','مرشد خاص 68٬000 ¥ لمجموعة حتى 6 أشخاص، إضافةً إلى الكوخ (⚠ نحو 14٬000 ¥ للشخص مع العشاء والفطور) ورسم المسار (⚠ 4٬000 ¥ للشخص في 2026). لشخصين ⚠ نحو 104٬000 ¥.'),
-        ('قبل كم من الوقت يجب الحجز؟','تنفد أكواخ فوجي خلال أيام: في 2026 فُتح الحجز في 27 أبريل. ليوليو وأغسطس راسلنا مبكرًا (ويُفضّل قبل 3 أشهر) ونحجز لك سريرًا فور الفتح.'),
-        ('من هو المرشد؟','توني، مرشد مشي محترف يرافقك طوال الصعود ويضبط الإيقاع ويقرّر الخطة البديلة ويتولى الكوخ والرسم والنقل.'),
-        ('ماذا لو كان الطقس سيئًا أو ألغيت؟','إن منعنا الطقس نؤجّل الرحلة أو نردّ ما لم يُستهلك. للكوخ شروط إلغاء خاصة نعطيك إياها كتابةً قبل الدفع. ⚠ السياسة الدقيقة قيد التأكيد.')]),
+ 'fr': dict(total='Exemple : groupe de {n} personnes',
+   pasos_p='Montant fixe par étape, via Wise. Vous payez chaque chose séparément : l’acompte de la place, le lit en altitude, la taxe d’accès et le reste du guide.',
+   fechas_p='Départ le samedi, retour le dimanche, jamais le vendredi. Dates prévues, confirmées à l’ouverture des réservations des refuges. Si votre date n’y est pas, écrivez-nous.',
+   desc='Gravissez le mont Fuji avec un guide professionnel par la voie Yoshida : refuge réservé à 3 000 m, lever du soleil au sommet, taxe et transport gérés. Prix clairs, réservation étape par étape avec Wise.',
+   faq=[('Combien coûte l’ascension du Fuji avec un guide ?','Guide privé 68 000 ¥ par groupe de 6 personnes maximum, plus le refuge (⚠ environ 14 000 ¥ par personne avec dîner et petit-déjeuner) et la taxe d’accès (⚠ 4 000 ¥ par personne en 2026). Pour 2 personnes, ⚠ environ 104 000 ¥ au total.'),
+        ('Combien de temps à l’avance faut-il réserver ?','Les refuges du Fuji sont complets en quelques jours : en 2026, les réservations ont ouvert le 27 avril. Pour juillet et août, écrivez-nous au plus tôt (idéalement 3 mois avant) et nous bloquons votre lit dès l’ouverture.'),
+        ('Qui est le guide ?','Tony, guide de randonnée professionnel qui reste avec vous pendant toute la montée, donne le rythme, décide du plan B et s’occupe du refuge, de la taxe et du transport.'),
+        ('Et si le temps est mauvais ou si j’annule ?','Si la météo l’empêche, nous reportons le départ ou remboursons ce qui n’est pas consommé. Le refuge applique ses propres conditions d’annulation, que nous vous donnons par écrit avant le paiement. ⚠ Politique exacte à confirmer.')]),
 }
 for _l, _d in EX.items():
     T[_l].update(_d)
@@ -198,35 +199,35 @@ def perfil_svg(t):
 
 import re, html as H, urllib.parse
 BASE_HTML = (RAIZ / 'scripts' / 'fuji-journal-base.html').read_text(encoding='utf-8')
-CRED = {'es': 'Diseño y guía: Tony Kansai Guide · tonykansaiguide.com', 'en': 'Design & guiding: Tony Kansai Guide · tonykansaiguide.com', 'ar': 'التصميم والإرشاد: Tony Kansai Guide · tonykansaiguide.com'}
+CRED = {'es': 'Diseño y guía: Tony Kansai Guide · tonykansaiguide.com', 'en': 'Design & guiding: Tony Kansai Guide · tonykansaiguide.com', 'fr': 'Design et guidage : Tony Kansai Guide · tonykansaiguide.com'}
 # Textos de interfaz del original, traducidos (ya no queda texto suyo a la vista)
 UI = {'es': {'Start': 'Empezar', 'Click and hold': 'Mantén pulsado', 'Close': 'Cerrar', 'Scroll ↓': 'Desliza ↓', 'Begin Journey': 'Empezar la subida', 'Sound': 'Sonido', 'Path': 'Ruta', 'Intro': 'Inicio',
             'Final thoughts': 'Reservar', 'Stations': 'estaciones', 'meters': 'metros', 'Station info / もっと読む': 'Más información', 'NEXT 次の駅': 'Siguiente estación', 'Start<br>over': 'Volver<br>al inicio', 'Start Over': 'Volver al inicio'},
       'en': {'Start': 'Start', 'Click and hold': 'Click and hold', 'Close': 'Close', 'Scroll ↓': 'Scroll ↓', 'Begin Journey': 'Begin the climb', 'Sound': 'Sound', 'Path': 'Path', 'Intro': 'Intro',
             'Final thoughts': 'Book', 'Stations': 'stations', 'meters': 'metres', 'Station info / もっと読む': 'More info', 'NEXT 次の駅': 'Next station', 'Start<br>over': 'Start<br>over', 'Start Over': 'Start over'},
-      'ar': {'Start': 'ابدأ', 'Click and hold': 'اضغط مطوّلًا', 'Close': 'إغلاق', 'Scroll ↓': 'مرّر ↓', 'Begin Journey': 'ابدأ الصعود', 'Sound': 'الصوت', 'Path': 'المسار', 'Intro': 'البداية',
-            'Final thoughts': 'الحجز', 'Stations': 'محطات', 'meters': 'متر', 'Station info / もっと読む': 'مزيد من المعلومات', 'NEXT 次の駅': 'المحطة التالية', 'Start<br>over': 'العودة<br>للبداية', 'Start Over': 'العودة للبداية'}}
+      'fr': {'Start': 'Commencer', 'Click and hold': 'Maintenez appuyé', 'Close': 'Fermer', 'Scroll ↓': 'Faites défiler ↓', 'Begin Journey': 'Commencer la montée', 'Sound': 'Son', 'Path': 'Parcours', 'Intro': 'Début',
+            'Final thoughts': 'Réserver', 'Stations': 'stations', 'meters': 'mètres', 'Station info / もっと読む': 'Plus d’infos', 'NEXT 次の駅': 'Station suivante', 'Start<br>over': 'Revenir<br>au début', 'Start Over': 'Revenir au début'}}
 STAMP = {'es': 'Aquí se estampa el sello de hierro en tu bastón de peregrino.',
          'en': 'Here the iron-brand stamp is pressed onto your walking stick.',
-         'ar': 'هنا يُختم ختم الحديد على عصا المشي.'}
+         'fr': 'Ici, le tampon de fer est pressé sur votre bâton de marche.'}
 PROV = {'es': ['Guía ✅ 68.000 ¥ por grupo (tarifa de senderismo de esta web; 30 % de señal, resto un mes antes).',
                'Cabaña ⚠ 14.000 ¥ por persona con cena y desayuno (10.000–15.000 ¥ según cabaña) y tasa ⚠ 4.000 ¥ por persona (la de 2026; la de 2027 aún no se ha publicado).',
                'Confirmamos el importe exacto antes de cobrarlo. El enlace de cada paso es por 1 persona: para más, escríbenos.'],
         'en': ["Guide ✅ ¥68,000 per group (this site's hiking rate; 30% deposit, balance one month before).",
                'Hut ⚠ ¥14,000 per person with dinner and breakfast (¥10,000–15,000 depending on the hut) and fee ⚠ ¥4,000 per person (the 2026 figure; 2027 not yet published).',
                'We confirm the exact amount before charging. Each step link is for 1 person: for more, message us.'],
-        'ar': ['المرشد ✅ 68٬000 ¥ للمجموعة (تعرفة المشي في هذا الموقع؛ عربون 30٪ والباقي قبل شهر).',
-               'الكوخ ⚠ نحو 14٬000 ¥ للشخص مع العشاء والفطور (10٬000–15٬000 ¥ حسب الكوخ) والرسم ⚠ 4٬000 ¥ للشخص (رقم 2026، ورسم 2027 لم يُنشر بعد).',
-               'نؤكد المبلغ الدقيق قبل التحصيل. رابط كل خطوة لشخص واحد؛ للأكثر راسلنا.']}
+        'fr': ['Guide ✅ 68 000 ¥ par groupe (tarif randonnée de ce site ; acompte de 30 %, solde un mois avant).',
+               'Refuge ⚠ 14 000 ¥ par personne avec dîner et petit-déjeuner (10 000–15 000 ¥ selon le refuge) et taxe ⚠ 4 000 ¥ par personne (celle de 2026 ; 2027 pas encore publiée).',
+               'Nous confirmons le montant exact avant d’encaisser. Le lien de chaque étape est pour 1 personne : pour plus, écrivez-nous.']}
 # Dato real «cómo se paga» (30 % de señal, resto un mes antes: ya está en PROV)
-PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'ar': 'عربون 30٪ · الباقي قبل شهر'}
-BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'ar': ('احجز وادفع', 'إغلاق')}
+PAGO = {'es': 'Señal 30 % · resto un mes antes', 'en': 'Deposit 30% · balance one month before', 'fr': 'Acompte 30 % · solde un mois avant'}
+BTN = {'es': ('Reservar y pagar', 'Cerrar'), 'en': ('Book & pay', 'Close'), 'fr': ('Réserver et payer', 'Fermer')}
 KICK = {'es': dict(marca='Guía de montaña · Fuji 2027', ruta='La ruta', salida='La salida', tramo='Primer tramo', cabana='La cabaña', cima='La cima', sal1='Primera salida', pago='Cómo se paga', fechas='Fechas 2027', incl='Incluido', ant='Reserva con tiempo', quien='Tu guía', canc='Mal tiempo o cambios', precio='Cuánto cuesta', g='Guía'),
         'en': dict(marca='Mountain guide · Fuji 2027', ruta='The route', salida='The start', tramo='First stretch', cabana='The hut', cima='The summit', sal1='First departure', pago='How you pay', fechas='2027 dates', incl='Included', ant='Book early', quien='Your guide', canc='Bad weather or changes', precio='What it costs', g='Guide'),
-        'ar': dict(marca='مرشد جبلي · فوجي 2027', ruta='المسار', salida='الانطلاق', tramo='أول مرحلة', cabana='الكوخ', cima='القمة', sal1='أول رحلة', pago='طريقة الدفع', fechas='مواعيد 2027', incl='ما يشمله', ant='احجز مبكرًا', quien='مرشدك', canc='الطقس السيئ أو التغيير', precio='التكلفة', g='المرشد')}
+        'fr': dict(marca='Guide de montagne · Fuji 2027', ruta='Le parcours', salida='Le départ', tramo='Premier tronçon', cabana='Le refuge', cima='Le sommet', sal1='Premier départ', pago='Comment payer', fechas='Dates 2027', incl='Inclus', ant='Réservez tôt', quien='Votre guide', canc='Mauvais temps ou changements', precio='Combien ça coûte', g='Guide')}
 RESERVA = {'es': 'Las cabañas del Fuji hay que reservarlas con meses de antelación: se agotan en días. Por eso reservamos la tuya en cuanto abren.',
            'en': 'Fuji huts must be booked months ahead: they sell out in days. That is why we reserve yours the moment bookings open.',
-           'ar': 'يجب حجز أكواخ فوجي قبل أشهر: فهي تنفد خلال أيام. لذلك نحجز كوخك فور فتح الحجز.'}
+           'fr': 'Les refuges du Fuji se réservent des mois à l’avance : ils sont complets en quelques jours. C’est pourquoi nous réservons le vôtre dès l’ouverture.'}
 # Tipografía y distribución encima del CSS del creador: panel ancho a la derecha, letra más grande, tarjeta con borde.
 EST_CSS = """
 /* Misma tipografía y columna que el original (DM Sans + Dela Gothic One, texto centrado a la derecha, sin tapar el bastón); solo se añaden rótulo y precio. */
@@ -234,52 +235,51 @@ EST_CSS = """
 .info__kick:before,.info__kick:after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
 .info__main{margin:0 0 14px!important}
 .info__sub{opacity:.8;margin:0!important}
-.info__dates{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:15px!important;line-height:1.5!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
-.info__price{font-family:"Dela Gothic One","DM Sans",sans-serif;font-size:22px!important;line-height:1.2!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
-.tk-ficha{position:fixed;left:clamp(20px,3vw,52px);bottom:clamp(20px,5vh,56px);width:190px;z-index:5;pointer-events:none;color:#fff;opacity:0;transition:opacity .6s;font:12px/1.3 "DM Sans",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.info__dates{font-family:"DM Sans",sans-serif;font-weight:700;font-size:15px!important;line-height:1.5!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
+.info__price{font-family:"DM Sans",sans-serif;font-weight:700;font-size:22px!important;line-height:1.2!important;margin:8px 0 0!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
+.tk-ficha{position:fixed;left:clamp(20px,3vw,52px);bottom:clamp(20px,5vh,56px);width:190px;z-index:5;pointer-events:none;color:#fff;opacity:0;transition:opacity .6s;font:12px/1.3 "DM Sans",sans-serif;text-shadow:none}
 [data-st="1"]:not(.__final) .tk-ficha{opacity:.95}
-.intro__text,.intro__col-text-2{text-shadow:0 0 10px rgba(20,12,24,.35)}
-.tk-ficha .m{font:400 15px/1.1 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 4px}.tk-ficha .s{opacity:.8;margin:0 0 14px;letter-spacing:.02em}
-.tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:400 19px/1.1 "Dela Gothic One","DM Sans",sans-serif;margin-bottom:2px}
-[dir=rtl] .tk-ficha{left:auto;right:clamp(20px,3vw,52px);text-align:right}  /* en árabe el texto de estación va a la izquierda: la ficha pasa a la derecha */
+.intro__text,.intro__col-text-2{text-shadow:none}
+.tk-ficha .m{font:700 15px/1.1 "DM Sans",sans-serif;margin:0 0 4px}.tk-ficha .s{opacity:.8;margin:0 0 14px;letter-spacing:.02em}
+.tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:700 19px/1.1 "DM Sans",sans-serif;margin-bottom:2px}
 @media (aspect-ratio <= 1){.tk-ficha{display:none}}
 .__final .info,.__final .info__item,.__final .intro{opacity:0!important;visibility:hidden!important;pointer-events:none}
 .rsv-card{display:contents;font:15px/1.45 "DM Sans",sans-serif}
-.rsv-top,.rsv-bot{position:fixed;left:57vw;right:3vw;z-index:6;text-align:left;border-radius:14px;background:rgba(18,14,24,.5);text-shadow:0 1px 3px rgba(0,0,0,.45);padding:14px 18px}
+.rsv-top,.rsv-bot{position:fixed;left:57vw;right:3vw;z-index:6;text-align:left;border-radius:14px;background:rgba(18,14,24,.5);text-shadow:none;padding:14px 18px}
 .rsv-top{top:3vh}.rsv-bot{bottom:3vh}
 .rsv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
 .rsv-card .tot{align-items:center;gap:12px;flex-wrap:wrap}
-.rsv-nt{position:fixed;left:3vw;top:3vh;width:min(250px,22vw);z-index:6;border-radius:14px;background:rgba(18,14,24,.5);text-shadow:0 1px 3px rgba(0,0,0,.45);padding:12px 14px;text-align:left}.rsv-nt .nt{margin:0 0 6px!important;font-size:11px!important;opacity:.9!important}
-.rsv-card h2{font:400 clamp(22px,2.3vw,34px)/1.15 "Dela Gothic One","DM Sans",sans-serif;margin:0 0 8px}.rsv-card .l{opacity:.8;margin:0 0 14px;font-size:14px}
+.rsv-nt{position:fixed;left:3vw;top:3vh;width:min(250px,22vw);z-index:6;border-radius:14px;background:rgba(18,14,24,.5);text-shadow:none;padding:12px 14px;text-align:left}.rsv-nt .nt{margin:0 0 6px!important;font-size:11px!important;opacity:.9!important}
+.rsv-card h2{font:700 clamp(22px,2.3vw,34px)/1.15 "DM Sans",sans-serif;margin:0 0 8px}.rsv-card .l{opacity:.8;margin:0 0 14px;font-size:14px}
 .rsv-card .p{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.3)}
 .rsv-card .p b{font-weight:700}.rsv-card .p>b{white-space:nowrap}.rsv-card .p small{display:block;opacity:.65;font-size:12px}
 .rsv-card .b{display:inline-block;border:1px solid #fff;color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}.rsv-card .b:hover{background:#fff;color:#000}
 .rsv-card .tot{display:flex;margin-top:8px;justify-content:space-between;border-top:1px solid #fff;padding:12px 0;font-weight:700}.rsv-card .nt{opacity:.8;font-size:12px;margin:0 0 6px}.rsv-card .nt:last-of-type{margin-bottom:14px}
 .final{overflow:auto}.final .final__text{grid-column:10/-2!important;text-align:left!important;margin:0!important}
 /* estilo del creador: sin cajas, texto blanco con halo, Dela Gothic en cifras, kicker naranja con filetes, botones redondos con anillo punteado como el círculo de «Empezar» */
-.rsv-top,.rsv-bot,.rsv-nt{background:none!important;padding:0!important;text-shadow:0 0 14px rgba(20,12,24,.55),0 1px 2px rgba(20,12,24,.6)}
+.rsv-top,.rsv-bot,.rsv-nt{background:none!important;padding:0!important;text-shadow:none}
 .rsv-top{max-width:36vw}.rsv-card h2{font-size:clamp(24px,2.6vw,38px);text-transform:none}
 .rsv-card .l{font-size:14px;opacity:.92}
 .rsv-card .p{grid-template-columns:1fr auto auto;gap:14px;padding:8px 0!important;border-top:1px solid rgba(255,255,255,.4)}
 .rsv-card .p .k{display:block;color:#ff8a6e;font-size:11px;letter-spacing:.14em;margin-bottom:2px}
-.rsv-card .p>b{font:400 22px/1 "Dela Gothic One","DM Sans",sans-serif}
+.rsv-card .p>b{font:700 22px/1 "DM Sans",sans-serif}
 .rsv-card .p div b{font-size:14px;font-weight:600}
-.rsv-card .b{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;margin:6px;border:1px solid #fff;border-radius:50%;background:none;font:400 12px "DM Sans",sans-serif;letter-spacing:.04em;text-shadow:inherit}
+.rsv-card .b{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;margin:6px;border:1px solid #fff;border-radius:50%;background:none;font:400 12px "DM Sans",sans-serif;letter-spacing:.04em;text-shadow:none}
 .rsv-card .b::before{content:"";position:absolute;inset:-6px;border:1px dotted rgba(255,255,255,.7);border-radius:50%;transition:transform .6s}
 .rsv-card .b:hover::before{transform:rotate(90deg) scale(1.08)}
-.rsv-card .tot{border-top:1px solid #fff;font:400 18px/1.2 "Dela Gothic One","DM Sans",sans-serif;padding-top:10px}
+.rsv-card .tot{border-top:1px solid #fff;font:700 18px/1.2 "DM Sans",sans-serif;padding-top:10px}
 .rsv-card .tot .b{width:auto;height:auto;border-radius:999px;padding:10px 18px;margin:0;font:600 13px "DM Sans",sans-serif}.rsv-card .tot .b::before{display:none}
 .rsv-nt .nt{opacity:.92!important}
 .rsv-top,.rsv-bot,.rsv-nt{opacity:0;transform:translateY(8px);transition:opacity .9s .5s,transform .9s .5s}
 .__final .rsv-top,.__final .rsv-bot,.__final .rsv-nt{opacity:1;transform:none}
-.rsv-top,.rsv-bot,.rsv-nt{text-shadow:0 0 5px rgba(20,12,24,.85),0 0 14px rgba(20,12,24,.65),0 1px 2px rgba(20,12,24,.8)!important}
+.rsv-top,.rsv-bot,.rsv-nt{text-shadow:none}
 .rsv-grid{grid-template-columns:1fr!important}
 .rsv-card .p{grid-template-columns:1fr auto auto;gap:12px;padding:3px 0!important}
 .rsv-card .p .k{display:inline;margin:0 8px 0 0}.rsv-card .p div small{display:inline!important;margin-left:6px}
 .rsv-card .p>b{font-size:19px}
 .rsv-card .b{width:42px;height:42px;margin:5px;font-size:11px}.rsv-card .b::before{inset:-5px}
 .rsv-card .tot{margin-top:6px;padding-top:8px;font-size:16px}
-.rsv-card .tot{font-size:14px!important;flex-wrap:nowrap!important;justify-content:space-between}.rsv-bot{bottom:2vh!important;right:9vw!important}.rsv-card .tot .b{white-space:nowrap}
+.rsv-card .tot{font-size:14px!important;flex-wrap:nowrap!important;justify-content:space-between}.rsv-bot{bottom:1vh!important;right:4vw!important}.rsv-card .tot .b{white-space:nowrap}
 @media (aspect-ratio <= 1){.rsv-card{display:block}.rsv-top,.rsv-bot{position:static;background:none;padding:4px 6px}.rsv-grid{display:block}.rsv-nt{position:static;background:none;width:auto}.final .final__text{grid-column:1/-1!important}.rsv-card .p{grid-template-columns:1fr auto}.rsv-card .p .b{grid-column:1/-1;text-align:center}}
 """
 
@@ -348,7 +348,7 @@ def journal(lang):
     def precio(k, warn=False):
         v, u = pr[k]; return ('⚠ ' if warn else '') + f'{yen(v, lang)} · {UN[lang][u]}'
     # en árabe cada fecha va aislada de izquierda a derecha (LRI…PDI) para que dd/mm/aaaa no se invierta
-    iso = (lambda x: '\u2066' + x + '\u2069') if lang == 'ar' else (lambda x: x)
+    iso = lambda x: x
     fechas_ = ' · '.join(iso(f'{d[8:]}/{d[5:7]}/{d[:4]}') for d in SALIDAS)
     d0 = SALIDAS[0]; prim = iso(f'{d0[8:]}/{d0[5:7]}/{d0[:4]}')
     cif_ = t['cifras']; tot_ej = f"{t['total'].format(n=EJEMPLO_PERSONAS)}: {yen(total, lang)}"
@@ -406,10 +406,10 @@ def journal(lang):
         else:
             body = re.sub(r'(>\s*)' + re.escape(en) + r'(\s*<)', lambda m: m.group(1) + loc + m.group(2), body)
     body = body.replace('</body>', '<script>(function(){var h=document.documentElement,f=function(){h.dataset.st=/^#\\d/.test(location.hash)?"1":"0"};setInterval(f,400);f()})()</script></body>', 1)
-    isl = (lambda x: re.sub(r'[\d٬,.–]+', lambda m: '\u2066' + m.group() + '\u2069', x)) if lang == 'ar' else (lambda x: x)  # números aislados para que 3٬776 no se desordene en RTL
+    isl = lambda x: x
     ficha = '<aside class="tk-ficha" aria-hidden="true"><p class="m">Tony Kansai Guide</p><p class="s">%s</p>%s</aside>' % (H.escape(KICK[lang]['marca']), ''.join(f'<div class="f"><b>{H.escape(isl(a))}</b>{H.escape(b)}</div>' for a, b in t['cifras']))
     body = body.replace('</body>', ficha + '</body>', 1)
-    ORD = {'es': {'5th Station': '5.ª estación', '7th Tomoe Kan': 'Tomoe Kan (7.ª)', '8th Tomoe Kan': 'Tomoe Kan (8.ª)'}, 'en': {}, 'ar': {'5th Station': 'المحطة الخامسة', '7th Tomoe Kan': 'Tomoe Kan (7)', '8th Tomoe Kan': 'Tomoe Kan (8)'}}[lang]
+    ORD = {'es': {'5th Station': '5.ª estación', '7th Tomoe Kan': 'Tomoe Kan (7.ª)', '8th Tomoe Kan': 'Tomoe Kan (8.ª)'}, 'en': {}, 'fr': {'5th Station': '5e station', '7th Tomoe Kan': 'Tomoe Kan (7e)', '8th Tomoe Kan': 'Tomoe Kan (8e)'}}[lang]
     for k_, v_ in ORD.items(): body = body.replace(k_, v_)
     body = body.replace('<!doctype', '<!doctype')
     return head + body
