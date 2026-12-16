@@ -1060,6 +1060,15 @@ function datosEstructurados(p: Pagina) {
   }
 }
 
+// Página estática del Fuji (public/<idioma>/fuji/): enlace normal, no del router.
+const PUERTA_FUJI: Record<PaginaId, { ruta: string; titulo: string; sub: string }> = {
+  es: { ruta: '/es/fuji/', titulo: 'Sube el Monte Fuji con guía', sub: 'Cabaña a 3.000 m, amanecer en la cima y reserva por pasos.' },
+  en: { ruta: '/en/fuji/', titulo: 'Climb Mount Fuji with a guide', sub: 'Hut at 3,000 m, summit sunrise and step-by-step booking.' },
+  ar: { ruta: '/ar/fuji/', titulo: 'اصعد جبل فوجي مع مرشد', sub: 'كوخ على ارتفاع 3٬000 م وشروق من القمة وحجز على خطوات.' },
+  ru: { ruta: '/en/fuji/', titulo: 'Climb Mount Fuji with a guide', sub: 'Hut at 3,000 m, summit sunrise and step-by-step booking.' },
+  larion: { ruta: '/en/fuji/', titulo: 'Climb Mount Fuji with a guide', sub: 'Hut at 3,000 m, summit sunrise and step-by-step booking.' },
+}
+
 const PUERTA_MONTANA: Record<PaginaId, { ruta: string; titulo: string; sub: string }> = {
   es: { ruta: '/es/montana/', titulo: '¿Ya conoces Kioto? Sube a sus montañas', sub: 'Ocho rutas de montaña con guía: Kongō, Atago, Hiei, Rokkō, Yoshino…' },
   en: { ruta: '/en/hiking/', titulo: 'Already seen Kyoto? Climb its mountains', sub: 'Eight guided mountain routes: Kongō, Atago, Hiei, Rokkō, Yoshino…' },
@@ -1695,6 +1704,11 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             <span><strong>{PUERTA_MONTANA[p.id].titulo}</strong><small>{PUERTA_MONTANA[p.id].sub}</small></span>
             <span aria-hidden="true">{p.dir === 'rtl' ? '←' : '→'}</span>
           </Link>
+          <a href={PUERTA_FUJI[p.id].ruta} className="v7-puerta-montana" style={{ marginTop: 12 }}>
+            <span className="v7-kanji" lang="ja">富士</span>
+            <span><strong>{PUERTA_FUJI[p.id].titulo}</strong><small>{PUERTA_FUJI[p.id].sub}</small></span>
+            <span aria-hidden="true">{p.dir === 'rtl' ? '←' : '→'}</span>
+          </a>
         </section>
 
         {/* Las herramientas gratis y las ventajas de los socios (HerramientasEnGuia,

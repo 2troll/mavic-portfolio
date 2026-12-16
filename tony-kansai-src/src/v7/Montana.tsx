@@ -105,6 +105,7 @@ function VentaEs({ onRutas }: { onRutas: () => void }) {
             onClick={() => window.gtag?.('event', 'generate_lead', { pagina: 'm-es', canal: 'whatsapp_montana', sitio: 'venta' })}>
             <IconoCanal tg={false} /> {v.boton}</a>
           <button type="button" className="mv-venta-rutas" onClick={onRutas}>{v.verRutas} <span aria-hidden="true">↓</span></button>
+          <a className="mv-venta-rutas" href="/es/fuji/">Monte Fuji con noche en cabaña <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div className="mv-venta-ficha">
