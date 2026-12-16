@@ -94,6 +94,30 @@ html[lang=fr]{--canvas:#fff;--soft:#f7f7f7;--card:#f7f7f7;--strong:#ebebeb;--ink
 html[lang=fr] h1,html[lang=fr] section.bloque h2,html[lang=fr] .card b{font-weight:700;letter-spacing:-.02em}
 html[lang=fr] .btn{border-radius:14px}html[lang=fr] .card{border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 html[lang=fr] .card:hover{background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}html[lang=fr] .retrato img{border-radius:32px}
+
+/* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
+#mundo{position:relative;background:#a6afba;color:#141413;font-family:ui-monospace,"IBM Plex Mono",Menlo,monospace}
+#mundo canvas{display:none}
+#mundo .caps{padding:56px 0}
+#mundo .cap{max-width:1120px;margin:0 auto;padding:20px 24px}
+#mundo .cap h2,#mundo .cap h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 12px;color:#141413}
+#mundo .cap p{max-width:46ch;margin:0 0 16px;font-size:15px;line-height:1.6}
+#mundo .cap .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+#mundo .cap a.ir{display:inline-block;padding:10px 16px;border:1px solid #141413;border-radius:9999px;text-decoration:none;font-size:14px}
+#mundo .cap a.ir:hover{background:#141413;color:#fff}
+.mundo-3d #mundo{height:620vh}
+.mundo-3d #mundo .fija{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
+.mundo-3d #mundo canvas{display:block;width:100%;height:100%}
+.mundo-3d #mundo .caps{position:absolute;inset:0;padding:0;pointer-events:none}
+.mundo-3d #mundo .cap{position:absolute;left:0;right:0;bottom:12vh;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;margin:0 auto;pointer-events:none}
+.mundo-3d #mundo .cap .wrap{padding:20px 24px!important;margin:0;max-width:560px;width:fit-content;background:rgba(166,175,186,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:12px}
+.mundo-3d #mundo .cap.on{opacity:1;transform:none;pointer-events:auto}
+.mundo-3d #mundo .cap h1,.mundo-3d #mundo .cap h2{text-shadow:0 1px 24px rgba(255,255,255,.55)}
+.mundo-3d #mundo .mundo-barra{position:absolute;left:24px;right:24px;top:16px;height:2px;background:rgba(20,20,19,.15)}
+.mundo-3d #mundo .mundo-barra i{display:block;height:100%;background:#141413;transform-origin:left;transform:scaleX(0)}
+#mundo .mundo-barra{display:none}.mundo-3d #mundo .mundo-barra{display:block}
+#mundo .pista{display:none}.mundo-3d #mundo .pista{display:block;position:absolute;right:24px;top:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+@media (max-width:820px){.mundo-3d #mundo .fija{top:102px;height:calc(100vh - 102px)}.mundo-3d #mundo .cap{bottom:8vh}.mundo-3d #mundo .cap p{font-size:14px}}
 @media (max-width:820px){.hero{padding:40px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.retrato{justify-self:start;max-width:220px}.cred{grid-template-columns:1fr}header.top .wrap{padding-top:8px;padding-bottom:8px;flex-wrap:wrap}section.bloque{padding:40px 0}.card{padding:22px}}
 @media (prefers-reduced-motion:reduce){.saludo{height:auto;overflow:visible}.saludo span{position:static;display:inline;opacity:1;animation:none;font-size:.4em;margin-right:.6em}*{transition:none!important}.btn::before{display:none}}
 `
@@ -205,9 +229,16 @@ function raiz() {
 <body>
 ${cabecera(ui, '')}
 <main>
+<section id="mundo" aria-label="Shuhei · 日本語 · Français · Español · English"><div class="fija"><canvas aria-hidden="true"></canvas>
+<div class="mundo-barra" aria-hidden="true"><i></i></div><div class="pista" aria-hidden="true">scroll ↓</div>
+<div class="caps">
+<div class="cap on"><div class="wrap" style="padding:0"><p class="et">Shuhei · 語学 · langues · idiomas · languages</p><h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p></div></div>
+${RAIZ.tarjetas.map((t) => `<div class="cap"><div class="wrap" style="padding:0"><p class="et">${esc(t.lang)}</p><h2 lang="${t.lang}">${esc(t.t)}</h2><p lang="${t.lang}">${esc(t.d)}</p><a class="ir" href="${t.href}" hreflang="${t.lang}">${esc(t.t)} →</a></div></div>`).join('\n')}
+</div></div></section>
+<script src="/shuhei/mundo.js" defer></script>
 <section class="hero"><div class="wrap" style="grid-template-columns:1.25fr .75fr"><div>
 <p class="saludo" aria-hidden="true">${SALUDOS_ALL.map((s) => `<span>${s}</span>`).join('')}</p>
-<h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
+<p class="lead" style="font-size:1.4rem;color:var(--ink)">${esc(p.h1)}</p><p class="lead">${esc(p.lead)}</p>
 <div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">LINE</a><a class="btn ghost" href="${wa(ui.waTexto)}" rel="noopener">WhatsApp</a></div>
 </div><figure class="retrato" style="margin:0"><img src="${FOTO}" alt="Shuhei" width="300" height="315" loading="eager"><p>Shuhei · 日本語 · Français · Español · English</p></figure></div></section>
 <section class="bloque"><div class="wrap"><h2>Choose your language · 言語を選ぶ</h2><div class="selector">${RAIZ.tarjetas.map((t) => `<a class="card" href="${t.href}" hreflang="${t.lang}" lang="${t.lang}"><b>${esc(t.t)}</b><span>${esc(t.d)}</span></a>`).join('')}</div></div></section>
@@ -225,6 +256,9 @@ const origen = join(root, 'scripts', 'shuhei-foto', 'shuhei.jpg')
 if (existsSync(origen)) copyFileSync(origen, join(root, 'public', 'shuhei', 'foto', 'shuhei.jpg'))
 raiz()
 PAGINAS.forEach(pagina)
+// Escena 3D de la portada: three.js empaquetado con esbuild (el despliegue ya lo tiene instalado).
+const { build } = await import('esbuild')
+await build({ entryPoints: [join(root, 'scripts', 'shuhei-mundo-src.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', outfile: join(root, 'public', 'shuhei', 'mundo.js'), logLevel: 'error' })
 
 // Rutas para sitemap y llms.txt (otros scripts las importan).
 export const RUTAS = ['', ...PAGINAS.map((p) => p.slug)]
