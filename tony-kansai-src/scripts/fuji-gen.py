@@ -236,7 +236,7 @@ FONT_CSS = """
 .info__dates,.info__price,.tk-ficha .m,.tk-ficha .f b,.rsv-card h2,.rsv-card .p>b,.rsv-card .tot,.rsv-fm h3,.rsv-card .p div b,.rsv-fm .acts button{font-family:"Dela Gothic One",sans-serif!important;font-weight:400!important;letter-spacing:0}
 .info__dates{font-size:13px!important}.info__price{font-size:19px!important}.tk-ficha .m{font-size:13px}.tk-ficha .f b{font-size:16px}
 .rsv-card h2{font-size:clamp(20px,2.1vw,30px)!important}.rsv-card .p>b{font-size:18px!important}.rsv-card .tot{font-size:14px!important}.rsv-card .p div b{font-size:13px!important}.rsv-fm h3{font-size:21px}
-@media (aspect-ratio <= 1){.info__dates{font-size:14px!important}.info__price{font-size:20px!important}}
+@media (aspect-ratio <= 1){.info__more{top:auto!important;bottom:96px!important}.info__more-text{font-size:11.5px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;height:auto!important;max-height:62px;padding-bottom:4px}.info__dates{font-size:14px!important}.info__price{font-size:20px!important}}
 """
 
 FORM = {
@@ -283,6 +283,8 @@ EST_CSS = """
 .tk-ficha .m{font:700 15px/1.1 "DM Sans",sans-serif;margin:0 0 4px}.tk-ficha .s{opacity:.8;margin:0 0 14px;letter-spacing:.02em}
 .tk-ficha .lg{pointer-events:auto;margin-top:14px;font-size:12px;letter-spacing:.1em;opacity:.85}.tk-ficha .lg a{color:#fff;text-decoration:none}.tk-ficha .lg a[aria-current=page]{text-decoration:underline;text-underline-offset:3px}.tk-ficha .f{padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}.tk-ficha .f b{display:block;font:700 19px/1.1 "DM Sans",sans-serif;margin-bottom:2px}
 @media (aspect-ratio <= 1){.tk-ficha{display:none}.info__item{padding:0 4px;background:linear-gradient(180deg,rgba(8,12,22,.55) 0,rgba(8,12,22,.42) 52%,rgba(8,12,22,0) 78%)}.info__kick{font-size:12px!important}.info__main{font-size:16.5px!important;line-height:1.5!important;margin:0 0 16px!important}.info__sub{font-size:16px!important;line-height:1.5!important}.info__dates{font-size:16px!important;line-height:1.5!important;margin-top:12px!important;padding-top:14px}.info__price{font-size:24px!important;margin-top:12px!important;padding-top:14px}}
+[data-st="1"] .intro-mob,[data-st="1"] .intro-mob *{opacity:0!important;visibility:hidden!important;pointer-events:none}
+[data-st="1"] .intro{opacity:0!important;visibility:hidden!important;pointer-events:none;transition:opacity .35s}
 .__final .info,.__final .info__item,.__final .intro{opacity:0!important;visibility:hidden!important;pointer-events:none}
 .rsv-card{display:contents;font:15px/1.45 "DM Sans",sans-serif}
 .rsv-top,.rsv-bot{position:fixed;left:57vw;right:3vw;z-index:6;text-align:left;border-radius:14px;background:rgba(18,14,24,.5);text-shadow:none;padding:14px 18px}
