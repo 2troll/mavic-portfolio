@@ -42,6 +42,7 @@ export function arbolEn(): ArbolEn {
       { texto: 'All experiences', ruta: '/en/#experiencias' },
       ...CIUDADES_TONY.map((c) => ({ texto: CIUDADES[c].nombre.en, ruta: `/en/${c}/`, app: true })),
       { texto: 'Hiking and mountains', ruta: '/en/hiking/', app: true, destacado: true },
+      { texto: 'Climb Mount Fuji with a guide', ruta: '/en/fuji/' },
       { texto: 'Tokyo, Mount Fuji and more: routes', ruta: '/en/routes/', app: true },
       ...respuestas.filter((r) => DIAS.has(r.ruta)),
       { texto: 'All destinations', ruta: '/en/destinations/' },

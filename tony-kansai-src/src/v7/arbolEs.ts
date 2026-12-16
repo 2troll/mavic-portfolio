@@ -41,6 +41,7 @@ export function arbolEs(): ArbolEs {
       { texto: 'Todas las experiencias', ruta: '/es/#experiencias' },
       ...CIUDADES_TONY.map((c) => ({ texto: CIUDADES[c].nombre.es, ruta: `/es/${c}/`, app: true })),
       { texto: 'Montaña y senderismo', ruta: '/es/montana/', app: true, destacado: true },
+      { texto: 'Subir el Monte Fuji con guía', ruta: '/es/fuji/' },
       { texto: 'Tokio, el Fuji y más: rutas por Japón', ruta: '/es/rutas/', app: true },
       { texto: 'Excursión a Nara desde Osaka', ruta: '/es/excursion-nara-desde-osaka/', app: true },
       { texto: 'Hiroshima y Miyajima en un día', ruta: '/es/excursion-hiroshima-miyajima-desde-osaka/', app: true },
