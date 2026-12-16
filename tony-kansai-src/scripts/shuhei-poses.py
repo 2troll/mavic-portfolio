@@ -2,18 +2,18 @@
 # Uso: PYTHONPATH=<carpeta con pillow> python3 scripts/shuhei-poses.py <carpeta con p-*.jpeg>
 import sys, json, glob, os, random, base64
 from PIL import Image
-N = 4500
+N = 13000
 src = sys.argv[1]
 out = {}
 for f in sorted(glob.glob(os.path.join(src, 'p-*.jpeg'))):
     k = os.path.basename(f)[2:-5]
     im = Image.open(f).convert('RGB')
-    W = 170; H = round(im.size[1] * W / im.size[0]); s = im.resize((W, H), Image.LANCZOS)
+    W = 300; H = round(im.size[1] * W / im.size[0]); s = im.resize((W, H), Image.LANCZOS)
     pts = []
     for y in range(H):
         for x in range(W):
             r, g, b = s.getpixel((x, y))
-            if .3 * r + .59 * g + .11 * b > 20: pts.append((x, y, r, g, b))
+            if .3 * r + .59 * g + .11 * b > 30: pts.append((x, y, r, g, b))
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); h = y1 - y0 or 1
     pts.sort(key=lambda p: (p[1], p[0]))  # mismo orden en todas las poses => el cambio de pose es un fundido coherente
