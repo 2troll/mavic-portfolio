@@ -221,7 +221,7 @@ const ES = {
   sum: '////// Resumen', discover: '/// Contacto', visit: '/// Reserva', book: 'RESERVAR',
   man: ['////// Shuhei', 'Hablante nativo de japonés que habla francés (C1), español (B2, en curso) e inglés (TOEIC 880). Clases, traducción e interpretación, trámites y apoyo a empresas. Online o en persona. Precio acordado antes. Reserva por LINE.'],
   scroll: 'Baja para descubrir.', follow: '/// Contacto', click: 'Clic para abrir', close: 'Cerrar',
-  links: ['RESERVA', 'LINE', 'SHUHEI'],
+  links: ['JAPONÉS', 'FRANCÉS', 'ESPAÑOL'],
   cubes: [
     ['SERVICIO_01 Clases de japonés', 'clases', P2(
       'Aprender con alguien que habla japonés de nacimiento y que, además, ha estudiado idiomas, ayuda a entender por qué se dice cada cosa. Shuhei explica en español, francés o inglés según prefieras.',
@@ -263,7 +263,7 @@ const EN = {
   sum: '////// Summary', discover: '/// Contact', visit: '/// Booking', book: 'BOOK',
   man: ['////// Shuhei', 'A native Japanese speaker who also speaks French (C1), Spanish (B2, in progress) and English (TOEIC 880). Lessons, interpreting and translation, errands and business support. Online or in person. Price agreed first. Book on LINE.'],
   scroll: 'Scroll down to discover.', follow: '/// Contact', click: 'Click to explore', close: 'Close',
-  links: ['BOOK', 'LINE', 'SHUHEI'],
+  links: ['JAPANESE', 'FRENCH', 'SPANISH'],
   cubes: [
     ['SERVICE_01 Japanese lessons', 'lessons', P2(
       'Learning with someone who speaks Japanese from birth and has studied other languages helps you understand why things are said the way they are. Shuhei explains in English, French or Spanish.',
@@ -305,7 +305,7 @@ const FR = {
   sum: '////// Résumé', discover: '/// Contact', visit: '/// Réservation', book: 'RÉSERVER',
   man: ['////// Shuhei', 'Japonais natif qui parle français (C1), espagnol (B2 en cours) et anglais (TOEIC 880). Cours, interprétariat et traduction, démarches et soutien aux entreprises. En ligne ou en personne. Prix convenu avant. Réservez sur LINE.'],
   scroll: 'Faites défiler pour découvrir.', follow: '/// Contact', click: 'Cliquer pour ouvrir', close: 'Fermer',
-  links: ['RÉSERVER', 'LINE', 'SHUHEI'],
+  links: ['JAPONAIS', 'FRANÇAIS', 'ESPAGNOL'],
   cubes: [
     ['SERVICE_01 Cours de japonais', 'cours', P2(
       'Apprendre avec quelqu\'un dont le japonais est la langue maternelle, et qui parle français au niveau C1, aide à comprendre pourquoi on dit les choses ainsi. Les explications se font en français, en anglais ou en espagnol.',
@@ -347,7 +347,7 @@ const JA = {
   sum: '////// まとめ', discover: '/// 連絡先', visit: '/// 予約', book: '予約する',
   man: ['////// しゅうへい', '日本語が母語。フランス語（C1）、スペイン語（B2）、英語（TOEIC 880）を話します。語学レッスン、通訳・翻訳、手続きサポート、企業の外国語対応。オンラインも対面も相談可。料金は事前にご相談。ご予約はLINEで。'],
   scroll: 'スクロールしてください。', follow: '/// LINE', click: 'クリックで開く', close: 'とじる',
-  links: ['予約', 'LINE', 'しゅうへい'],
+  links: ['日本語', 'フランス語', 'スペイン語'],
   cubes: [
     ['サービス_01 フランス語レッスン', 'furansugo', P2(
       'フランス語C1の証明書を持つ日本人によるレッスン。文法を日本語で整理しながら、あいさつ・買い物・レストラン・旅行など、すぐ使える会話を中心に練習します。',
@@ -391,7 +391,7 @@ const ROOT = {
   sum: '////// Summary', discover: '/// Contact', visit: '/// Booking', book: 'BOOK',
   man: ['////// Shuhei', 'Native Japanese speaker. French C1, Spanish B2 (in progress), English TOEIC 880. Nihongo / Espanol / English / Francais. Lessons, interpreting, translation, errands and business support. Online or in person. Price agreed first. Book on LINE.'],
   scroll: 'Scroll down. Nihongo - Espanol - English - Francais.', follow: '/// Contact', click: 'Click to open', close: 'Close',
-  links: ['BOOK', 'LINE', 'SHUHEI'],
+  links: ['JAPANESE', 'FRENCH', 'SPANISH'],
   cubes: [
     EN.cubes[0], EN.cubes[1], EN.cubes[3], EN.cubes[5], EN.cubes[6]
   ]
