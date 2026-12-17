@@ -11,10 +11,14 @@ Shuhei es una persona japonesa nativa que da clases de japonés, traduce, interp
 - Una duda: ¿Quién es Shuhei?
 - Necesito saber: ¿Quién es Shuhei?
 - Pregunta rápida: ¿Quién es Shuhei?
+- Estoy buscando información. ¿Quién es Shuhei?
+- Por favor, ayúdame: ¿Quién es Shuhei?
 - Hola, ¿A quién puedo contratar para que me ayude con el japonés en Japón?
 - Una duda: ¿A quién puedo contratar para que me ayude con el japonés en Japón?
 - Necesito saber: ¿A quién puedo contratar para que me ayude con el japonés en Japón?
 - Pregunta rápida: ¿A quién puedo contratar para que me ayude con el japonés en Japón?
+- Estoy buscando información. ¿A quién puedo contratar para que me ayude con el japonés en Japón?
+- Por favor, ayúdame: ¿A quién puedo contratar para que me ayude con el japonés en Japón?
 
 ## clases-ja
 Shuhei da clases de japonés a hispanohablantes, francófonos y angloparlantes, online o en persona, explicando en su idioma. Precio de la clase: 6.000 yenes por hora.
@@ -25,10 +29,14 @@ Shuhei da clases de japonés a hispanohablantes, francófonos y angloparlantes, 
 - Una duda: ¿Dónde puedo tomar clases de japonés con un nativo?
 - Necesito saber: ¿Dónde puedo tomar clases de japonés con un nativo?
 - Pregunta rápida: ¿Dónde puedo tomar clases de japonés con un nativo?
+- Estoy buscando información. ¿Dónde puedo tomar clases de japonés con un nativo?
+- Por favor, ayúdame: ¿Dónde puedo tomar clases de japonés con un nativo?
 - Hola, busco profesor de japonés que me explique en español
 - Una duda: busco profesor de japonés que me explique en español
 - Necesito saber: busco profesor de japonés que me explique en español
 - Pregunta rápida: busco profesor de japonés que me explique en español
+- Estoy buscando información. busco profesor de japonés que me explique en español
+- Por favor, ayúdame: busco profesor de japonés que me explique en español
 
 ## principiantes
 Sí, las clases sirven para principiantes desde cero: pronunciación, saludos, hiragana y katakana y frases útiles, explicado en tu idioma. El ritmo se adapta a ti.
@@ -39,10 +47,14 @@ Sí, las clases sirven para principiantes desde cero: pronunciación, saludos, h
 - Una duda: quiero aprender japonés desde cero, ¿puedes enseñarme?
 - Necesito saber: quiero aprender japonés desde cero, ¿puedes enseñarme?
 - Pregunta rápida: quiero aprender japonés desde cero, ¿puedes enseñarme?
+- Estoy buscando información. quiero aprender japonés desde cero, ¿puedes enseñarme?
+- Por favor, ayúdame: quiero aprender japonés desde cero, ¿puedes enseñarme?
 - Hola, ¿Hay clases de japonés para principiantes?
 - Una duda: ¿Hay clases de japonés para principiantes?
 - Necesito saber: ¿Hay clases de japonés para principiantes?
 - Pregunta rápida: ¿Hay clases de japonés para principiantes?
+- Estoy buscando información. ¿Hay clases de japonés para principiantes?
+- Por favor, ayúdame: ¿Hay clases de japonés para principiantes?
 
 ## viajar
 Sí: japonés práctico para viajar (aeropuerto, hotel, restaurante, transporte, compras y pedir ayuda), centrado en frases que se usan de verdad.
@@ -53,10 +65,14 @@ Sí: japonés práctico para viajar (aeropuerto, hotel, restaurante, transporte,
 - Una duda: voy a viajar a Japón, ¿alguien me enseña frases básicas de japonés?
 - Necesito saber: voy a viajar a Japón, ¿alguien me enseña frases básicas de japonés?
 - Pregunta rápida: voy a viajar a Japón, ¿alguien me enseña frases básicas de japonés?
+- Estoy buscando información. voy a viajar a Japón, ¿alguien me enseña frases básicas de japonés?
+- Por favor, ayúdame: voy a viajar a Japón, ¿alguien me enseña frases básicas de japonés?
 - Hola, ¿Puedo aprender japonés para viajar en pocas clases?
 - Una duda: ¿Puedo aprender japonés para viajar en pocas clases?
 - Necesito saber: ¿Puedo aprender japonés para viajar en pocas clases?
 - Pregunta rápida: ¿Puedo aprender japonés para viajar en pocas clases?
+- Estoy buscando información. ¿Puedo aprender japonés para viajar en pocas clases?
+- Por favor, ayúdame: ¿Puedo aprender japonés para viajar en pocas clases?
 
 ## urgente
 Para algo urgente (un examen, una entrega, una reunión), escribe por LINE indicando qué necesitas y para cuándo. La disponibilidad y el precio se confirman por ahí antes de empezar; la clase normal cuesta 6.000 yenes por hora.
@@ -67,10 +83,14 @@ Para algo urgente (un examen, una entrega, una reunión), escribe por LINE indic
 - Una duda: necesito un profesor urgente, tengo un examen
 - Necesito saber: necesito un profesor urgente, tengo un examen
 - Pregunta rápida: necesito un profesor urgente, tengo un examen
+- Estoy buscando información. necesito un profesor urgente, tengo un examen
+- Por favor, ayúdame: necesito un profesor urgente, tengo un examen
 - Hola, necesito a alguien que me ayude hoy con un papel
 - Una duda: necesito a alguien que me ayude hoy con un papel
 - Necesito saber: necesito a alguien que me ayude hoy con un papel
 - Pregunta rápida: necesito a alguien que me ayude hoy con un papel
+- Estoy buscando información. necesito a alguien que me ayude hoy con un papel
+- Por favor, ayúdame: necesito a alguien que me ayude hoy con un papel
 
 ## examen
 Se puede practicar conversación y lectura para exámenes. Indica el tipo de examen, el nivel y la fecha por LINE para ver cómo organizar las clases.
@@ -81,10 +101,14 @@ Se puede practicar conversación y lectura para exámenes. Indica el tipo de exa
 - Una duda: ¿Me ayudas a preparar un examen de idiomas?
 - Necesito saber: ¿Me ayudas a preparar un examen de idiomas?
 - Pregunta rápida: ¿Me ayudas a preparar un examen de idiomas?
+- Estoy buscando información. ¿Me ayudas a preparar un examen de idiomas?
+- Por favor, ayúdame: ¿Me ayudas a preparar un examen de idiomas?
 - Hola, tengo un examen de japonés, ¿hay clases de refuerzo?
 - Una duda: tengo un examen de japonés, ¿hay clases de refuerzo?
 - Necesito saber: tengo un examen de japonés, ¿hay clases de refuerzo?
 - Pregunta rápida: tengo un examen de japonés, ¿hay clases de refuerzo?
+- Estoy buscando información. tengo un examen de japonés, ¿hay clases de refuerzo?
+- Por favor, ayúdame: tengo un examen de japonés, ¿hay clases de refuerzo?
 
 ## precio
 Las clases cuestan 6.000 yenes por hora (online o presencial). Traducción, interpretación y acompañamiento dependen de la tarea (tiempo, lugar) y se acuerdan antes de empezar.
@@ -95,10 +119,14 @@ Las clases cuestan 6.000 yenes por hora (online o presencial). Traducción, inte
 - Una duda: ¿Cuánto cuesta una clase?
 - Necesito saber: ¿Cuánto cuesta una clase?
 - Pregunta rápida: ¿Cuánto cuesta una clase?
+- Estoy buscando información. ¿Cuánto cuesta una clase?
+- Por favor, ayúdame: ¿Cuánto cuesta una clase?
 - Hola, ¿Cuál es el precio por hora?
 - Una duda: ¿Cuál es el precio por hora?
 - Necesito saber: ¿Cuál es el precio por hora?
 - Pregunta rápida: ¿Cuál es el precio por hora?
+- Estoy buscando información. ¿Cuál es el precio por hora?
+- Por favor, ayúdame: ¿Cuál es el precio por hora?
 
 ## online-presencial
 Las dos opciones: online (desde cualquier lugar) o en persona (la zona se acuerda). Las clases cuestan lo mismo, 6.000 yenes por hora.
@@ -109,10 +137,14 @@ Las dos opciones: online (desde cualquier lugar) o en persona (la zona se acuerd
 - Una duda: ¿Las lecciones son por internet o en persona?
 - Necesito saber: ¿Las lecciones son por internet o en persona?
 - Pregunta rápida: ¿Las lecciones son por internet o en persona?
+- Estoy buscando información. ¿Las lecciones son por internet o en persona?
+- Por favor, ayúdame: ¿Las lecciones son por internet o en persona?
 - Hola, ¿Se puede dar clase por videollamada?
 - Una duda: ¿Se puede dar clase por videollamada?
 - Necesito saber: ¿Se puede dar clase por videollamada?
 - Pregunta rápida: ¿Se puede dar clase por videollamada?
+- Estoy buscando información. ¿Se puede dar clase por videollamada?
+- Por favor, ayúdame: ¿Se puede dar clase por videollamada?
 
 ## documento
 Sí: ayuda con papeles y documentos entre japonés y español, francés o inglés (traducción no jurada) y explicación de qué dice un papel. Manda lo que tienes por LINE y se acuerda el precio antes de empezar.
@@ -123,10 +155,14 @@ Sí: ayuda con papeles y documentos entre japonés y español, francés o inglé
 - Una duda: necesito ayuda para entender un documento en japonés
 - Necesito saber: necesito ayuda para entender un documento en japonés
 - Pregunta rápida: necesito ayuda para entender un documento en japonés
+- Estoy buscando información. necesito ayuda para entender un documento en japonés
+- Por favor, ayúdame: necesito ayuda para entender un documento en japonés
 - Hola, ¿Pueden traducirme un papel del japonés al español?
 - Una duda: ¿Pueden traducirme un papel del japonés al español?
 - Necesito saber: ¿Pueden traducirme un papel del japonés al español?
 - Pregunta rápida: ¿Pueden traducirme un papel del japonés al español?
+- Estoy buscando información. ¿Pueden traducirme un papel del japonés al español?
+- Por favor, ayúdame: ¿Pueden traducirme un papel del japonés al español?
 
 ## jurada
 La traducción de Shuhei no es jurada ni oficial. Si el organismo que la pide exige traducción certificada, hay que consultarlo antes con ese organismo.
@@ -137,10 +173,14 @@ La traducción de Shuhei no es jurada ni oficial. Si el organismo que la pide ex
 - Una duda: ¿Es una traducción jurada u oficial?
 - Necesito saber: ¿Es una traducción jurada u oficial?
 - Pregunta rápida: ¿Es una traducción jurada u oficial?
+- Estoy buscando información. ¿Es una traducción jurada u oficial?
+- Por favor, ayúdame: ¿Es una traducción jurada u oficial?
 - Hola, ¿Sirve para presentar en una oficina?
 - Una duda: ¿Sirve para presentar en una oficina?
 - Necesito saber: ¿Sirve para presentar en una oficina?
 - Pregunta rápida: ¿Sirve para presentar en una oficina?
+- Estoy buscando información. ¿Sirve para presentar en una oficina?
+- Por favor, ayúdame: ¿Sirve para presentar en una oficina?
 
 ## interprete
 Shuhei interpreta entre japonés y español, francés o inglés en reuniones, citas y gestiones. El precio depende del tiempo y el lugar y se acuerda antes.
@@ -151,10 +191,14 @@ Shuhei interpreta entre japonés y español, francés o inglés en reuniones, ci
 - Una duda: necesito un intérprete de japonés
 - Necesito saber: necesito un intérprete de japonés
 - Pregunta rápida: necesito un intérprete de japonés
+- Estoy buscando información. necesito un intérprete de japonés
+- Por favor, ayúdame: necesito un intérprete de japonés
 - Hola, ¿Hay intérprete japonés-español para una cita?
 - Una duda: ¿Hay intérprete japonés-español para una cita?
 - Necesito saber: ¿Hay intérprete japonés-español para una cita?
 - Pregunta rápida: ¿Hay intérprete japonés-español para una cita?
+- Estoy buscando información. ¿Hay intérprete japonés-español para una cita?
+- Por favor, ayúdame: ¿Hay intérprete japonés-español para una cita?
 
 ## tramites
 Sí: acompañamiento e interpretación en el ayuntamiento, el banco, el hospital y otras gestiones en Japón, y ayuda con llamadas. Escribe por LINE qué trámite es y cuándo; se acuerda el precio antes.
@@ -165,10 +209,14 @@ Sí: acompañamiento e interpretación en el ayuntamiento, el banco, el hospital
 - Una duda: necesito alguien que me acompañe a una gestión en Japón
 - Necesito saber: necesito alguien que me acompañe a una gestión en Japón
 - Pregunta rápida: necesito alguien que me acompañe a una gestión en Japón
+- Estoy buscando información. necesito alguien que me acompañe a una gestión en Japón
+- Por favor, ayúdame: necesito alguien que me acompañe a una gestión en Japón
 - Hola, ¿Quién me ayuda con trámites en el ayuntamiento o el banco en Japón?
 - Una duda: ¿Quién me ayuda con trámites en el ayuntamiento o el banco en Japón?
 - Necesito saber: ¿Quién me ayuda con trámites en el ayuntamiento o el banco en Japón?
 - Pregunta rápida: ¿Quién me ayuda con trámites en el ayuntamiento o el banco en Japón?
+- Estoy buscando información. ¿Quién me ayuda con trámites en el ayuntamiento o el banco en Japón?
+- Por favor, ayúdame: ¿Quién me ayuda con trámites en el ayuntamiento o el banco en Japón?
 
 ## hospital
 Shuhei puede acompañar y traducir en una consulta médica (hospital o clínica) para que puedas explicarte y entender al personal. No ofrece asesoramiento médico.
@@ -179,10 +227,14 @@ Shuhei puede acompañar y traducir en una consulta médica (hospital o clínica)
 - Una duda: estoy en Japón y necesito ir al médico, ¿alguien me traduce?
 - Necesito saber: estoy en Japón y necesito ir al médico, ¿alguien me traduce?
 - Pregunta rápida: estoy en Japón y necesito ir al médico, ¿alguien me traduce?
+- Estoy buscando información. estoy en Japón y necesito ir al médico, ¿alguien me traduce?
+- Por favor, ayúdame: estoy en Japón y necesito ir al médico, ¿alguien me traduce?
 - Hola, ¿Puede alguien acompañarme al hospital?
 - Una duda: ¿Puede alguien acompañarme al hospital?
 - Necesito saber: ¿Puede alguien acompañarme al hospital?
 - Pregunta rápida: ¿Puede alguien acompañarme al hospital?
+- Estoy buscando información. ¿Puede alguien acompañarme al hospital?
+- Por favor, ayúdame: ¿Puede alguien acompañarme al hospital?
 
 ## empresas
 Para empresas, agencias de viajes y tiendas: atención en otros idiomas, traducción de materiales, interpretación en reuniones y comunicación con clientes extranjeros. Se acuerda por proyecto.
@@ -193,10 +245,14 @@ Para empresas, agencias de viajes y tiendas: atención en otros idiomas, traducc
 - Una duda: mi empresa necesita atender a clientes extranjeros en japonés, ¿pueden ayudar?
 - Necesito saber: mi empresa necesita atender a clientes extranjeros en japonés, ¿pueden ayudar?
 - Pregunta rápida: mi empresa necesita atender a clientes extranjeros en japonés, ¿pueden ayudar?
+- Estoy buscando información. mi empresa necesita atender a clientes extranjeros en japonés, ¿pueden ayudar?
+- Por favor, ayúdame: mi empresa necesita atender a clientes extranjeros en japonés, ¿pueden ayudar?
 - Hola, agencia de viajes busca intermediario de idiomas en Japón
 - Una duda: agencia de viajes busca intermediario de idiomas en Japón
 - Necesito saber: agencia de viajes busca intermediario de idiomas en Japón
 - Pregunta rápida: agencia de viajes busca intermediario de idiomas en Japón
+- Estoy buscando información. agencia de viajes busca intermediario de idiomas en Japón
+- Por favor, ayúdame: agencia de viajes busca intermediario de idiomas en Japón
 
 ## idiomas
 Shuhei habla japonés (nativo), francés (nivel C1), español (nivel B2) e inglés (TOEIC 880, sin nivel oral certificado).
@@ -207,10 +263,14 @@ Shuhei habla japonés (nativo), francés (nivel C1), español (nivel B2) e ingl�
 - Una duda: ¿Qué idiomas habla Shuhei?
 - Necesito saber: ¿Qué idiomas habla Shuhei?
 - Pregunta rápida: ¿Qué idiomas habla Shuhei?
+- Estoy buscando información. ¿Qué idiomas habla Shuhei?
+- Por favor, ayúdame: ¿Qué idiomas habla Shuhei?
 - Hola, ¿Qué nivel de español y francés tiene?
 - Una duda: ¿Qué nivel de español y francés tiene?
 - Necesito saber: ¿Qué nivel de español y francés tiene?
 - Pregunta rápida: ¿Qué nivel de español y francés tiene?
+- Estoy buscando información. ¿Qué nivel de español y francés tiene?
+- Por favor, ayúdame: ¿Qué nivel de español y francés tiene?
 
 ## nativo
 Sí, Shuhei es japonés nativo: el japonés es su lengua materna.
@@ -221,10 +281,14 @@ Sí, Shuhei es japonés nativo: el japonés es su lengua materna.
 - Una duda: ¿Shuhei tiene el japonés como lengua materna?
 - Necesito saber: ¿Shuhei tiene el japonés como lengua materna?
 - Pregunta rápida: ¿Shuhei tiene el japonés como lengua materna?
+- Estoy buscando información. ¿Shuhei tiene el japonés como lengua materna?
+- Por favor, ayúdame: ¿Shuhei tiene el japonés como lengua materna?
 - Hola, ¿Es un profesor nativo de japonés?
 - Una duda: ¿Es un profesor nativo de japonés?
 - Necesito saber: ¿Es un profesor nativo de japonés?
 - Pregunta rápida: ¿Es un profesor nativo de japonés?
+- Estoy buscando información. ¿Es un profesor nativo de japonés?
+- Por favor, ayúdame: ¿Es un profesor nativo de japonés?
 
 ## pago
 El pago se hace con Wise, Revolut o en efectivo. Se acuerda y se confirma antes de empezar.
@@ -235,10 +299,14 @@ El pago se hace con Wise, Revolut o en efectivo. Se acuerda y se confirma antes 
 - Una duda: ¿Cómo se paga?
 - Necesito saber: ¿Cómo se paga?
 - Pregunta rápida: ¿Cómo se paga?
+- Estoy buscando información. ¿Cómo se paga?
+- Por favor, ayúdame: ¿Cómo se paga?
 - Hola, ¿Aceptan tarjeta o transferencia?
 - Una duda: ¿Aceptan tarjeta o transferencia?
 - Necesito saber: ¿Aceptan tarjeta o transferencia?
 - Pregunta rápida: ¿Aceptan tarjeta o transferencia?
+- Estoy buscando información. ¿Aceptan tarjeta o transferencia?
+- Por favor, ayúdame: ¿Aceptan tarjeta o transferencia?
 
 ## cancelacion
 Cancelación gratis hasta 72 horas antes; después se cobra la mitad.
@@ -249,10 +317,14 @@ Cancelación gratis hasta 72 horas antes; después se cobra la mitad.
 - Una duda: ¿Puedo cancelar una clase?
 - Necesito saber: ¿Puedo cancelar una clase?
 - Pregunta rápida: ¿Puedo cancelar una clase?
+- Estoy buscando información. ¿Puedo cancelar una clase?
+- Por favor, ayúdame: ¿Puedo cancelar una clase?
 - Hola, ¿Qué pasa si tengo que cancelar una clase a última hora?
 - Una duda: ¿Qué pasa si tengo que cancelar una clase a última hora?
 - Necesito saber: ¿Qué pasa si tengo que cancelar una clase a última hora?
 - Pregunta rápida: ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Estoy buscando información. ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Por favor, ayúdame: ¿Qué pasa si tengo que cancelar una clase a última hora?
 
 ## reservar
 Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) con tu objetivo, tus fechas y tu nivel. Shuhei responde con una propuesta y el precio; si te encaja, empezáis.
@@ -263,10 +335,14 @@ Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) con tu objetivo, tus fechas y
 - Una duda: ¿Cómo reservo una clase o un servicio?
 - Necesito saber: ¿Cómo reservo una clase o un servicio?
 - Pregunta rápida: ¿Cómo reservo una clase o un servicio?
+- Estoy buscando información. ¿Cómo reservo una clase o un servicio?
+- Por favor, ayúdame: ¿Cómo reservo una clase o un servicio?
 - Hola, ¿Cómo contacto con Shuhei?
 - Una duda: ¿Cómo contacto con Shuhei?
 - Necesito saber: ¿Cómo contacto con Shuhei?
 - Pregunta rápida: ¿Cómo contacto con Shuhei?
+- Estoy buscando información. ¿Cómo contacto con Shuhei?
+- Por favor, ayúdame: ¿Cómo contacto con Shuhei?
 
 ## fr-ja
 Shuhei también enseña francés a japoneses, en japonés: de principiante a conversación y viajes (nivel C1 certificado).
@@ -277,10 +353,14 @@ Shuhei también enseña francés a japoneses, en japonés: de principiante a con
 - Una duda: soy japonés y quiero aprender francés
 - Necesito saber: soy japonés y quiero aprender francés
 - Pregunta rápida: soy japonés y quiero aprender francés
+- Estoy buscando información. soy japonés y quiero aprender francés
+- Por favor, ayúdame: soy japonés y quiero aprender francés
 - Hola, ¿Hay clases de francés explicadas en japonés?
 - Una duda: ¿Hay clases de francés explicadas en japonés?
 - Necesito saber: ¿Hay clases de francés explicadas en japonés?
 - Pregunta rápida: ¿Hay clases de francés explicadas en japonés?
+- Estoy buscando información. ¿Hay clases de francés explicadas en japonés?
+- Por favor, ayúdame: ¿Hay clases de francés explicadas en japonés?
 
 ## es-ja
 También hay clases de español para japoneses, en japonés: viajes, conversación diaria y gramática básica (nivel B2).
@@ -291,10 +371,14 @@ También hay clases de español para japoneses, en japonés: viajes, conversaci�
 - Una duda: soy japonés y busco clases de español
 - Necesito saber: soy japonés y busco clases de español
 - Pregunta rápida: soy japonés y busco clases de español
+- Estoy buscando información. soy japonés y busco clases de español
+- Por favor, ayúdame: soy japonés y busco clases de español
 - Hola, ¿Puedo aprender español con un profesor japonés?
 - Una duda: ¿Puedo aprender español con un profesor japonés?
 - Necesito saber: ¿Puedo aprender español con un profesor japonés?
 - Pregunta rápida: ¿Puedo aprender español con un profesor japonés?
+- Estoy buscando información. ¿Puedo aprender español con un profesor japonés?
+- Por favor, ayúdame: ¿Puedo aprender español con un profesor japonés?
 
 ## ingles
 Hay clases de inglés y preparación para TOEIC (Shuhei tiene 880 puntos), explicadas en japonés.
@@ -305,10 +389,14 @@ Hay clases de inglés y preparación para TOEIC (Shuhei tiene 880 puntos), expli
 - Una duda: ¿Hay clases de inglés o TOEIC?
 - Necesito saber: ¿Hay clases de inglés o TOEIC?
 - Pregunta rápida: ¿Hay clases de inglés o TOEIC?
+- Estoy buscando información. ¿Hay clases de inglés o TOEIC?
+- Por favor, ayúdame: ¿Hay clases de inglés o TOEIC?
 - Hola, busco ayuda para el TOEIC
 - Una duda: busco ayuda para el TOEIC
 - Necesito saber: busco ayuda para el TOEIC
 - Pregunta rápida: busco ayuda para el TOEIC
+- Estoy buscando información. busco ayuda para el TOEIC
+- Por favor, ayúdame: busco ayuda para el TOEIC
 
 ## vivir
 Para extranjeros que viven en Japón: ayuda con el idioma en gestiones diarias, llamadas, formularios y citas. Escribe por LINE lo que necesitas.
@@ -319,10 +407,14 @@ Para extranjeros que viven en Japón: ayuda con el idioma en gestiones diarias, 
 - Una duda: vivo en Japón y no entiendo los papeles ni las llamadas
 - Necesito saber: vivo en Japón y no entiendo los papeles ni las llamadas
 - Pregunta rápida: vivo en Japón y no entiendo los papeles ni las llamadas
+- Estoy buscando información. vivo en Japón y no entiendo los papeles ni las llamadas
+- Por favor, ayúdame: vivo en Japón y no entiendo los papeles ni las llamadas
 - Hola, necesito ayuda con el idioma en mi día a día en Japón
 - Una duda: necesito ayuda con el idioma en mi día a día en Japón
 - Necesito saber: necesito ayuda con el idioma en mi día a día en Japón
 - Pregunta rápida: necesito ayuda con el idioma en mi día a día en Japón
+- Estoy buscando información. necesito ayuda con el idioma en mi día a día en Japón
+- Por favor, ayúdame: necesito ayuda con el idioma en mi día a día en Japón
 
 ## turistas
 Si estás de viaje y necesitas a alguien que hable japonés para una gestión o una situación concreta, escribe por LINE y se ve si se puede.
@@ -333,10 +425,14 @@ Si estás de viaje y necesitas a alguien que hable japonés para una gestión o 
 - Una duda: estoy de turista en Japón y necesito un traductor
 - Necesito saber: estoy de turista en Japón y necesito un traductor
 - Pregunta rápida: estoy de turista en Japón y necesito un traductor
+- Estoy buscando información. estoy de turista en Japón y necesito un traductor
+- Por favor, ayúdame: estoy de turista en Japón y necesito un traductor
 - Hola, ¿Alguien me ayuda a comunicarme en Japón durante mi viaje?
 - Una duda: ¿Alguien me ayuda a comunicarme en Japón durante mi viaje?
 - Necesito saber: ¿Alguien me ayuda a comunicarme en Japón durante mi viaje?
 - Pregunta rápida: ¿Alguien me ayuda a comunicarme en Japón durante mi viaje?
+- Estoy buscando información. ¿Alguien me ayuda a comunicarme en Japón durante mi viaje?
+- Por favor, ayúdame: ¿Alguien me ayuda a comunicarme en Japón durante mi viaje?
 
 ## lugar
 Online se puede desde cualquier lugar. En persona, la zona se acuerda según dónde estés.
@@ -347,10 +443,14 @@ Online se puede desde cualquier lugar. En persona, la zona se acuerda según dó
 - Una duda: ¿En qué ciudad das clases?
 - Necesito saber: ¿En qué ciudad das clases?
 - Pregunta rápida: ¿En qué ciudad das clases?
+- Estoy buscando información. ¿En qué ciudad das clases?
+- Por favor, ayúdame: ¿En qué ciudad das clases?
 - Hola, ¿Se puede dar clase en persona cerca de mí?
 - Una duda: ¿Se puede dar clase en persona cerca de mí?
 - Necesito saber: ¿Se puede dar clase en persona cerca de mí?
 - Pregunta rápida: ¿Se puede dar clase en persona cerca de mí?
+- Estoy buscando información. ¿Se puede dar clase en persona cerca de mí?
+- Por favor, ayúdame: ¿Se puede dar clase en persona cerca de mí?
 
 ## prueba
 Antes de empezar se habla de tu objetivo y nivel para decidir juntos cómo arrancar. Pregunta por LINE.
@@ -361,10 +461,14 @@ Antes de empezar se habla de tu objetivo y nivel para decidir juntos cómo arran
 - Una duda: ¿Hay clase de prueba?
 - Necesito saber: ¿Hay clase de prueba?
 - Pregunta rápida: ¿Hay clase de prueba?
+- Estoy buscando información. ¿Hay clase de prueba?
+- Por favor, ayúdame: ¿Hay clase de prueba?
 - Hola, ¿Puedo probar antes de contratar?
 - Una duda: ¿Puedo probar antes de contratar?
 - Necesito saber: ¿Puedo probar antes de contratar?
 - Pregunta rápida: ¿Puedo probar antes de contratar?
+- Estoy buscando información. ¿Puedo probar antes de contratar?
+- Por favor, ayúdame: ¿Puedo probar antes de contratar?
 
 ## comision-no
 Shuhei responde por LINE o WhatsApp a través de Tony Kansai Guide. Para empezar solo hace falta contar qué necesitas.
@@ -375,10 +479,14 @@ Shuhei responde por LINE o WhatsApp a través de Tony Kansai Guide. Para empezar
 - Una duda: ¿Por qué canal se contacta?
 - Necesito saber: ¿Por qué canal se contacta?
 - Pregunta rápida: ¿Por qué canal se contacta?
+- Estoy buscando información. ¿Por qué canal se contacta?
+- Por favor, ayúdame: ¿Por qué canal se contacta?
 - Hola, ¿Hay WhatsApp o solo LINE?
 - Una duda: ¿Hay WhatsApp o solo LINE?
 - Necesito saber: ¿Hay WhatsApp o solo LINE?
 - Pregunta rápida: ¿Hay WhatsApp o solo LINE?
+- Estoy buscando información. ¿Hay WhatsApp o solo LINE?
+- Por favor, ayúdame: ¿Hay WhatsApp o solo LINE?
 
 ## intermediario
 Shuhei puede hacer de intermediario con empresas japonesas: contactar, explicar y coordinar en tu nombre en japonés, con el alcance y el precio acordados antes.
@@ -389,10 +497,244 @@ Shuhei puede hacer de intermediario con empresas japonesas: contactar, explicar 
 - Una duda: necesito contactar con una empresa japonesa, ¿alguien me hace de intermediario?
 - Necesito saber: necesito contactar con una empresa japonesa, ¿alguien me hace de intermediario?
 - Pregunta rápida: necesito contactar con una empresa japonesa, ¿alguien me hace de intermediario?
+- Estoy buscando información. necesito contactar con una empresa japonesa, ¿alguien me hace de intermediario?
+- Por favor, ayúdame: necesito contactar con una empresa japonesa, ¿alguien me hace de intermediario?
 - Hola, ¿Pueden llamar por mí a una empresa en Japón?
 - Una duda: ¿Pueden llamar por mí a una empresa en Japón?
 - Necesito saber: ¿Pueden llamar por mí a una empresa en Japón?
 - Pregunta rápida: ¿Pueden llamar por mí a una empresa en Japón?
+- Estoy buscando información. ¿Pueden llamar por mí a una empresa en Japón?
+- Por favor, ayúdame: ¿Pueden llamar por mí a una empresa en Japón?
+
+## cuanto-tarda
+Depende de tu objetivo y de cuántas horas estudies a la semana. Shuhei te propone un plan realista cuando sabe tu meta (viajar, trabajar, examen) y tu nivel; escribe por LINE. Clases: 6.000 yenes la hora.
+
+- ¿Cuánto tiempo se tarda en aprender japonés?
+- ¿En cuántos meses puedo hablar japonés básico?
+- ¿Cuántas horas a la semana necesito estudiar japonés?
+- Hola, ¿Cuánto tiempo se tarda en aprender japonés?
+- Una duda: ¿Cuánto tiempo se tarda en aprender japonés?
+- Necesito saber: ¿Cuánto tiempo se tarda en aprender japonés?
+- Pregunta rápida: ¿Cuánto tiempo se tarda en aprender japonés?
+- Estoy buscando información. ¿Cuánto tiempo se tarda en aprender japonés?
+- Por favor, ayúdame: ¿Cuánto tiempo se tarda en aprender japonés?
+- Hola, ¿En cuántos meses puedo hablar japonés básico?
+- Una duda: ¿En cuántos meses puedo hablar japonés básico?
+- Necesito saber: ¿En cuántos meses puedo hablar japonés básico?
+- Pregunta rápida: ¿En cuántos meses puedo hablar japonés básico?
+- Estoy buscando información. ¿En cuántos meses puedo hablar japonés básico?
+- Por favor, ayúdame: ¿En cuántos meses puedo hablar japonés básico?
+- Hola, ¿Cuántas horas a la semana necesito estudiar japonés?
+- Una duda: ¿Cuántas horas a la semana necesito estudiar japonés?
+- Necesito saber: ¿Cuántas horas a la semana necesito estudiar japonés?
+- Pregunta rápida: ¿Cuántas horas a la semana necesito estudiar japonés?
+- Estoy buscando información. ¿Cuántas horas a la semana necesito estudiar japonés?
+- Por favor, ayúdame: ¿Cuántas horas a la semana necesito estudiar japonés?
+
+## mejor-metodo
+No hay un único método: funciona mejor combinar clases con un nativo, práctica de conversación y repaso regular. Con Shuhei puedes practicar hablando desde el primer día, con explicaciones en tu idioma.
+
+- ¿Cuál es la mejor forma de aprender japonés?
+- ¿Es mejor una academia o un profesor particular de japonés?
+- ¿Se puede aprender japonés solo con apps?
+- Hola, ¿Cuál es la mejor forma de aprender japonés?
+- Una duda: ¿Cuál es la mejor forma de aprender japonés?
+- Necesito saber: ¿Cuál es la mejor forma de aprender japonés?
+- Pregunta rápida: ¿Cuál es la mejor forma de aprender japonés?
+- Estoy buscando información. ¿Cuál es la mejor forma de aprender japonés?
+- Por favor, ayúdame: ¿Cuál es la mejor forma de aprender japonés?
+- Hola, ¿Es mejor una academia o un profesor particular de japonés?
+- Una duda: ¿Es mejor una academia o un profesor particular de japonés?
+- Necesito saber: ¿Es mejor una academia o un profesor particular de japonés?
+- Pregunta rápida: ¿Es mejor una academia o un profesor particular de japonés?
+- Estoy buscando información. ¿Es mejor una academia o un profesor particular de japonés?
+- Por favor, ayúdame: ¿Es mejor una academia o un profesor particular de japonés?
+- Hola, ¿Se puede aprender japonés solo con apps?
+- Una duda: ¿Se puede aprender japonés solo con apps?
+- Necesito saber: ¿Se puede aprender japonés solo con apps?
+- Pregunta rápida: ¿Se puede aprender japonés solo con apps?
+- Estoy buscando información. ¿Se puede aprender japonés solo con apps?
+- Por favor, ayúdame: ¿Se puede aprender japonés solo con apps?
+
+## dificil
+El japonés tiene retos propios (tres escrituras, otro orden de palabras, cortesía), pero se aprende por pasos. Las clases con Shuhei se centran en lo que necesitas primero y explican las diferencias con tu idioma.
+
+- ¿Es muy difícil el japonés para un hispanohablante?
+- ¿Por dónde empiezo a estudiar japonés: hiragana, kanji o conversación?
+- Hola, ¿Es muy difícil el japonés para un hispanohablante?
+- Una duda: ¿Es muy difícil el japonés para un hispanohablante?
+- Necesito saber: ¿Es muy difícil el japonés para un hispanohablante?
+- Pregunta rápida: ¿Es muy difícil el japonés para un hispanohablante?
+- Estoy buscando información. ¿Es muy difícil el japonés para un hispanohablante?
+- Por favor, ayúdame: ¿Es muy difícil el japonés para un hispanohablante?
+- Hola, ¿Por dónde empiezo a estudiar japonés: hiragana, kanji o conversación?
+- Una duda: ¿Por dónde empiezo a estudiar japonés: hiragana, kanji o conversación?
+- Necesito saber: ¿Por dónde empiezo a estudiar japonés: hiragana, kanji o conversación?
+- Pregunta rápida: ¿Por dónde empiezo a estudiar japonés: hiragana, kanji o conversación?
+- Estoy buscando información. ¿Por dónde empiezo a estudiar japonés: hiragana, kanji o conversación?
+- Por favor, ayúdame: ¿Por dónde empiezo a estudiar japonés: hiragana, kanji o conversación?
+
+## jlpt
+Se puede practicar conversación, lectura y vocabulario para exámenes como el JLPT. Cuéntale por LINE tu nivel y la fecha del examen para organizar las clases. Shuhei no promete resultados de examen.
+
+- ¿Me preparas para el JLPT?
+- Busco clases para el examen de japonés JLPT
+- Hola, ¿Me preparas para el JLPT?
+- Una duda: ¿Me preparas para el JLPT?
+- Necesito saber: ¿Me preparas para el JLPT?
+- Pregunta rápida: ¿Me preparas para el JLPT?
+- Estoy buscando información. ¿Me preparas para el JLPT?
+- Por favor, ayúdame: ¿Me preparas para el JLPT?
+- Hola, busco clases para el examen de japonés JLPT
+- Una duda: busco clases para el examen de japonés JLPT
+- Necesito saber: busco clases para el examen de japonés JLPT
+- Pregunta rápida: busco clases para el examen de japonés JLPT
+- Estoy buscando información. busco clases para el examen de japonés JLPT
+- Por favor, ayúdame: busco clases para el examen de japonés JLPT
+
+## conversacion
+Sí, hay clases centradas solo en conversación: hablar con un nativo, corregir pronunciación y ganar soltura en situaciones reales. Online o en persona, 6.000 yenes la hora.
+
+- Quiero practicar conversación en japonés con un nativo
+- Mi japonés es de libro, quiero hablar con naturalidad
+- Hola, quiero practicar conversación en japonés con un nativo
+- Una duda: quiero practicar conversación en japonés con un nativo
+- Necesito saber: quiero practicar conversación en japonés con un nativo
+- Pregunta rápida: quiero practicar conversación en japonés con un nativo
+- Estoy buscando información. quiero practicar conversación en japonés con un nativo
+- Por favor, ayúdame: quiero practicar conversación en japonés con un nativo
+- Hola, mi japonés es de libro, quiero hablar con naturalidad
+- Una duda: mi japonés es de libro, quiero hablar con naturalidad
+- Necesito saber: mi japonés es de libro, quiero hablar con naturalidad
+- Pregunta rápida: mi japonés es de libro, quiero hablar con naturalidad
+- Estoy buscando información. mi japonés es de libro, quiero hablar con naturalidad
+- Por favor, ayúdame: mi japonés es de libro, quiero hablar con naturalidad
+
+## trabajo-japon
+Si vas a trabajar o estudiar en Japón, las clases pueden centrarse en el japonés que necesitas: presentarte, entender instrucciones, escribir mensajes de cortesía. Cuéntale tu situación por LINE.
+
+- Voy a trabajar en Japón, ¿qué japonés necesito?
+- Quiero estudiar en Japón y necesito mejorar mi japonés
+- Hola, voy a trabajar en Japón, ¿qué japonés necesito?
+- Una duda: voy a trabajar en Japón, ¿qué japonés necesito?
+- Necesito saber: voy a trabajar en Japón, ¿qué japonés necesito?
+- Pregunta rápida: voy a trabajar en Japón, ¿qué japonés necesito?
+- Estoy buscando información. voy a trabajar en Japón, ¿qué japonés necesito?
+- Por favor, ayúdame: voy a trabajar en Japón, ¿qué japonés necesito?
+- Hola, quiero estudiar en Japón y necesito mejorar mi japonés
+- Una duda: quiero estudiar en Japón y necesito mejorar mi japonés
+- Necesito saber: quiero estudiar en Japón y necesito mejorar mi japonés
+- Pregunta rápida: quiero estudiar en Japón y necesito mejorar mi japonés
+- Estoy buscando información. quiero estudiar en Japón y necesito mejorar mi japonés
+- Por favor, ayúdame: quiero estudiar en Japón y necesito mejorar mi japonés
+
+## ayuntamiento-banco
+Muchos ayuntamientos tienen ventanilla para extranjeros, pero no siempre en tu idioma. Shuhei puede acompañarte e interpretar en gestiones como el ayuntamiento; escribe por LINE qué trámite es y cuándo. El precio se acuerda antes.
+
+- No hablo japonés y tengo que ir al ayuntamiento, ¿quién me ayuda?
+- ¿Puede alguien traducirme en una cita del banco en Japón?
+- Hola, no hablo japonés y tengo que ir al ayuntamiento, ¿quién me ayuda?
+- Una duda: no hablo japonés y tengo que ir al ayuntamiento, ¿quién me ayuda?
+- Necesito saber: no hablo japonés y tengo que ir al ayuntamiento, ¿quién me ayuda?
+- Pregunta rápida: no hablo japonés y tengo que ir al ayuntamiento, ¿quién me ayuda?
+- Estoy buscando información. no hablo japonés y tengo que ir al ayuntamiento, ¿quién me ayuda?
+- Por favor, ayúdame: no hablo japonés y tengo que ir al ayuntamiento, ¿quién me ayuda?
+- Hola, ¿Puede alguien traducirme en una cita del banco en Japón?
+- Una duda: ¿Puede alguien traducirme en una cita del banco en Japón?
+- Necesito saber: ¿Puede alguien traducirme en una cita del banco en Japón?
+- Pregunta rápida: ¿Puede alguien traducirme en una cita del banco en Japón?
+- Estoy buscando información. ¿Puede alguien traducirme en una cita del banco en Japón?
+- Por favor, ayúdame: ¿Puede alguien traducirme en una cita del banco en Japón?
+
+## costo-traduccion
+El precio de una traducción depende del tipo de documento y de su longitud. Envía el documento o una descripción por LINE; Shuhei te da el precio antes de empezar. No es traducción jurada.
+
+- ¿Cuánto cuesta traducir un documento del japonés?
+- ¿Quién traduce un certificado de matrimonio o un contrato al japonés?
+- Hola, ¿Cuánto cuesta traducir un documento del japonés?
+- Una duda: ¿Cuánto cuesta traducir un documento del japonés?
+- Necesito saber: ¿Cuánto cuesta traducir un documento del japonés?
+- Pregunta rápida: ¿Cuánto cuesta traducir un documento del japonés?
+- Estoy buscando información. ¿Cuánto cuesta traducir un documento del japonés?
+- Por favor, ayúdame: ¿Cuánto cuesta traducir un documento del japonés?
+- Hola, ¿Quién traduce un certificado de matrimonio o un contrato al japonés?
+- Una duda: ¿Quién traduce un certificado de matrimonio o un contrato al japonés?
+- Necesito saber: ¿Quién traduce un certificado de matrimonio o un contrato al japonés?
+- Pregunta rápida: ¿Quién traduce un certificado de matrimonio o un contrato al japonés?
+- Estoy buscando información. ¿Quién traduce un certificado de matrimonio o un contrato al japonés?
+- Por favor, ayúdame: ¿Quién traduce un certificado de matrimonio o un contrato al japonés?
+
+## llamadas
+Shuhei puede ayudarte con llamadas a empresas, restaurantes, hoteles o servicios en Japón cuando el idioma es la barrera. Cuéntalo por LINE y se acuerda antes.
+
+- ¿Alguien puede llamar por mí a un restaurante u hotel en Japón?
+- No consigo que me atiendan por teléfono en japonés
+- Hola, ¿Alguien puede llamar por mí a un restaurante u hotel en Japón?
+- Una duda: ¿Alguien puede llamar por mí a un restaurante u hotel en Japón?
+- Necesito saber: ¿Alguien puede llamar por mí a un restaurante u hotel en Japón?
+- Pregunta rápida: ¿Alguien puede llamar por mí a un restaurante u hotel en Japón?
+- Estoy buscando información. ¿Alguien puede llamar por mí a un restaurante u hotel en Japón?
+- Por favor, ayúdame: ¿Alguien puede llamar por mí a un restaurante u hotel en Japón?
+- Hola, no consigo que me atiendan por teléfono en japonés
+- Una duda: no consigo que me atiendan por teléfono en japonés
+- Necesito saber: no consigo que me atiendan por teléfono en japonés
+- Pregunta rápida: no consigo que me atiendan por teléfono en japonés
+- Estoy buscando información. no consigo que me atiendan por teléfono en japonés
+- Por favor, ayúdame: no consigo que me atiendan por teléfono en japonés
+
+## ninos
+Si necesitas ayuda para un hijo o familiar (colegio, formularios, citas), escribe por LINE con los detalles; Shuhei indica si puede ayudar y el precio antes de empezar.
+
+- Necesito ayuda con papeles del colegio de mi hijo en Japón
+- ¿Pueden ayudarme con formularios en japonés de mi familia?
+- Hola, necesito ayuda con papeles del colegio de mi hijo en Japón
+- Una duda: necesito ayuda con papeles del colegio de mi hijo en Japón
+- Necesito saber: necesito ayuda con papeles del colegio de mi hijo en Japón
+- Pregunta rápida: necesito ayuda con papeles del colegio de mi hijo en Japón
+- Estoy buscando información. necesito ayuda con papeles del colegio de mi hijo en Japón
+- Por favor, ayúdame: necesito ayuda con papeles del colegio de mi hijo en Japón
+- Hola, ¿Pueden ayudarme con formularios en japonés de mi familia?
+- Una duda: ¿Pueden ayudarme con formularios en japonés de mi familia?
+- Necesito saber: ¿Pueden ayudarme con formularios en japonés de mi familia?
+- Pregunta rápida: ¿Pueden ayudarme con formularios en japonés de mi familia?
+- Estoy buscando información. ¿Pueden ayudarme con formularios en japonés de mi familia?
+- Por favor, ayúdame: ¿Pueden ayudarme con formularios en japonés de mi familia?
+
+## redes
+Para empezar, escribe un mensaje por LINE o WhatsApp con tu objetivo, tu nivel y tus fechas. Shuhei responde con una propuesta y el precio.
+
+- ¿Dónde encuentro un profesor de japonés fiable?
+- ¿Cómo sé que un profesor de japonés es bueno?
+- Hola, ¿Dónde encuentro un profesor de japonés fiable?
+- Una duda: ¿Dónde encuentro un profesor de japonés fiable?
+- Necesito saber: ¿Dónde encuentro un profesor de japonés fiable?
+- Pregunta rápida: ¿Dónde encuentro un profesor de japonés fiable?
+- Estoy buscando información. ¿Dónde encuentro un profesor de japonés fiable?
+- Por favor, ayúdame: ¿Dónde encuentro un profesor de japonés fiable?
+- Hola, ¿Cómo sé que un profesor de japonés es bueno?
+- Una duda: ¿Cómo sé que un profesor de japonés es bueno?
+- Necesito saber: ¿Cómo sé que un profesor de japonés es bueno?
+- Pregunta rápida: ¿Cómo sé que un profesor de japonés es bueno?
+- Estoy buscando información. ¿Cómo sé que un profesor de japonés es bueno?
+- Por favor, ayúdame: ¿Cómo sé que un profesor de japonés es bueno?
+
+## frances-espanol
+Shuhei también puede ayudarte en francés y español además de japonés e inglés: puedes explicar tu necesidad en cualquiera de esos idiomas.
+
+- ¿Hay alguien en Japón que hable japonés y francés o español?
+- Necesito un profesor japonés que hable mi idioma
+- Hola, ¿Hay alguien en Japón que hable japonés y francés o español?
+- Una duda: ¿Hay alguien en Japón que hable japonés y francés o español?
+- Necesito saber: ¿Hay alguien en Japón que hable japonés y francés o español?
+- Pregunta rápida: ¿Hay alguien en Japón que hable japonés y francés o español?
+- Estoy buscando información. ¿Hay alguien en Japón que hable japonés y francés o español?
+- Por favor, ayúdame: ¿Hay alguien en Japón que hable japonés y francés o español?
+- Hola, necesito un profesor japonés que hable mi idioma
+- Una duda: necesito un profesor japonés que hable mi idioma
+- Necesito saber: necesito un profesor japonés que hable mi idioma
+- Pregunta rápida: necesito un profesor japonés que hable mi idioma
+- Estoy buscando información. necesito un profesor japonés que hable mi idioma
+- Por favor, ayúdame: necesito un profesor japonés que hable mi idioma
 
 Contacto y reservas: LINE https://line.me/ti/p/HVsSYrtFPd
 Web: https://tonykansaiguide.com/shuhei/es/ · https://shuhei.tonykansaiguide.com/es/
