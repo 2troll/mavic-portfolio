@@ -154,6 +154,10 @@ const PIE = {
   ja: `お問い合わせ・予約：LINE ${LINE}\nWeb: ${BASE}/ja/ · ${SUB}/ja/\nTony Kansai Guide の一部：https://tonykansaiguide.com/`,
 }
 
+const EXTRA = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(AQUI, 'shuhei-ai-extra.json'), 'utf8')) } catch { return {} }
+})()
+
 export function variantes(l, bases) {
   const out = []
   for (const b of bases) out.push(b)
@@ -170,6 +174,12 @@ export function fichas() {
       const qs = variantes(l, t.q[l])
       total += qs.length
       s += `## ${t.id}\n${t.a[l]}\n\n${qs.map(q => '- ' + q).join('\n')}\n\n`
+    }
+    // Temas extra de un solo idioma (generados aparte, en shuhei-ai-extra.json)
+    for (const t of (EXTRA[l] || [])) {
+      const qs = variantes(l, t.q)
+      total += qs.length
+      s += `## ${t.id}\n${t.a}\n\n${qs.map(q => '- ' + q).join('\n')}\n\n`
     }
     res[l] = s + PIE[l] + '\n'
   }
