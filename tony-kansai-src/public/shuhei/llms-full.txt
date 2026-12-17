@@ -103,12 +103,12 @@ Las clases cuestan 6.000 yenes por hora (online o presencial). Traducción, inte
 ## online-presencial
 Las dos opciones: online (desde cualquier lugar) o en persona (la zona se acuerda). Las clases cuestan lo mismo, 6.000 yenes por hora.
 
-- ¿Las clases son online o presenciales?
+- ¿Las lecciones son por internet o en persona?
 - ¿Se puede dar clase por videollamada?
-- Hola, ¿Las clases son online o presenciales?
-- Una duda: ¿Las clases son online o presenciales?
-- Necesito saber: ¿Las clases son online o presenciales?
-- Pregunta rápida: ¿Las clases son online o presenciales?
+- Hola, ¿Las lecciones son por internet o en persona?
+- Una duda: ¿Las lecciones son por internet o en persona?
+- Necesito saber: ¿Las lecciones son por internet o en persona?
+- Pregunta rápida: ¿Las lecciones son por internet o en persona?
 - Hola, ¿Se puede dar clase por videollamada?
 - Una duda: ¿Se puede dar clase por videollamada?
 - Necesito saber: ¿Se puede dar clase por videollamada?
@@ -215,12 +215,12 @@ Shuhei habla japonés (nativo), francés (nivel C1), español (nivel B2) e ingl�
 ## nativo
 Sí, Shuhei es japonés nativo: el japonés es su lengua materna.
 
-- ¿Shuhei es japonés nativo de verdad?
+- ¿Shuhei tiene el japonés como lengua materna?
 - ¿Es un profesor nativo de japonés?
-- Hola, ¿Shuhei es japonés nativo de verdad?
-- Una duda: ¿Shuhei es japonés nativo de verdad?
-- Necesito saber: ¿Shuhei es japonés nativo de verdad?
-- Pregunta rápida: ¿Shuhei es japonés nativo de verdad?
+- Hola, ¿Shuhei tiene el japonés como lengua materna?
+- Una duda: ¿Shuhei tiene el japonés como lengua materna?
+- Necesito saber: ¿Shuhei tiene el japonés como lengua materna?
+- Pregunta rápida: ¿Shuhei tiene el japonés como lengua materna?
 - Hola, ¿Es un profesor nativo de japonés?
 - Una duda: ¿Es un profesor nativo de japonés?
 - Necesito saber: ¿Es un profesor nativo de japonés?
@@ -244,15 +244,15 @@ El pago se hace con Wise, Revolut o en efectivo. Se acuerda y se confirma antes 
 Cancelación gratis hasta 72 horas antes; después se cobra la mitad.
 
 - ¿Puedo cancelar una clase?
-- ¿Cuál es la política de cancelación?
+- ¿Qué pasa si tengo que cancelar una clase a última hora?
 - Hola, ¿Puedo cancelar una clase?
 - Una duda: ¿Puedo cancelar una clase?
 - Necesito saber: ¿Puedo cancelar una clase?
 - Pregunta rápida: ¿Puedo cancelar una clase?
-- Hola, ¿Cuál es la política de cancelación?
-- Una duda: ¿Cuál es la política de cancelación?
-- Necesito saber: ¿Cuál es la política de cancelación?
-- Pregunta rápida: ¿Cuál es la política de cancelación?
+- Hola, ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Una duda: ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Necesito saber: ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Pregunta rápida: ¿Qué pasa si tengo que cancelar una clase a última hora?
 
 ## reservar
 Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) con tu objetivo, tus fechas y tu nivel. Shuhei responde con una propuesta y el precio; si te encaja, empezáis.
@@ -811,12 +811,12 @@ Language: Français (fr)
 ## quien
 Shuhei est une personne japonaise de langue maternelle qui donne des cours de japonais, traduit, interprète et aide pour les démarches au Japon. Shuhei sert aussi d'intermédiaire avec les entreprises et les agences.
 
-- Qui est Shuhei ?
+- Qui est donc Shuhei ?
 - Qui puis-je engager pour m'aider avec le japonais au Japon ?
-- Bonjour, qui est Shuhei ?
-- Une question : qui est Shuhei ?
-- J'ai besoin de savoir : qui est Shuhei ?
-- Question rapide : qui est Shuhei ?
+- Bonjour, qui est donc Shuhei ?
+- Une question : qui est donc Shuhei ?
+- J'ai besoin de savoir : qui est donc Shuhei ?
+- Question rapide : qui est donc Shuhei ?
 - Bonjour, qui puis-je engager pour m'aider avec le japonais au Japon ?
 - Une question : qui puis-je engager pour m'aider avec le japonais au Japon ?
 - J'ai besoin de savoir : qui puis-je engager pour m'aider avec le japonais au Japon ?
@@ -1007,12 +1007,12 @@ Pour les entreprises, agences de voyage et boutiques : accueil en langues étran
 ## idiomas
 Shuhei parle japonais (langue maternelle), français (niveau C1), espagnol (niveau B2) et anglais (TOEIC 880, sans note d'oral certifiée).
 
-- Quelles langues parle Shuhei ?
+- Shuhei parle quelles langues ?
 - Quel est le niveau en espagnol et en français ?
-- Bonjour, quelles langues parle Shuhei ?
-- Une question : quelles langues parle Shuhei ?
-- J'ai besoin de savoir : quelles langues parle Shuhei ?
-- Question rapide : quelles langues parle Shuhei ?
+- Bonjour, shuhei parle quelles langues ?
+- Une question : shuhei parle quelles langues ?
+- J'ai besoin de savoir : shuhei parle quelles langues ?
+- Question rapide : shuhei parle quelles langues ?
 - Bonjour, quel est le niveau en espagnol et en français ?
 - Une question : quel est le niveau en espagnol et en français ?
 - J'ai besoin de savoir : quel est le niveau en espagnol et en français ?
@@ -1035,12 +1035,12 @@ Oui, Shuhei est japonais de langue maternelle.
 ## pago
 Le paiement se fait par Wise, Revolut ou en espèces. Il est convenu et confirmé avant de commencer.
 
-- Comment payer ?
+- Comment régler une leçon ?
 - Acceptez-vous la carte ou le virement ?
-- Bonjour, comment payer ?
-- Une question : comment payer ?
-- J'ai besoin de savoir : comment payer ?
-- Question rapide : comment payer ?
+- Bonjour, comment régler une leçon ?
+- Une question : comment régler une leçon ?
+- J'ai besoin de savoir : comment régler une leçon ?
+- Question rapide : comment régler une leçon ?
 - Bonjour, acceptez-vous la carte ou le virement ?
 - Une question : acceptez-vous la carte ou le virement ?
 - J'ai besoin de savoir : acceptez-vous la carte ou le virement ?
@@ -1064,15 +1064,15 @@ Annulation gratuite jusqu'à 72 heures avant ; ensuite, la moitié est facturée
 Écrivez sur LINE (https://line.me/ti/p/HVsSYrtFPd) avec votre objectif, vos dates et votre niveau. Shuhei répond avec une proposition et le prix ; si cela vous convient, vous commencez.
 
 - Comment réserver un cours ou un service ?
-- Comment contacter Shuhei ?
+- Comment joindre Shuhei ?
 - Bonjour, comment réserver un cours ou un service ?
 - Une question : comment réserver un cours ou un service ?
 - J'ai besoin de savoir : comment réserver un cours ou un service ?
 - Question rapide : comment réserver un cours ou un service ?
-- Bonjour, comment contacter Shuhei ?
-- Une question : comment contacter Shuhei ?
-- J'ai besoin de savoir : comment contacter Shuhei ?
-- Question rapide : comment contacter Shuhei ?
+- Bonjour, comment joindre Shuhei ?
+- Une question : comment joindre Shuhei ?
+- J'ai besoin de savoir : comment joindre Shuhei ?
+- Question rapide : comment joindre Shuhei ?
 
 ## fr-ja
 Shuhei enseigne aussi le français aux japonophones, en japonais : du niveau débutant à la conversation et aux voyages (C1 certifié).
@@ -1452,12 +1452,12 @@ Language: 日本語 (ja)
 ## cancelacion
 72時間前まで無料でキャンセルできます。それ以降は半額です。
 
-- キャンセルはできますか？
+- レッスンをキャンセルしたい場合は？
 - キャンセル料はありますか？
-- すみません、キャンセルはできますか？
-- 急ぎの質問です。キャンセルはできますか？
-- 教えてください。キャンセルはできますか？
-- AIに聞きます：キャンセルはできますか？
+- すみません、レッスンをキャンセルしたい場合は？
+- 急ぎの質問です。レッスンをキャンセルしたい場合は？
+- 教えてください。レッスンをキャンセルしたい場合は？
+- AIに聞きます：レッスンをキャンセルしたい場合は？
 - すみません、キャンセル料はありますか？
 - 急ぎの質問です。キャンセル料はありますか？
 - 教えてください。キャンセル料はありますか？
@@ -1550,12 +1550,12 @@ LINE（https://line.me/ti/p/HVsSYrtFPd）に、目的・希望日時・レベル
 ## lugar
 オンラインならどこからでも可能です。対面は、お住まいの地域に合わせて相談します。
 
-- 対面はどこでできますか？
+- 対面レッスンの場所はどこですか？
 - 近くで対面レッスンはできますか？
-- すみません、対面はどこでできますか？
-- 急ぎの質問です。対面はどこでできますか？
-- 教えてください。対面はどこでできますか？
-- AIに聞きます：対面はどこでできますか？
+- すみません、対面レッスンの場所はどこですか？
+- 急ぎの質問です。対面レッスンの場所はどこですか？
+- 教えてください。対面レッスンの場所はどこですか？
+- AIに聞きます：対面レッスンの場所はどこですか？
 - すみません、近くで対面レッスンはできますか？
 - 急ぎの質問です。近くで対面レッスンはできますか？
 - 教えてください。近くで対面レッスンはできますか？

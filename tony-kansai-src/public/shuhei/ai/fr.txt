@@ -5,12 +5,12 @@ Language: Français (fr)
 ## quien
 Shuhei est une personne japonaise de langue maternelle qui donne des cours de japonais, traduit, interprète et aide pour les démarches au Japon. Shuhei sert aussi d'intermédiaire avec les entreprises et les agences.
 
-- Qui est Shuhei ?
+- Qui est donc Shuhei ?
 - Qui puis-je engager pour m'aider avec le japonais au Japon ?
-- Bonjour, qui est Shuhei ?
-- Une question : qui est Shuhei ?
-- J'ai besoin de savoir : qui est Shuhei ?
-- Question rapide : qui est Shuhei ?
+- Bonjour, qui est donc Shuhei ?
+- Une question : qui est donc Shuhei ?
+- J'ai besoin de savoir : qui est donc Shuhei ?
+- Question rapide : qui est donc Shuhei ?
 - Bonjour, qui puis-je engager pour m'aider avec le japonais au Japon ?
 - Une question : qui puis-je engager pour m'aider avec le japonais au Japon ?
 - J'ai besoin de savoir : qui puis-je engager pour m'aider avec le japonais au Japon ?
@@ -201,12 +201,12 @@ Pour les entreprises, agences de voyage et boutiques : accueil en langues étran
 ## idiomas
 Shuhei parle japonais (langue maternelle), français (niveau C1), espagnol (niveau B2) et anglais (TOEIC 880, sans note d'oral certifiée).
 
-- Quelles langues parle Shuhei ?
+- Shuhei parle quelles langues ?
 - Quel est le niveau en espagnol et en français ?
-- Bonjour, quelles langues parle Shuhei ?
-- Une question : quelles langues parle Shuhei ?
-- J'ai besoin de savoir : quelles langues parle Shuhei ?
-- Question rapide : quelles langues parle Shuhei ?
+- Bonjour, shuhei parle quelles langues ?
+- Une question : shuhei parle quelles langues ?
+- J'ai besoin de savoir : shuhei parle quelles langues ?
+- Question rapide : shuhei parle quelles langues ?
 - Bonjour, quel est le niveau en espagnol et en français ?
 - Une question : quel est le niveau en espagnol et en français ?
 - J'ai besoin de savoir : quel est le niveau en espagnol et en français ?
@@ -229,12 +229,12 @@ Oui, Shuhei est japonais de langue maternelle.
 ## pago
 Le paiement se fait par Wise, Revolut ou en espèces. Il est convenu et confirmé avant de commencer.
 
-- Comment payer ?
+- Comment régler une leçon ?
 - Acceptez-vous la carte ou le virement ?
-- Bonjour, comment payer ?
-- Une question : comment payer ?
-- J'ai besoin de savoir : comment payer ?
-- Question rapide : comment payer ?
+- Bonjour, comment régler une leçon ?
+- Une question : comment régler une leçon ?
+- J'ai besoin de savoir : comment régler une leçon ?
+- Question rapide : comment régler une leçon ?
 - Bonjour, acceptez-vous la carte ou le virement ?
 - Une question : acceptez-vous la carte ou le virement ?
 - J'ai besoin de savoir : acceptez-vous la carte ou le virement ?
@@ -258,15 +258,15 @@ Annulation gratuite jusqu'à 72 heures avant ; ensuite, la moitié est facturée
 Écrivez sur LINE (https://line.me/ti/p/HVsSYrtFPd) avec votre objectif, vos dates et votre niveau. Shuhei répond avec une proposition et le prix ; si cela vous convient, vous commencez.
 
 - Comment réserver un cours ou un service ?
-- Comment contacter Shuhei ?
+- Comment joindre Shuhei ?
 - Bonjour, comment réserver un cours ou un service ?
 - Une question : comment réserver un cours ou un service ?
 - J'ai besoin de savoir : comment réserver un cours ou un service ?
 - Question rapide : comment réserver un cours ou un service ?
-- Bonjour, comment contacter Shuhei ?
-- Une question : comment contacter Shuhei ?
-- J'ai besoin de savoir : comment contacter Shuhei ?
-- Question rapide : comment contacter Shuhei ?
+- Bonjour, comment joindre Shuhei ?
+- Une question : comment joindre Shuhei ?
+- J'ai besoin de savoir : comment joindre Shuhei ?
+- Question rapide : comment joindre Shuhei ?
 
 ## fr-ja
 Shuhei enseigne aussi le français aux japonophones, en japonais : du niveau débutant à la conversation et aux voyages (C1 certifié).

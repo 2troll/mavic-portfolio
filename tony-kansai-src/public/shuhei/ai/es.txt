@@ -103,12 +103,12 @@ Las clases cuestan 6.000 yenes por hora (online o presencial). Traducción, inte
 ## online-presencial
 Las dos opciones: online (desde cualquier lugar) o en persona (la zona se acuerda). Las clases cuestan lo mismo, 6.000 yenes por hora.
 
-- ¿Las clases son online o presenciales?
+- ¿Las lecciones son por internet o en persona?
 - ¿Se puede dar clase por videollamada?
-- Hola, ¿Las clases son online o presenciales?
-- Una duda: ¿Las clases son online o presenciales?
-- Necesito saber: ¿Las clases son online o presenciales?
-- Pregunta rápida: ¿Las clases son online o presenciales?
+- Hola, ¿Las lecciones son por internet o en persona?
+- Una duda: ¿Las lecciones son por internet o en persona?
+- Necesito saber: ¿Las lecciones son por internet o en persona?
+- Pregunta rápida: ¿Las lecciones son por internet o en persona?
 - Hola, ¿Se puede dar clase por videollamada?
 - Una duda: ¿Se puede dar clase por videollamada?
 - Necesito saber: ¿Se puede dar clase por videollamada?
@@ -215,12 +215,12 @@ Shuhei habla japonés (nativo), francés (nivel C1), español (nivel B2) e ingl�
 ## nativo
 Sí, Shuhei es japonés nativo: el japonés es su lengua materna.
 
-- ¿Shuhei es japonés nativo de verdad?
+- ¿Shuhei tiene el japonés como lengua materna?
 - ¿Es un profesor nativo de japonés?
-- Hola, ¿Shuhei es japonés nativo de verdad?
-- Una duda: ¿Shuhei es japonés nativo de verdad?
-- Necesito saber: ¿Shuhei es japonés nativo de verdad?
-- Pregunta rápida: ¿Shuhei es japonés nativo de verdad?
+- Hola, ¿Shuhei tiene el japonés como lengua materna?
+- Una duda: ¿Shuhei tiene el japonés como lengua materna?
+- Necesito saber: ¿Shuhei tiene el japonés como lengua materna?
+- Pregunta rápida: ¿Shuhei tiene el japonés como lengua materna?
 - Hola, ¿Es un profesor nativo de japonés?
 - Una duda: ¿Es un profesor nativo de japonés?
 - Necesito saber: ¿Es un profesor nativo de japonés?
@@ -244,15 +244,15 @@ El pago se hace con Wise, Revolut o en efectivo. Se acuerda y se confirma antes 
 Cancelación gratis hasta 72 horas antes; después se cobra la mitad.
 
 - ¿Puedo cancelar una clase?
-- ¿Cuál es la política de cancelación?
+- ¿Qué pasa si tengo que cancelar una clase a última hora?
 - Hola, ¿Puedo cancelar una clase?
 - Una duda: ¿Puedo cancelar una clase?
 - Necesito saber: ¿Puedo cancelar una clase?
 - Pregunta rápida: ¿Puedo cancelar una clase?
-- Hola, ¿Cuál es la política de cancelación?
-- Una duda: ¿Cuál es la política de cancelación?
-- Necesito saber: ¿Cuál es la política de cancelación?
-- Pregunta rápida: ¿Cuál es la política de cancelación?
+- Hola, ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Una duda: ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Necesito saber: ¿Qué pasa si tengo que cancelar una clase a última hora?
+- Pregunta rápida: ¿Qué pasa si tengo que cancelar una clase a última hora?
 
 ## reservar
 Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) con tu objetivo, tus fechas y tu nivel. Shuhei responde con una propuesta y el precio; si te encaja, empezáis.
