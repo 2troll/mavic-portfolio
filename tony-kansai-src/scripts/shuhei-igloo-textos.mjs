@@ -38,79 +38,43 @@ const D = {
 // Sin figuras, sin imagenes, sin backticks ni barras invertidas en el codigo cliente.
 const PIEDRECITAS_JS = `function __pb(cu){
 var sc=cu.scene,ix=cu.options.index,cf=Be.cubes[ix]&&Be.cubes[ix].interior,parts=cf&&cf.content?String(cf.content).split("§"):[];
-var n=Math.max(0,Math.min(4,Math.floor(parts.length/2)));
-if(!n)return null;
-var tint=cu.options.tint||"#cfe6ff",grp=new Gi(),its=[],st={hov:-1,pin:-1,t0:-1,mx:-1e4,my:-1e4,open:!1,cur:!1},PI=Math.PI,fw=new b(),P=new b(),i,m,g;
-grp.visible=!1;
-for(i=0;i<n;i++){
-m=cu.mesh.clone();m.frustumCulled=!1;
-m.material=pebMat(cu.mesh.material,tint);
-m.onBeforeRender=sync(m.material,cu.mesh.material);
-g=new Ce(cu.mesh.geometry,new or({color:tint,transparent:!0,opacity:0,blending:2,depthWrite:!1,side:1}));
-g.renderOrder=4;g.frustumCulled=!1;m.add(g);
-m.rotation.set(i*1.7+0.4,i*2.3,i*0.9);
-grp.add(m);its.push({m:m,g:g,gl:0,hv:0,px:0,py:0});
-}
-sc.add(grp);
-function pebMat(cm,col){var pm;try{pm=cm.clone();pm.defines.AWESOME_SAMPLES=cm.defines.AWESOME_SAMPLES;pm.emissive.set(col);pm.emissiveIntensity=0.2}catch(e){pm=cm}return pm}
-function sync(pm,cm){return function(){if(pm===cm)return;var k;pm.side=cm.side;for(k in cm.uniforms)if(pm.uniforms[k])pm.uniforms[k].value=cm.uniforms[k].value}}
-function cl(v,a,z){return Math.max(a,Math.min(z,v))}
-function chunkHead(z,k){var j,e;for(j=0;j<z.elements.length;j++){e=z.elements[j];if(e.__p===k)return e}return null}
-window.addEventListener("pointermove",function(e){st.mx=e.clientX;st.my=e.clientY},!0);window.addEventListener("mousemove",function(e){st.mx=e.clientX;st.my=e.clientY},!0);
-window.addEventListener("click",function(){
-if(!st.open||st.hov<0)return;
-st.pin=st.pin===st.hov?-1:st.hov;
-var z=window.__igZf,hd=z&&st.pin>=0?chunkHead(z,st.pin):null;
-if(hd&&hd.mesh)z.scrollTargetY=Math.max(0,-hd.mesh.position.y-z.scrollMargin*2);
-});
-return{upd:function(){
+var n=Math.floor(parts.length/2);if(!n)return null;
+var NL=String.fromCharCode(10),tint=cu.options.tint||"#cfe6ff",root=null,last=-1,wasOpen=false;
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function clean(s){return String(s).replace(/^[\\/\\s]+/,"").trim()}
+function build(){
+root=mk("div","ig-pb");root.style.setProperty("--tn",tint);
+var list=mk("div","ig-pb-list"),view=mk("div","ig-pb-view");view.style.display="none";
+var head=mk("p","ig-pb-h",String(cf.title||"").replace(/^[\\/\\s]+/,"")||"");list.appendChild(head);
+var items=[];
+for(var i=0;i<n;i++){(function(i){
+var b=mk("button","ig-pb-chip",clean(parts[2*i]));b.type="button";b.insertBefore(mk("span","ig-pb-dot"),b.firstChild);
+b.onclick=function(){show(i)};list.appendChild(b);items.push(b);
+})(i)}
+function show(i){
+last=i;view.textContent="";
+var back=mk("button","ig-pb-back","\\u2190");back.type="button";back.onclick=function(){view.style.display="none";list.style.display="";items.forEach(function(x,k){x.classList.toggle("last",k===last)})};
+view.appendChild(back);view.appendChild(mk("h3","",clean(parts[2*i])));
+String(parts[2*i+1]).split(NL+NL).forEach(function(blk){
+var ls=blk.split(NL),q=ls[0].trim();if(!q)return;
+if(ls.length<2){view.appendChild(mk("p","ig-pb-p",q));return}
+var d=mk("div","ig-pb-q"),qb=mk("button","ig-pb-qb",q),an=mk("p","ig-pb-a",ls.slice(1).join(" ").trim());qb.type="button";an.style.display="none";
+qb.onclick=function(){var o=an.style.display==="none";view.querySelectorAll(".ig-pb-a").forEach(function(x){x.style.display="none"});view.querySelectorAll(".ig-pb-qb").forEach(function(x){x.classList.remove("on")});if(o){an.style.display="";qb.classList.add("on")}};
+d.appendChild(qb);d.appendChild(an);view.appendChild(d)});
+list.style.display="none";view.style.display="";view.scrollTop=0}
+root.appendChild(list);root.appendChild(view);document.body.appendChild(root);
+var st=document.createElement("style");st.textContent=".ig-pb{position:fixed;z-index:65;left:50%;top:50%;transform:translate(-50%,-46%);width:min(560px,calc(100vw - 32px));max-height:72vh;overflow:auto;padding:22px;border-radius:24px;box-sizing:border-box;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4);color:#fff;font-family:inherit;display:none}.ig-pb.on{display:block}.ig-pb-h{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}.ig-pb-chip{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:16px;text-align:left;cursor:pointer}.ig-pb-chip:hover,.ig-pb-chip.last{background:rgba(255,255,255,.24)}.ig-pb-dot{flex:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--tn) 60%);box-shadow:0 0 14px var(--tn)}.ig-pb-view h3{margin:6px 0 14px;font-size:20px;font-weight:500}.ig-pb-back{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}.ig-pb-q{margin:0 0 8px}.ig-pb-qb{display:block;width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:15px;text-align:left;cursor:pointer}.ig-pb-qb.on{background:rgba(255,255,255,.22)}.ig-pb-a,.ig-pb-p{margin:8px 4px 4px;font-size:15px;line-height:1.6;opacity:.92}";
+document.head.appendChild(st)}
+var api={upd:function(){
 var c=sc.controller,z=window.__igZf,open=!!(c&&c.isDetailOpen&&c.detailIndex===ix&&z&&z.index===ix&&!z.__hid);
-var k=open?cl(-sc.cameraZoom.value/3.5,0,1):0,v=cl((k-0.6)/0.4,0,1);v=v*v*(3-2*v);
-st.open=open&&v>0.5;
-if(v<0.01){
-if(grp.visible){grp.visible=!1;st.hov=-1;st.pin=-1;st.t0=-1;if(st.cur){document.body.style.cursor="";st.cur=!1}}
-return}
-grp.visible=!0;
-var now=performance.now()/1000;if(st.t0<0)st.t0=now;var tt=now-st.t0;
-var cam=sc.camera,w=window.innerWidth,h=window.innerHeight,pw=Math.min(w-40,500),x0=Math.max(20,(w-pw)/2),rf=w-(x0+pw);
-var D=cl(h*0.14,60,110),d=1.3,upp=2*d*Math.tan(cam.fov*PI/360)/cam.zoom/h;
-var side=Math.max(rf,x0)>=D+50,cx=rf>=x0?x0+pw+Math.min(rf*0.5,110):x0-Math.min(x0*0.5,110);
-cam.updateMatrixWorld();cam.getWorldDirection(fw);
-var best=-1,bd=D*0.62,it,f,tg,en,wv,act,u,el,j,dx,dy,dd;
-for(i=0;i<n;i++){
-it=its[i];
-it.px=side?cx:w*0.2+w*0.6*(n>1?i/(n-1):0.5);
-it.py=side?h*0.26+h*0.44*(n>1?i/(n-1):0.5):h-D*0.5-88;
-dx=st.mx-it.px;dy=st.my-it.py;dd=Math.sqrt(dx*dx+dy*dy);
-if(st.open&&dd<bd){bd=dd;best=i}
-}
-st.hov=best;
-if(best>=0&&!st.cur){document.body.style.cursor="pointer";st.cur=!0}
-if(best<0&&st.cur){document.body.style.cursor="";st.cur=!1}
-for(i=0;i<n;i++){
-it=its[i];
-P.set(it.px/w*2-1,-(it.py/h*2-1),0.5).unproject(cam);P.sub(cam.position).normalize();
-P.multiplyScalar(d/P.dot(fw)).add(cam.position);
-it.m.position.copy(P);
-act=st.hov===i||st.pin===i?1:0;
-it.hv+=(act-it.hv)*0.2;
-f=D*upp/1.9*(1+0.2*it.hv)*v;
-it.m.scale.set(f,f,f);
-it.m.rotation.y+=0.004+0.012*it.hv;
-en=cl((tt-0.15-i*0.3)/0.5,0,1);wv=Math.sin(en*PI)*0.85;
-tg=Math.max(0.3*en,wv,act);
-it.gl+=(tg-it.gl)*0.2;
-it.g.material.opacity=it.gl*0.3;
-if(it.m.material!==cu.mesh.material)it.m.material.emissiveIntensity=0.15+1.5*it.gl;
-}
-f=st.hov>=0?st.hov:st.pin;
-if(z&&z.elements)for(j=0;j<z.elements.length;j++){
-el=z.elements[j];
-if(el.__p===undefined||!el.mesh||!el.mesh.material)continue;
-u=el.mesh.material.uniforms.uOpacity;
-if(u.value>0.02){tg=f<0||el.__p===f?1:0.28;u.value+=(tg-u.value)*0.2}
-}
-}}}
+var k=open?Math.max(0,Math.min(1,-sc.cameraZoom.value/3.5)):0,on=open&&k>0.7;
+if(on&&!root)build();
+if(root){if(on&&!wasOpen){root.querySelectorAll(".ig-pb-view").forEach(function(x){x.style.display="none"});root.querySelector(".ig-pb-list").style.display=""}root.classList.toggle("on",on)}
+wasOpen=on;
+if(open&&z&&z.elements){var j,el,u;for(j=0;j<z.elements.length;j++){el=z.elements[j];if(el.__p===undefined||!el.mesh||!el.mesh.material)continue;u=el.mesh.material.uniforms.uOpacity;if(u.value>0.02)u.value+=(0-u.value)*0.3}}
+}};
+(function lp(){requestAnimationFrame(lp);try{api.upd()}catch(e){}})();
+return api}
 `
 
 const SIN_IGLOO = [
