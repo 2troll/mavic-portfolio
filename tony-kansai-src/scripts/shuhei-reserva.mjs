@@ -202,6 +202,7 @@ export function generarReserva({ root, base, foto, lineUrl, fuentes, etiq }) {
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="/shuhei/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="${url}">
 ${['ja', 'es', 'en', 'fr'].map((l) => `<link rel="alternate" hreflang="${l}" href="${base}/shuhei/${l}/reserva/">`).join('\n')}

@@ -127,6 +127,7 @@ const head = (p) => {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="/shuhei/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="${u}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tony Kansai Guide">
@@ -260,6 +261,7 @@ ${pie(ui)}
 mkdirSync(join(root, 'public', 'shuhei', 'foto'), { recursive: true })
 const origen = join(root, 'scripts', 'shuhei-foto', 'shuhei.jpg')
 if (existsSync(origen)) copyFileSync(origen, join(root, 'public', 'shuhei', 'foto', 'shuhei.jpg'))
+if (existsSync(join(root, 'public', 'favicon.svg'))) copyFileSync(join(root, 'public', 'favicon.svg'), join(root, 'public', 'shuhei', 'favicon.svg'))
 await portada({ ...RAIZ, lang: 'es', raiz: true, slug: '' }, 'root')
 for (const p of PAGINAS) { if (p.hub) await portada(p, p.lang); else pagina(p) }
 // Rutas para sitemap y llms.txt (otros scripts las importan).
