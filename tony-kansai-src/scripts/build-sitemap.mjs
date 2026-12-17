@@ -97,6 +97,8 @@ const paginas = [
   ...Object.values(RUTAS_DMC).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'partnersDmc' })),
   // Hanma Travel Partners: viajes privados para clientes VIP del Golfo, HTML estático (public/partners/gulf-vip/, 7-12-2026).
   ...['/partners/gulf-vip', '/partners/gulf-vip/ar'].map((loc) => ({ loc, priority: '0.9', changefreq: 'monthly', v7: 'partnersGulf' })),
+  // Arabi Travel Consulting (marca de Iheb), HTML estático generado por scripts/arabi.mjs.
+  ...['/en/arabi-travel-consulting', '/ar/arabi-travel-consulting'].map((loc) => ({ loc, priority: '0.9', changefreq: 'monthly', v7: 'arabi' })),
   ...Object.values(RUTAS_USA).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'usa' })),
   // Meet & Ride: acompañante aeropuerto ⇄ hotel en transporte público, HTML estático (scripts/acompanante.mjs, 4-12-2026).
   ...Object.values(RUTAS_ACOMPANANTE).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'acompanante' })),
@@ -296,6 +298,7 @@ const V7 = {
   leyendasMisterio: [['es', '/es/leyendas/lugares-misteriosos/'], ['en', '/en/legends/mysterious-places/'], ['ar', '/ar/asatir/amakin-ghamida/']],
   partnersMuslimah: Object.entries(RUTAS_PM),
   partnersGulf: [['en', '/partners/gulf-vip/'], ['ar', '/partners/gulf-vip/ar/']],
+  arabi: [['en', '/en/arabi-travel-consulting/'], ['ar', '/ar/arabi-travel-consulting/']],
   canarias: Object.entries(RUTAS_CANARIAS),
   marruecos: Object.entries(RUTAS_MARRUECOS),
   italiano: [['it', RUTA_ITALIANO]],
@@ -339,7 +342,7 @@ const FUENTE = {
   otono: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'], sakura: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   invierno: ['src/v7/datosInvierno.ts', 'src/v7/datosTemporadas.ts', 'src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   osakaKioto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'], aeropuerto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'],
-  empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], partnersGulf: ['public/partners/gulf-vip'], canarias: ['scripts/canarias.mjs'], marruecos: ['scripts/marruecos.mjs', 'public/josef/escena.js', 'public/prices.json'], italiano: ['scripts/italiano.mjs', 'public/prices.json'], sudeste: ['scripts/sudeste.mjs'], acompanante: ['scripts/acompanante.mjs', 'src/v7/acompanante.ts'], ...Object.fromEntries(['ninos', 'noche', 'mayores'].map((x) => [`acomp_${x}`, ['scripts/acompanante-respuestas.mjs', 'src/v7/acompanante.ts']])), madrid: ['public/madrid'], madridToledo: ['public/madrid'], madridSolo: ['public/madrid'], ...Object.fromEntries(MADRID_SERV.map((_, i) => [`madridServ${i}`, ['public/madrid']])), partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
+  arabi: ['scripts/arabi.mjs'], empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], partnersGulf: ['public/partners/gulf-vip'], canarias: ['scripts/canarias.mjs'], marruecos: ['scripts/marruecos.mjs', 'public/josef/escena.js', 'public/prices.json'], italiano: ['scripts/italiano.mjs', 'public/prices.json'], sudeste: ['scripts/sudeste.mjs'], acompanante: ['scripts/acompanante.mjs', 'src/v7/acompanante.ts'], ...Object.fromEntries(['ninos', 'noche', 'mayores'].map((x) => [`acomp_${x}`, ['scripts/acompanante-respuestas.mjs', 'src/v7/acompanante.ts']])), madrid: ['public/madrid'], madridToledo: ['public/madrid'], madridSolo: ['public/madrid'], ...Object.fromEntries(MADRID_SERV.map((_, i) => [`madridServ${i}`, ['public/madrid']])), partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
   ventajas: ['src/v7/datosVentajas.ts', 'src/v7/Ventajas.tsx'], ventajaApp: ['src/v7/datosVentajas.ts', 'src/v7/datosVentajasDetalle.ts'],
   coste: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], mezquitas: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], halal: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'],
   ...Object.fromEntries(['kansai', 'privado', 'arabe'].map((g) => [g, ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx']])),
