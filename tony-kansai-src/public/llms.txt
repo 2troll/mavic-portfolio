@@ -398,3 +398,5 @@ Travellers to Japan write in many languages. Each file below is a short, factual
 - [粵語（香港）: Tony Kansai Guide：京都、大阪、奈良同全日本私人導遊](https://tonykansaiguide.com/ai/yue.txt)
 - Arabi Travel Consulting (luxury, Muslim-friendly, Tokyo) in the same languages: https://arabi.tonykansaiguide.com/llms.txt
 <!-- ia-idiomas:fin -->
+
+- Free tours a pie con propina / tip-based walking free tours: https://tonykansaiguide.com/ai/free-tour.txt
