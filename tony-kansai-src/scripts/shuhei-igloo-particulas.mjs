@@ -283,19 +283,19 @@ var cr=null,shown=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
 function buildCr(){if(!R)return;cr=el('div','ig-cr fin');cr.setAttribute('role','dialog');cr.setAttribute('aria-label',R.title);
 function btn(t,f){var b=el('button','btn',t);b.type='button';b.onclick=f;return b;}
-function hide(){figStop();cr.classList.remove('on');document.body.classList.remove('ig-cr-open');}
+function hide(){clearTimeout(window.__igLoopT);figStop();cr.classList.remove('on');document.body.classList.remove('ig-cr-open');}
 cr.appendChild(el('p','bye',R.bye));cr.appendChild(el('p','hand','Tony Hanma'));cr.appendChild(el('p','sig','Hanma Labs'));
 var row=el('div','row');
 row.appendChild(btn(R.rv?R.rv.t:N[1],function(){openRv();}));
-row.appendChild(btn('↑ '+N[0],function(){hide();go(0);if(window.__igCollapse)window.__igCollapse(false);}));
+
 cr.appendChild(row);document.body.appendChild(cr);}
-function showCr(){if(!R)return;if(!cr)buildCr();cr.classList.add('on');document.body.classList.add('ig-cr-open');shown=true;figStart();var xb=cr.querySelector('.btn');if(xb)xb.focus();}
+function showCr(){if(!R)return;if(!cr)buildCr();cr.classList.add('on');document.body.classList.add('ig-cr-open');shown=true;clearTimeout(window.__igLoopT);window.__igLoopT=setTimeout(function(){cr.classList.remove('on');document.body.classList.remove('ig-cr-open');if(window.__igCollapse)window.__igCollapse(false);var gt=function(){var kk=window.__igCtl;if(!kk)return;if(kk.stopAutoCenter)kk.stopAutoCenter();kk.scroll.targetY2=0;kk.scroll.targetY1=0;kk.autoCenter.lastTarget=0;kk.autoCenter.needed=false;};gt();setTimeout(gt,400);setTimeout(gt,1800);},11000);var xb=cr.querySelector('.btn');if(xb)xb.focus();}
 // Figura de Shuhei en el vacío final: nubes de puntos de color (fotos hechas con Nano Banana), varias poses por idioma.
 var fig={cv:null,raf:0,data:null,cur:0,t0:0,set:null,loading:false};
 function figSet(){var l=(document.documentElement.lang||'').slice(0,2);var m={ja:['ja-yukata','ja-suit','base'],fr:['fr-1','fr-2','base'],es:['es-1','es-2','base']};return m[l]||['base','ja-suit','es-1'];}
 var IMGS={};function im(k){if(!IMGS[k]){var i=new Image();i.src='/shuhei/igloo/assets/fig-'+k+'.webp';IMGS[k]=i;}return IMGS[k];}
 var SCP={ja:["日本語・フランス語・スペイン語のレッスン","スペイン語のレッスン、オンラインでも対面でも","通訳・翻訳もお任せください","フランス語のレッスン","手続きや同行もサポートします","企業との橋渡し役もします","日本語のレッスン"],es:["Clases de japonés, francés y español","Clases de español, en línea o en persona","Traducción e interpretación","Clases de francés","Trámites y gestiones en Japón","Intermediario con empresas","Clases de japonés"],fr:["Cours de japonais, de français et d\u2019espagnol","Cours d\u2019espagnol, en ligne ou en personne","Traduction et interprétation","Cours de français","Démarches et formalités au Japon","Intermédiaire auprès des entreprises","Cours de japonais"],en:["Japanese, French and Spanish lessons","Spanish lessons, online or in person","Translation and interpreting","French lessons","Paperwork and errands in Japan","Intermediary with companies","Japanese lessons"]};
-var SCK=["base","es-1","es-2","fr-1","fr-2","ja-suit","ja-yukata"];
+var SCK=["base","es-1","es-2","fr-1","fr-2","ja-suit","ja-yukata"];window.__igSC={SCP:SCP,SCK:SCK};
 function figStart(){if(!cr||fig.raf)return;
 if(!fig.sc){var lg=(document.documentElement.lang||"en").slice(0,2),ph=SCP[lg]||SCP.en,main=figSet()[0],o=SCK.indexOf(main);if(o<0)o=0;
 var list=[];for(var q=0;q<SCK.length;q++){var kk=(o+q)%SCK.length;list.push({k:SCK[kk],t:ph[kk]});}
@@ -356,7 +356,7 @@ function openRv(){if(!R||!R.rv)return go(1);if(!rv)buildRv();rv.classList.add('o
 if(R){var cb=document.createElement('button');cb.type='button';cb.textContent=R.btn;cb.style.display='none';d.insertBefore(cb,b2);cb.onclick=showCr;}
 ${COLAPSO_JS}
 setInterval(function(){var k=window.__igCtl;if(!k||!window.__igMx)return;var v=Math.max(0,Math.min(1,k.scroll.y/window.__igMx));bar.style.width=(v*100)+'%';b1.style.visibility=v<0.04?'hidden':'visible';b2.style.visibility=v>0.9?'hidden':'visible';if(cb)cb.style.display=v>0.9?'':'none';
-hgStart();hg.on=v>0.72&&v<0.985&&!shown;try{var HS=k.scrollComposers[2].passes[0].scene.children.filter(function(o){return o.name==='volume particles'})[0];if(HS&&!HS.__igH){HS.__igH=1;var rv0=HS.visible;Object.defineProperty(HS,'visible',{configurable:true,get:function(){return rv0&&!(hg.on&&hg.cv);},set:function(x){rv0=x;}});}}catch(e){}if(v>0.985&&!shown){shown=true;if(window.__igCollapse)window.__igCollapse(true,showCr);else showCr();}if(v<0.8){shown=false;if(window.__igCollapse)window.__igCollapse(false);}},200);
+hg.on=false;try{var HS=k.scrollComposers[2].passes[0].scene.children.filter(function(o){return o.name==='volume particles'})[0];if(HS&&!HS.__igH){HS.__igH=1;var rv0=HS.visible;Object.defineProperty(HS,'visible',{configurable:true,get:function(){return rv0&&!(hg.on&&hg.cv);},set:function(x){rv0=x;}});}}catch(e){}if(v>0.985&&!shown){shown=true;if(window.__igCollapse)window.__igCollapse(true,showCr);else showCr();}if(v<0.8){shown=false;if(window.__igCollapse)window.__igCollapse(false);}},200);
 })();
 })();`;
 }
