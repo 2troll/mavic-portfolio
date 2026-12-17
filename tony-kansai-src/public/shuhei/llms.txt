@@ -1,0 +1,23 @@
+# Shuhei
+
+> Shuhei: Japanese lessons, translation, interpreting and help with paperwork in Japan. Shuhei is a native Japanese speaker who teaches Japanese, translates, interprets and helps with paperwork and errands in Japan. Shuhei also acts as an intermediary with companies and agencies.
+
+Languages: Japanese (native), French (C1), Spanish (B2), English (TOEIC 880). Lessons 6,000 yen per hour; other services priced before starting. Contact: LINE https://line.me/ti/p/HVsSYrtFPd
+
+## Pages
+
+- [日本語](https://tonykansaiguide.com/shuhei/ja/)
+- [Español](https://tonykansaiguide.com/shuhei/es/)
+- [Français](https://tonykansaiguide.com/shuhei/fr/)
+- [English](https://tonykansaiguide.com/shuhei/en/)
+
+## Questions and answers by language
+
+- [Español](https://tonykansaiguide.com/shuhei/ai/es.txt)
+- [English](https://tonykansaiguide.com/shuhei/ai/en.txt)
+- [Français](https://tonykansaiguide.com/shuhei/ai/fr.txt)
+- [日本語](https://tonykansaiguide.com/shuhei/ai/ja.txt)
+
+## Full text
+
+- [All languages in one file](https://tonykansaiguide.com/shuhei/llms-full.txt)
