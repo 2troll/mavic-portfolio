@@ -23,6 +23,8 @@ const final = document.querySelector('[data-final]')
 const raiz = document.documentElement
 const RTL = raiz.dir === 'rtl'
 const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches
+// Móvil (dedo o pantalla estrecha): menos píxeles al principio y bajada de calidad antes, para que el scroll vaya fluido.
+const MOVIL = matchMedia('(pointer: coarse)').matches || innerWidth < 760
 const BASE = new URL('.', import.meta.url).href
 
 // Scroll con inercia (Lenis, MIT): un paso de rueda ya no salta medio desenlace de golpe.
@@ -127,16 +129,21 @@ function pintarProgreso() {
   const t = clamp(-r.top / Math.max(1, r.height - innerHeight))
   raiz.style.setProperty('--prog', t.toFixed(4))
 }
-addEventListener('scroll', pintarProgreso, { passive: true })
+// Un solo trabajo por fotograma aunque el móvil dispare muchos eventos de scroll seguidos.
+let scrollPendiente = false
+addEventListener('scroll', () => {
+  if (scrollPendiente) return
+  scrollPendiente = true
+  requestAnimationFrame(() => { scrollPendiente = false; medirScroll(); pintarProgreso(); pintarPaneles() })
+}, { passive: true })
 pintarProgreso()
-addEventListener('scroll', () => { medirScroll(); pintarPaneles() }, { passive: true })
 addEventListener('resize', () => { medirScroll(); pintarPaneles() })
 medirScroll(); pintarPaneles()
 
 // ---------- escena 3D ----------
 let renderer
 try {
-  renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' })
+  renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: !(MOVIL && (devicePixelRatio || 1) >= 2), alpha: true, powerPreference: 'high-performance' })
 } catch (e) {
   console.warn('Josef: sin WebGL, la página sigue sin la escena 3D.', e)
 }
@@ -144,7 +151,7 @@ if (renderer) iniciar().catch((e) => { console.error('Josef: no se pudo cargar l
 else raiz.classList.add('sin-3d')
 
 async function iniciar() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 3))
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOVIL ? 2 : 3))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.0
   renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -366,12 +373,12 @@ async function iniciar() {
   }).catch((e) => console.warn('Josef: koi no cargada.', e))
 
   // ----- calidad adaptativa: si los cuadros tardan, baja sola el brillo y la resolución -----
-  let prTope = 3, nivelCalidad = 0, emaDt = 1 / 60, muestras = 0
+  let prTope = MOVIL ? 2 : 3, nivelCalidad = 0, emaDt = 1 / 60, muestras = 0
   const NIVELES = [{ pr: 3, bloom: true }, { pr: 1.5, bloom: false }, { pr: 1, bloom: false }]
   function vigilarRendimiento(delta) {
     if (QUIETO || delta > 0.25) return            // pestaña que vuelve de segundo plano: no cuenta
     emaDt += (delta - emaDt) * 0.04
-    if (++muestras < 150 || emaDt < 0.03 || nivelCalidad >= NIVELES.length - 1) return
+    if (++muestras < (MOVIL ? 60 : 150) || emaDt < (MOVIL ? 0.021 : 0.03) || nivelCalidad >= NIVELES.length - 1) return
     nivelCalidad++; muestras = 0; emaDt = 1 / 60
     prTope = NIVELES[nivelCalidad].pr; bloomPaso.enabled = NIVELES[nivelCalidad].bloom
     ajustar()

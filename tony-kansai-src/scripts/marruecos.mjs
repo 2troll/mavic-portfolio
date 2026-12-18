@@ -6,6 +6,8 @@
 // DIRECTAMENTE a su WhatsApp (+81 80 9201 9192); SIN precios en la página (decisión
 // de Tony, 11-12-2026: los precios se dan por WhatsApp). NO inventar apellido, años en
 // Japón, licencias ni reseñas.
+// 18-12-2026 (Tony): Josef vive en Japón (residente) y también habla japonés. No publicar más
+// datos personales (pasaporte, familia).
 // Formato «un objeto grande»: katana + koi + farolillos en 3D (public/josef/escena.js),
 // la información aparece al bajar. Rutas: ar / fr / en. Ejecutar: node scripts/marruecos.mjs
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
@@ -16,7 +18,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
 const WA_NUMERO = '818092019192'
 const WA_VISIBLE = '+81 80 9201 9192'
-const MODIFICADO = '2026-12-06'
+const MODIFICADO = '2026-12-18'
 const PRECIOS = JSON.parse(readFileSync(join(root, 'public/prices.json'), 'utf8'))
 
 export const RUTAS_MARRUECOS = {
@@ -35,15 +37,15 @@ const T = {
   ar: {
     lang: 'ar', dir: 'rtl', palabra: 'كانساي', nombre: 'يوسف',
     title: 'مرشد سياحي مغربي في كانساي | كيوتو وأوساكا ونارا بالعربية والدارجة',
-    desc: 'يوسف مرشد سياحي مغربي في كانساي: جولات خاصة في كيوتو وأوساكا ونارا وكوبي وهيميجي بالعربية (الدارجة المغربية وباقي اللهجات) وبالفرنسية والإنجليزية. سعر واحد للمجموعة، والحجز مباشرة على واتساب.',
+    desc: 'يوسف مرشد سياحي مغربي في كانساي: جولات خاصة في كيوتو وأوساكا ونارا وكوبي وهيميجي بالعربية (الدارجة المغربية وباقي اللهجات) وبالفرنسية والإنجليزية واليابانية. سعر واحد للمجموعة، والحجز مباشرة على واتساب.',
     marca: 'Tony Kansai Guide', menuPrecios: 'الأسعار', menuJosef: 'يوسف', menuReserva: 'الحجز',
     etiqueta: 'كيوتو، أوساكا، نارا',
     h1: 'مرشدكم المغربي في كانساي',
-    sub: 'يوسف يرافقكم في جولة خاصة، بالعربية والدارجة المغربية، وبالفرنسية والإنجليزية.',
+    sub: 'يوسف يرافقكم في جولة خاصة، بالعربية والدارجة المغربية، وبالفرنسية والإنجليزية واليابانية.',
     cta: 'راسلوا يوسف على واتساب', desde: (p) => `الجولة القصيرة من ${p} للمجموعة`, bajar: 'انزلوا للأسفل',
     caps: [
       { k: 'من هو', t: 'يوسف، من المغرب', p: 'مرشد سياحي مغربي يرشد في كانساي. يستقبلكم في بهو الفندق، يرافقكم طوال اليوم، ويشرح لكم كل مكان بلغتكم.' },
-      { k: 'اللغات', t: 'بلغتكم، طوال اليوم', lista: ['العربية: الدارجة المغربية وباقي اللهجات', 'الفرنسية', 'الإنجليزية'] },
+      { k: 'اللغات', t: 'بلغتكم، طوال اليوم', lista: ['العربية: الدارجة المغربية وباقي اللهجات', 'الفرنسية', 'الإنجليزية', 'اليابانية'] },
       { k: 'الأماكن', t: 'كيوتو، أوساكا، نارا، كوبي، هيميجي', p: 'جولة خاصة لمجموعتكم فقط، بالقطار والمشي، على إيقاعكم. يمكن ترتيب مطاعم حلال وأوقات للصلاة خلال اليوم.' },
       { k: 'اليوم', t: 'مسار مُعدّ خصيصًا لكم', p: () => 'يخطّط يوسف المسار، ويستقبلكم في بهو الفندق، ويساعدكم في القطارات والحافلات وبطاقات IC. مع اقتراحات للمطاعم، حلال أو نباتية.', enlace: 'كيف تحجزون' },
     ],
@@ -53,7 +55,7 @@ const T = {
     filas: { corto: ['جولة قصيرة في كيوتو', 'ساعتان'], medio: ['نصف يوم', '4 ساعات'], dia: ['يوم كامل', '8 ساعات'], largo: ['رحلة طويلة', 'كوياسان، أمانوهاشيداته، كومانو…'] },
     desdeCorto: 'من',
     incluye: 'يشمل السعر تخطيط المسار، الاستقبال في بهو الفندق، المساعدة في القطارات والحافلات وبطاقات IC، واقتراح المطاعم (حلال أو نباتية أيضًا). تذاكر القطار، رسوم الدخول، الوجبات والأنشطة تُدفع على حدة. المجموعات حتى 14 شخصًا عند الطلب.',
-    quienH: 'يوسف', quienP: ['يوسف مرشد سياحي مغربي يعمل ضمن فريق Tony Kansai Guide. يرشد بالعربية طوال الوقت: بالدارجة المغربية مع أهل المغرب، وبباقي اللهجات العربية مع غيرهم. ويتكلم الفرنسية والإنجليزية أيضًا.', 'تراسلونه مباشرة على رقمه في واتساب: هو من يجيبكم، وهو من يرافقكم يوم الجولة.'],
+    quienH: 'يوسف', quienP: ['يوسف مرشد سياحي مغربي يعيش في اليابان ويعمل ضمن فريق Tony Kansai Guide. يرشد بالعربية طوال الوقت: بالدارجة المغربية مع أهل المغرب، وبباقي اللهجات العربية مع غيرهم. ويتكلم الفرنسية والإنجليزية واليابانية أيضًا.', 'تراسلونه مباشرة على رقمه في واتساب: هو من يجيبكم، وهو من يرافقكم يوم الجولة.'],
     fotoAlt: 'يوسف أمام المعبد الذهبي كينكاكو-جي في كيوتو', fotoPie: 'يوسف أمام المعبد الذهبي (كينكاكو-جي)، كيوتو.',
     pasosH: 'كيف تحجزون', pasos: [['راسلوا يوسف', 'اكتبوا له على واتساب: التواريخ، عدد الأشخاص، والفندق أو المدينة.'], ['يقترح عليكم المسار', 'يجيبكم بلغتكم باقتراح لليوم وبالسعر حسب الموسم.'], ['يلتقي بكم في الفندق', 'يوم الجولة ينتظركم في بهو الفندق، وتنطلقون معًا.']],
     cierre: 'مرحبا بيكم فكانساي.', cierreSub: 'أخبروا يوسف بتواريخكم، وهو يجهّز لكم المسار.',
@@ -64,15 +66,15 @@ const T = {
   fr: {
     lang: 'fr', dir: 'ltr', palabra: 'KANSAI', nombre: 'Josef',
     title: 'Guide privé marocain au Kansai | Kyoto, Osaka, Nara en français et en arabe',
-    desc: 'Josef, guide marocain au Kansai : visites privées à Kyoto, Osaka, Nara, Kobe et Himeji en français, en arabe (darija marocaine et autres dialectes) et en anglais. Un prix par groupe, réservation directe sur WhatsApp.',
+    desc: 'Josef, guide marocain au Kansai : visites privées à Kyoto, Osaka, Nara, Kobe et Himeji en français, en arabe (darija marocaine et autres dialectes), en anglais et en japonais. Un prix par groupe, réservation directe sur WhatsApp.',
     marca: 'Tony Kansai Guide', menuPrecios: 'Tarifs', menuJosef: 'Josef', menuReserva: 'Réserver',
     etiqueta: 'Kyoto, Osaka, Nara',
     h1: 'Votre guide marocain au Kansai',
-    sub: 'Josef vous accompagne en visite privée, en français, en arabe (darija) et en anglais.',
+    sub: 'Josef vous accompagne en visite privée, en français, en arabe (darija), en anglais et en japonais.',
     cta: 'Écrire à Josef sur WhatsApp', desde: (p) => `Visite courte dès ${p} par groupe`, bajar: 'Faites défiler',
     caps: [
       { k: 'Qui', t: 'Josef, du Maroc', p: 'Guide marocain au Kansai. Il vous retrouve dans le hall de votre hôtel, reste avec vous toute la journée et vous explique chaque lieu dans votre langue.' },
-      { k: 'Langues', t: 'Dans votre langue, toute la journée', lista: ['Arabe : darija marocaine et autres dialectes', 'Français', 'Anglais'] },
+      { k: 'Langues', t: 'Dans votre langue, toute la journée', lista: ['Arabe : darija marocaine et autres dialectes', 'Français', 'Anglais', 'Japonais'] },
       { k: 'Lieux', t: 'Kyoto, Osaka, Nara, Kobe, Himeji', p: 'Une visite privée pour votre groupe seulement, en train et à pied, à votre rythme. Restaurants halal et pauses pour la prière possibles dans la journée.' },
       { k: 'La journée', t: 'Un itinéraire pensé pour vous', p: () => 'Josef prépare l’itinéraire, vous retrouve dans le hall de l’hôtel et vous aide avec les trains, les bus et les cartes IC. Des idées de restaurants aussi, halal ou végétariens.', enlace: 'Comment réserver' },
     ],
@@ -82,7 +84,7 @@ const T = {
     filas: { corto: ['Visite courte à Kyoto', '2 heures'], medio: ['Demi-journée', '4 heures'], dia: ['Journée complète', '8 heures'], largo: ['Grande excursion', 'Koyasan, Amanohashidate, Kumano…'] },
     desdeCorto: 'dès',
     incluye: 'Le prix comprend l’itinéraire préparé, le rendez-vous dans le hall de l’hôtel, l’aide pour les trains, les bus et les cartes IC, et des idées de restaurants (halal ou végétariens aussi). Les billets de train, les entrées, les repas et les activités se paient à part. Groupes jusqu’à 14 personnes sur demande.',
-    quienH: 'Josef', quienP: ['Josef est un guide marocain de l’équipe Tony Kansai Guide. Il guide en arabe toute la journée : en darija avec les Marocains, dans les autres dialectes avec les autres voyageurs arabophones. Il parle aussi français et anglais.', 'Vous lui écrivez directement sur son WhatsApp : c’est lui qui vous répond, et c’est lui qui vous accompagne le jour de la visite.'],
+    quienH: 'Josef', quienP: ['Josef est un guide marocain qui vit au Japon et fait partie de l’équipe Tony Kansai Guide. Il guide en arabe toute la journée : en darija avec les Marocains, dans les autres dialectes avec les autres voyageurs arabophones. Il parle aussi français, anglais et japonais.', 'Vous lui écrivez directement sur son WhatsApp : c’est lui qui vous répond, et c’est lui qui vous accompagne le jour de la visite.'],
     fotoAlt: 'Josef devant le Pavillon d’or, Kinkaku-ji, à Kyoto', fotoPie: 'Josef devant le Pavillon d’or (Kinkaku-ji), Kyoto.',
     pasosH: 'Comment réserver', pasos: [['Écrivez à Josef', 'Sur WhatsApp : vos dates, le nombre de personnes, votre hôtel ou votre ville.'], ['Il vous propose un parcours', 'Il vous répond dans votre langue avec une idée de journée et le prix selon la saison.'], ['Rendez-vous à l’hôtel', 'Le jour de la visite, il vous attend dans le hall et vous partez ensemble.']],
     cierre: 'Bienvenue au Kansai.', cierreSub: 'Donnez vos dates à Josef, il prépare le parcours.',
@@ -93,15 +95,15 @@ const T = {
   en: {
     lang: 'en', dir: 'ltr', palabra: 'KANSAI', nombre: 'Josef',
     title: 'Moroccan Arabic-Speaking Private Guide in Kansai | Kyoto, Osaka, Nara',
-    desc: 'Josef is a Moroccan private guide in Kansai: private tours of Kyoto, Osaka, Nara, Kobe and Himeji in Arabic (Moroccan Darija and other dialects), French and English. One price per group, booked directly on WhatsApp.',
+    desc: 'Josef is a Moroccan private guide in Kansai: private tours of Kyoto, Osaka, Nara, Kobe and Himeji in Arabic (Moroccan Darija and other dialects), French, English and Japanese. One price per group, booked directly on WhatsApp.',
     marca: 'Tony Kansai Guide', menuPrecios: 'Prices', menuJosef: 'Josef', menuReserva: 'Book',
     etiqueta: 'Kyoto, Osaka, Nara',
     h1: 'Your Moroccan guide in Kansai',
-    sub: 'Josef takes you on a private tour in Arabic (Darija), French and English.',
+    sub: 'Josef takes you on a private tour in Arabic (Darija), French, English and Japanese.',
     cta: 'Message Josef on WhatsApp', desde: (p) => `Short tour from ${p} per group`, bajar: 'Scroll',
     caps: [
       { k: 'Who', t: 'Josef, from Morocco', p: 'A Moroccan guide in Kansai. He meets you in your hotel lobby, stays with you all day and explains every place in your language.' },
-      { k: 'Languages', t: 'In your language, all day', lista: ['Arabic: Moroccan Darija and other dialects', 'French', 'English'] },
+      { k: 'Languages', t: 'In your language, all day', lista: ['Arabic: Moroccan Darija and other dialects', 'French', 'English', 'Japanese'] },
       { k: 'Places', t: 'Kyoto, Osaka, Nara, Kobe, Himeji', p: 'A private tour for your party only, by train and on foot, at your pace. Halal restaurants and prayer breaks can be planned into the day.' },
       { k: 'The day', t: 'A route made for you', p: () => 'Josef plans the route, meets you in your hotel lobby and helps with trains, buses and IC cards. Restaurant ideas too, halal or vegetarian.', enlace: 'How to book' },
     ],
@@ -111,7 +113,7 @@ const T = {
     filas: { corto: ['Short tour in Kyoto', '2 hours'], medio: ['Half day', '4 hours'], dia: ['Full day', '8 hours'], largo: ['Long day trip', 'Koyasan, Amanohashidate, Kumano…'] },
     desdeCorto: 'from',
     incluye: 'The price includes the planned route, meeting in your hotel lobby, help with trains, buses and IC cards, and restaurant ideas (halal or vegetarian too). Train tickets, admissions, meals and activities are paid separately. Groups of up to 14 on request.',
-    quienH: 'Josef', quienP: ['Josef is a Moroccan guide on the Tony Kansai Guide team. He guides in Arabic all day: in Darija with Moroccans, and in other Arabic dialects with other Arabic-speaking travellers. He also speaks French and English.', 'You message him directly on his own WhatsApp: he is the one who answers, and the one who walks with you on the day.'],
+    quienH: 'Josef', quienP: ['Josef is a Moroccan guide who lives in Japan and is part of the Tony Kansai Guide team. He guides in Arabic all day: in Darija with Moroccans, and in other Arabic dialects with other Arabic-speaking travellers. He also speaks French, English and Japanese.', 'You message him directly on his own WhatsApp: he is the one who answers, and the one who walks with you on the day.'],
     fotoAlt: 'Josef in front of the Golden Pavilion, Kinkaku-ji, in Kyoto', fotoPie: 'Josef at the Golden Pavilion (Kinkaku-ji), Kyoto.',
     pasosH: 'How to book', pasos: [['Message Josef', 'On WhatsApp: your dates, how many people, your hotel or city.'], ['He suggests a route', 'He answers in your language with an idea for the day and the price for that season.'], ['He meets you at the hotel', 'On the day he waits in your lobby and you set off together.']],
     cierre: 'Welcome to Kansai.', cierreSub: 'Give Josef your dates and he prepares the route.',
@@ -121,20 +123,20 @@ const T = {
   },
   es: {
     lang: 'es', dir: 'ltr', palabra: 'KANSAI', nombre: 'Josef',
-    title: 'Guía marroquí en Kansai | Kioto, Osaka y Nara en árabe, francés e inglés',
-    desc: 'Josef es un guía marroquí privado en Kansai: visitas privadas por Kioto, Osaka, Nara, Kobe y Himeji en árabe (dariya marroquí y otros dialectos), francés e inglés. Un precio por grupo, reserva directa por WhatsApp.',
+    title: 'Guía marroquí en Kansai | Kioto, Osaka y Nara en árabe, francés, inglés y japonés',
+    desc: 'Josef es un guía marroquí privado en Kansai: visitas privadas por Kioto, Osaka, Nara, Kobe y Himeji en árabe (dariya marroquí y otros dialectos), francés, inglés y japonés. Un precio por grupo, reserva directa por WhatsApp.',
     marca: 'Tony Kansai Guide', menuPrecios: 'Precios', menuJosef: 'Josef', menuReserva: 'Reservar',
     etiqueta: 'Kioto, Osaka, Nara',
     h1: 'Tu guía marroquí en Kansai',
-    sub: 'Josef te acompaña en una visita privada en árabe (dariya), francés e inglés.',
+    sub: 'Josef te acompaña en una visita privada en árabe (dariya), francés, inglés y japonés.',
     cta: 'Escribe a Josef por WhatsApp', desde: () => '', bajar: 'Desliza',
     caps: [
       { k: 'Quién', t: 'Josef, de Marruecos', p: 'Un guía marroquí en Kansai. Te recibe en el vestíbulo de tu hotel, te acompaña todo el día y te explica cada lugar en tu idioma.' },
-      { k: 'Idiomas', t: 'En tu idioma, todo el día', lista: ['Árabe: dariya marroquí y otros dialectos', 'Francés', 'Inglés'] },
+      { k: 'Idiomas', t: 'En tu idioma, todo el día', lista: ['Árabe: dariya marroquí y otros dialectos', 'Francés', 'Inglés', 'Japonés'] },
       { k: 'Lugares', t: 'Kioto, Osaka, Nara, Kobe, Himeji', p: 'Una visita privada solo para tu grupo, en tren y a pie, a tu ritmo. Se pueden planificar restaurantes halal y pausas para rezar durante el día.' },
       { k: 'El día', t: 'Una ruta hecha para ti', p: () => 'Josef planifica la ruta, te recibe en el vestíbulo del hotel y te ayuda con trenes, autobuses y tarjetas IC. También con ideas de restaurantes, halal o vegetarianos.', enlace: 'Cómo reservar' },
     ],
-    quienH: 'Josef', quienP: ['Josef es un guía marroquí del equipo de Tony Kansai Guide. Guía en árabe todo el día: en dariya con marroquíes y en otros dialectos árabes con otros viajeros que hablan árabe. También habla francés e inglés.', 'Le escribes directamente a su WhatsApp: él es quien responde y quien camina contigo el día de la visita.'],
+    quienH: 'Josef', quienP: ['Josef es un guía marroquí que vive en Japón y forma parte del equipo de Tony Kansai Guide. Guía en árabe todo el día: en dariya con marroquíes y en otros dialectos árabes con otros viajeros que hablan árabe. También habla francés, inglés y japonés.', 'Le escribes directamente a su WhatsApp: él es quien responde y quien camina contigo el día de la visita.'],
     fotoAlt: 'Josef frente al Pabellón Dorado, Kinkaku-ji, en Kioto', fotoPie: 'Josef en el Pabellón Dorado (Kinkaku-ji), Kioto.',
     pasosH: 'Cómo reservar', pasos: [['Escribe a Josef', 'Por WhatsApp: tus fechas, cuántas personas viajan, tu hotel o tu ciudad.'], ['Te propone una ruta', 'Te responde en tu idioma con una idea para el día y el precio de esa temporada.'], ['Te espera en el hotel', 'El día de la visita te espera en el vestíbulo y empieza el recorrido contigo.']],
     cierre: 'Bienvenidos a Kansai.', cierreSub: 'Dale a Josef tus fechas y él prepara la ruta.',
@@ -164,7 +166,7 @@ const CSS = `
 *{box-sizing:border-box}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{margin:0;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility}
 [dir=rtl]{--titulo:'El Messiri','Readex Pro',system-ui,sans-serif;--esc:1.08}
 a{color:inherit}
@@ -234,7 +236,7 @@ h1{margin:0;font-family:var(--titulo);font-weight:600;font-size:calc(clamp(26px,
 .cap li{padding:.5em 0;border-top:1px solid var(--linea)}
 .cap li:last-child{border-bottom:1px solid var(--linea)}
 .retrato{display:block;width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:68% 30%;margin-bottom:14px;border:2px solid rgba(255,178,107,.55)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:16px 36px 16.7px;border-radius:42px;border:1px solid var(--tinta);background:var(--tinta);color:#222;font-weight:600;font-size:15px;letter-spacing:.05em;text-decoration:none;transition:transform .2s ease,background .2s ease}
+.btn{display:inline-flex;align-items:center;gap:10px;touch-action:manipulation;min-height:54px;padding:16px 36px 16.7px;border-radius:42px;border:1px solid var(--tinta);background:var(--tinta);color:#222;font-weight:600;font-size:15px;letter-spacing:.05em;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .btn:hover{background:#fff;transform:translateY(-2px)}
 .btn svg{width:20px;height:20px;flex:none}
 .btn.fino{background:transparent;color:var(--tinta);border:1px solid var(--linea);min-height:46px;padding:14px 28px 14.7px;font-size:14px;margin-top:18px}
@@ -275,7 +277,7 @@ td.hoy,th.hoy{color:var(--farol2)}
 .cierre .tel{display:block;margin-top:18px;font-size:15px;color:var(--tenue);text-decoration:none}
 footer{padding:36px clamp(20px,6vw,96px) 110px;border-top:1px solid var(--linea);font-size:13px;color:var(--tenue);display:grid;gap:10px}
 footer a{color:var(--tinta2)}
-.flota{position:fixed;z-index:9;inset-inline-end:16px;bottom:16px;display:none;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.flota{position:fixed;z-index:9;touch-action:manipulation;margin-bottom:env(safe-area-inset-bottom);inset-inline-end:16px;bottom:16px;display:none;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .flota svg{width:28px;height:28px}
 .fuera .flota{display:flex}
 html:not(.js) .cap{position:static;margin:0;padding:28px 0}
@@ -284,6 +286,10 @@ html:not(.js) .palabra{position:static;transform:none;font-size:22vw}
 html:not(.js) .lienzo,html:not(.js) .bajar{display:none}
 @media (max-width:760px){
  body{font-size:16px}
+ .js .etapa{height:700vh;height:700svh}
+ .grano{display:none}
+ .vineta{background:radial-gradient(120% 95% at 50% 46%,transparent 62%,rgba(8,7,6,.45) 100%)}
+ .kj{will-change:auto}
  .cab nav a.sec2{display:none}
  .palabra{top:36%;font-size:calc(25.5vw*var(--esc))}
  .kj{font-size:24vw;top:27%;right:3vw;color:rgba(var(--amb),.14)}
@@ -322,7 +328,7 @@ function pagina(lang) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Person', '@id': `${BASE}${RUTAS_MARRUECOS.en}#josef`, name: 'Josef', jobTitle: t.ldJob, image: `${BASE}/josef/josef-1290.webp`, nationality: { '@type': 'Country', name: 'Morocco' }, knowsLanguage: ['ar', 'ary', 'fr', 'en'], areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Arabic', 'French', 'English'] } },
+      { '@type': 'Person', '@id': `${BASE}${RUTAS_MARRUECOS.en}#josef`, name: 'Josef', jobTitle: t.ldJob, image: `${BASE}/josef/josef-1290.webp`, nationality: { '@type': 'Country', name: 'Morocco' }, knowsLanguage: ['ar', 'ary', 'fr', 'en', 'ja'], homeLocation: { '@type': 'Country', name: 'Japan' }, areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji'], worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide' }, contactPoint: { '@type': 'ContactPoint', telephone: `+${WA_NUMERO}`, contactType: 'customer service', availableLanguage: ['Arabic', 'French', 'English', 'Japanese'] } },
       { '@type': 'WebPage', '@id': `${url}#pagina`, url, name: t.title, description: t.desc, inLanguage: lang, isPartOf: { '@type': 'WebSite', '@id': `${BASE}/#web`, name: 'Tony Kansai Guide', url: `${BASE}/` }, about: { '@id': `${BASE}${RUTAS_MARRUECOS.en}#josef` }, primaryImageOfPage: { '@id': `${url}#imagen` }, breadcrumb: { '@id': `${url}#migas` }, potentialAction: { '@type': 'ReadAction', target: [url] } },
       { '@type': 'ImageObject', '@id': `${url}#imagen`, url: `${BASE}/josef/josef-1290.webp`, contentUrl: `${BASE}/josef/josef-1290.webp`, width: 1290, height: 968, caption: t.h1, inLanguage: lang },
       { '@type': 'BreadcrumbList', '@id': `${url}#migas`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}${INICIO[lang]}` }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] },
@@ -356,6 +362,7 @@ ${Object.keys(RUTAS_MARRUECOS).filter((l) => l !== lang).map((l) => `<meta prope
 <meta name="twitter:image" content="${BASE}/josef/og-${lang}.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="alternate" type="text/plain" href="${BASE}/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="${BASE}/ai/josef.txt" title="Josef FAQ">
 <meta name="theme-color" content="#0e0d0c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${lang === 'ar' ? '<link rel="preload" href="/josef/fonts/el-messiri-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/josef/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' : '<link rel="preload" href="/josef/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/josef/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'}

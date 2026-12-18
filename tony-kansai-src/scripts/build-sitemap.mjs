@@ -114,6 +114,8 @@ const paginas = [
   ...Object.values(RUTAS_CANARIAS).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.8', changefreq: 'monthly', v7: 'canarias' })),
   // Josef, guía marroquí en Kansai (ar/fr/en): scripts/marruecos.mjs.
   ...Object.values(RUTAS_MARRUECOS).map((r) => ({ loc: r.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'marruecos' })),
+  // Preguntas de Josef solo para IAs (no salen en la página): public/ai/josef.txt (18-12-2026).
+  { loc: '/ai/josef.txt', priority: '0.5', changefreq: 'monthly', v7: 'josefIa' },
   // Página para viajeros italianos, contacto Antonio (it): scripts/italiano.mjs.
   { loc: RUTA_ITALIANO.replace(/\/$/, ''), priority: '0.9', changefreq: 'monthly', v7: 'italiano' },
   // Viaje a Tailandia, Camboya y Vietnam para españoles, contacto Antonio (es): scripts/sudeste.mjs.
@@ -343,7 +345,7 @@ const FUENTE = {
   otono: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'], sakura: ['src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   invierno: ['src/v7/datosInvierno.ts', 'src/v7/datosTemporadas.ts', 'src/v7/datosOtono.ts', 'src/v7/Otono.tsx'],
   osakaKioto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'], aeropuerto: ['src/v7/datosGuias.ts', 'src/v7/GuiaTransporte.tsx'],
-  arabi: ['scripts/arabi.mjs'], empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], partnersGulf: ['public/partners/gulf-vip'], canarias: ['scripts/canarias.mjs'], marruecos: ['scripts/marruecos.mjs', 'public/josef/escena.js', 'public/prices.json'], italiano: ['scripts/italiano.mjs', 'public/prices.json'], sudeste: ['scripts/sudeste.mjs'], acompanante: ['scripts/acompanante.mjs', 'src/v7/acompanante.ts'], ...Object.fromEntries(['ninos', 'noche', 'mayores'].map((x) => [`acomp_${x}`, ['scripts/acompanante-respuestas.mjs', 'src/v7/acompanante.ts']])), madrid: ['public/madrid'], madridToledo: ['public/madrid'], madridSolo: ['public/madrid'], ...Object.fromEntries(MADRID_SERV.map((_, i) => [`madridServ${i}`, ['public/madrid']])), partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
+  arabi: ['scripts/arabi.mjs'], empleo: ['scripts/empleo-guia.mjs'], guiasMusulmanas: ['scripts/guias-musulmanas.mjs', 'scripts/guias-musulmanas-estudio.mjs'], partnersMuslimah: ['scripts/partners-muslimah.mjs'], partnersGulf: ['public/partners/gulf-vip'], canarias: ['scripts/canarias.mjs'], marruecos: ['scripts/marruecos.mjs', 'public/josef/escena.js', 'public/prices.json'], josefIa: ['public/ai/josef.txt'], italiano: ['scripts/italiano.mjs', 'public/prices.json'], sudeste: ['scripts/sudeste.mjs'], acompanante: ['scripts/acompanante.mjs', 'src/v7/acompanante.ts'], ...Object.fromEntries(['ninos', 'noche', 'mayores'].map((x) => [`acomp_${x}`, ['scripts/acompanante-respuestas.mjs', 'src/v7/acompanante.ts']])), madrid: ['public/madrid'], madridToledo: ['public/madrid'], madridSolo: ['public/madrid'], ...Object.fromEntries(MADRID_SERV.map((_, i) => [`madridServ${i}`, ['public/madrid']])), partnersDmc: ['scripts/partners-dmc.mjs', 'scripts/partners-muslimah.mjs'], usa: ['scripts/usa.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'], asia: ['scripts/asia.mjs', 'src/v7/preciosTemporada.ts', 'src/v7/datosRutas.ts'],
   ventajas: ['src/v7/datosVentajas.ts', 'src/v7/Ventajas.tsx'], ventajaApp: ['src/v7/datosVentajas.ts', 'src/v7/datosVentajasDetalle.ts'],
   coste: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], mezquitas: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'], halal: ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx'],
   ...Object.fromEntries(['kansai', 'privado', 'arabe'].map((g) => [g, ['src/v7/datosRespuestas.ts', 'src/v7/PaginaRespuesta.tsx']])),
@@ -381,7 +383,7 @@ function hreflangs(grupo) {
 const url = ({ loc, priority, changefreq, v7, sinAlternas }) => {
   // GitHub Pages sirve cada ruta como carpeta: sin barra final responde 301 y
   // Search Console no indexa URLs que redirigen. /booking es un .html real.
-  const conBarra = loc === '/' || loc === '/booking' || loc.endsWith('.html') ? loc : `${loc}/`
+  const conBarra = loc === '/' || loc === '/booking' || loc.endsWith('.html') || loc.endsWith('.txt') ? loc : `${loc}/`
   const abs = `${BASE}${conBarra}`
   // Las páginas .html llevan su propio selector de idioma dentro; el resto
   // usan ?lang= y se declaran con hreflang para que Google indexe cada versión.
