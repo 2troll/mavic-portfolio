@@ -210,6 +210,59 @@
       }
     },
     {
+      "id": "josef",
+      "ld": "/en/moroccan-arabic-speaking-guide-kansai/#josef",
+      "idiomas": [
+        "ar",
+        "fr",
+        "en",
+        "ja"
+      ],
+      "zona": "Kansai: Kyoto, Osaka, Nara, Kobe, Himeji",
+      "foto": "/josef/josef-480.webp",
+      "contacto": {
+        "wa": "818092019192"
+      },
+      "versiones": {
+        "ar": {
+          "ruta": "/ar/murshid-maghribi-kansai/",
+          "nombre": "يوسف",
+          "linea": "مرشد مغربي في كانساي بالعربية والدارجة",
+          "boton": "صفحة يوسف",
+          "oculto": "",
+          "alt": "صورة يوسف",
+          "desc": "يوسف مرشد مغربي يعيش في اليابان ويرشد في كيوتو وأوساكا ونارا وكوبي وهيميجي بالعربية (الدارجة المغربية وباقي اللهجات) والفرنسية والإنجليزية واليابانية."
+        },
+        "fr": {
+          "ruta": "/fr/guide-marocain-kansai/",
+          "nombre": "Josef",
+          "linea": "Guide marocain au Kansai, en français et en arabe",
+          "boton": "Voir la page",
+          "oculto": " de Josef",
+          "alt": "Photo de Josef",
+          "desc": "Josef, guide marocain qui vit au Japon, guide à Kyoto, Osaka, Nara, Kobe et Himeji en arabe (darija et autres dialectes), en français, en anglais et en japonais."
+        },
+        "en": {
+          "ruta": "/en/moroccan-arabic-speaking-guide-kansai/",
+          "nombre": "Josef",
+          "linea": "Moroccan Arabic-speaking guide in Kansai",
+          "boton": "See the page",
+          "oculto": " of Josef",
+          "alt": "Photo of Josef",
+          "desc": "Josef, a Moroccan guide who lives in Japan, guides in Kyoto, Osaka, Nara, Kobe and Himeji in Arabic (Moroccan Darija and other dialects), French, English and Japanese."
+        },
+        "es": {
+          "ruta": "/es/guia-marroqui-kansai/",
+          "nombre": "Josef",
+          "linea": "Guía marroquí en Kansai, en árabe y francés",
+          "boton": "Ver página",
+          "oculto": " de Josef",
+          "alt": "Foto de Josef",
+          "desc": "Josef, guía marroquí que vive en Japón, guía por Kioto, Osaka, Nara, Kobe y Himeji en árabe (dariya y otros dialectos), francés, inglés y japonés."
+        }
+      }
+    },
+    {
       "id": "antonio",
       "ld": "/familias/#antonio",
       "idiomas": [
