@@ -25,8 +25,10 @@ export const RUTAS_MARRUECOS = {
   ar: '/ar/murshid-maghribi-kansai/',
   fr: '/fr/guide-marocain-kansai/',
   en: '/en/moroccan-arabic-speaking-guide-kansai/',
-  es: '/es/guia-marroqui-kansai/',
 }
+// La versión en español se quitó el 18-12-2026 (Tony: la página de Josef va en ar, fr y en).
+// La ruta vieja redirige a la inglesa para no dar 404.
+const RUTA_ES_VIEJA = '/es/guia-marroqui-kansai/'
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const yen = (n, lang) => `<span dir="ltr">¥${n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US').replace(/ | /g, ' ')}</span>`
@@ -121,29 +123,6 @@ const T = {
     equipo: 'The Tony Kansai Guide team', otros: 'Other languages', creditos: '3D models',
     ldJob: 'Private tour guide', aria3d: 'A katana with two lit lanterns behind it and a koi carp swimming around it',
   },
-  es: {
-    lang: 'es', dir: 'ltr', palabra: 'KANSAI', nombre: 'Josef',
-    title: 'Guía marroquí en Kansai | Kioto, Osaka y Nara en árabe, francés, inglés y japonés',
-    desc: 'Josef es un guía marroquí privado en Kansai: visitas privadas por Kioto, Osaka, Nara, Kobe y Himeji en árabe (dariya marroquí y otros dialectos), francés, inglés y japonés. Un precio por grupo, reserva directa por WhatsApp.',
-    marca: 'Tony Kansai Guide', menuPrecios: 'Precios', menuJosef: 'Josef', menuReserva: 'Reservar',
-    etiqueta: 'Kioto, Osaka, Nara',
-    h1: 'Tu guía marroquí en Kansai',
-    sub: 'Josef te acompaña en una visita privada en árabe (dariya), francés, inglés y japonés.',
-    cta: 'Escribe a Josef por WhatsApp', desde: () => '', bajar: 'Desliza',
-    caps: [
-      { k: 'Quién', t: 'Josef, de Marruecos', p: 'Un guía marroquí en Kansai. Te recibe en el vestíbulo de tu hotel, te acompaña todo el día y te explica cada lugar en tu idioma.' },
-      { k: 'Idiomas', t: 'En tu idioma, todo el día', lista: ['Árabe: dariya marroquí y otros dialectos', 'Francés', 'Inglés', 'Japonés'] },
-      { k: 'Lugares', t: 'Kioto, Osaka, Nara, Kobe, Himeji', p: 'Una visita privada solo para tu grupo, en tren y a pie, a tu ritmo. Se pueden planificar restaurantes halal y pausas para rezar durante el día.' },
-      { k: 'El día', t: 'Una ruta hecha para ti', p: () => 'Josef planifica la ruta, te recibe en el vestíbulo del hotel y te ayuda con trenes, autobuses y tarjetas IC. También con ideas de restaurantes, halal o vegetarianos.', enlace: 'Cómo reservar' },
-    ],
-    quienH: 'Josef', quienP: ['Josef es un guía marroquí que vive en Japón y forma parte del equipo de Tony Kansai Guide. Guía en árabe todo el día: en dariya con marroquíes y en otros dialectos árabes con otros viajeros que hablan árabe. También habla francés, inglés y japonés.', 'Le escribes directamente a su WhatsApp: él es quien responde y quien camina contigo el día de la visita.'],
-    fotoAlt: 'Josef frente al Pabellón Dorado, Kinkaku-ji, en Kioto', fotoPie: 'Josef en el Pabellón Dorado (Kinkaku-ji), Kioto.',
-    pasosH: 'Cómo reservar', pasos: [['Escribe a Josef', 'Por WhatsApp: tus fechas, cuántas personas viajan, tu hotel o tu ciudad.'], ['Te propone una ruta', 'Te responde en tu idioma con una idea para el día y el precio de esa temporada.'], ['Te espera en el hotel', 'El día de la visita te espera en el vestíbulo y empieza el recorrido contigo.']],
-    cierre: 'Bienvenidos a Kansai.', cierreSub: 'Dale a Josef tus fechas y él prepara la ruta.',
-    msg: 'Hola Josef, he visto tu página en Tony Kansai Guide.\nFechas:\nPersonas:\nHotel o ciudad:\nQué nos gustaría ver:',
-    equipo: 'El equipo de Tony Kansai Guide', otros: 'Otros idiomas', creditos: 'Modelos 3D',
-    ldJob: 'Guía turístico privado', aria3d: 'Una katana con dos farolillos encendidos detrás y una carpa koi nadando a su alrededor',
-  },
 }
 const SONIDO = { ar: ['الصوت: متوقف', 'الصوت: يعمل'], fr: ['Son coupé', 'Son activé'], en: ['Sound off', 'Sound on'], es: ['Sonido apagado', 'Sonido activado'] }
 const SALTO = { ar: 'انتقل إلى المحتوى', fr: 'Aller au contenu', en: 'Skip to content', es: 'Ir al contenido' }
@@ -210,6 +189,10 @@ html.koi-hover{cursor:pointer}
 html:not(.js) .kj{display:none}
 .lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .con-3d .lienzo{opacity:1}
+.foto3d{position:absolute;inset:0;z-index:1;background:url(/josef/poster-escritorio.webp) center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .8s ease}
+.sin-3d .foto3d{opacity:1;animation:flota 9s ease-in-out infinite alternate}
+@keyframes flota{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.05) translate3d(0,-1.5%,0)}}
+@media (prefers-reduced-motion:reduce){.sin-3d .foto3d{animation:none}}
 .cap{position:absolute;z-index:3;inset-inline:clamp(20px,6vw,96px);max-width:min(30em,calc(100vw - 40px));top:50%;margin-top:-9em}
 .js .cap{opacity:0;will-change:opacity,transform}
 .cap.otro{inset-inline-start:auto}
@@ -288,6 +271,7 @@ html:not(.js) .lienzo,html:not(.js) .bajar{display:none}
  body{font-size:16px}
  .js .etapa{height:700vh;height:700svh}
  .grano{display:none}
+ .foto3d{background-image:url(/josef/poster-movil.webp);background-position:center top}
  .vineta{background:radial-gradient(120% 95% at 50% 46%,transparent 62%,rgba(8,7,6,.45) 100%)}
  .kj{will-change:auto}
  .cab nav a.sec2{display:none}
@@ -366,7 +350,7 @@ ${Object.keys(RUTAS_MARRUECOS).filter((l) => l !== lang).map((l) => `<meta prope
 <meta name="theme-color" content="#0e0d0c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${lang === 'ar' ? '<link rel="preload" href="/josef/fonts/el-messiri-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/josef/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' : '<link rel="preload" href="/josef/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/josef/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'}
-<script>var d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pre-t');setTimeout(function(){d.classList.remove('pre-t')},3000)}</script>
+<script>var d=document.documentElement;d.classList.add('js');try{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))d.classList.add('sin-3d')}catch(e){d.classList.add('sin-3d')}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pre-t');setTimeout(function(){d.classList.remove('pre-t')},3000)}</script>
 <script type="importmap">{"imports":{"three":"/josef/lib/three.module.min.js"}}</script>
 <link rel="stylesheet" href="/rb/rb.css">
 <style>${CSS}</style>
@@ -390,6 +374,7 @@ ${lang === 'ar' ? '<link rel="preload" href="/josef/fonts/el-messiri-arabic-700-
 <span class="kj lado" data-kj aria-hidden="true" lang="ja">京都<br>大阪<br>奈良</span>
 <span class="kj" data-kj aria-hidden="true" lang="ja">道</span>
 <span class="kj" data-kj aria-hidden="true" lang="ja">歓迎</span>
+<div class="foto3d" aria-hidden="true"></div>
 <canvas class="lienzo" data-lienzo role="img" aria-label="${esc(t.aria3d)}"></canvas>
 <div class="cap portada" data-cap>
 <p class="etiqueta">${esc(t.etiqueta)}</p>
@@ -473,6 +458,10 @@ function escribir() {
     mkdirSync(dir, { recursive: true })
     writeFileSync(join(dir, 'index.html'), pagina(lang))
   }
+  const viejo = join(root, 'public', RUTA_ES_VIEJA)
+  mkdirSync(viejo, { recursive: true })
+  const destino = `${BASE}${RUTAS_MARRUECOS.en}`
+  writeFileSync(join(viejo, 'index.html'), `<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><title>Josef, guía marroquí en Kansai</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${destino}"><meta http-equiv="refresh" content="0; url=${destino}"><script>location.replace(${JSON.stringify(destino)})</script></head><body><p><a href="${destino}">Josef, Moroccan guide in Kansai</a></p></body></html>\n`)
   console.log(`marruecos: ${Object.keys(T).length} páginas (${Object.values(RUTAS_MARRUECOS).join(' · ')}) · modificado ${MODIFICADO}`)
 }
 

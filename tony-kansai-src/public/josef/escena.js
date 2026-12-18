@@ -142,7 +142,8 @@ medirScroll(); pintarPaneles()
 
 // ---------- escena 3D ----------
 let renderer
-try {
+// Sin WebGL (lo detecta el <head>): ni lo intenta; se queda la foto real de la escena.
+if (!raiz.classList.contains('sin-3d')) try {
   renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: !(MOVIL && (devicePixelRatio || 1) >= 2), alpha: true, powerPreference: 'high-performance' })
 } catch (e) {
   console.warn('Josef: sin WebGL, la página sigue sin la escena 3D.', e)
