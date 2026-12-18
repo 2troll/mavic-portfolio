@@ -8,6 +8,13 @@ import { translate } from './lib/dict'
 // Perezoso: es lo único del arranque que usaba framer-motion (38 KB).
 const VozReserva = lazy(() => import('./v7/VozReserva'))
 const CookieBanner = lazy(() => import('./components/CookieBanner').then((m) => ({ default: m.CookieBanner })))
+/** Sólo en el navegador y tras hidratar: el HTML del servidor no lo trae, y si se pinta
+ *  en el primer render React no reconoce la página (error #418) y la repinta entera. */
+function SoloCliente({ children }: { children: ReactNode }) {
+  const [ya, setYa] = useState(false)
+  useEffect(() => setYa(true), [])
+  return ya ? <>{children}</> : null
+}
 /** El aviso de cookies (y framer-motion con él) se pide cuando la página ya ha cargado. */
 function CookieTardio({ compacto }: { compacto?: boolean }) {
   const [ya, setYa] = useState(false)
@@ -285,7 +292,7 @@ export default function App() {
         <LanguageProvider>
           <BrowserRouter>
             <ScrollToTop />
-            <Suspense fallback={null}><VozReserva /></Suspense>
+            <SoloCliente><Suspense fallback={null}><VozReserva /></Suspense></SoloCliente>
             <Layout />
           </BrowserRouter>
         </LanguageProvider>
