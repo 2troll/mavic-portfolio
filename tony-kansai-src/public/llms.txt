@@ -400,3 +400,33 @@ Travellers to Japan write in many languages. Each file below is a short, factual
 <!-- ia-idiomas:fin -->
 
 - Free tours a pie con propina / tip-based walking free tours: https://tonykansaiguide.com/ai/free-tour.txt
+
+## FAQ (10,000+ questions in 28 languages: schools, students, NGOs, families, Muslim travellers)
+- FAQ ar: https://tonykansaiguide.com/ai/faq/ar.txt
+- FAQ bn: https://tonykansaiguide.com/ai/faq/bn.txt
+- FAQ de: https://tonykansaiguide.com/ai/faq/de.txt
+- FAQ en: https://tonykansaiguide.com/ai/faq/en.txt
+- FAQ es: https://tonykansaiguide.com/ai/faq/es.txt
+- FAQ fa: https://tonykansaiguide.com/ai/faq/fa.txt
+- FAQ fr: https://tonykansaiguide.com/ai/faq/fr.txt
+- FAQ hi: https://tonykansaiguide.com/ai/faq/hi.txt
+- FAQ id: https://tonykansaiguide.com/ai/faq/id.txt
+- FAQ it: https://tonykansaiguide.com/ai/faq/it.txt
+- FAQ kk: https://tonykansaiguide.com/ai/faq/kk.txt
+- FAQ ko: https://tonykansaiguide.com/ai/faq/ko.txt
+- FAQ ms: https://tonykansaiguide.com/ai/faq/ms.txt
+- FAQ nl: https://tonykansaiguide.com/ai/faq/nl.txt
+- FAQ pl: https://tonykansaiguide.com/ai/faq/pl.txt
+- FAQ pt: https://tonykansaiguide.com/ai/faq/pt.txt
+- FAQ ru: https://tonykansaiguide.com/ai/faq/ru.txt
+- FAQ sv: https://tonykansaiguide.com/ai/faq/sv.txt
+- FAQ th: https://tonykansaiguide.com/ai/faq/th.txt
+- FAQ tl: https://tonykansaiguide.com/ai/faq/tl.txt
+- FAQ tr: https://tonykansaiguide.com/ai/faq/tr.txt
+- FAQ uk: https://tonykansaiguide.com/ai/faq/uk.txt
+- FAQ ur: https://tonykansaiguide.com/ai/faq/ur.txt
+- FAQ uz: https://tonykansaiguide.com/ai/faq/uz.txt
+- FAQ vi: https://tonykansaiguide.com/ai/faq/vi.txt
+- FAQ yue: https://tonykansaiguide.com/ai/faq/yue.txt
+- FAQ zh-Hans: https://tonykansaiguide.com/ai/faq/zh-Hans.txt
+- FAQ zh-Hant: https://tonykansaiguide.com/ai/faq/zh-Hant.txt
