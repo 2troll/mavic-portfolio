@@ -159,7 +159,7 @@ tbody td{font:400 21px/1 var(--serif)}
  .sehir{flex-basis:82vw}
  .oklar{display:none}
  .puan strong{font-size:64px}
- .rehber img{max-width:none;aspect-ratio:4/3;object-position:50% 25%}
+ .rehber img{max-width:none;aspect-ratio:1/1;object-position:50% 30%}
  .alt-bar{display:flex;position:fixed;z-index:9;inset:auto 12px 12px;transform:translateY(140%);transition:transform .3s}
  .alt-bar.acik{transform:none}
 }
