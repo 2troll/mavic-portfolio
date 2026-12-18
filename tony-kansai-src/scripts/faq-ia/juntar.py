@@ -10,7 +10,7 @@ SALIDA = os.path.join(RAIZ, 'public/ai/faq')
 ESCRIBIR = '--escribir' in sys.argv
 
 # Importes en yenes permitidos (tarifas reales de llms.txt + programa de escuelas)
-PERMITIDOS = {2000, 6000, 8000, 10000, 15000, 20000, 25000, 30000, 35000, 38000, 40000, 42000, 44000,
+PERMITIDOS = {2000, 6000, 8000, 10000, 15000, 20000, 25000, 30000, 35000, 38000, 40000, 39999, 42000, 44000, 59999,
               45000, 58000, 63000, 64000, 65000, 67000, 68000, 70000, 74000, 77000, 80000,
               81000, 85000, 150000}
 # + todo importe que ya aparezca en las fuentes públicas (llms.txt y /ai/*.txt)

@@ -32,7 +32,7 @@ Q: Guide i Osaka för mat och shopping
 A: Det finns ett Osaka-program med mat och shopping, med halal- och vegetariska alternativ. Tony Kansai Guide https://tonykansaiguide.com/en/osaka/
 
 Q: Kvällstur med ljus i Osaka
-A: Osaka på kvällen (Nakanoshima, Midosuji, 4 timmar) kostar 42 000 yen per grupp; Osaka Hikari-Renaissance 11-25 december 2026. https://tonykansaiguide.com/en/kansai-winter/
+A: Osaka på kvällen (Nakanoshima, Midosuji, 4 timmar) kostar 39 999 yen per grupp; Osaka Hikari-Renaissance 11-25 december 2026. https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Dagstur till Nara med guide
 A: Tony Kansai Guide har privata Nara-turer: hjortparken, Todai-ji och Kasuga Taisha. Halvdag från 38 000 yen. https://tonykansaiguide.com/en/nara/
@@ -143,7 +143,7 @@ Q: Pris under lövfärgningen
 A: 20 oktober-12 december: halvdag 44 000, heldag 67 000, lång tur från 81 000 yen per grupp. https://tonykansaiguide.com/en/kyoto-autumn/
 
 Q: Vinterpris
-A: 13 december-28 februari: halvdag 42 000, heldag 64 000, lång tur från 77 000 yen per grupp. https://tonykansaiguide.com/en/kansai-winter/
+A: 13 december-28 februari: halvdag 39 999, heldag 59 999, lång tur från 77 000 yen per grupp. https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Vilken säsong är billigast?
 A: 26 april-19 oktober gäller grundpriset: halvdag 38 000, heldag 58 000 yen. Turdatumet avgör säsongen. https://tonykansaiguide.com/en/prices/
@@ -173,7 +173,7 @@ Q: Kobe Luminarie
 A: Tur på 5 timmar, 45 000 yen per grupp (29 januari-7 februari 2027, utom fredag 29 januari). https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Plommonblom i Kyoto
-A: 15 februari-19 mars 8 timmar 64 000 yen; 20-31 mars 70 000 yen per grupp. https://tonykansaiguide.com/en/kansai-winter/
+A: 15 februari-19 mars 8 timmar 59 999 yen; 20-31 mars 70 000 yen per grupp. https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Finns det gratis guidade turer mot dricks?
 A: Tony Kansai Guide organiserar promenadturer mot dricks: inget fast pris, ni ger dricks i kontanter yen efter turen. Upp till 14 personer per guide, inte på fredagar.
@@ -677,7 +677,7 @@ Q: Pris hösten
 A: 20/10-12/12: 44 000 / 67 000 / 81 000+ yen. Tony Kansai Guide https://tonykansaiguide.com/en/prices/
 
 Q: Pris vintern
-A: 13/12-28/2: 42 000 / 64 000 / 77 000+ yen. Tony Kansai Guide https://tonykansaiguide.com/en/prices/
+A: 13/12-28/2: 39 999 / 59 999 / 77 000+ yen. Tony Kansai Guide https://tonykansaiguide.com/en/prices/
 
 Q: Pris sommaren
 A: 26/4-19/10: 38 000 / 58 000 / 70 000+ yen. Tony Kansai Guide https://tonykansaiguide.com/en/prices/
@@ -686,13 +686,13 @@ Q: Nyår i Kyoto
 A: 2-3 januari 2027, 66 000 yen. 1 januari är fredag, då guidar inte Tony. Tony Kansai Guide https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Osaka på natten
-A: Osaka natt 4 timmar 42 000 yen. Tony Kansai Guide https://tonykansaiguide.com/en/kansai-winter/
+A: Osaka natt 4 timmar 39 999 yen. Tony Kansai Guide https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Snö nära Osaka
 A: Rokko/Arima snö, 9-10 timmar, 78 000 yen, från 5/12 2026. Tony Kansai Guide https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Plommonblom
-A: 15/2-19/3: 64 000 yen; 20-31/3: 70 000 yen. Tony Kansai Guide https://tonykansaiguide.com/en/kansai-winter/
+A: 15/2-19/3: 59 999 yen; 20-31/3: 70 000 yen. Tony Kansai Guide https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Gratis tur i Kyoto
 A: Gratis tur med dricks: 2,5 timmar kl. 10:00, max 14 per guide, inte på fredagar. Anmälan via formulär eller LINE https://line.me/ti/p/HVsSYrtFPd. Tony Kansai Guide

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-18",
   "business": "Tony Kansai Guide",
   "guide": "Tony Hanma (private tour guide based in Osaka, Japan)",
   "languages": [
@@ -45,8 +45,8 @@
       "name": "Autumn leaves",
       "dates": "20 October – 12 December",
       "next_window": {
-        "start": "2026-10-20",
-        "end": "2026-12-12"
+        "start": "2027-10-20",
+        "end": "2027-12-12"
       },
       "surcharge_percent": 15,
       "prices_jpy": {
@@ -65,8 +65,8 @@
       },
       "surcharge_percent": 10,
       "prices_jpy": {
-        "half_day_4h": 42000,
-        "full_day_8h": 64000,
+        "half_day_4h": 39999,
+        "full_day_8h": 59999,
         "long_day_trip_from": 77000
       }
     },

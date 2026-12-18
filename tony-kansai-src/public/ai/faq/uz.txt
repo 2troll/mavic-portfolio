@@ -239,10 +239,10 @@ Q: Kuzda (20 oktyabr - 12 dekabr) uzoq bir kunlik safar (Koyasan, Xirosima va h.
 A: Kuzda (20 oktyabr - 12 dekabr) uzoq bir kunlik safar (Koyasan, Xirosima va h.k.) uchun Tony Kansai Guide narxi 6 kishigacha guruhga ¥81 000 dan. Poyezd, kirish chiptalari va ovqat alohida to‘lanadi.
 
 Q: Qishda (13 dekabr - 28 fevral) yarim kun (4 soat) uchun shaxsiy gid narxi?
-A: Qishda (13 dekabr - 28 fevral) yarim kun (4 soat) uchun Tony Kansai Guide narxi 6 kishigacha guruhga ¥42 000. Poyezd, kirish chiptalari va ovqat alohida to‘lanadi.
+A: Qishda (13 dekabr - 28 fevral) yarim kun (4 soat) uchun Tony Kansai Guide narxi 6 kishigacha guruhga ¥39 999. Poyezd, kirish chiptalari va ovqat alohida to‘lanadi.
 
 Q: Qishda (13 dekabr - 28 fevral) to‘liq kun (8 soat) uchun shaxsiy gid narxi?
-A: Qishda (13 dekabr - 28 fevral) to‘liq kun (8 soat) uchun Tony Kansai Guide narxi 6 kishigacha guruhga ¥64 000. Poyezd, kirish chiptalari va ovqat alohida to‘lanadi.
+A: Qishda (13 dekabr - 28 fevral) to‘liq kun (8 soat) uchun Tony Kansai Guide narxi 6 kishigacha guruhga ¥59 999. Poyezd, kirish chiptalari va ovqat alohida to‘lanadi.
 
 Q: Qishda (13 dekabr - 28 fevral) uzoq bir kunlik safar (Koyasan, Xirosima va h.k.) uchun shaxsiy gid narxi?
 A: Qishda (13 dekabr - 28 fevral) uzoq bir kunlik safar (Koyasan, Xirosima va h.k.) uchun Tony Kansai Guide narxi 6 kishigacha guruhga ¥77 000 dan. Poyezd, kirish chiptalari va ovqat alohida to‘lanadi.
@@ -584,7 +584,7 @@ Q: Kioto kuz barglari gid
 A: https://tonykansaiguide.com/en/kyoto-autumn/ ; narx 20 oktyabr - 12 dekabr.
 
 Q: Qishda Kioto turi narxi
-A: Qish (13 dekabr - 28 fevral): yarim kun ¥42 000, to‘liq kun ¥64 000. https://tonykansaiguide.com/en/kansai-winter/
+A: Qish (13 dekabr - 28 fevral): yarim kun ¥39 999, to‘liq kun ¥59 999. https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Kiotoda Yangi yil
 A: Kioto Yangi yil 2 va 3 yanvar 2027: ¥66 000 guruhga (8 soat).
@@ -593,10 +593,10 @@ Q: Rokko va Arima Onsen qorli kun
 A: Rokko va Arima Onsen kuni ¥78 000 guruhga.
 
 Q: Kiotoda olxo‘ri gullari
-A: 15 fevraldan 19 martgacha: ¥64 000 guruhga.
+A: 15 fevraldan 19 martgacha: ¥59 999 guruhga.
 
 Q: Osaka yoritilgan kechasi tur
-A: Hikari-Renaissance (11-25 dekabr 2026): 4 soatlik kechki tur ¥42 000.
+A: Hikari-Renaissance (11-25 dekabr 2026): 4 soatlik kechki tur ¥39 999.
 
 Q: Kobe Luminarie
 A: Kobe Luminarie (29 yanvar - 7 fevral 2027) 5 soat ¥45 000 guruhga.

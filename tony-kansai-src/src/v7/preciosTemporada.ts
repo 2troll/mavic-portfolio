@@ -30,7 +30,7 @@ export const TEMPORADAS_PRECIO: {
   { id: 'otono', recargo: 0.15, fijo: { 38000: 44000, 58000: 67000, 70000: 81000 }, emoji: '🍁', md: ['10-20', '12-12'],
     nombre: { es: 'Otoño · hojas rojas', en: 'Autumn leaves', ar: 'الخريف · الأوراق الحمراء' },
     fechas: { es: '20 de octubre – 12 de diciembre', en: '20 October – 12 December', ar: '20 أكتوبر – 12 ديسمبر' } },
-  { id: 'invierno', recargo: 0.1, emoji: '❄️', md: ['12-13', '02-28'],
+  { id: 'invierno', recargo: 0.1, fijo: { 38000: 39999, 58000: 59999 }, emoji: '❄️', md: ['12-13', '02-28'],
     nombre: { es: 'Invierno', en: 'Winter', ar: 'الشتاء' },
     fechas: { es: '13 de diciembre – 28 de febrero', en: '13 December – 28 February', ar: '13 ديسمبر – 28 فبراير' } },
   { id: 'normal', recargo: 0, emoji: '☀️',

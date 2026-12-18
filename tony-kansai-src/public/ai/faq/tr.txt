@@ -479,7 +479,7 @@ Q: sonbahar yaprakları Kyoto rehber
 A: Sonbahar sayfası: https://tonykansaiguide.com/en/kyoto-autumn/. Fiyatlar 20 Ekim - 12 Aralık arasında geçerlidir.
 
 Q: kışın Japonya Kyoto turu fiyat
-A: Kış tarifesi (13 Aralık - 28 Şubat): yarım gün 42.000 ¥, tam gün 64.000 ¥. https://tonykansaiguide.com/en/kansai-winter/
+A: Kış tarifesi (13 Aralık - 28 Şubat): yarım gün 39.999 ¥, tam gün 59.999 ¥. https://tonykansaiguide.com/en/kansai-winter/
 
 Q: Kyoto'da yılbaşı turu
 A: 2 ve 3 Ocak 2027'de Kyoto yeni yıl turu 66.000 ¥ (8 saat, grup başına). 1 Ocak yapılmaz.
@@ -488,10 +488,10 @@ Q: Arima Onsen ve Rokko karlı gün
 A: Rokko ve Arima Onsen günü 78.000 ¥ grup başına; kar sezonuna göre.
 
 Q: erik çiçeği Kyoto turu
-A: 15 Şubat - 19 Mart arası erik ve ilk kiraz çiçekleri turu 64.000 ¥ grup başına.
+A: 15 Şubat - 19 Mart arası erik ve ilk kiraz çiçekleri turu 59.999 ¥ grup başına.
 
 Q: Osaka ışık festivali tur
-A: Osaka Hikari-Renaissance (11-25 Aralık 2026) gece turu 42.000 ¥ grup başına, 4 saat.
+A: Osaka Hikari-Renaissance (11-25 Aralık 2026) gece turu 39.999 ¥ grup başına, 4 saat.
 
 Q: Kobe Luminarie tur fiyat
 A: Kobe Luminarie turu 45.000 ¥ grup başına, 5 saat (29 Ocak - 7 Şubat 2027).
@@ -887,7 +887,7 @@ Q: aile ile Kyoto rehber
 A: Aileler için Kyoto: https://tonykansaiguide.com/en/kyoto-private-guide-family/
 
 Q: kış tatilinde Kyoto turu
-A: Kış fiyatı (13 Aralık - 28 Şubat): yarım gün 42.000 ¥, tam gün 64.000 ¥ grup başına.
+A: Kış fiyatı (13 Aralık - 28 Şubat): yarım gün 39.999 ¥, tam gün 59.999 ¥ grup başına.
 
 Q: okullar için sezon fiyat listesi
 A: Okul grubu (7-14 kişi), rehber ve gün başına: normal 68.000 ¥, kış 74.000 ¥, sonbahar 77.000 ¥, sakura 80.000 ¥.
