@@ -376,13 +376,13 @@ const PRECIOS = {
 for (const l of ['ja', 'es', 'en', 'fr']) { const cs = DATOS[l].cubes; cs.splice(cs.length - 1, 0, PRECIOS[l]) }
 const DATOSCLAVE = {
   ja: [['数字_01 しゅうへいの言語', 'datos', '日本語\n母語\n\nフランス語\nC1\n\nスペイン語\nB2（勉強中・2か月後に取得予定）\n\n英語\nTOEIC 880（会話の試験なし）\n\nレッスン\n1時間 6,000円\n\n対応\nレッスン・通訳・翻訳・同行・手続き・企業・旅行会社'],
-       ['連絡_01 連絡先', 'contacto', '連絡方法\n\n- LINE：下の「LINE」ボタン\n- WhatsApp：+34 634 193 106（下の「WA」ボタン）\n\nメッセージに、内容、希望日時、レベルを書いてください。確認のうえ、料金と日時をお知らせします。']],
+       ['連絡_01 連絡先', 'contacto', '連絡方法\n\n- LINE：下の「LINE」ボタン\n- WhatsApp：+34 665 777 507（下の「WA」ボタン）\n\nメッセージに、内容、希望日時、レベルを書いてください。確認のうえ、料金と日時をお知らせします。']],
   es: [['DATOS_01 Idiomas y cifras', 'datos', 'Japonés\nNativo\n\nFrancés\nC1\n\nEspañol\nB2 (en curso, listo en unos 2 meses)\n\nInglés\nTOEIC 880 (sin prueba oral)\n\nClases\n6.000 ¥ por hora\n\nServicios\nClases, interpretación, traducción, acompañamiento, trámites, empresas y agencias'],
-       ['CONTACTO_01 Cómo contactar', 'contacto', 'Cómo contactar\n\n- LINE: botón «LINE» de abajo\n- WhatsApp: +34 634 193 106 (botón «WA» de abajo)\n\nEscribe qué necesitas, para cuándo y tu nivel. Confirmamos precio y horario.']],
+       ['CONTACTO_01 Cómo contactar', 'contacto', 'Cómo contactar\n\n- LINE: botón «LINE» de abajo\n- WhatsApp: +34 665 777 507 (botón «WA» de abajo)\n\nEscribe qué necesitas, para cuándo y tu nivel. Confirmamos precio y horario.']],
   en: [['FACTS_01 Languages and numbers', 'datos', 'Japanese\nNative\n\nFrench\nC1\n\nSpanish\nB2 (in progress, ready in about 2 months)\n\nEnglish\nTOEIC 880 (no speaking section)\n\nLessons\n6,000 yen per hour\n\nServices\nLessons, interpreting, translation, accompaniment, paperwork, companies and agencies'],
-       ['CONTACT_01 How to reach us', 'contacto', 'How to reach us\n\n- LINE: the \u201cLINE\u201d button below\n- WhatsApp: +34 634 193 106 (the \u201cWA\u201d button below)\n\nTell us what you need, when and your level. We confirm price and time.']],
+       ['CONTACT_01 How to reach us', 'contacto', 'How to reach us\n\n- LINE: the \u201cLINE\u201d button below\n- WhatsApp: +34 665 777 507 (the \u201cWA\u201d button below)\n\nTell us what you need, when and your level. We confirm price and time.']],
   fr: [['DONNEES_01 Langues et chiffres', 'datos', 'Japonais\nLangue maternelle\n\nFrançais\nC1\n\nEspagnol\nB2 (en cours, prêt dans environ 2 mois)\n\nAnglais\nTOEIC 880 (sans oral)\n\nCours\n6 000 ¥ de l\u2019heure\n\nServices\nCours, interprétariat, traduction, accompagnement, démarches, entreprises et agences'],
-       ['CONTACT_01 Nous contacter', 'contacto', 'Nous contacter\n\n- LINE : bouton « LINE » ci-dessous\n- WhatsApp : +34 634 193 106 (bouton « WA » ci-dessous)\n\nDites-nous votre besoin, vos dates et votre niveau. Nous confirmons prix et horaire.']]
+       ['CONTACT_01 Nous contacter', 'contacto', 'Nous contacter\n\n- LINE : bouton « LINE » ci-dessous\n- WhatsApp : +34 665 777 507 (bouton « WA » ci-dessous)\n\nDites-nous votre besoin, vos dates et votre niveau. Nous confirmons prix et horaire.']]
 }
 for (const l of ['ja', 'es', 'en', 'fr']) { const cs = DATOS[l].cubes; cs.splice(cs.length - 1, 0, ...DATOSCLAVE[l]) }
 const ETQ = { ja: '物語', es: 'HISTORIA', en: 'STORY', fr: 'HISTOIRE' }

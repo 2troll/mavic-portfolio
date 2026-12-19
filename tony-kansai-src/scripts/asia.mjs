@@ -16,7 +16,7 @@ const { PRECIO: P } = await import('../src/v7/datosRutas.ts')
 const { TEMPORADAS_PRECIO, filaTemporada } = await import('../src/v7/preciosTemporada.ts')
 
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const MAIL = 'tony@tonykansaiguide.com'
 const MODIFICADO = new Date().toISOString().slice(0, 10)
 

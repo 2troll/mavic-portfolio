@@ -88,7 +88,7 @@ export interface DatosContacto {
 // ── Datos comunes ────────────────────────────────────────────────────────────
 
 /** WhatsApp de Tony (el de las facturas, perfil.json). */
-export const WA_TONY = '34634193106'
+export const WA_TONY = '34665777507'
 /** Wisetag de Tony: fijo, pero solo paga quien ya tiene cuenta de Wise. */
 export const WISE_TONY = 'https://wise.com/pay/me/amirk1643'
 /** Revolut y PayPay de Tony (sin PayPal desde el 25-11-2026; PayPay fuera de la web desde el 4-12-2026). Vacío = el botón

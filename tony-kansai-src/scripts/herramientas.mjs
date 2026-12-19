@@ -930,7 +930,7 @@ ${lang === 'es' ? pieEsHTML({ idiomas: otros.map((o) => ({ lang: o.lang, ruta: o
   columnas: [
     { t: c.pie.c1, enlaces: c.herr.map(([n, h]) => [esc(n), h]) },
     { t: c.pie.c2, enlaces: c.tours.map(([n, h]) => [esc(n), h]) },
-    { t: c.pie.c3, fija: true, html: `<p>WhatsApp: <a href="${wa(msg)}"><bdi dir="ltr">+34 634 193 106</bdi></a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` },
+    { t: c.pie.c3, fija: true, html: `<p>WhatsApp: <a href="${wa(msg)}"><bdi dir="ltr">+34 665 777 507</bdi></a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` },
   ],
   equipo: equipoHTML({ lang, actual: 'tony' }),
   fin: `<span>© Tony Kansai Guide</span><span>${esc(c.pie.act)}: <bdi dir="ltr">${HOY}</bdi></span>`,

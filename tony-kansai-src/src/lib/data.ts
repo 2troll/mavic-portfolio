@@ -1,5 +1,5 @@
-export const WHATSAPP = 'https://wa.me/34634193106'
-export const WHATSAPP_NUMBER = '+34 634 193 106'
+export const WHATSAPP = 'https://wa.me/34665777507'
+export const WHATSAPP_NUMBER = '+34 665 777 507'
 export const EMAIL = 'tony@tonykansaiguide.com'
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=85`

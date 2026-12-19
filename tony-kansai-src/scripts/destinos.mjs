@@ -309,7 +309,7 @@ const T = {
     faqH: 'Preguntas',
     faq: [
       ['¿Qué incluye el precio?', 'Lo que pone en cada viaje. Todos son privados salvo que se indique; en Turquía los paquetes incluyen comidas y cenas, y el de 7 días incluye los vuelos internos. Los vuelos internacionales no están incluidos. Antes de reservar, Tony te manda el itinerario y la lista completa de lo incluido.'],
-      ['¿Cómo se reserva?', 'Escribe a Tony por WhatsApp (+34 634 193 106) con el viaje, las fechas y cuántos sois. Te confirma disponibilidad y precio cerrado, y te explica el pago.'],
+      ['¿Cómo se reserva?', 'Escribe a Tony por WhatsApp (+34 665 777 507) con el viaje, las fechas y cuántos sois. Te confirma disponibilidad y precio cerrado, y te explica el pago.'],
       ['¿Hay comida halal?', 'Sí. En Bosnia y Herzegovina y en Turquía la comida halal es lo normal; en Sri Lanka hay comidas halal disponibles. En el resto de rutas, dile a Tony lo que necesitas y lo consulta antes de reservar.'],
       ['¿Quién organiza el viaje?', 'Un operador local con licencia en cada país. Tony lo coordina contigo en tu idioma (español, inglés o árabe) y es tu contacto durante todo el viaje.'],
     ],
@@ -338,7 +338,7 @@ const T = {
     faqH: 'Questions',
     faq: [
       ['What does the price include?', 'What each trip lists. All are private unless stated; in Türkiye the packages include lunches and dinners, and the 7-day trip includes domestic flights. International flights are not included. Before you book, Tony sends you the itinerary and the full list of inclusions.'],
-      ['How do I book?', 'Message Tony on WhatsApp (+34 634 193 106) with the trip, your dates and group size. He confirms availability and a fixed price, and explains how to pay.'],
+      ['How do I book?', 'Message Tony on WhatsApp (+34 665 777 507) with the trip, your dates and group size. He confirms availability and a fixed price, and explains how to pay.'],
       ['Is there halal food?', 'Yes. In Bosnia and Herzegovina and in Türkiye halal food is the norm; in Sri Lanka halal meals are available. For the other routes, tell Tony what you need and he checks before you book.'],
       ['Who runs the trip?', 'A licensed local operator in each country. Tony coordinates it with you in your language (English, Spanish or Arabic) and is your contact for the whole trip.'],
     ],
@@ -367,7 +367,7 @@ const T = {
     faqH: 'أسئلة',
     faq: [
       ['ماذا يشمل السعر؟', 'ما هو مذكور في كل رحلة. كل الرحلات خاصة ما لم يُذكر غير ذلك؛ وفي تركيا تشمل الباقات الغداء والعشاء، وتشمل رحلة الأيام السبعة الرحلات الداخلية. الرحلات الجوية الدولية غير مشمولة. قبل الحجز يرسل لكم طوني البرنامج والقائمة الكاملة لما هو مشمول.'],
-      ['كيف أحجز؟', 'راسلوا طوني على واتساب (+34 634 193 106) باسم الرحلة والتواريخ وعددكم. يؤكّد لكم التوفّر وسعرًا ثابتًا ويشرح طريقة الدفع.'],
+      ['كيف أحجز؟', 'راسلوا طوني على واتساب (+34 665 777 507) باسم الرحلة والتواريخ وعددكم. يؤكّد لكم التوفّر وسعرًا ثابتًا ويشرح طريقة الدفع.'],
       ['هل يتوفر طعام حلال؟', 'نعم. في البوسنة والهرسك وتركيا الطعام الحلال هو القاعدة، وفي سريلانكا تتوفر وجبات حلال. وفي المسارات الأخرى أخبروا طوني بما تحتاجونه ليتحقق قبل الحجز.'],
       ['من ينظّم الرحلة؟', 'مشغّل محلي مرخّص في كل بلد. ويتولّى طوني التنسيق معكم بلغتكم (العربية أو الإنجليزية أو الإسبانية) ويبقى جهة تواصلكم طوال الرحلة.'],
     ],
@@ -511,7 +511,7 @@ ${lang === 'es' ? pieEsHTML({ idiomas: LANGS.filter((l) => l !== 'es').map((l) =
   columnas: [
     { t: t.pie.c1, enlaces: t.nav.japon.map(([n, h]) => [esc(n), h]) },
     { t: t.nav.g3, enlaces: t.nav.mas.map(([n, h]) => [esc(n), h]) },
-    { t: t.pie.c2, fija: true, html: `<p>WhatsApp: <a href="${esc(wa(t.msgGeneral))}"><bdi dir="ltr">+34 634 193 106</bdi></a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` },
+    { t: t.pie.c2, fija: true, html: `<p>WhatsApp: <a href="${esc(wa(t.msgGeneral))}"><bdi dir="ltr">+34 665 777 507</bdi></a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` },
   ],
   equipo: equipoHTML({ lang, actual: 'tony' }),
   fin: `<span>© Tony Kansai Guide</span><span>${esc(t.pie.act)}: <bdi dir="ltr">${HOY}</bdi></span>`,

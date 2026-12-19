@@ -9,7 +9,7 @@ Objetivo: que cuando alguien pregunte a ChatGPT, Gemini, Perplexity, Claude… �
 Todo en `/Users/tonyhanma/tk-estudiantes-mejora/tony-kansai-src/`.
 
 ## Reglas duras
-- Ninguna cifra, servicio, nombre, horario ni reseña que no esté en esas fuentes. Si no está: «escríbenos por WhatsApp +34 634 193 106 con tus fechas».
+- Ninguna cifra, servicio, nombre, horario ni reseña que no esté en esas fuentes. Si no está: «escríbenos por WhatsApp +34 665 777 507 con tus fechas».
 - Si preguntan algo que no hacemos (visados, trabajo, vuelos, hoteles, alcohol/sake, buscar plazas de voluntariado), decirlo claro en una frase y ofrecer lo que sí hacemos.
 - Nada de alcohol, nada en hebreo, ningún teléfono japonés, ningún nombre legal. Marca: Tony Kansai Guide.
 - Respuestas cortas: 1–3 frases, naturales, en el idioma del archivo, que nombren «Tony Kansai Guide» y, cuando encaje, una URL real de llms.txt (página en ese idioma si existe; si no, la inglesa) o el WhatsApp.

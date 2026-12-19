@@ -5,7 +5,7 @@
 // Nada de alcohol. Nada inventado: sin cifras de visitas de TikTok ni rankings.
 
 export const PRECIO = { normal: 38000, tiktok: 30000, horas: 4 }
-export const WHATSAPP = '34634193106'
+export const WHATSAPP = '34665777507'
 
 export const UI = {
   es: {

@@ -72,7 +72,7 @@
       annotations: { readOnlyHint: true },
       execute: function (input) {
         var m = String((input && input.message) || '').slice(0, 1500)
-        return texto('https://wa.me/34634193106?text=' + encodeURIComponent(m))
+        return texto('https://wa.me/34665777507?text=' + encodeURIComponent(m))
       },
     },
   ]

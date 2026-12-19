@@ -12,7 +12,7 @@ import { cabeceraEnHTML, cabeceraEnCSS } from './cabecera-en.mjs'
 import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
 
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const PRECIO = { medio: 38000, dia: 58000, max: 6 }
 const RUTA = { es: '/es/calculadora-guia/', en: '/en/private-guide-calculator/', ar: '/ar/private-guide-calculator/' }
 

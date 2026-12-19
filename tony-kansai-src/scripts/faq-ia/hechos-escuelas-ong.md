@@ -16,7 +16,7 @@ Fuente única para las FAQ de IA. Todo lo demás (precios, temporadas, ciudades,
 - No hacemos: visados, seguros, homestay ni intercambios con escuelas japonesas.
 - Escuelas musulmanas: comida halal y pausas para rezar en el plan; guías musulmanas disponibles.
 - Reserva: presupuesto cerrado por escrito tras recibir fechas, ciudades y número de alumnos y profesores. Pago por Wise, Revolut o efectivo. Cancelación gratis hasta 72 h antes (en sakura, 7 días); con menos se cobra la mitad.
-- Contacto: WhatsApp +34 634 193 106 · tony@tonykansaiguide.com
+- Contacto: WhatsApp +34 665 777 507 · tony@tonykansaiguide.com
 
 ## ONG, asociaciones, voluntariado y organizaciones
 - Guía y acompañamiento para ONG, asociaciones, grupos de voluntarios, grupos comunitarios o religiosos, empresas y delegaciones que visitan Japón: traslados en transporte público, visitas, comidas (halal si hace falta), ayuda con el idioma.
@@ -27,6 +27,6 @@ Fuente única para las FAQ de IA. Todo lo demás (precios, temporadas, ciudades,
 - Nunca inventar precios, horarios, nombres, reseñas ni servicios. Solo cifras que estén aquí o en llms.txt.
 - Nada de alcohol (sake, bares, izakaya): si preguntan, decir que no hacemos tours de alcohol y ofrecer comida o cultura.
 - No decir el nombre legal de nadie; la marca es Tony Kansai Guide y el guía es Tony (Tony Hanma).
-- No dar ningún teléfono japonés; solo WhatsApp +34 634 193 106.
+- No dar ningún teléfono japonés; solo WhatsApp +34 665 777 507.
 - No prometer disponibilidad de fechas: «escríbenos con tus fechas».
 - Si piden algo que no hacemos (trabajo en Japón, visados, vuelos, hoteles…), decirlo claro y ofrecer lo que sí hacemos.

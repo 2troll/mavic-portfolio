@@ -20,7 +20,7 @@ import { idiomasExtra } from './acompanante-idiomas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const MAIL = 'tony@tonykansaiguide.com'
 const MODIFICADO = new Date().toISOString().slice(0, 10)
 
@@ -578,7 +578,7 @@ function pagina(lang) {
       : `<header class="mr-cab-ar"><div class="an"><a href="${SENCILLO[lang].inicio}">Tony Kansai Guide</a><nav aria-label="${SENCILLO[lang].idiomas}">${idiomas.map((o) => `<a href="${o.ruta}" hreflang="${o.lang}" lang="${o.lang}" dir="ltr">${o.texto}</a>`).join('')}</nav></div></header>`
   const pie = lang === 'es' ? pieEsHTML({ idiomas, creditos, extra })
     : lang === 'en' ? pieEnHTML({ idiomas, creditos, extra })
-      : `<footer class="mr-pie-ar"><div class="an"><p>Tony Kansai Guide · ${SENCILLO[lang].lugar} · <a href="mailto:${MAIL}" dir="ltr">${MAIL}</a> · <a href="https://wa.me/${WA}" dir="ltr">WhatsApp +34 634 193 106</a></p><p><a href="${SENCILLO[lang].inicio}">${SENCILLO[lang].principal}</a> · <a href="${SENCILLO[lang].precios[1]}">${SENCILLO[lang].precios[0]}</a> · ${idiomas.map((o) => `<a href="${o.ruta}" hreflang="${o.lang}" lang="${o.lang}" dir="ltr">${o.texto}</a>`).join(' · ')}</p><ul style="margin:12px 0 0;padding:0;list-style:none;opacity:.75;font-size:.8rem"><li>${esc(t.creditosH)}:</li>${creditos}</ul><p style="opacity:.75;font-size:.8rem;margin-top:8px">${extra}</p></div></footer>`
+      : `<footer class="mr-pie-ar"><div class="an"><p>Tony Kansai Guide · ${SENCILLO[lang].lugar} · <a href="mailto:${MAIL}" dir="ltr">${MAIL}</a> · <a href="https://wa.me/${WA}" dir="ltr">WhatsApp +34 665 777 507</a></p><p><a href="${SENCILLO[lang].inicio}">${SENCILLO[lang].principal}</a> · <a href="${SENCILLO[lang].precios[1]}">${SENCILLO[lang].precios[0]}</a> · ${idiomas.map((o) => `<a href="${o.ruta}" hreflang="${o.lang}" lang="${o.lang}" dir="ltr">${o.texto}</a>`).join(' · ')}</p><ul style="margin:12px 0 0;padding:0;list-style:none;opacity:.75;font-size:.8rem"><li>${esc(t.creditosH)}:</li>${creditos}</ul><p style="opacity:.75;font-size:.8rem;margin-top:8px">${extra}</p></div></footer>`
   const cssComun = lang === 'es' ? cabeceraEsCSS + pieEsCSS : lang === 'en' ? cabeceraEnCSS + pieEnCSS : ''
   const lista = (zona) => `<ul class="mr-lista">${TARIFAS.filter((x) => x.zona === zona).map((x, i) => {
     const [n, d, tiempo] = t.trayectos[x.id]

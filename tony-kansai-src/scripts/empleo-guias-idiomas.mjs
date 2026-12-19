@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const MAIL = 'tony@tonykansaiguide.com'
 const PUBLICADO = '2026-12-16'
 const CADUCA = '2027-06-30T23:59:00+09:00'

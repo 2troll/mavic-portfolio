@@ -18,7 +18,7 @@ import { E } from './guias-musulmanas-estudio.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const MAIL = 'tony@tonykansaiguide.com'
 const MODIFICADO = '2026-11-26'
 const GSAP_V = '3.15.0'
@@ -248,7 +248,7 @@ function jsonLd(lang, t) {
         availableLanguage: LENGUAS,
         audience: { '@type': 'Audience', audienceType: 'Muslim women, women-only groups and Muslim families' },
         termsOfService: 'Price quoted per group before booking',
-        availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, servicePhone: '+34634193106', availableLanguage: LENGUAS },
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, servicePhone: '+34665777507', availableLanguage: LENGUAS },
       },
       { '@type': 'FAQPage', '@id': url + '#faq', inLanguage: lang, mainEntity: [...t.faq, ...E[lang].faqExtra].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@type': 'BreadcrumbList', itemListElement: [

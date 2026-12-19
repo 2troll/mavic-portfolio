@@ -4,7 +4,7 @@
 // Hasta que Shuhei dé su propio contacto, el LINE es el de trabajo de Tony y el WhatsApp es de prueba.
 
 export const LINE_URL = 'https://line.me/ti/p/HVsSYrtFPd'
-export const WA_NUMERO = '34634193106' // WhatsApp de trabajo de Tony (ya público en la web); icono de prueba
+export const WA_NUMERO = '34665777507' // WhatsApp de trabajo de Tony (ya público en la web); icono de prueba
 
 // Textos de interfaz por idioma
 export const UI = {

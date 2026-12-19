@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const MAIL = 'tony@tonykansaiguide.com'
 // Messenger de la página de Facebook «Tony Kansai Guide» (4-12-2026): en EE. UU. casi nadie usa
 // WhatsApp, y Messenger es lo que tienen a mano. El enlace m.me con el id abre el chat de la página.
@@ -221,7 +221,7 @@ ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
 <p class="garantia">${esc(t.mail)} <a href="mailto:${MAIL}">${MAIL}</a></p>
 </div></section>
 </main>
-<footer><div class="kap">${esc(t.pie.split(':')[0])}: <a href="${t.pieMadrid}">${esc(t.pie.split(': ')[1])}</a> · WhatsApp <a href="${waUrl(t.msg)}">+34 634 193 106</a> · <a href="${MESSENGER}" rel="noopener">Messenger</a> · <a href="${INSTAGRAM}" rel="noopener">Instagram</a></div></footer>
+<footer><div class="kap">${esc(t.pie.split(':')[0])}: <a href="${t.pieMadrid}">${esc(t.pie.split(': ')[1])}</a> · WhatsApp <a href="${waUrl(t.msg)}">+34 665 777 507</a> · <a href="${MESSENGER}" rel="noopener">Messenger</a> · <a href="${INSTAGRAM}" rel="noopener">Instagram</a></div></footer>
 <a class="wa-fijo" href="${waUrl(t.msg)}" rel="noopener">WhatsApp</a>
 </body>
 </html>

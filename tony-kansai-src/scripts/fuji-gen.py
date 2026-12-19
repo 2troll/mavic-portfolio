@@ -11,7 +11,7 @@ import json, sys, pathlib
 PUBLICAR = '--publicar' in sys.argv
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://tonykansaiguide.com'
-WA = '34634193106'
+WA = '34665777507'
 REVOLUT = 'https://revolut.me/73t'  # enlace de cobro del operador (JPY, tarjeta y Apple Pay; verificado 11-12)
 
 # ── DATOS PROVISIONALES ⚠ (cambiar aquí y regenerar) ───────────────────────────────

@@ -1012,7 +1012,7 @@ function pie(lang, t, rutas) {
     columnas: [
       { t: C.pie.c1, enlaces: C.herramientas.map(([n, k]) => [esc(n), enlaceRuta(k, lang)]) },
       { t: C.nav.g3, enlaces: C.mas.map(([n, k]) => [esc(n), enlaceRuta(k, lang)]) },
-      { t: C.pie.c2, fija: true, html: `<p>WhatsApp: <a href="${wa(t.msg)}"><bdi dir="ltr">+34 634 193 106</bdi></a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` },
+      { t: C.pie.c2, fija: true, html: `<p>WhatsApp: <a href="${wa(t.msg)}"><bdi dir="ltr">+34 665 777 507</bdi></a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` },
     ],
     equipo: equipoHTML({ lang, actual: 'tony' }),
     fin: `<span>© Tony Kansai Guide</span><span>${esc(C.pie.act)}: <bdi dir="ltr">${HOY}</bdi></span>`,

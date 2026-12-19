@@ -1,8 +1,8 @@
 // Textos de las subpáginas «Terror real» y «Lugares misteriosos», de sus resúmenes en la página
 // principal de leyendas y de la galería «Tony en los lugares de leyenda», en es/en/ar.
-const WA_ES = 'https://wa.me/34634193106?text=Hola%20Tony%2C%20quiero%20el%20tour%20de%20leyendas'
-const WA_EN = 'https://wa.me/34634193106?text=Hi%20Tony%2C%20I%20would%20like%20the%20legends%20tour'
-const WA_AR = 'https://wa.me/34634193106?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AA%D9%88%D9%86%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B7%D9%8A%D8%B1'
+const WA_ES = 'https://wa.me/34665777507?text=Hola%20Tony%2C%20quiero%20el%20tour%20de%20leyendas'
+const WA_EN = 'https://wa.me/34665777507?text=Hi%20Tony%2C%20I%20would%20like%20the%20legends%20tour'
+const WA_AR = 'https://wa.me/34665777507?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AA%D9%88%D9%86%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B7%D9%8A%D8%B1'
 
 export const RUTAS = {
   terror: { es: 'es/leyendas/terror-real', en: 'en/legends/true-horror-stories', ar: 'ar/asatir/ruab-haqiqi' },

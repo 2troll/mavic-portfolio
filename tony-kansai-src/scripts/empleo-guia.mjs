@@ -14,7 +14,7 @@ import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const MAIL = 'tony@tonykansaiguide.com'
 const PUBLICADO = '2026-11-21'
 const CADUCA = '2027-03-31T23:59:00+09:00'

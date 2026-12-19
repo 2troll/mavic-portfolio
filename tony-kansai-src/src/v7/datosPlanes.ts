@@ -32,7 +32,7 @@ const tg = (usuario: string) => () => `https://t.me/${usuario}`
 const BASE = 'https://tonykansaiguide.com'
 
 export const GUIAS_PLAN: Record<string, GuiaPlan> = {
-  tony: { id: 'tony', ld: `${BASE}/#tony`, contacto: wa('34634193106') },
+  tony: { id: 'tony', ld: `${BASE}/#tony`, contacto: wa('34665777507') },
   larion: { id: 'larion', ld: `${BASE}/#larion`, contacto: tg('Larik_Yokota') },
   mario: { id: 'mario', ld: `${BASE}/private/#mario`, contacto: wa('817089968582') },
   ferhat: { id: 'ferhat', ld: `${BASE}/tr/#ferhat`, contacto: wa('818024786402') },

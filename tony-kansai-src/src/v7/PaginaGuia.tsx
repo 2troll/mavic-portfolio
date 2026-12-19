@@ -109,7 +109,7 @@ declare global {
 
 // ── Utilidades ───────────────────────────────────────────────────────────────
 
-/** Número legible según el país: España +34 634 193 106; Japón +81 XX XXXX XXXX. */
+/** Número legible según el país: España +34 665 777 507; Japón +81 XX XXXX XXXX. */
 function telefono(n: string) {
   return n.startsWith('34') ? `+34 ${n.slice(2, 5)} ${n.slice(5, 8)} ${n.slice(8)}` : `+${n.slice(0, 2)} ${n.slice(2, 4)} ${n.slice(4, 8)} ${n.slice(8)}`
 }
@@ -1157,7 +1157,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Pago', 'Efectivo el día del tour, o por adelantado con Wise o Revolut'],
     ['Cancelación', 'Gratis hasta 72 horas antes; con menos de 72 horas se cobra la mitad'],
     ['Experiencia', 'Más de 25 tours guiados'],
-    ['Contacto', 'WhatsApp +34 634 193 106 · tony@tonykansaiguide.com'],
+    ['Contacto', 'WhatsApp +34 665 777 507 · tony@tonykansaiguide.com'],
   ],
   en: [
     ['Guide', 'Tony Hanma, from Spain, lives in Osaka'],
@@ -1171,7 +1171,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['Payment', 'Cash on the day, or in advance with Wise or Revolut'],
     ['Cancellation', 'Free up to 72 hours before; with less than 72 hours, half the price is charged'],
     ['Experience', 'More than 25 tours guided'],
-    ['Contact', 'WhatsApp +34 634 193 106 · tony@tonykansaiguide.com'],
+    ['Contact', 'WhatsApp +34 665 777 507 · tony@tonykansaiguide.com'],
   ],
   ar: [
     ['المرشد', 'طوني هانما، إسباني مسلم يعيش في أوساكا'],
@@ -1185,7 +1185,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['الدفع', 'نقداً يوم الجولة، أو مسبقاً عبر Wise أو Revolut'],
     ['الإلغاء', 'مجاني حتى ٧٢ ساعة قبل الجولة؛ وقبل أقل من ٧٢ ساعة يُدفع نصف السعر'],
     ['الخبرة', 'أكثر من ٢٥ جولة'],
-    ['التواصل', 'واتساب ‎+34 634 193 106 · tony@tonykansaiguide.com'],
+    ['التواصل', 'واتساب ‎+34 665 777 507 · tony@tonykansaiguide.com'],
   ],
 }
 

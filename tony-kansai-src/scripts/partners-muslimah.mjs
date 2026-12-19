@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const WA = '34634193106'
+const WA = '34665777507'
 const MAIL = 'tony@tonykansaiguide.com'
 const MODIFICADO = '2026-11-27'
 
@@ -163,7 +163,7 @@ const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`
 
 function jsonLd(lang, t) {
   const url = BASE + RUTAS_PM[lang]
-  const org = { '@type': 'Organization', '@id': BASE + '/partners/#htp', name: 'Hanma Travel Partners', url: BASE + '/partners/', email: MAIL, telephone: '+34634193106', parentOrganization: { '@type': 'Organization', name: 'HBH Group', url: 'https://hbh.tonykansaiguide.com/' } }
+  const org = { '@type': 'Organization', '@id': BASE + '/partners/#htp', name: 'Hanma Travel Partners', url: BASE + '/partners/', email: MAIL, telephone: '+34665777507', parentOrganization: { '@type': 'Organization', name: 'HBH Group', url: 'https://hbh.tonykansaiguide.com/' } }
   return { '@context': 'https://schema.org', '@graph': [
     org,
     { '@type': 'WebPage', '@id': url + '#pagina', url, name: t.title, description: t.desc, inLanguage: lang, dateModified: MODIFICADO, about: { '@id': url + '#servicio' } },

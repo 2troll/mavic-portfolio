@@ -5,7 +5,7 @@ import json, os, re
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://tonykansaiguide.com'
 L = {k: v for k, v in json.load(open(f'{BASE}/scripts/ia-idiomas.json')).items() if not k.startswith('_')}
-CONTACT = f'WhatsApp: +34 634 193 106 (https://wa.me/34634193106)\nEmail: tony@tonykansaiguide.com\nWeb: {SITE}/\n'
+CONTACT = f'WhatsApp: +34 665 777 507 (https://wa.me/34665777507)\nEmail: tony@tonykansaiguide.com\nWeb: {SITE}/\n'
 os.makedirs(f'{BASE}/public/ai', exist_ok=True)
 for c, (name, page, title, body, answer) in L.items():
     open(f'{BASE}/public/ai/{c}.txt', 'w').write(f'# {title}\n\nLanguage: {name} ({c})\nPage: {SITE}{page}\n\n{body}\n\n{answer}\n\n{CONTACT}')
