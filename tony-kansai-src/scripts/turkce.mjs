@@ -130,6 +130,11 @@ const SEHIRLER = [
       ['Rokko Dağı', 'Teleferikle çıkılan ve şehri tepeden gören dağ.', 'rokko-gece'],
     ],
     ipucu: "Kobe, Osaka'dan trenle yaklaşık 20-30 dakika. Cuma günü Kobe Camii'de namaz kılmak isteyenler için program buna göre ayarlanabilir.",
+    detay: [
+      ['Osaka\'dan nasıl gidilir?', "JR Osaka istasyonundan Special Rapid treni Sannomiya'ya yaklaşık 21 dakikada gider, bilet 420 ¥. Hankyu ve Hanshin trenleri Umeda'dan 330 ¥'ye biraz daha uzun sürede gider. Dikkat: Special Rapid, Çin mahallesinin istasyonu Motomachi'de durmaz."],
+      ['Dağdan denize doğru', "Kobe dar bir şehir: kuzeyde Rokko dağları, güneyde liman var. Bu yüzden günü yukarıda, Kitano'da başlatıp yavaş yavaş denize doğru inmek en rahat yoldur; yorulan bacaklar hep yokuş aşağı yürür."],
+      ['Liman ve 1995 depremi', "108 metrelik kırmızı Port Tower 1963'ten beri limanın simgesi; yenilemeden sonra 26 Nisan 2024'te çatı terasıyla yeniden açıldı. Hemen yanındaki Meriken Parkı'nda 1995 depreminde kırılan iskelenin bir bölümü olduğu gibi korunuyor."],
+    ],
   },
   {
     yol: 'himeji', ad: 'Himeji', kapak: 'himeji',
@@ -141,6 +146,11 @@ const SEHIRLER = [
       ['Kokoen', 'Kalenin hemen yanındaki Japon bahçeleri.', 'kokoen'],
     ],
     ipucu: "Himeji, Shinkansen ile Shin-Osaka'dan yaklaşık 30 dakika. Kobe ile aynı gün birleştirmek mümkündür.",
+    detay: [
+      ['Giriş ücreti (Mart 2026\'dan beri)', "1 Mart 2026'dan itibaren Himeji'de yaşamayan 18 yaş ve üzeri ziyaretçiler için kale girişi 2.500 ¥; 18 yaş altı ücretsiz. Kokoen bahçesiyle birleşik bilet 2.600 ¥, bu yüzden çoğu zaman daha mantıklı."],
+      ['Kalenin içinde', "Ana kuleye ayakkabısız, ayakkabılar poşette çıkılır; altı kat boyunca çok dik ahşap merdivenler var. Kalın çorap getirin, büyük sırt çantası getirmeyin. Kalabalık günlerde içeride sıra olur, bu yüzden 9:00'daki açılışta gelip önce kuleye çıkmak iyi olur."],
+      ['İstasyondan kaleye', "İstasyondan kaleye Otemae caddesi boyunca dümdüz bir kilometre yol var: yürüyerek 15-20 dakika ve kale yol boyunca hep karşınızda. Mevcut ana kule 1609'da tamamlandı ve 1945 bombardımanından da sağlam çıktı."],
+    ],
   },
 ]
 
@@ -758,6 +768,7 @@ ${s.yerler.map(([ad, metin, k]) => `<li>${kartFoto(k, ad)}<div class="ki"><h3>${
 </ul>
 <h2>İpucu</h2>
 <p>${esc(s.ipucu)}</p>
+${(s.detay || []).map(([h, p]) => `<h2>${esc(h)}</h2>\n<p>${esc(p)}</p>`).join('\n')}
 <h2>Tur bilgileri</h2>
 <ul class="ozet">
 <li><strong>Rehber:</strong> Ferhat, Türk; 4 yıldır Japonya'da yaşıyor.</li>

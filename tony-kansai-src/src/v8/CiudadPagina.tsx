@@ -47,6 +47,7 @@ import { respuestaDeCiudad } from '../v7/datosRespuestas'
 import { SeccionesRespuesta } from '../v7/PaginaRespuesta'
 import { ToursNuevos } from '../v7/ToursNuevos'
 import { VentajasEnGuia, HerramientasEnGuia } from '../v7/KitGuia'
+import { GUIA_LOCAL } from './guiaLocal'
 
 // ── Franja de venta (25-11-2026) ─────────────────────────────────────────────
 // Clarity: ChatGPT manda la gente a /es/kyoto/ y /en/kyoto/; llegan informados y
@@ -364,6 +365,20 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
               <PreciosPorTemporada tramo={tramo} lang={lang} />
               <Link className="v7-boton v7-boton-sec" to={`${PAGINA_DIA[prefijo]}#${c.itinerario}`}>{et.verDia}</Link>
             </div>
+          </section>
+        )}
+
+        {/* Guía local propia de la ciudad (guiaLocal.ts): texto que no comparte ninguna
+            otra página, para que Kobe y Himeji no sean la misma plantilla. */}
+        {GUIA_LOCAL[c.id] && (
+          <section className="v7-seccion v8-guia-local">
+            <h2>{GUIA_LOCAL[c.id]!.titulo[lang]}</h2>
+            {GUIA_LOCAL[c.id]!.bloques.map((b) => (
+              <div key={b.h.en}>
+                <h3>{b.h[lang]}</h3>
+                <p>{b.p[lang]}</p>
+              </div>
+            ))}
           </section>
         )}
 

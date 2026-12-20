@@ -29,6 +29,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
+import { mestoBloque } from './kndr-mesto.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -706,9 +707,8 @@ ${ctaBloque(waTur)}`)}
 <li><span>Сопровождающий</span><b>Макс</b></li>
 </ul>
 </div></section>
-${comoBloque}
 ${grupoBloque}
-${galeriaBloque}
+${mestoBloque(t.yol, esc)}
 <section><div class="kap dos">
 <div style="display:grid;gap:14px"><h2>Программа</h2><ol class="prog">${t.programa.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
 <p class="nota">Программу по дням подтверждает туроператор; порядок экскурсий может меняться.</p></div>
@@ -742,11 +742,9 @@ ${o.secciones.slice(0, 2).map(([h, txt]) => `<h2>${esc(h)}</h2>${txt === null ? 
 ${grupoBloque}
 <section><div class="kap">
 ${o.secciones.slice(2).map(([h, txt]) => `<h2>${esc(h)}</h2>${txt === null ? precios : `<p style="max-width:68ch">${esc(txt)}</p>`}`).join('\n')}
-<h2>Ближайшие туры с Максом</h2>
-${tablo}
+${o.secciones.some(([, txt]) => txt === null) ? '' : `<h2>Ближайшие туры с Максом</h2>\n${tablo}`}
 ${ctaBloque()}
-</div></section>
-${comoBloque}`
+</div></section>`
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
