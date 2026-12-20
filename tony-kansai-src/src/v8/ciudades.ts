@@ -483,8 +483,48 @@ const GRANDE: Partial<Record<Lengua, PreguntaCiudad>> = {
 }
 /** Preguntas tal como se ven en la página (las del JSON-LD, sin techos). */
 export function faqCiudadVisible(id: CiudadId, lang: Lengua, guia: 'tony' | 'larion'): PreguntaCiudad[] {
-  return faqCiudad(id, lang, guia).map((f) =>
+  const base = faqCiudad(id, lang, guia).map((f) =>
     guia === 'tony' && /más de 6|more than 6|أكثر من ستة/.test(f.q) && GRANDE[lang] ? GRANDE[lang]! : { q: f.q, a: sinTecho(f.a, lang) })
+  if (guia !== 'tony') return base
+  const extra = [...(['osaka', 'kyoto', 'nara', 'kobe'].includes(id) ? [INVIERNO_VISIBLE] : []), ...(FAQ_EXTRA_VISIBLE[id] ?? [])].map((x) => ({ q: x.q[lang], a: x.a[lang] }))
+  return [...base, ...extra]
+}
+
+/** Preguntas que solo se ven en la página (20-12-2026), no en el FAQPage: datos
+ *  comprobados (himejicastle.jp, gltjp.com, mt-shosha.info) y precios de llms.txt. */
+type PreguntaT = { q: T; a: T }
+const INVIERNO_VISIBLE: PreguntaT = {
+  q: t('¿Cuánto cuesta el guía en invierno?', 'How much is the guide in winter?', 'كم سعر المرشد في الشتاء؟', 'Сколько стоит гид зимой?'),
+  a: t('Del 13 de diciembre al 28 de febrero: medio día 39.999 ¥ y día completo 59.999 ¥ por grupo de hasta 6, no por persona. En sakura (1 de marzo – 25 de abril) y en otoño (20 de octubre – 12 de diciembre) el precio sube; el resto del año es 38.000 / 58.000 ¥.',
+    'From 13 December to 28 February: half day ¥39,999 and full day ¥59,999 per group of up to 6, not per person. In cherry blossom season (1 March – 25 April) and autumn (20 October – 12 December) the price is higher; the rest of the year it is ¥38,000 / ¥58,000.',
+    'من ١٣ ديسمبر إلى ٢٨ فبراير: نصف يوم ٣٩٬٩٩٩ ين ويوم كامل ٥٩٬٩٩٩ ين لكل مجموعة حتى ٦ أشخاص، لا للشخص. في موسم الساكورا (١ مارس – ٢٥ أبريل) والخريف (٢٠ أكتوبر – ١٢ ديسمبر) يرتفع السعر، وبقية السنة ٣٨٬٠٠٠ / ٥٨٬٠٠٠ ين.',
+    'С 13 декабря по 28 февраля: полдня 39 999 ¥ и целый день 59 999 ¥ за группу до 6 человек, а не с человека. В сезон сакуры (1 марта – 25 апреля) и осенью (20 октября – 12 декабря) цена выше; в остальное время 38 000 / 58 000 ¥.'),
+}
+const FAQ_EXTRA_VISIBLE: Partial<Record<CiudadId, PreguntaT[]>> = {
+  kobe: [
+    { q: t('¿Cómo se va de Osaka a Kobe?', 'How do you get from Osaka to Kobe?', 'كيف نذهب من أوساكا إلى كوبي؟', 'Как доехать из Осаки в Кобе?'),
+      a: t('En tren JR Special Rapid desde la estación de Osaka a Sannomiya: unos 21 minutos y 420 ¥. Hankyu y Hanshin salen de Umeda por 330 ¥.',
+        'By JR Special Rapid from Osaka Station to Sannomiya: about 21 minutes and ¥420. Hankyu and Hanshin leave from Umeda for ¥330.',
+        'بقطار JR Special Rapid من محطة أوساكا إلى سانّوميا: نحو ٢١ دقيقة و٤٢٠ يناً. قطارات هانكيو وهانشين من أوميدا بـ٣٣٠ يناً.',
+        'Поездом JR Special Rapid от станции Осака до Санномии: около 21 минуты и 420 иен. Hankyu и Hanshin идут из Умэды за 330 иен.') },
+    { q: t('¿Se puede visitar la mezquita de Kobe?', 'Can you visit Kobe Mosque?', 'هل يمكن زيارة مسجد كوبي؟', 'Можно ли посетить мечеть Кобе?'),
+      a: t('Sí, fuera de las horas de oración y con brazos y piernas cubiertos; las mujeres con pañuelo. Es la primera mezquita de Japón, abierta en 1935.',
+        'Yes, outside prayer times and with arms and legs covered; women wear a headscarf. It is Japan\'s first mosque, opened in 1935.',
+        'نعم، خارج أوقات الصلاة وبلباس يغطي الذراعين والساقين، والنساء بحجاب. إنه أول مسجد في اليابان، افتُتح عام ١٩٣٥.',
+        'Да, вне времени намаза, в одежде, закрывающей руки и ноги; женщины в платке. Это первая мечеть Японии, открыта в 1935 году.') },
+  ],
+  himeji: [
+    { q: t('¿Cuánto cuesta la entrada al castillo de Himeji?', 'How much is Himeji Castle admission?', 'كم سعر دخول قلعة هيميجي؟', 'Сколько стоит вход в замок Химэдзи?'),
+      a: t('Desde el 1 de marzo de 2026, 2.500 ¥ para mayores de 18 que no viven en Himeji; los menores de 18 entran gratis. Con el jardín Kōko-en, 2.600 ¥. La entrada no va incluida en el precio del guía.',
+        'Since 1 March 2026, ¥2,500 for anyone 18 or over who does not live in Himeji; under-18s go free. With Kōko-en Garden, ¥2,600. Admission is not included in the guide\'s price.',
+        'منذ ١ مارس ٢٠٢٦: ٢٥٠٠ ين لمن عمره ١٨ فأكثر ولا يسكن في هيميجي، ومن هم دون ١٨ مجاناً. مع حديقة كوكو-إن ٢٦٠٠ ين. التذكرة غير مشمولة في سعر المرشد.',
+        'С 1 марта 2026 года 2500 иен для всех от 18 лет, кто не живёт в Химэдзи; до 18 лет бесплатно. С садом Кокоэн 2600 иен. Билет не входит в цену гида.') },
+    { q: t('¿Cuánto se tarda de Osaka a Himeji?', 'How long from Osaka to Himeji?', 'كم تستغرق الرحلة من أوساكا إلى هيميجي؟', 'Сколько ехать из Осаки в Химэдзи?'),
+      a: t('En tren bala desde Shin-Osaka, entre 23 y 30 minutos; en el JR Special Rapid desde la estación de Osaka, alrededor de una hora y bastante más barato.',
+        'By bullet train from Shin-Osaka, 23 to 30 minutes; by JR Special Rapid from Osaka Station, about an hour and much cheaper.',
+        'بالقطار السريع من شين-أوساكا بين ٢٣ و٣٠ دقيقة، وبقطار JR Special Rapid من محطة أوساكا نحو ساعة وبسعر أقل بكثير.',
+        'На синкансэне от Син-Осаки 23–30 минут; на JR Special Rapid от станции Осака около часа и намного дешевле.') },
+  ],
 }
 
 /** FAQPage para Google y los asistentes: las mismas preguntas que se ven en la página. */
