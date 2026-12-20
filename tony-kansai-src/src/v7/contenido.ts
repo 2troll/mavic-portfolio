@@ -96,9 +96,9 @@ export const WISE_TONY = 'https://wise.com/pay/me/amirk1643'
 export const REVOLUT_TONY = ''
 export const PAYPAY_TONY = ''
 export const PAGAR: Record<string, { boton: string; wise: string; nota: string }> = {
-  es: { boton: 'Pagar por adelantado', wise: 'Wise (con cuenta Wise)', nota: 'Si pagas por adelantado, hazlo solo cuando hayamos confirmado la fecha por WhatsApp.' },
-  en: { boton: 'Pay in advance', wise: 'Wise (Wise account)', nota: 'If you pay in advance, do it only once we have confirmed your date on WhatsApp.' },
-  ar: { boton: 'ادفع مسبقاً', wise: 'Wise (لأصحاب حساب Wise)', nota: 'إن دفعت مسبقاً، فادفع فقط بعد تأكيد الموعد عبر واتساب.' },
+  es: { boton: 'Pagar por adelantado', wise: 'Wise (con cuenta Wise)', nota: 'Para reservar la fecha se pagan 5.000 ¥ por adelantado (Wise o Revolut), que se descuentan del total; el resto se paga en efectivo, en yenes, el día del tour. Paga solo cuando hayamos confirmado la fecha por WhatsApp.' },
+  en: { boton: 'Pay in advance', wise: 'Wise (Wise account)', nota: 'To book your date you pay a 5,000 yen booking fee in advance (Wise or Revolut), deducted from your total; the rest is paid in cash, in yen, on the day of the tour. Pay only once we have confirmed your date on WhatsApp.' },
+  ar: { boton: 'ادفع مسبقاً', wise: 'Wise (لأصحاب حساب Wise)', nota: 'لحجز الموعد تدفع 5,000 ين مسبقاً (عبر Wise أو Revolut) وتُخصم من المبلغ الإجمالي، والباقي يُدفع نقداً بالين يوم الجولة. ادفع فقط بعد تأكيد الموعد عبر واتساب.' },
 }
 /** Contacto de Larion: Telegram, no WhatsApp (los clientes rusohablantes no usan
  *  WhatsApp). La cuenta es de Tony, que coordina y contesta por Larion; su nombre

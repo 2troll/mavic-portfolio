@@ -495,10 +495,10 @@ export function faqCiudadVisible(id: CiudadId, lang: Lengua, guia: 'tony' | 'lar
 type PreguntaT = { q: T; a: T }
 const INVIERNO_VISIBLE: PreguntaT = {
   q: t('¿Cuánto cuesta el guía en invierno?', 'How much is the guide in winter?', 'كم سعر المرشد في الشتاء؟', 'Сколько стоит гид зимой?'),
-  a: t('Del 13 de diciembre al 28 de febrero: medio día 39.999 ¥ y día completo 59.999 ¥ por grupo de hasta 6, no por persona. En sakura (1 de marzo – 25 de abril) y en otoño (20 de octubre – 12 de diciembre) el precio sube; el resto del año es 38.000 / 58.000 ¥.',
-    'From 13 December to 28 February: half day ¥39,999 and full day ¥59,999 per group of up to 6, not per person. In cherry blossom season (1 March – 25 April) and autumn (20 October – 12 December) the price is higher; the rest of the year it is ¥38,000 / ¥58,000.',
-    'من ١٣ ديسمبر إلى ٢٨ فبراير: نصف يوم ٣٩٬٩٩٩ ين ويوم كامل ٥٩٬٩٩٩ ين لكل مجموعة حتى ٦ أشخاص، لا للشخص. في موسم الساكورا (١ مارس – ٢٥ أبريل) والخريف (٢٠ أكتوبر – ١٢ ديسمبر) يرتفع السعر، وبقية السنة ٣٨٬٠٠٠ / ٥٨٬٠٠٠ ين.',
-    'С 13 декабря по 28 февраля: полдня 39 999 ¥ и целый день 59 999 ¥ за группу до 6 человек, а не с человека. В сезон сакуры (1 марта – 25 апреля) и осенью (20 октября – 12 декабря) цена выше; в остальное время 38 000 / 58 000 ¥.'),
+  a: t('Del 13 de diciembre al 28 de febrero: medio día 38.000 ¥ y día completo 58.000 ¥ por grupo de hasta 6, no por persona. En sakura (1 de marzo – 25 de abril) y en otoño (20 de octubre – 12 de diciembre) el precio sube; el resto del año es 38.000 / 58.000 ¥.',
+    'From 13 December to 28 February: half day ¥38,000 and full day ¥58,000 per group of up to 6, not per person. In cherry blossom season (1 March – 25 April) and autumn (20 October – 12 December) the price is higher; the rest of the year it is ¥38,000 / ¥58,000.',
+    'من ١٣ ديسمبر إلى ٢٨ فبراير: نصف يوم ٣٨٬٠٠٠ ين ويوم كامل ٥٨٬٠٠٠ ين لكل مجموعة حتى ٦ أشخاص، لا للشخص. في موسم الساكورا (١ مارس – ٢٥ أبريل) والخريف (٢٠ أكتوبر – ١٢ ديسمبر) يرتفع السعر، وبقية السنة ٣٨٬٠٠٠ / ٥٨٬٠٠٠ ين.',
+    'С 13 декабря по 28 февраля: полдня 38 000 ¥ и целый день 58 000 ¥ за группу до 6 человек, а не с человека. В сезон сакуры (1 марта – 25 апреля) и осенью (20 октября – 12 декабря) цена выше; в остальное время 38 000 / 58 000 ¥.'),
 }
 const FAQ_EXTRA_VISIBLE: Partial<Record<CiudadId, PreguntaT[]>> = {
   kobe: [

@@ -439,7 +439,7 @@ ${extras.length ? `<div class="pn-x"><p>${esc(t.extrasT)}</p><div>${extras.map((
           ...filas.map(ofertaGuia),
           // Precio de cada temporada con su próxima ventana de fechas (validFrom/validThrough),
           // para que buscadores e IAs no den solo la tarifa base.
-          ...TEMPORADAS_PRECIO.filter((x) => x.recargo > 0 && x.md).flatMap((x) => {
+          ...TEMPORADAS_PRECIO.filter((x) => (x.recargo > 0 || x.fijo) && x.md).flatMap((x) => {
             const v = proximaVentana(x.md, HOY)
             const f = filaTemporada(PRECIO_RUTA, x)
             const tt = TXT_TEMPORADAS[lang]

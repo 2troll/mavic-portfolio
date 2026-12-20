@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "business": "Tony Kansai Guide",
   "guide": "Tony Hanma (private tour guide based in Osaka, Japan)",
   "languages": [
@@ -35,9 +35,9 @@
       },
       "surcharge_percent": 20,
       "prices_jpy": {
-        "half_day_4h": 45000,
-        "full_day_8h": 70000,
-        "long_day_trip_from": 85000
+        "half_day_4h": 43000,
+        "full_day_8h": 65000,
+        "long_day_trip_from": 82000
       }
     },
     {
@@ -50,9 +50,9 @@
       },
       "surcharge_percent": 15,
       "prices_jpy": {
-        "half_day_4h": 44000,
-        "full_day_8h": 67000,
-        "long_day_trip_from": 81000
+        "half_day_4h": 42000,
+        "full_day_8h": 62000,
+        "long_day_trip_from": 78000
       }
     },
     {
@@ -63,11 +63,11 @@
         "start": "2026-12-13",
         "end": "2027-02-28"
       },
-      "surcharge_percent": 10,
+      "surcharge_percent": 0,
       "prices_jpy": {
-        "half_day_4h": 39999,
-        "full_day_8h": 59999,
-        "long_day_trip_from": 77000
+        "half_day_4h": 38000,
+        "full_day_8h": 58000,
+        "long_day_trip_from": 70000
       }
     },
     {

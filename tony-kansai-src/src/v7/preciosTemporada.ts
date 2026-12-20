@@ -9,6 +9,8 @@
 // Las fechas son las mismas ventanas que usa la web para la caída y los avisos
 // de temporada (public/caida.js). Lo leen PaginaGuia.tsx (portada) y
 // scripts/precios.mjs (/es/precios/, /en/prices/, /ar/prices/).
+// Tabla del 15-12-2026 (Tony: «estamos abusando con los precios»): invierno = normal
+// (38/58/70 mil ¥); otoño 42/62/78 y sakura 43/65/82 mil ¥. Manda sobre lo de arriba.
 // Sin imports: scripts/precios.mjs lo carga desde Node, que no resuelve imports sin extensión.
 
 export type IdTemporadaPrecio = 'sakura' | 'otono' | 'invierno' | 'normal'
@@ -24,13 +26,13 @@ export const TEMPORADAS_PRECIO: {
   /** Ventana en formato MM-DD (inicio, fin), para datos que leen máquinas (JSON-LD, /prices.json). */
   md?: [string, string]
 }[] = [
-  { id: 'sakura', recargo: 0.2, fijo: { 38000: 45000, 58000: 70000, 70000: 85000 }, emoji: '🌸', md: ['03-01', '04-25'],
+  { id: 'sakura', recargo: 0.2, fijo: { 38000: 43000, 58000: 65000, 70000: 82000 }, emoji: '🌸', md: ['03-01', '04-25'],
     nombre: { es: 'Sakura · temporada alta', en: 'Cherry blossom · peak season', ar: 'موسم الساكورا · ذروة الموسم' },
     fechas: { es: '1 de marzo – 25 de abril', en: '1 March – 25 April', ar: '1 مارس – 25 أبريل' } },
-  { id: 'otono', recargo: 0.15, fijo: { 38000: 44000, 58000: 67000, 70000: 81000 }, emoji: '🍁', md: ['10-20', '12-12'],
+  { id: 'otono', recargo: 0.15, fijo: { 38000: 42000, 58000: 62000, 70000: 78000 }, emoji: '🍁', md: ['10-20', '12-12'],
     nombre: { es: 'Otoño · hojas rojas', en: 'Autumn leaves', ar: 'الخريف · الأوراق الحمراء' },
     fechas: { es: '20 de octubre – 12 de diciembre', en: '20 October – 12 December', ar: '20 أكتوبر – 12 ديسمبر' } },
-  { id: 'invierno', recargo: 0.1, fijo: { 38000: 39999, 58000: 59999 }, emoji: '❄️', md: ['12-13', '02-28'],
+  { id: 'invierno', recargo: 0, fijo: { 38000: 38000, 58000: 58000, 70000: 70000 }, emoji: '❄️', md: ['12-13', '02-28'],
     nombre: { es: 'Invierno', en: 'Winter', ar: 'الشتاء' },
     fechas: { es: '13 de diciembre – 28 de febrero', en: '13 December – 28 February', ar: '13 ديسمبر – 28 فبراير' } },
   { id: 'normal', recargo: 0, emoji: '☀️',
@@ -67,18 +69,18 @@ export const filaTemporada = (base: { medio: number; completo: number; lejos: nu
 }
 
 /** Condiciones de temporada alta (sakura). */
-export const CONDICIONES_SAKURA = { horaExtra: 8000, deposito: 30, cancelacionDias: 7 }
+export const CONDICIONES_SAKURA = { horaExtra: 8000, deposito: 0, fee: 5000, cancelacionDias: 7 }
 
 export const TXT_TEMPORADAS: Record<'es' | 'en' | 'ar', { titulo: string; temporada: string; fechas: string; medio: string; completo: string; lejos: string; nota: string; condiciones: string }> = {
   es: { titulo: 'Precio según la temporada', temporada: 'Temporada', fechas: 'Fechas', medio: 'Medio día (4 h)', completo: 'Día completo (8 h)', lejos: 'Excursión lejana (desde)',
     nota: 'Precio por grupo de hasta 6 personas, no por persona. Cuenta la fecha del tour. En sakura y en otoño Kansai se llena: reserva con tiempo.',
-    condiciones: 'Condiciones de temporada alta (sakura, 1 de marzo – 25 de abril): hora extra 8.000 ¥, depósito del 30 % para confirmar la fecha y cancelación gratuita hasta 7 días antes del tour.' },
+    condiciones: 'Condiciones de temporada alta (sakura, 1 de marzo – 25 de abril): hora extra 8.000 ¥, 5.000 ¥ por adelantado para confirmar la fecha (se descuentan del total; el resto, en efectivo el día) y cancelación gratuita hasta 7 días antes del tour.' },
   en: { titulo: 'Price by season', temporada: 'Season', fechas: 'Dates', medio: 'Half day (4 h)', completo: 'Full day (8 h)', lejos: 'Day trip further away (from)',
     nota: 'Price per group of up to 6 people, not per person. The tour date decides the season. Cherry blossom and autumn book up fast.',
-    condiciones: 'Peak-season terms (cherry blossom, 1 March – 25 April): extra hour ¥8,000, 30 % deposit to confirm the date, and free cancellation up to 7 days before the tour.' },
+    condiciones: 'Peak-season terms (cherry blossom, 1 March – 25 April): extra hour ¥8,000, a ¥5,000 booking fee to confirm the date (deducted from the total; the rest in cash on the day), and free cancellation up to 7 days before the tour.' },
   ar: { titulo: 'السعر حسب الموسم', temporada: 'الموسم', fechas: 'التواريخ', medio: 'نصف يوم (4 ساعات)', completo: 'يوم كامل (8 ساعات)', lejos: 'رحلة بعيدة (ابتداءً من)',
     nota: 'السعر للمجموعة حتى 6 أشخاص، وليس للشخص. يُحتسب الموسم حسب تاريخ الجولة. موسما الساكورا والخريف يمتلئان بسرعة.',
-    condiciones: 'شروط ذروة الموسم (الساكورا، 1 مارس – 25 أبريل): الساعة الإضافية \u2066¥8,000\u2069، عربون 30 % لتأكيد الموعد، والإلغاء مجاني حتى 7 أيام قبل الجولة.' },
+    condiciones: 'شروط ذروة الموسم (الساكورا، 1 مارس – 25 أبريل): الساعة الإضافية \u2066¥8,000\u2069، رسوم حجز ⁦¥5,000⁩ لتأكيد الموعد (تُخصم من الإجمالي، والباقي نقداً يوم الجولة)، والإلغاء مجاني حتى 7 أيام قبل الجولة.' },
 }
 
 /** Ruso (página de Larion, /ru/): mismas temporadas y precios (Tony, 3-12-2026:
@@ -94,5 +96,5 @@ export const TEMPORADAS_RU: Record<IdTemporadaPrecio, { nombre: string; fechas: 
 export const TXT_TEMPORADAS_RU = {
   titulo: 'Цена по сезонам', temporada: 'Сезон', fechas: 'Даты', medio: 'Полдня (4 ч)', completo: 'Целый день (8 ч)', lejos: 'Дальняя поездка (от)',
   nota: 'Цена за группу до 6 человек, а не с человека. Сезон определяется датой экскурсии. В сезон сакуры и осенью Кансай заполняется быстро — бронируйте заранее.',
-  condiciones: 'Условия высокого сезона (сакура, 1 марта – 25 апреля): дополнительный час 8000 ¥, предоплата 30 % для подтверждения даты и бесплатная отмена не позднее чем за 7 дней до экскурсии.',
+  condiciones: 'Условия высокого сезона (сакура, 1 марта – 25 апреля): дополнительный час 8000 ¥, сбор за бронирование 5000 ¥ для подтверждения даты (вычитается из общей суммы, остальное наличными в день экскурсии) и бесплатная отмена не позднее чем за 7 дней до экскурсии.',
 }
