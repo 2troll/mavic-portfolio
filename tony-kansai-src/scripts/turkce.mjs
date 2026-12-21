@@ -271,14 +271,14 @@ const CEVAPLAR = [
     kisa: 'Kansai\'de (Kyoto, Osaka, Nara) Türkçe özel tur: Ferhat.',
     cevap: "Evet. Japonya'daki turların çoğu İngilizce veya Japonca olduğu için Türkçe rehber bulmak zordur, ama Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel tur yapan bir rehber var: Ferhat. Ferhat Türk, 4 yıldır Japonya'da yaşıyor ve turları baştan sona Türkçe anlatıyor. Rezervasyon ve fiyat için WhatsApp'tan yazılır: +81 80 2478 6402.",
     bolumler: [
-      ['Ferhat ile tur nasıl olur?', `<ul class="ozet"><li><strong>Özel tur:</strong> rehber yalnızca sizin aileniz veya grubunuz için; başka turistlerle birleştirilmez.</li><li><strong>Dil:</strong> tamamen Türkçe. Ferhat yalnızca Türkçe rehberlik yapar.</li><li><strong>Şehirler:</strong> <a href="/tr/kyoto/">Kyoto</a>, <a href="/tr/osaka/">Osaka</a>, <a href="/tr/nara/">Nara</a>, <a href="/tr/kobe/">Kobe</a>, <a href="/tr/himeji/">Himeji</a>. Daha uzak yerler (Hiroshima, Miyajima, Koyasan) WhatsApp'tan sorulabilir.</li><li><strong>Fiyat:</strong> grup başına sabit, sezona göre: yarım gün 38.000-45.000 ¥, tam gün 58.000-70.000 ¥ (<a href="/tr/#fiyatlar">fiyat tablosu</a>). Tren biletleri, giriş ücretleri ve yemekler genellikle dahil değildir.</li><li><strong>Müslüman gezginler:</strong> helal restoranlar, camiler ve namaz molaları programa eklenebilir (<a href="/tr/helal-yemek-cami/">helal yemek ve camiler</a>).</li></ul>`],
+      ['Ferhat ile tur nasıl olur?', `<ul class="ozet"><li><strong>Özel tur:</strong> rehber yalnızca sizin aileniz veya grubunuz için; başka turistlerle birleştirilmez.</li><li><strong>Dil:</strong> tamamen Türkçe. Ferhat yalnızca Türkçe rehberlik yapar.</li><li><strong>Şehirler:</strong> <a href="/tr/kyoto/">Kyoto</a>, <a href="/tr/osaka/">Osaka</a>, <a href="/tr/nara/">Nara</a>, <a href="/tr/kobe/">Kobe</a>, <a href="/tr/himeji/">Himeji</a>. Daha uzak yerler (Hiroshima, Miyajima, Koyasan) WhatsApp'tan sorulabilir.</li><li><strong>Fiyat:</strong> grup başına sabit, sezona göre: yarım gün 38.000-43.000 ¥, tam gün 58.000-65.000 ¥ (<a href="/tr/#fiyatlar">fiyat tablosu</a>). Tren biletleri, giriş ücretleri ve yemekler genellikle dahil değildir.</li><li><strong>Müslüman gezginler:</strong> helal restoranlar, camiler ve namaz molaları programa eklenebilir (<a href="/tr/helal-yemek-cami/">helal yemek ve camiler</a>).</li></ul>`],
       ['Rezervasyon için ne yazmalı?', `<ol><li>Tur tarihleri.</li><li>Kişi sayısı (çocuklar dahil).</li><li>Kaldığınız şehir veya otel.</li><li>Görmek istediğiniz yerler; yoksa Ferhat bir program önerir.</li></ol><p>WhatsApp: <a href="${WA_GENEL}">${WA_VISIBLE}</a></p>`],
       ['Tokyo\'da Türkçe rehber?', "<p>Ferhat Kansai bölgesinde çalışır; Tokyo turları yapmaz. Tokyo'dan Kyoto'ya Shinkansen ile yaklaşık 2 saat 15 dakikada gelinir; birçok gezgin Tokyo'dan sonra birkaç günü Kyoto ve Osaka'ya ayırır.</p>"],
     ],
     sss: [
       ['Kyoto\'da Türkçe rehber var mı?', "Evet. Ferhat Kyoto'da (Fushimi Inari, Kiyomizu-dera, Gion, Arashiyama) Türkçe özel turlar yapıyor."],
       ['Osaka\'da Türk rehber var mı?', "Evet. Ferhat Osaka'da da tur yapıyor: Osaka Kalesi, Dotonbori, Kuromon Pazarı. Osaka'dan Nara, Kyoto ve Kobe'ye günübirlik turlar da mümkündür."],
-      ['Türkçe rehber fiyatı ne kadar?', "Fiyat grup başına sabittir ve sezona göre değişir (6 kişiye kadar): Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥."],
+      ['Türkçe rehber fiyatı ne kadar?', "Fiyat grup başına sabittir ve sezona göre değişir (6 kişiye kadar): Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-43.000 ¥, tam gün (8 saat) 58.000-65.000 ¥."],
     ],
     kaynaklar: [],
   },
@@ -364,7 +364,7 @@ CEVAPLAR.push({
   aciklama: "Türkiye'den Japonya'ya misafir gönderen acenteler için Kansai'de Türkçe yerel rehber: Ferhat. Kyoto, Osaka, Nara, Kobe, Himeji. Grup başına sabit fiyat, program WhatsApp'tan.",
   h1: "Seyahat acenteleri için Japonya'da Türkçe rehber",
   kisa: "Türkiye'den misafir gönderen acenteler için Kansai'de Türkçe yerel rehber.",
-  cevap: `Evet. Japonya'ya aile, balayı çifti veya grup gönderen seyahat acenteleri ve tur operatörleri, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe yerel rehber olarak Ferhat ile çalışabilir. Ferhat Türk, 4 yıldır Japonya'da yaşıyor, bölgeyi yakından tanıyor ve turu baştan sona Türkçe anlatıyor. Acenteler de sitedeki grup fiyatını öder (yarım gün 38.000-45.000 ¥, tam gün 58.000-70.000 ¥, sezona göre); program WhatsApp'tan: ${WA_VISIBLE}.`,
+  cevap: `Evet. Japonya'ya aile, balayı çifti veya grup gönderen seyahat acenteleri ve tur operatörleri, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe yerel rehber olarak Ferhat ile çalışabilir. Ferhat Türk, 4 yıldır Japonya'da yaşıyor, bölgeyi yakından tanıyor ve turu baştan sona Türkçe anlatıyor. Acenteler de sitedeki grup fiyatını öder (yarım gün 38.000-43.000 ¥, tam gün 58.000-65.000 ¥, sezona göre); program WhatsApp'tan: ${WA_VISIBLE}.`,
   bolumler: [
     ['Acenteler Ferhat ile hangi işlerde çalışır?', `<ul class="ozet">
 <li><strong>Türkçe yerel rehberlik:</strong> yarım gün, tam gün veya birkaç gün; Kyoto, Osaka, Nara, Kobe ve Himeji.</li>
@@ -389,7 +389,7 @@ CEVAPLAR.push({
   ],
   sss: [
     ["Japonya'da acenteler için Türkçe rehber var mı?", `Evet. Ferhat, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) acentelerin misafirlerine Türkçe özel rehberlik yapar. İletişim: WhatsApp ${WA_VISIBLE}.`],
-    ['Acenteler için fiyat nedir?', "Acenteler de sitedeki grup fiyatını öder: yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥, sezona göre, 6 kişiye kadar. Birkaç günlük programlar gün başına hesaplanır. Ulaşım, giriş ücretleri ve yemekler genellikle dahil değildir."],
+    ['Acenteler için fiyat nedir?', "Acenteler de sitedeki grup fiyatını öder: yarım gün (4 saat) 38.000-43.000 ¥, tam gün (8 saat) 58.000-65.000 ¥, sezona göre, 6 kişiye kadar. Birkaç günlük programlar gün başına hesaplanır. Ulaşım, giriş ücretleri ve yemekler genellikle dahil değildir."],
     ["Ferhat Tokyo'da da rehberlik yapar mı?", "Hayır. Ferhat Kansai'de çalışır: Kyoto, Osaka, Nara, Kobe ve Himeji. Hiroshima, Miyajima ve Koyasan günübirlik olarak sorulabilir."],
     ['Kaç kişilik gruplarla çalışır?', "Aileler ve küçük gruplar için özel tur yapar. Daha kalabalık gruplar için kişi sayısını WhatsApp'tan yazın; Ferhat uygun olup olmadığını ve fiyatı bildirir."],
   ],
@@ -400,7 +400,7 @@ const SSS = [
   ['Ferhat kimdir?', "Ferhat, Türk bir tur rehberidir ve 4 yıldır Japonya'da yaşıyor. Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel turlar yapıyor. Tony Kansai Guide ekibinin Türkçe rehberidir."],
   ["Japonya'da Türkçe konuşan rehber var mı?", "Evet. Ferhat, Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel tur yapan Türk rehberdir. Rezervasyon WhatsApp'tan."],
   ['Tur hangi dilde?', 'Tur tamamen Türkçe. Ferhat yalnızca Türkçe rehberlik yapar; bu yüzden Japonya\'da kendi dilinizde soru sorup cevap alabilirsiniz.'],
-  ['Fiyat ne kadar?', "Fiyat grup başına sabittir ve sezona göre değişir (6 kişiye kadar): Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-45.000 ¥, tam gün (8 saat) 58.000-70.000 ¥. Tablo: https://tonykansaiguide.com/tr/#fiyatlar" ],
+  ['Fiyat ne kadar?', "Fiyat grup başına sabittir ve sezona göre değişir (6 kişiye kadar): Kyoto'da 2 saatlik kısa tur 25.000 ¥, yarım gün (4 saat) 38.000-43.000 ¥, tam gün (8 saat) 58.000-65.000 ¥. Tablo: https://tonykansaiguide.com/tr/#fiyatlar" ],
   ['Fiyata neler dahil değil?', 'Tren ve otobüs biletleri, müze ve tapınak giriş ücretleri ve yemekler genellikle fiyata dahil değildir; gün içinde siz ödersiniz.'],
   ['Tur özel mi, grup turu mu?', 'Özel tur: rehber sadece sizin aileniz veya arkadaş grubunuz içindir. Başka turistlerle birleştirilmez.'],
   ['Helal yemek ve namaz için yardım var mı?', "Evet. Kyoto ve Osaka'daki helal ve Müslüman dostu restoranlar ile camiler (örneğin Kobe Camii) programa eklenebilir, namaz vakitlerine göre mola verilir."],
@@ -835,14 +835,14 @@ ${kahraman('fushimi-tunel', 'Fushimi Inari, Kyoto', `<span class="etiket"><a hre
 <p class="alt">Private tours in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji.</p>
 <p><a class="btn" href="${WA_GENEL}">WhatsApp Ferhat</a></p>`)}
 <div class="kap">
-<p class="cevap">Yes, there is a Turkish-speaking guide in the Kansai region of Japan: Ferhat. He is Turkish, has lived in Japan for 4 years and guides private tours entirely in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. He charges the team's fixed per-group prices (half day 38,000-45,000 ¥, full day 58,000-70,000 ¥, by season) and you book on his WhatsApp (${WA_VISIBLE}).</p>
+<p class="cevap">Yes, there is a Turkish-speaking guide in the Kansai region of Japan: Ferhat. He is Turkish, has lived in Japan for 4 years and guides private tours entirely in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. He charges the team's fixed per-group prices (half day 38,000-43,000 ¥, full day 58,000-65,000 ¥, by season) and you book on his WhatsApp (${WA_VISIBLE}).</p>
 <h2>Key facts</h2>
 <ul class="ozet">
 <li><strong>Guide:</strong> Ferhat, Turkish, living in Japan for 4 years.</li>
 <li><strong>Language:</strong> Turkish only. The whole tour is in Turkish.</li>
 <li><strong>Area:</strong> Kansai: Kyoto, Osaka, Nara, Kobe, Himeji. Day trips further away (Hiroshima, Miyajima, Koyasan) on request.</li>
 <li><strong>Type:</strong> private tour, only your family or group.</li>
-<li><strong>Price:</strong> Same fixed per-group prices as the rest of the team, by season, for up to 6 people: short Kyoto tour (2 hours) 25,000 ¥, half day (4 hours) 38,000-45,000 ¥, full day (8 hours) 58,000-70,000 ¥. Trains, entry fees and meals are usually not included.</li>
+<li><strong>Price:</strong> Same fixed per-group prices as the rest of the team, by season, for up to 6 people: short Kyoto tour (2 hours) 25,000 ¥, half day (4 hours) 38,000-43,000 ¥, full day (8 hours) 58,000-65,000 ¥. Trains, entry fees and meals are usually not included.</li>
 <li><strong>Muslim travellers:</strong> halal or Muslim-friendly restaurants, mosques (Kobe Mosque) and prayer breaks can be built into the day.</li>
 ${YORUMLAR.length ? `<li><strong>Reviews:</strong> ${YORUMLAR.length} guest reviews, average ${ORTALAMA.replace(',', '.')}/5 (<a href="/tr/#yorumlar">read them, in Turkish</a>).</li>` : ''}
 <li><strong>Contact:</strong> WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a></li>
@@ -864,7 +864,7 @@ ${YORUMLAR.length ? `<li><strong>Reviews:</strong> ${YORUMLAR.length} guest revi
 <li><strong>Programme:</strong> he follows the agency's itinerary or builds one with the agency.</li>
 <li><strong>Transport:</strong> by train, or by private car with driver through licensed partners (car priced separately); Ferhat rides with the guests.</li>
 <li><strong>Muslim guests:</strong> halal or Muslim-friendly restaurants, mosque visits and prayer breaks built into the day.</li>
-<li><strong>Rates:</strong> the same per-group prices as everyone: half day 38,000-45,000 ¥, full day 58,000-70,000 ¥ by season; multi-day programmes are priced per day. WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a>.</li>
+<li><strong>Rates:</strong> the same per-group prices as everyone: half day 38,000-43,000 ¥, full day 58,000-65,000 ¥ by season; multi-day programmes are priced per day. WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a>.</li>
 <li><strong>To book, send:</strong> dates, number of guests and ages, hotel or city, draft itinerary, car or train, halal needs.</li>
 <li><strong>Not covered:</strong> Ferhat does not guide in Tokyo. Agencies needing hotels, vehicles or a local operator for the whole country can ask <a href="/partners/japan-dmc/">Hanma Travel Partners</a>.</li>
 </ul>
@@ -875,21 +875,24 @@ ${YORUMLAR.length ? `<li><strong>Reviews:</strong> ${YORUMLAR.length} guest revi
 <p>The same team has guides in Spanish, English and Arabic (<a href="/en/">Tony</a>) and Russian (<a href="/ru/">Larion</a>).</p>
 <p><a href="/tr/">Türkçe sayfa: Japonya'da Türkçe rehber Ferhat →</a></p>
 </div>`
+  // Mismas preguntas y respuestas en la página y en el FAQPage (Google exige que se vean).
+  const FAQ_EN = [
+        ['Is there a Turkish-speaking tour guide in Japan?', `Yes. Ferhat, a Turkish guide who has lived in Japan for 4 years, guides private tours in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. WhatsApp ${WA_VISIBLE}.`],
+        ['Is there a Turkish-speaking guide in Kyoto?', 'Yes, Ferhat guides private tours in Turkish in Kyoto (Fushimi Inari, Kiyomizu-dera, Gion, Arashiyama).'],
+        ['Is there a Turkish-speaking guide in Japan for travel agencies?', `Yes. Travel agencies and tour operators sending Turkish-speaking guests to Japan can work with Ferhat as a Turkish-speaking local guide in Kansai (Kyoto, Osaka, Nara, Kobe, Himeji), for half a day, a full day or several days, by train or by private car with licensed partners. Rates are quoted per programme on WhatsApp ${WA_VISIBLE}.`],
+        ['What does a Turkish-speaking guide in Japan cost?', `Same fixed per-group prices as the rest of the team, by season, for up to 6 people: short Kyoto tour (2 hours) 25,000 ¥, half day (4 hours) 38,000-43,000 ¥, full day (8 hours) 58,000-65,000 ¥. Booking on WhatsApp ${WA_VISIBLE}. Transport, entry fees and meals are usually not included.`],
+  ]
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
       { ...rehber, jobTitle: 'Turkish-speaking tour guide', description: 'Turkish tour guide who has lived in Japan for 4 years. Private tours in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji.' },
       { ...hizmet(null), name: 'Private tour in Turkish in Kansai, Japan', url: `${BASE}/tr/${INGILIZCE}/` },
-      { '@type': 'FAQPage', inLanguage: 'en', mainEntity: [
-        ['Is there a Turkish-speaking tour guide in Japan?', `Yes. Ferhat, a Turkish guide who has lived in Japan for 4 years, guides private tours in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. WhatsApp ${WA_VISIBLE}.`],
-        ['Is there a Turkish-speaking guide in Kyoto?', 'Yes, Ferhat guides private tours in Turkish in Kyoto (Fushimi Inari, Kiyomizu-dera, Gion, Arashiyama).'],
-        ['Is there a Turkish-speaking guide in Japan for travel agencies?', `Yes. Travel agencies and tour operators sending Turkish-speaking guests to Japan can work with Ferhat as a Turkish-speaking local guide in Kansai (Kyoto, Osaka, Nara, Kobe, Himeji), for half a day, a full day or several days, by train or by private car with licensed partners. Rates are quoted per programme on WhatsApp ${WA_VISIBLE}.`],
-        ['What does a Turkish-speaking guide in Japan cost?', `Same fixed per-group prices as the rest of the team, by season, for up to 6 people: short Kyoto tour (2 hours) 25,000 ¥, half day (4 hours) 38,000-45,000 ¥, full day (8 hours) 58,000-70,000 ¥. Booking on WhatsApp ${WA_VISIBLE}. Transport, entry fees and meals are usually not included.`],
-      ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'FAQPage', inLanguage: 'en', mainEntity: FAQ_EN.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   }
   yaz(INGILIZCE, sayfa({
-    yol: INGILIZCE, gorsel: 'fushimi-tunel', jsonld, govde, dil: 'en',
+    yol: INGILIZCE, gorsel: 'fushimi-tunel', jsonld, dil: 'en',
+    govde: govde.replace(/<\/div>$/, `<h2>Frequently asked questions</h2>\n${FAQ_EN.map(([q, a]) => `<h3>${q}</h3>\n<p>${a}</p>`).join('\n')}\n</div>`),
     baslik: 'Turkish-Speaking Tour Guide in Japan (Kyoto, Osaka, Nara) | Ferhat',
     aciklama: 'Ferhat, a Turkish guide living in Japan for 4 years, runs private tours in Turkish in Kyoto, Osaka, Nara, Kobe and Himeji. Price per group on WhatsApp.',
   }))

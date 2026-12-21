@@ -1478,7 +1478,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         {/* Las preguntas de la página, para que Google pueda enseñarlas en el resultado. */}
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: p.lang,
-          mainEntity: (FAQ_LD_PORTADA[p.id] ?? p.faq.items).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          mainEntity: (FAQ_LD_PORTADA[p.id]?.filter((f) => p.faq.items.some((v) => v.q === f.q)) ?? p.faq.items).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
         })}</script>
         {/* Troncal: los planes de venta ya no se pintan en la portada (están en
             /es/precios/#planes), pero su OfferCatalog se queda en el JSON-LD de la

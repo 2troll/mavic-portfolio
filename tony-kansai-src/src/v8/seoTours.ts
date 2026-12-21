@@ -7,8 +7,11 @@ import type { Tramo } from '../v7/datosRutas'
 import { CIUDADES } from './ciudades'
 import type { CiudadId, Lengua } from './ciudades'
 import { tramos } from './Mosaico'
+import { TEMPORADAS_PRECIO, precioTemporada, proximaVentana } from '../v7/preciosTemporada'
 
 const BASE = 'https://tonykansaiguide.com'
+const HOY = new Date().toISOString().slice(0, 10)
+const NOMBRE_TEMPORADA: Record<string, string> = { sakura: 'cherry blossom season', otono: 'autumn season', invierno: 'winter', normal: 'rest of the year' }
 const NOMBRE_TRAMO: Record<Tramo, string> = { medio: 'Half day (4 h)', completo: 'Full day (8 h)', lejos: 'Long day trip' }
 
 export function viajeTuristico(id: CiudadId, lang: Lengua, guia: 'tony' | 'larion', prefijo: string) {
@@ -29,15 +32,23 @@ export function viajeTuristico(id: CiudadId, lang: Lengua, guia: 'tony' | 'lario
       itemListElement: c.zonas.map((z, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: z.nombre[lang], description: z.linea[lang] } })),
     },
     provider: { '@type': 'Person', name: g.nombre, ...contactoLd(guia), worksFor: { '@id': `${BASE}/#negocio` } },
-    offers: t.map((x) => ({
-      '@type': 'Offer',
-      price: PRECIO[x],
-      priceCurrency: 'JPY',
-      availability: 'https://schema.org/InStock',
-      url: `${BASE}${prefijo}/${id}/`,
-      eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 6, unitText: 'people per group' },
-      ...(x === 'lejos' ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: PRECIO[x], priceCurrency: 'JPY' } } : {}),
-      name: NOMBRE_TRAMO[x],
+    // Una oferta por tramo y temporada, con la ventana de fechas en curso o la próxima:
+    // así Google y las IAs no toman la tarifa del resto del año como precio fijo.
+    offers: t.flatMap((x) => TEMPORADAS_PRECIO.map((tt) => {
+      const v = proximaVentana(tt.id === 'normal' ? ['05-01', '10-14'] : tt.md!, HOY)
+      const precio = precioTemporada(PRECIO[x], tt.recargo, tt.fijo)
+      return {
+        '@type': 'Offer',
+        price: precio,
+        priceCurrency: 'JPY',
+        availability: 'https://schema.org/InStock',
+        url: `${BASE}${prefijo}/${id}/`,
+        validFrom: v.desde,
+        validThrough: v.hasta,
+        eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 6, unitText: 'people per group' },
+        ...(x === 'lejos' ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: precio, priceCurrency: 'JPY' } } : {}),
+        name: `${NOMBRE_TRAMO[x]} · ${NOMBRE_TEMPORADA[tt.id]}`,
+      }
     })),
   }
 }

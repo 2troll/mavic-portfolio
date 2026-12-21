@@ -515,8 +515,8 @@ const INVIERNO_VISIBLE: PreguntaT = {
   q: t('¿Cuánto cuesta el guía en invierno?', 'How much is the guide in winter?', 'كم سعر المرشد في الشتاء؟', 'Сколько стоит гид зимой?'),
   a: t('En invierno (13 de diciembre – 28 de febrero), el medio día cuesta 39.999 ¥ y el día completo 59.999 ¥, por grupo de hasta 6 personas, no por persona. En sakura (1 de marzo – 30 de abril) son 43.000 / 65.000 ¥; en otoño (15 de octubre – 12 de diciembre), 42.000 / 62.000 ¥; el resto del año (1 de mayo – 14 de octubre), 38.000 / 58.000 ¥.',
     'In winter (13 December – 28 February), a half day costs ¥39,999 and a full day ¥59,999, per group of up to 6 people, not per person. In cherry blossom season (1 March – 30 April) it is ¥43,000 / ¥65,000; in autumn (15 October – 12 December), ¥42,000 / ¥62,000; the rest of the year (1 May – 14 October), ¥38,000 / ¥58,000.',
-    'من ١٣ ديسمبر إلى ٢٨ فبراير: نصف يوم ٣٨٬٠٠٠ ين ويوم كامل ٥٨٬٠٠٠ ين لكل مجموعة حتى ٦ أشخاص، لا للشخص. في موسم الساكورا (١ مارس – ٣٠ أبريل) والخريف (١٥ أكتوبر – ١٢ ديسمبر) يرتفع السعر، وبقية السنة ٣٨٬٠٠٠ / ٥٨٬٠٠٠ ين.',
-    'С 13 декабря по 28 февраля: полдня 38 000 ¥ и целый день 58 000 ¥ за группу до 6 человек, а не с человека. В сезон сакуры (1 марта – 30 апреля) и осенью (15 октября – 12 декабря) цена выше; в остальное время 38 000 / 58 000 ¥.'),
+    'في الشتاء (من 13 ديسمبر إلى 28 فبراير): نصف يوم 39,999 ين ويوم كامل 59,999 ين، لكل مجموعة حتى 6 أشخاص، لا للشخص. في موسم الساكورا (1 مارس – 30 أبريل): 43,000 / 65,000 ين؛ في الخريف (15 أكتوبر – 12 ديسمبر): 42,000 / 62,000 ين؛ وباقي السنة (1 مايو – 14 أكتوبر): 38,000 / 58,000 ين.',
+    'Зимой (13 декабря – 28 февраля): полдня 39 999 ¥ и целый день 59 999 ¥ за группу до 6 человек, а не с человека. Сакура (1 марта – 30 апреля): 43 000 / 65 000 ¥; осень (15 октября – 12 декабря): 42 000 / 62 000 ¥; остальное время (1 мая – 14 октября): 38 000 / 58 000 ¥.'),
 }
 const FAQ_EXTRA_VISIBLE: Partial<Record<CiudadId, PreguntaT[]>> = {
   kobe: [
@@ -551,6 +551,6 @@ export function faqLd(id: CiudadId, lang: Lengua, guia: 'tony' | 'larion') {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: lang,
-    mainEntity: faqCiudad(id, lang, guia).map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })),
+    mainEntity: faqCiudadVisible(id, lang, guia).map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })),
   }
 }
