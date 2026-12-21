@@ -57,7 +57,7 @@ import { NUEVAS_RESPUESTAS } from './datosRespuestasNuevas'
 import { RESPUESTA_NINOS } from './datosRespuestasNinos'
 
 export type RespuestaId = 'coste-es' | 'coste-en' | 'mezquitas-ar' | 'halal-ar' | 'halal-en'
-  | 'kansai-es' | 'privado-es' | 'arabe-es' | 'kansai-en' | 'arabe-en' | 'mezquitas-en'
+  | 'kansai-es' | 'privado-es' | 'arabe-es' | 'kansai-en' | 'arabe-en' | 'arabe-ar' | 'mezquitas-en'
   | 'corto-es' | 'corto-en' | 'corto-ar' | 'bici-es' | 'bici-en' | 'bici-ar' | 'familia-en' | 'familia-es' | 'bebes-es' | 'verano-es' | 'movilidad-es' | 'recogida-en'
   | 'nara-en' | 'nara-es' | 'hiroshima-es' | 'hiroshima-ar' | 'koyasan-en' | 'kobe-en'
 // Las de un mismo grupo son traducciones entre sí (hreflang y selector de idioma).
@@ -882,6 +882,66 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     altFoto: 'Kobe Mosque', saludo: 'Hi Tony, I saw your Arabic-speaking guide page and would like to ask about a tour.',
     volver: '← Back to Tony’s page',
   },
+  // Versión árabe de la página de guía en árabe (fase 4.2 de visibilidad IA, 21-12-2026).
+  'arabe-ar': {
+    lang: 'ar', ruta: '/ar/arabic-speaking-guide-japan/', inicio: '/ar/', grupo: 'arabe',
+    foto: { clave: 'kobe-mezquita', lugar: 'مسجد كوبي' }, og: '/v8/og/kobe.jpg',
+    seo: {
+      titulo: 'مرشد سياحي يتكلم العربية في اليابان | طوني هانما',
+      descripcion: `طوني مرشد مسلم يتكلم العربية والإنجليزية والإسبانية، يرافقك في جولات خاصة في أوساكا وكيوتو ونارا وكوبي مع الطعام الحلال وأوقات الصلاة. ${yenLocal(M.completo, 'ar')} لليوم الكامل للمجموعة${NOTA_RESTO.ar}.`,
+    },
+    antetitulo: 'كانساي · بالعربية ومع الطعام الحلال',
+    titulo: 'مرشد خاص يتكلم العربية في كيوتو وأوساكا ونارا',
+    respuesta: `طوني هانما مرشد مسلم يعيش في أوساكا ويتكلم العربية والإسبانية والإنجليزية. يرافق العائلات والمجموعات الصغيرة في جولات خاصة في أوساكا وكيوتو ونارا وكوبي، ويخطط اليوم حول الطعام الحلال وأوقات الصلاة. السعر للمجموعة حتى 6 أشخاص: ${yenLocal(M.medio, 'ar')} لنصف يوم و${yenLocal(M.completo, 'ar')} ليوم كامل، مع الاستقبال من الفندق${NOTA_RESTO.ar}. الحجز عبر واتساب.`,
+    actualizado: 'آخر تحديث: ديسمبر 2026',
+    cta: 'اسألني عبر واتساب',
+    secciones: [
+      {
+        titulo: 'الطعام الحلال والصلاة خلال الجولة',
+        parrafos: [
+          'أختار مطاعم حاصلة على شهادة حلال على الطريق (في نامبا بأوساكا وقرب غيون في كيوتو)، وأترك وقتاً للصلاة.',
+          'في كوبي نزور أقدم مسجد في اليابان، افتُتح عام 1935، خارج أوقات الصلاة. ويذكر موقع السياحة الرسمي لكيوتو أماكن مجانية للصلاة، منها في قلعة نيجو.',
+        ],
+      },
+      {
+        titulo: 'جولة في يوم واحد: مثال',
+        lista: [
+          'كيوتو: فوشيمي إيناري، ثم غيون وكيوميزو-ديرا، مع غداء حلال في الطريق.',
+          'نارا: حديقة الغزلان ومعبد تودايجي، ويمكن جمعها مع أوساكا في اليوم نفسه.',
+          'أوساكا: قلعة أوساكا ثم دوتونبوري ونامبا، حيث مطاعم الحلال قريبة.',
+        ],
+      },
+    ],
+    precios: {
+      titulo: 'سعر طوني، للمجموعة',
+      texto: 'ألتقي بكم في بهو الفندق في أوساكا أو كيوتو أو نارا أو كوبي. عائلتكم فقط، وعلى راحتكم.',
+      medio: 'نصف يوم · 4 ساعات', completo: 'يوم كامل · 8 ساعات', porGrupo: 'للمجموعة، حتى 6 أشخاص',
+      notas: [
+        'القطارات وتذاكر الدخول والوجبات غير مشمولة.',
+        'الدفع نقداً يوم الجولة، أو مقدماً عبر Wise أو Revolut.',
+        'الإلغاء مجاني حتى 72 ساعة قبل الجولة.',
+      ],
+    },
+    faqTitulo: 'أسئلة شائعة',
+    faq: [
+      { p: 'هل يوجد مرشد يتكلم العربية في كيوتو أو أوساكا؟', r: 'نعم. طوني يقود جولات خاصة بالعربية والإنجليزية والإسبانية في أوساكا وكيوتو ونارا وكوبي.' },
+      { p: 'هل المرشد مسلم؟', r: 'نعم. طوني مسلم ويخطط اليوم حول الطعام الحلال وأوقات الصلاة.' },
+      { p: 'هل يمكن أن تكون المرشدة امرأة مسلمة؟', r: 'نعم. للمجموعات النسائية والعائلات المسلمة نعمل مع أربع مرشدات مسلمات يعشن في أوساكا وكيوتو: tonykansaiguide.com/ar/murshida-muslima-yaban/' },
+      { p: 'وفي طوكيو؟', r: 'في طوكيو وحول جبل فوجي يرشد إيهاب من الفريق نفسه بالعربية والفرنسية والإنجليزية: tonykansaiguide.com/ar/tokyo/' },
+      { p: 'كم السعر؟', r: `${yenLocal(M.medio, 'ar')} لنصف يوم و${yenLocal(M.completo, 'ar')} ليوم كامل، للمجموعة حتى 6 أشخاص${NOTA_RESTO.ar}. المجموعات حتى 14 شخصاً عند الطلب.` },
+    ],
+    fuentesTitulo: 'المصادر',
+    fuentes: [
+      { texto: 'صفحة طوني بالعربية', url: 'https://tonykansaiguide.com/ar/' },
+      { texto: 'المساجد والمصليات في كانساي', url: 'https://tonykansaiguide.com/ar/mosques-kansai/' },
+      { texto: 'الطعام الحلال في كيوتو وأوساكا', url: 'https://tonykansaiguide.com/ar/halal-kyoto-osaka/' },
+      { texto: 'Muslim Friendly Kyoto — kyoto.travel', url: 'https://kyoto.travel/en/muslim/' },
+      { texto: 'Kobe Muslim Mosque', url: 'https://www.kobemosque.com' },
+    ],
+    final: { titulo: 'هل نخطط يومكم؟', texto: 'أرسلوا لي التواريخ وعدد الأشخاص، وأرد عليكم بخطة وسعر ثابت للمجموعة.', boton: 'راسل طوني' },
+    altFoto: 'مسجد كوبي', saludo: 'السلام عليكم طوني، رأيت صفحة المرشد الذي يتكلم العربية وأريد السؤال عن جولة.',
+    volver: '← العودة إلى صفحة طوني',
+  },
   // Tour de 2 horas y tour en bici por Kioto (11-11-2026): datosRespuestasNuevas.ts
   ...NUEVAS_RESPUESTAS,
   ...RESPUESTA_NINOS,
@@ -967,6 +1027,7 @@ export const SEGUIR: Partial<Record<RespuestaId, Seguir>> = {
   'nara-en': en({ texto: 'Nara with a private guide', ruta: '/en/nara/' }, E.recogidaEn, E.familiaEn, E.kobeEn, E.koyasanEn, E.dosSemanas),
   'koyasan-en': en({ texto: 'Beyond the cities: Kōyasan and Kumano', ruta: '/en/beyond/' }, E.recogidaEn, E.naraEn, E.kobeEn, E.lujo),
   'kobe-en': en({ texto: 'Kobe with a private guide', ruta: '/en/kobe/' }, E.mezquitasEn, E.halalEn, E.recogidaEn, E.koyasanEn, E.lunaMiel),
+  'arabe-ar': ar(E.mezquitasAr, E.halalAr, E.musulmanaAr, E.hiroshimaAr, E.golfoAr),
   'mezquitas-ar': ar(E.halalAr, E.musulmanaAr, E.hiroshimaAr, E.golfoAr),
   'halal-ar': ar(E.mezquitasAr, E.musulmanaAr, E.hiroshimaAr, E.golfoAr),
   'corto-ar': ar(E.mezquitasAr, E.halalAr),

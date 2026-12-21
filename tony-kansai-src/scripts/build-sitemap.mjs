@@ -176,6 +176,7 @@ const paginas = [
   { loc: '/es/guia-espanol-arabe-japon', priority: '0.8', changefreq: 'monthly', v7: 'arabe' },
   { loc: '/en/spanish-speaking-guide-japan', priority: '0.8', changefreq: 'monthly', v7: 'kansai' },
   { loc: '/en/arabic-speaking-guide-japan', priority: '0.8', changefreq: 'monthly', v7: 'arabe' },
+  { loc: '/ar/arabic-speaking-guide-japan', priority: '0.8', changefreq: 'monthly', v7: 'arabe' },
   // Tour de 2 horas y tour en bici por Kioto (11-11-2026).
   { loc: '/es/guia-privado-kioto-2-horas', priority: '0.8', changefreq: 'monthly', v7: 'corto' },
   { loc: '/en/kyoto-private-guide-2-hours', priority: '0.8', changefreq: 'monthly', v7: 'corto' },
