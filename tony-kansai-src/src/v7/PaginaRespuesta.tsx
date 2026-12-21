@@ -22,6 +22,7 @@ import { Logo } from './Logo'
 import { IconoWa } from './IconoWa'
 import { BarraWa } from './BarraWa'
 import { yenLocal, PIE } from './formato'
+import { DatosRapidos } from './DatosRapidos'
 import { useCambio } from './cambio'
 import creditosZonas from '../v8/creditosZonas.json'
 import { PRECIO_GUIA } from './datosGuias'
@@ -135,6 +136,8 @@ export default function PaginaRespuesta({ id }: { id: RespuestaId }) {
             <a className="v7-boton" href={wa} target="_blank" rel="noopener noreferrer" onClick={lead}><IconoWa /> {visible(p.cta)}</a>
           </div>
         </section>
+
+        <DatosRapidos lang={p.lang} />
 
         <SeccionesRespuesta id={id} />
 

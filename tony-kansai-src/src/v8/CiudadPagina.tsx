@@ -48,6 +48,7 @@ import { SeccionesRespuesta } from '../v7/PaginaRespuesta'
 import { ToursNuevos } from '../v7/ToursNuevos'
 import { VentajasEnGuia, HerramientasEnGuia } from '../v7/KitGuia'
 import { GUIA_LOCAL } from './guiaLocal'
+import { DatosRapidos } from '../v7/DatosRapidos'
 
 // ── Franja de venta (25-11-2026) ─────────────────────────────────────────────
 // Clarity: ChatGPT manda la gente a /es/kyoto/ y /en/kyoto/; llegan informados y
@@ -330,6 +331,9 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
           {/* El tiempo de hoy (y un tifón, si lo hay) en una línea, ya debajo del mensaje. */}
           <TiempoCiudad ciudad={c.id} lang={lang} linea nombre={c.nombre[lang]} />
         </section>
+
+        {/* Datos rápidos y «para quién es»: solo en las páginas de Tony (Larion tiene sus propios datos). */}
+        {guia === 'tony' && <DatosRapidos lang={lang} />}
 
         {/* 2. Zonas: carrusel horizontal con imán en el móvil (una tarjeta y asoma la
             siguiente) y rejilla en escritorio. Antes era una pista fijada que convertía
