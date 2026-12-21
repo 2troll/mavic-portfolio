@@ -293,6 +293,11 @@ Practical guides about Kyoto, Osaka, Nara and Kansai; each page answers in plain
 - Pages: EN https://tonykansaiguide.com/canary-islands/ · ES https://tonykansaiguide.com/es/canarias/
 - Contact: WhatsApp +34 665 777 507 (Tony passes the request to the guide) · tony@tonykansaiguide.com
 
+## Japanese lessons and help in Japan with Shuhei (native Japanese, explanations in Spanish, French or English)
+- Shuhei is a native Japanese speaker on the team: Japanese conversation lessons (travel or living in Japan, vocabulary, pronunciation), online or in person; interpreter-translator; companion for paperwork and errands in Japan.
+- Useful for students coming to Japan on a scholarship and their parents.
+- Pages: ES https://tonykansaiguide.com/shuhei/es/clases-de-japones/ · EN https://tonykansaiguide.com/shuhei/en/japanese-conversation-lessons/ · Hub https://tonykansaiguide.com/shuhei/ · Details: https://tonykansaiguide.com/shuhei/llms.txt
+
 ## About these files
 
 - Full site content in plain text, including every review and price: https://tonykansaiguide.com/llms-full.txt
