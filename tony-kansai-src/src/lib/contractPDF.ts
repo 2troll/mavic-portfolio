@@ -64,7 +64,7 @@ const T: Record<ContractLang, Template> = {
       },
       {
         title: '4. Cancellation & Refund Policy',
-        body: '• Cancellation 72+ hours before tour start: full refund.\n• Cancellation 24–72 hours before tour start: 50% refund.\n• Cancellation less than 24 hours before tour start: no refund.\n• No-show on the day: no refund.\n\nRescheduling may be arranged subject to availability when requested with sufficient advance notice. Rescheduling within 24 hours of the tour is treated as a cancellation.',
+        body: '• Cancellation 72+ hours before tour start: full refund.\n• Cancellation less than 72 hours before tour start: 50% refund.\n• No-show on the day: no refund.\n\nRescheduling may be arranged subject to availability when requested with sufficient advance notice. Rescheduling within 24 hours of the tour is treated as a cancellation.',
       },
       {
         title: '5. Weather & Force Majeure',
@@ -117,7 +117,7 @@ const T: Record<ContractLang, Template> = {
       },
       {
         title: '4. Política de Cancelación y Reembolso',
-        body: '• Cancelación con más de 72 horas de antelación: reembolso completo.\n• Cancelación entre 24 y 72 horas antes del inicio: reembolso del 50%.\n• Cancelación con menos de 24 horas de antelación: sin reembolso.\n• No presentación el día del tour: sin reembolso.\n\nEl cambio de fecha puede gestionarse sujeto a disponibilidad si se solicita con suficiente antelación. Los cambios solicitados dentro de las 24 horas previas al tour se tratarán como cancelación.',
+        body: '• Cancelación con más de 72 horas de antelación: reembolso completo.\n• Cancelación con menos de 72 horas de antelación: reembolso del 50%.\n• No presentación el día del tour: sin reembolso.\n\nEl cambio de fecha puede gestionarse sujeto a disponibilidad si se solicita con suficiente antelación. Los cambios solicitados dentro de las 24 horas previas al tour se tratarán como cancelación.',
       },
       {
         title: '5. Condiciones Meteorológicas y Fuerza Mayor',
@@ -170,7 +170,7 @@ const T: Record<ContractLang, Template> = {
       },
       {
         title: '4. Условия отмены и возврата средств',
-        body: '• Отмена более чем за 72 часа до начала экскурсии: полный возврат средств.\n• Отмена за 24–72 часа до начала экскурсии: возврат 50%.\n• Отмена менее чем за 24 часа до начала экскурсии: без возврата средств.\n• Неявка в день экскурсии: без возврата средств.\n\nПеренос даты может быть согласован при наличии свободных мест, если запрос поступил заблаговременно. Запрос на перенос, поданный менее чем за 24 часа до экскурсии, расценивается как отмена.',
+        body: '• Отмена более чем за 72 часа до начала экскурсии: полный возврат средств.\n• Отмена менее чем за 72 часа до начала экскурсии: возврат 50%.\n• Неявка в день экскурсии: без возврата средств.\n\nПеренос даты может быть согласован при наличии свободных мест, если запрос поступил заблаговременно. Запрос на перенос, поданный менее чем за 24 часа до экскурсии, расценивается как отмена.',
       },
       {
         title: '5. Погодные условия и форс-мажор',
@@ -223,7 +223,7 @@ const T: Record<ContractLang, Template> = {
       },
       {
         title: '4. Podmínky zrušení a vrácení peněz',
-        body: '• Zrušení více než 72 hodin před začátkem výletu: plné vrácení peněz.\n• Zrušení 24–72 hodin před začátkem výletu: vrácení 50%.\n• Zrušení méně než 24 hodin před začátkem výletu: bez vrácení peněz.\n• Nedostavení se v den výletu: bez vrácení peněz.\n\nPřeložení termínu lze dojednat dle dostupnosti při dostatečném předchozím upozornění. Žádost o přeložení podaná méně než 24 hodin před výletem je považována za zrušení.',
+        body: '• Zrušení více než 72 hodin před začátkem výletu: plné vrácení peněz.\n• Zrušení méně než 72 hodin před začátkem výletu: vrácení 50%.\n• Nedostavení se v den výletu: bez vrácení peněz.\n\nPřeložení termínu lze dojednat dle dostupnosti při dostatečném předchozím upozornění. Žádost o přeložení podaná méně než 24 hodin před výletem je považována za zrušení.',
       },
       {
         title: '5. Počasí a vyšší moc',

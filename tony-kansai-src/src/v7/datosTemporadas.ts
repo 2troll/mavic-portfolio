@@ -680,8 +680,8 @@ export const NUEVAS: Record<'o-ar' | 'o-ru' | 's-es' | 's-en' | 's-ar' | 's-ru',
 export const PRECIO_INVIERNO = {
   // 25-11-2026: subidos a la tarifa de temporada (preciosTemporada.ts): invierno +10 %, sakura +30 % (30-11-2026: sakura con precios fijos 45/70/85 mil ¥; primer sakura 70.000 ¥).
   // 15-12-2026: tabla nueva (invierno = normal, sakura 65.000 ¥ el día): los que seguían la tabla, ajustados.
-  anoNuevo: 66000, lucesOsaka: 38000, lucesKobe: 45000,
-  nieveOnsen: 78000, arimaKobe: 70000, ciruelos: 58000, sakuraTemprano: 65000,
+  anoNuevo: 66000, lucesOsaka: 39999, lucesKobe: 45000,
+  nieveOnsen: 78000, arimaKobe: 70000, ciruelos: 59999, sakuraTemprano: 65000,
 }
 const PI = PRECIO_INVIERNO
 /** Validez de cada tarifa (Offer.validFrom / priceValidUntil). */

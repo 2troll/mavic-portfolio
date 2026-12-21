@@ -11,6 +11,8 @@
 // scripts/precios.mjs (/es/precios/, /en/prices/, /ar/prices/).
 // Tabla del 15-12-2026 (Tony: «estamos abusando con los precios»): invierno = normal
 // (38/58/70 mil ¥); otoño 42/62/78 y sakura 43/65/82 mil ¥. Manda sobre lo de arriba.
+// Tony, 21-12-2026: el invierno vuelve a 39.999 / 59.999 ¥ (excursión lejana 70.000 ¥);
+// sakura y otoño, como la tabla del 15-12. Manda sobre todo lo anterior.
 // Sin imports: scripts/precios.mjs lo carga desde Node, que no resuelve imports sin extensión.
 
 export type IdTemporadaPrecio = 'sakura' | 'otono' | 'invierno' | 'normal'
@@ -32,7 +34,7 @@ export const TEMPORADAS_PRECIO: {
   { id: 'otono', recargo: 0.15, fijo: { 38000: 42000, 58000: 62000, 70000: 78000 }, emoji: '🍁', md: ['10-20', '12-12'],
     nombre: { es: 'Otoño · hojas rojas', en: 'Autumn leaves', ar: 'الخريف · الأوراق الحمراء' },
     fechas: { es: '20 de octubre – 12 de diciembre', en: '20 October – 12 December', ar: '20 أكتوبر – 12 ديسمبر' } },
-  { id: 'invierno', recargo: 0, fijo: { 38000: 38000, 58000: 58000, 70000: 70000 }, emoji: '❄️', md: ['12-13', '02-28'],
+  { id: 'invierno', recargo: 0, fijo: { 38000: 39999, 58000: 59999, 70000: 70000 }, emoji: '❄️', md: ['12-13', '02-28'],
     nombre: { es: 'Invierno', en: 'Winter', ar: 'الشتاء' },
     fechas: { es: '13 de diciembre – 28 de febrero', en: '13 December – 28 February', ar: '13 ديسمبر – 28 فبراير' } },
   { id: 'normal', recargo: 0, emoji: '☀️',
