@@ -69,8 +69,8 @@ export function toursInvierno(PI: PreciosInvierno): TourInvierno[] {
       nombre: { es: 'Ciruelos y primer sakura en Kioto', en: 'Plum blossom and first sakura in Kyoto', ar: 'أزهار البرقوق وأول الساكورا في كيوتو' },
       fechas: { es: '15 feb.–31 mar. 2027', en: '15 Feb–31 Mar 2027', ar: '15 فبراير–31 مارس 2027' },
       opciones: [
-        { horas: '8 h', yenes: PI.ciruelos, cuando: { es: '15 feb.–19 mar.', en: '15 Feb–19 Mar', ar: '15 فبراير–19 مارس' } },
-        { horas: '8 h', yenes: PI.sakuraTemprano, cuando: { es: '20–31 mar.', en: '20–31 Mar', ar: '\u206620–31\u2069 مارس' } },
+        { horas: '8 h', yenes: PI.ciruelos, cuando: { es: '15–28 feb.', en: '15–28 Feb', ar: '\u206615–28\u2069 فبراير' } },
+        { horas: '8 h', yenes: PI.sakuraTemprano, cuando: { es: '1–31 mar.', en: '1–31 Mar', ar: '\u20661–31\u2069 مارس' } },
       ],
     },
   ]

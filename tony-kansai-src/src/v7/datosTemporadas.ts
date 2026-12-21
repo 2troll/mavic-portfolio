@@ -687,7 +687,7 @@ const PI = PRECIO_INVIERNO
 /** Validez de cada tarifa (Offer.validFrom / priceValidUntil). */
 const VALIDEZ = {
   anoNuevo: ['2027-01-02', '2027-01-03'], lucesOsaka: ['2026-12-12', '2026-12-24'], lucesKobe: ['2027-01-30', '2027-02-07'],
-  nieveOnsen: ['2026-12-05', '2027-03-20'], ciruelos: ['2027-02-15', '2027-03-19'], sakuraTemprano: ['2027-03-20', '2027-03-31'],
+  nieveOnsen: ['2026-12-05', '2027-03-20'], ciruelos: ['2027-02-15', '2027-02-28'], sakuraTemprano: ['2027-03-01', '2027-03-31'],
 } as const
 const tarifa = (k: keyof typeof VALIDEZ, etiqueta: string) => ({ etiqueta, yen: PI[k], desde: VALIDEZ[k][0], hasta: VALIDEZ[k][1] })
 /** Campos de las páginas de un solo precio que el invierno no usa (sus tours van en productos). */
@@ -798,7 +798,7 @@ export const INVIERNO: Record<'w-es' | 'w-en' | 'w-ar', PaginaOtono> = {
       {
         id: 'ciruelos-sakura', nombre: 'Ciruelos y primer sakura en Kioto',
         resumen: 'Antes del sakura, Kioto florece en rosa y blanco con los ciruelos, y sin multitudes. A finales de marzo, buscamos los primeros cerezos del año.',
-        duracion: '8 horas', fechas: 'Ciruelos: del 15 de febrero al 19 de marzo de 2027. Primer sakura: del 20 al 31 de marzo, con la ruta según la previsión oficial.',
+        duracion: '8 horas', fechas: 'Ciruelos con precio de invierno: del 15 al 28 de febrero de 2027. Desde el 1 de marzo, ciruelos y primer sakura con precio de sakura (hasta el 31 de marzo), con la ruta según la previsión oficial.',
         para: 'Mayores (paso tranquilo y taxi para quien camina poco) y familias en Semana Santa.',
         precios: [tarifa('ciruelos', 'Ciruelos · 8 h'), tarifa('sakuraTemprano', 'Primer sakura · 8 h')],
         ruta: [
@@ -961,7 +961,7 @@ export const INVIERNO: Record<'w-es' | 'w-en' | 'w-ar', PaginaOtono> = {
       {
         id: 'plum-sakura', nombre: 'Kyoto Plum Blossom & First Sakura',
         resumen: 'Before the cherry blossom, Kyoto blooms pink and white with plum trees, without the crowds. In late March, we chase the first sakura of the year.',
-        duracion: '8 hours', fechas: 'Plum blossom: 15 February to 19 March 2027. First sakura: 20 to 31 March, with the route set by the official forecast.',
+        duracion: '8 hours', fechas: 'Plum blossom at the winter price: 15 to 28 February 2027. From 1 March, plum and first sakura at the cherry blossom price (until 31 March), with the route set by the official forecast.',
         para: 'Older travellers (gentle pace, taxis for those who walk less) and families over Easter or Eid.',
         precios: [tarifa('ciruelos', 'Plum blossom · 8 h'), tarifa('sakuraTemprano', 'First sakura · 8 h')],
         ruta: [
@@ -1106,7 +1106,7 @@ export const INVIERNO: Record<'w-es' | 'w-en' | 'w-ar', PaginaOtono> = {
       {
         id: 'plum-sakura', nombre: 'أزهار البرقوق وأول الكرز في كيوتو',
         resumen: 'قبل الكرز تتزين كيوتو بأزهار البرقوق الوردية والبيضاء، وبزحام أقل. وفي أواخر مارس نبحث معكم عن أولى أزهار الكرز في العام.',
-        duracion: '8 ساعات', fechas: 'البرقوق: من 15 فبراير إلى 19 مارس 2027. أول الكرز: من 20 إلى 31 مارس، والمسار حسب التوقعات الرسمية.',
+        duracion: '8 ساعات', fechas: 'البرقوق بسعر الشتاء: من 15 إلى 28 فبراير 2027. ومن 1 مارس، البرقوق وأول الكرز بسعر موسم الساكورا (حتى 31 مارس)، والمسار حسب التوقعات الرسمية.',
         para: 'كبار السن (بإيقاع هادئ وسيارة أجرة لمن يمشي قليلاً)، والعائلات في عطلة العيد.',
         precios: [tarifa('ciruelos', 'البرقوق · 8 ساعات'), tarifa('sakuraTemprano', 'أول الكرز · 8 ساعات')],
         ruta: [

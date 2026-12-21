@@ -380,7 +380,7 @@ def journal(lang):
     ld = [{'@context': 'https://schema.org', '@type': 'TouristTrip', 'name': t['title'].split('|')[0].strip(), 'description': t['desc'], 'url': url, 'inLanguage': lang,
            'touristType': 'Hiking', 'image': f'{BASE}/v7/fotos/fuji-cima-1200.webp', 'provider': {'@type': 'Organization', 'name': 'Tony Kansai Guide', 'url': BASE},
            'itinerary': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': e[0]} for i, e in enumerate(t['est'])]}},
-          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': limpia(a)}} for q, a in dict(t['faq']).items()]},
+          # FAQPage quitado (22-12-2026): las preguntas no se ven tal cual en la página (regla: JSON-LD solo con lo visible).
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Tony Kansai Guide', 'item': f'{BASE}/{lang}/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Fuji', 'item': url}]}]
     s = BASE_HTML
     # ── cabecera: título, descripción, robots, canonical, hreflang, JSON-LD

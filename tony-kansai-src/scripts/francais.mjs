@@ -1399,6 +1399,11 @@ ${contactMini(lienAvis, 'Écrire à Iheb sur WhatsApp')}
 // Página en inglés: muchos francófonos (y ChatGPT, que traduce la pregunta)
 // buscan «French speaking guide Japan» en inglés. Mismos datos, nada inventado.
 {
+  // Preguntas del JSON-LD también visibles en la página (22-12-2026: JSON-LD solo con lo visible).
+  const FAQ_ANG = [
+        ['Is there a French-speaking tour guide in Tokyo?', `Yes. Iheb, a guide living in Japan, runs private tours in French in Tokyo and the Kanto region, around Mount Fuji, and in Nagano and Shizuoka. WhatsApp ${WA_VISIBLE}.`],
+        ['Is there a French-speaking guide for a Mount Fuji day trip from Tokyo?', 'Yes, Iheb guides private tours in French to Hakone, the Fuji Five Lakes (Kawaguchiko) and the Shizuoka side of Mount Fuji.'],
+  ]
   const corps = `
 ${hero('kawaguchiko-fuji', 'Mount Fuji from Lake Kawaguchi', `<span class="etiket"><a href="/fr/">Français</a> · English</span>
 <h1>French-speaking tour guide in Tokyo: Iheb</h1>
@@ -1427,6 +1432,8 @@ ${AVIS.length ? `<li><strong>Reviews:</strong> ${AVIS.length} guest reviews, ave
 <h2>Other languages</h2>
 <p>The same team has guides in <a href="/tr/">Turkish</a> and <a href="/ru/">Russian</a>.</p>
 <div class="iheb-mini"><img src="/fr/foto/iheb-cara-160.webp" srcset="/fr/foto/iheb-cara-160.webp 1x, /fr/foto/iheb-cara-320.webp 2x" alt="Iheb, French-speaking guide in Tokyo" width="96" height="96" loading="lazy"><div><p><strong>Iheb</strong>, your French-speaking guide in Tokyo and around.</p><p><a class="btn" href="${WA_GENEL}">WhatsApp Iheb</a></p></div></div>
+<h2>Frequently asked questions</h2>
+${FAQ_ANG.map(([q, a]) => `<h3>${q}</h3>\n<p>${a}</p>`).join('\n')}
 <p><a href="/fr/">Page en français : guide francophone à Tokyo, Iheb →</a></p>
 </div>`
   const jsonld = {
@@ -1435,10 +1442,8 @@ ${AVIS.length ? `<li><strong>Reviews:</strong> ${AVIS.length} guest reviews, ave
       { ...guideLd, jobTitle: 'French-speaking tour guide', description: 'French-speaking tour guide living in Japan. Private tours in French in Tokyo, the Kanto region (Kamakura, Yokohama, Nikko, Hakone), Mount Fuji, Nagano and Shizuoka; also speaks Arabic and English. Specialist in anime, Japanese pop culture and Pokémon card collecting.' },
       { ...serviceLd(null), name: 'Private tour in French in Tokyo and the Kanto region, Japan', url: `${BASE}/fr/${ANGLAIS}/` },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Guide francophone', item: `${BASE}/fr/` }, { '@type': 'ListItem', position: 2, name: 'French-speaking tour guide in Tokyo', item: `${BASE}/fr/${ANGLAIS}/` }] },
-      { '@type': 'FAQPage', inLanguage: 'en', mainEntity: [
-        ['Is there a French-speaking tour guide in Tokyo?', `Yes. Iheb, a guide living in Japan, runs private tours in French in Tokyo and the Kanto region, around Mount Fuji, and in Nagano and Shizuoka. WhatsApp ${WA_VISIBLE}.`],
-        ['Is there a French-speaking guide for a Mount Fuji day trip from Tokyo?', 'Yes, Iheb guides private tours in French to Hakone, the Fuji Five Lakes (Kawaguchiko) and the Shizuoka side of Mount Fuji.'],
-      ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'FAQPage', inLanguage: 'en', mainEntity: FAQ_ANG
+      .map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   }
   ecrire(ANGLAIS, page({

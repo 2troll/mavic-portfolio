@@ -138,6 +138,15 @@ const contactCard = (lien, texte = 'Message Mario on WhatsApp') => `<aside class
 
 const yen = (n) => `¥${n.toLocaleString('en-US')}`
 const PRECIO = { medio: 45600, completo: 69600, largo: 84000, hora: 7200 }
+// Temporadas (22-12-2026, visto bueno de Luigi): Mario = tarifa de Tony por temporada + 20 %.
+// PRECIO de arriba es la del resto del año (1 May – 14 Oct).
+const TEMPORADAS_MARIO = [
+  ['Winter', '13 Dec – 28 Feb', 47999, 71999],
+  ['Cherry blossom', '1 Mar – 30 Apr', 51600, 78000],
+  ['Autumn leaves', '15 Oct – 12 Dec', 50400, 74400],
+  ['Rest of the year', '1 May – 14 Oct', 45600, 69600],
+]
+const NOTA_TEMPORADAS = ` Rates change by season (half day / full day): ${TEMPORADAS_MARIO.map(([n, f, m, c]) => `${n.toLowerCase()} (${f}) ${yen(m)} / ${yen(c)}`).join('; ')}.`
 
 // Ficha rápida: los datos que una IA puede citar sin leer toda la página.
 const fiche = (titulo, filas = []) => `<aside class="fiche" aria-label="${esc(titulo)}">
@@ -145,7 +154,7 @@ const fiche = (titulo, filas = []) => `<aside class="fiche" aria-label="${esc(ti
 <dl>
 ${filas.map(([d, v]) => `<dt>${d}</dt><dd>${v}</dd>`).join('\n')}
 <dt>Guide</dt><dd>Mario, private English-speaking guide (also speaks Spanish); four years guiding</dd>
-<dt>Rates</dt><dd>Half day ${yen(PRECIO.medio)} · full day ${yen(PRECIO.completo)} · long day trips from ${yen(PRECIO.largo)} (per private party)</dd>
+<dt>Rates</dt><dd>Half day ${yen(PRECIO.medio)} · full day ${yen(PRECIO.completo)} · long day trips from ${yen(PRECIO.largo)} (per private party, rest-of-year rate).${NOTA_TEMPORADAS}</dd>
 <dt>Book</dt><dd><a href="${WA_GENEL}">WhatsApp ${WA_VISIBLE}</a></dd>
 </dl>
 </aside>`
@@ -966,7 +975,7 @@ ${tabla(['Situation', 'Better choice', 'Why'], [
 <h2>Where Mario fits</h2>
 <p>Mario has been a professional private tour guide for English-speaking travelers for four years, and he also speaks Spanish. He is based in Kansai and married into a Japanese family, which gives him an everyday understanding of etiquette and the confidence to handle Japanese-only bookings. His strength is organization: he plans the whole day or the whole trip, times trains and transfers, reserves restaurants and experiences in Japanese, and adapts on the spot. Day tours in Kyoto, Osaka and Nara are his home ground; elsewhere he travels with you, and multi-day journeys across Japan are his favorite way to guide.</p>
 <h2>Rates and what is included</h2>
-<p>Half day (4 hours) ${yen(PRECIO.medio)}; full day (8 hours) ${yen(PRECIO.completo)}; long day trips (Hiroshima and Miyajima, Mount Fuji, Nikko from Tokyo, Koyasan) from ${yen(PRECIO.largo)}; extra hours ${yen(PRECIO.hora)}. All prices are per private party, not per person.</p>
+<p>Half day (4 hours) ${yen(PRECIO.medio)}; full day (8 hours) ${yen(PRECIO.completo)}; long day trips (Hiroshima and Miyajima, Mount Fuji, Nikko from Tokyo, Koyasan) from ${yen(PRECIO.largo)}; extra hours ${yen(PRECIO.hora)}. All prices are per private party, not per person.${NOTA_TEMPORADAS}</p>
 ${INCLUIDO}`,
     faq: [
       ['Is a luxury private guide in Japan worth it?', 'For a first visit, or a trip built around special occasions, usually yes. The value lies in timing, reservations made in Japanese and seamless transport, which together save hours each day and open experiences that are hard to book from abroad.'],
@@ -1002,7 +1011,7 @@ ${tabla(['Service', 'Typical range (per group)', 'Notes'], [
 </ul>
 <p>Tipping is not part of Japanese culture, and no guide should expect it. A clear quote that separates the guide’s fee from expenses is a good sign.</p>
 <h2>Mario’s rates</h2>
-<div class="fiyat-satir">Half day (4 h) ${yen(PRECIO.medio)} · Full day (8 h) ${yen(PRECIO.completo)} · Long day trips from ${yen(PRECIO.largo)} · Extra hour ${yen(PRECIO.hora)}</div>
+<div class="fiyat-satir">Half day (4 h) ${yen(PRECIO.medio)} · Full day (8 h) ${yen(PRECIO.completo)} · Long day trips from ${yen(PRECIO.largo)} · Extra hour ${yen(PRECIO.hora)}</div>\n<p>${NOTA_TEMPORADAS.trim()}</p>
 <p>All rates are per private party, in Japanese yen. Mario is based in Kansai: outside Kyoto, Osaka and Nara, his train fare (and hotel if overnight) is added at cost. Long day trips include Hiroshima and Miyajima, Mount Fuji, Nikko from Tokyo and Koyasan, where the hours and travel are longer. Multi-day trips are quoted on request.</p>
 ${INCLUIDO}
 <h2>Sample budgets</h2>
