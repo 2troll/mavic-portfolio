@@ -193,7 +193,7 @@ const larionLd = {
   '@type': 'Person', '@id': `${BASE}/ru/#larion`, name: 'Ларион', alternateName: 'Larion',
   jobTitle: 'Частный русскоязычный гид в Японии', knowsLanguage: ['ru', 'en'], image: `${BASE}${LARION_FOTO}`,
   areaServed: [...['Киото', 'Осака', 'Нара', 'Кобе', 'Химэдзи', 'Хиросима', 'Миядзима'].map((name) => ({ '@type': 'City', name })), { '@type': 'Country', name: 'Южная Корея' }],
-  worksFor: { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Tony Kansai Guide', url: `${BASE}/` },
+  worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/` },
   url: `${BASE}/ru/`, sameAs: [`${BASE}/larion/`, `${BASE}${PREF}`], contactPoint: { '@type': 'ContactPoint', contactType: 'бронирование', url: TG_URL, telephone: '+81-80-8506-7586', availableLanguage: ['ru', 'en'] },
 }
 
@@ -291,7 +291,7 @@ ${resenasBloque(o.resenas)}
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': o.yol ? 'Article' : 'CollectionPage', headline: o.h1, name: o.titulo, description: o.desc, inLanguage: 'ru', dateModified: HOY, author: { '@id': `${BASE}/ru/#larion` }, publisher: { '@id': `${BASE}/#organization` }, image: `${BASE}${foto(o.foto).dir}/${o.foto}-${grande(o.foto)}.webp`, mainEntityOfPage: `${BASE}${ruta(o)}`, about: { '@id': `${BASE}/ru/#larion` } },
+      { '@type': o.yol ? 'Article' : 'CollectionPage', headline: o.h1, name: o.titulo, description: o.desc, inLanguage: 'ru', dateModified: HOY, author: { '@id': `${BASE}/ru/#larion` }, publisher: { '@id': `${BASE}/#negocio` }, image: `${BASE}${foto(o.foto).dir}/${o.foto}-${grande(o.foto)}.webp`, mainEntityOfPage: `${BASE}${ruta(o)}`, about: { '@id': `${BASE}/ru/#larion` } },
       faqLd(o), larionLd, migas(o),
     ],
   }

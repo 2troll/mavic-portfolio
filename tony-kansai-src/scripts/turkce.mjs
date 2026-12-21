@@ -619,7 +619,7 @@ const rehber = {
   knowsLanguage: [{ '@type': 'Language', name: 'Türkçe', alternateName: 'tr' }],
   homeLocation: { '@type': 'Place', name: 'Kansai, Japonya' },
   knowsAbout: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Himeji', 'Kansai', "Japonya'da helal yemek ve camiler", 'Aile turları', 'Seyahat acenteleri için Türkçe yerel rehberlik'],
-  worksFor: { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Tony Kansai Guide', url: `${BASE}/` },
+  worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/` },
   image: `${BASE}/tr/foto/ferhat-rehber-640.webp`, url: `${BASE}/tr/`, description: "4 yıldır Japonya'da yaşayan Türk tur rehberi. Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel turlar.",
 }
 const hizmet = (sehir) => ({

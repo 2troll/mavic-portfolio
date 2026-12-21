@@ -256,12 +256,12 @@ const PERSONA = {
   '@type': 'Person', '@id': `${URL_PAG}#filipp`, name: 'Филипп', alternateName: ['Filipp', 'Philips'],
   jobTitle: 'Русскоязычный частный гид в Японии', knowsLanguage: ['ru'], url: URL_PAG,
   knowsAbout: ['Киото', 'Осака', 'Нара', 'рок-музыка', 'виниловые пластинки', 'Deep Purple Made in Japan'],
-  image: `${BASE}/ru/filipp/foto/filipp-640.webp`, worksFor: { '@id': `${BASE}/#organization` }, sibling: { '@id': `${BASE}/#larion` },
+  image: `${BASE}/ru/filipp/foto/filipp-640.webp`, worksFor: { '@id': `${BASE}/#negocio` }, sibling: { '@id': `${BASE}/#larion` },
   areaServed: ['Kyoto', 'Osaka', 'Nara', 'Kobe', 'Hiroshima', 'Miyajima'],
 }
 const jsonld = { '@context': 'https://schema.org', '@graph': [
   PERSONA,
-  { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Tony Kansai Guide', url: `${BASE}/` },
+  { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/` },
   { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@type': 'ItemList', name: 'Сет-лист туров с Филиппом', itemListElement: SETLIST.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristTrip', name: t.titulo, description: t.texto, provider: { '@id': `${URL_PAG}#filipp` }, url: `${URL_PAG}#setlist` } })) },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Гиды на русском', item: `${BASE}/ru/` }, { '@type': 'ListItem', position: 2, name: 'Филипп', item: URL_PAG }] },

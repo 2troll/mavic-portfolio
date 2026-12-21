@@ -266,7 +266,7 @@ function TarjetaClasica({ r, lang }: { r: Resena; lang: string }) {
         <Inicial nombre={nombre} />
         <span><strong>{nombre}</strong><small>{[lugar, pais].filter(Boolean).join(' · ')}</small></span>
       </figcaption>
-      {r.photo && <a href={r.photoFull || (r.photo.startsWith('/') ? r.photo : `/${r.photo}`)} target="_blank" rel="noopener" aria-label={`${FOTO_DE[lang] ?? FOTO_DE.en} ${nombre}`}><img loading="lazy" src={r.photo.startsWith('/') ? r.photo : `/${r.photo}`} alt="" onError={sinFoto} /></a>}
+      {r.photo && <a href={r.photoFull || (r.photo.startsWith('/') ? r.photo : `/${r.photo}`)} target="_blank" rel="noopener" aria-label={`${FOTO_DE[lang] ?? FOTO_DE.en} ${nombre}`}><img loading="lazy" src={r.photo.startsWith('/') ? r.photo : `/${r.photo}`} alt={`${FOTO_DE[lang] ?? FOTO_DE.en} ${nombre}`} onError={sinFoto} /></a>}
     </figure>
   )
 }
@@ -1421,7 +1421,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               {/* Foto arriba y siempre del mismo tamaño: antes iba al final con su altura
                   natural y la rejilla quedaba como un puzle mal encajado. */}
               {r.photo
-                ? <a href={r.photoFull || (r.photo.startsWith('/') ? r.photo : `/${r.photo}`)} target="_blank" rel="noopener" style={{ cursor: 'zoom-in' }} aria-label={`${FOTO_DE[p.lang] ?? FOTO_DE.en} ${nombre}`}><img className="v7-resena-foto" loading="lazy" src={r.photo.startsWith('/') ? r.photo : `/${r.photo}`} alt="" onError={sinFoto} {...(simple ? atributosFotoEs(r.photo) : {})} /></a>
+                ? <a href={r.photoFull || (r.photo.startsWith('/') ? r.photo : `/${r.photo}`)} target="_blank" rel="noopener" style={{ cursor: 'zoom-in' }} aria-label={`${FOTO_DE[p.lang] ?? FOTO_DE.en} ${nombre}`}><img className="v7-resena-foto" loading="lazy" src={r.photo.startsWith('/') ? r.photo : `/${r.photo}`} alt={`${FOTO_DE[p.lang] ?? FOTO_DE.en} ${nombre}`} onError={sinFoto} {...(simple ? atributosFotoEs(r.photo) : {})} /></a>
                 : <div className="v7-resena-sinfoto" aria-hidden="true"><span lang="ja">{kanjiDe(r.tour)}</span></div>}
               <div className="v7-resena-cabeza">
                 <div className="v7-estrellas" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}<span className="v7-estrellas-vacias">{'★'.repeat(5 - r.stars)}</span></div>

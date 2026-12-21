@@ -156,7 +156,7 @@ const T = {
     notasH: 'Otros casos',
     notas: [
       { t: 'Kioto en bici', d: 'Las mismas tarifas de medio día o día completo. La bici se alquila aparte.', enlace: ['Tour en bici por Kioto', '/es/tour-privado-bici-kioto/'] },
-      { t: 'Otoño en Kioto', d: 'De mediados de noviembre a principios de diciembre: mismas tarifas, y llevo un solo grupo al día.', enlaceOtono: true },
+      { t: 'Otoño en Kioto', d: 'Del 20 de octubre al 12 de diciembre se aplica la tarifa de otoño de la tabla de arriba.', enlaceOtono: true },
       { t: 'Varios días', d: 'El mismo guía todo el viaje. Dime cuántos días tienes y qué quieres ver, y te paso un precio cerrado por todo.' },
       { t: 'Más de 6 personas', d: 'Escríbeme y te digo cómo lo organizamos: un segundo guía o un suplemento.' },
       { t: '¿Privado o en grupo?', d: 'Qué cambia en precio por persona, ritmo, idioma y recogida.', enlace: ['Tour privado o excursión en grupo', '/es/tour-privado-o-en-grupo-japon/'] },
@@ -207,7 +207,7 @@ const T = {
     notasH: 'Other cases',
     notas: [
       { t: 'Kyoto by bike', d: 'Same half-day or full-day rates. Bikes are rented separately.', enlace: ['Kyoto private bike tour', '/en/kyoto-private-bike-tour/'] },
-      { t: 'Autumn in Kyoto', d: 'Mid-November to early December: same rates, and I take one group a day.', enlaceOtono: true },
+      { t: 'Autumn in Kyoto', d: 'From 20 October to 12 December the autumn rate in the table above applies.', enlaceOtono: true },
       { t: 'Several days', d: 'The same guide for the whole trip. Tell me how many days you have and what you’d like to see, and I’ll send one fixed price for everything.' },
       { t: 'More than 6 people', d: 'Message me and I’ll tell you how we organise it: a second guide or a supplement.' },
       { t: 'Beyond Japan', d: 'Bosnia, Türkiye, the Balkans and Sri Lanka, run by a licensed local operator and coordinated by Tony in your language.', enlace: ['New destinations', '/en/destinations/'] },
@@ -256,7 +256,7 @@ const T = {
     notasH: 'حالات أخرى',
     notas: [
       { t: 'كيوتو بالدراجة', d: 'الأسعار نفسها لنصف اليوم أو اليوم الكامل. الدراجات تُستأجر على حدة.', enlace: ['جولة الدراجة في كيوتو', '/ar/kyoto-private-bike-tour/'] },
-      { t: 'الخريف في كيوتو', d: 'من منتصف نوفمبر حتى أوائل ديسمبر: الأسعار نفسها، وأرافق مجموعة واحدة فقط في اليوم.', enlaceOtono: true },
+      { t: 'الخريف في كيوتو', d: 'من 20 أكتوبر إلى 12 ديسمبر يُطبَّق سعر الخريف المذكور في الجدول أعلاه.', enlaceOtono: true },
       { t: 'عدة أيام', d: 'المرشد نفسه طوال الرحلة. أخبرني بعدد الأيام وما تريدون رؤيته، وأرسل لكم سعرًا ثابتًا للرحلة كلها.' },
       { t: 'أكثر من 6 أشخاص', d: 'راسلني وأخبرك كيف ننظّمها: مرشد ثانٍ أو مبلغ إضافي.' },
       { t: 'خارج اليابان', d: 'البوسنة وتركيا والبلقان وسريلانكا، مع مشغّل محلي مرخّص وتنسيق طوني بلغتكم.', enlace: ['وجهات جديدة', '/ar/destinations/'] },

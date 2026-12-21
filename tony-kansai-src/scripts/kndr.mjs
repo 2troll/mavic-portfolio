@@ -419,11 +419,11 @@ const maks = {
   '@type': 'Person', '@id': `${BASE}/ru/maks/#maks`, name: 'Макс', alternateName: 'Max',
   jobTitle: 'Сопровождающий групп в КНДР', nationality: { '@type': 'Country', name: 'Россия' },
   knowsLanguage: ['ru'],
-  worksFor: { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Tony Kansai Guide', url: `${BASE}/` },
+  worksFor: { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/` },
   url: `${BASE}/ru/maks/`,
   ...(existsSync(join(root, 'public/ru/maks/foto/maks-640.webp')) ? { image: `${BASE}/ru/maks/foto/maks-640.webp` } : {}),
 }
-const ORG = { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Tony Kansai Guide', url: `${BASE}/`, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', url: TG_URL, availableLanguage: ['ru'] } }
+const ORG = { '@type': 'LocalBusiness', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/`, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', url: TG_URL, availableLanguage: ['ru'] } }
 const miga = (...pasos) => ({ '@type': 'BreadcrumbList', itemListElement: [['Туры в КНДР', '/ru/kndr/'], ...pasos].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${BASE}${r}` })) })
 
 const NAV = [['Туры', '/ru/kndr/#tury'], ['VIP', '/ru/kndr/vip-tur-v-kndr/'], ['Цены', '/ru/kndr/skolko-stoit-tur-v-kndr/'], ['Виза', '/ru/kndr/viza-v-kndr-dlya-rossiyan/'], ['Правила', '/ru/kndr/pravila-dlya-turistov-v-kndr/'], ['Вонсан-Кальма', '/ru/kndr/vonsan-kalma-kurort/'], ['Как добраться', '/ru/kndr/kak-dobratsya-do-phenyana/'], ['Макс', '/ru/maks/']]
@@ -681,7 +681,7 @@ function trip(t) {
   return {
     '@type': 'TouristTrip', '@id': `${BASE}/ru/kndr/${t.yol}/#tur`, name: t.nombre, description: t.resumen, inLanguage: 'ru',
     url: `${BASE}/ru/kndr/${t.yol}/`, image: `${BASE}/ru/kndr/foto/${t.foto}-1920.webp`,
-    touristType: 'Граждане России', provider: { '@id': `${BASE}/#organization` },
+    touristType: 'Граждане России', provider: { '@id': `${BASE}/#negocio` },
     itinerary: { '@type': 'ItemList', itemListElement: t.programa.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p })) },
     subjectOf: { '@id': `${BASE}/ru/maks/#maks` },
     ...(t.cena && /^\d/.test(t.cena) ? { offers: { '@type': 'Offer', price: t.cena.replace(/\D/g, ''), priceCurrency: 'USD', url: `${BASE}/ru/kndr/${t.yol}/` } } : {}),
@@ -748,7 +748,7 @@ ${ctaBloque()}
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Article', headline: o.h1, inLanguage: 'ru', dateModified: HOY, author: { '@id': `${BASE}/#organization` }, about: { '@id': `${BASE}/ru/maks/#maks` }, image: `${BASE}/ru/kndr/foto/${o.foto}-1920.webp`, mainEntityOfPage: `${BASE}/ru/kndr/${o.yol}/` },
+      { '@type': 'Article', headline: o.h1, inLanguage: 'ru', dateModified: HOY, author: { '@id': `${BASE}/#negocio` }, about: { '@id': `${BASE}/ru/maks/#maks` }, image: `${BASE}/ru/kndr/foto/${o.foto}-1920.webp`, mainEntityOfPage: `${BASE}/ru/kndr/${o.yol}/` },
       faqLd([[o.h1, o.otvet]]),
       miga([o.h1, `/ru/kndr/${o.yol}/`]),
       ORG, maks,

@@ -168,7 +168,7 @@ function jobPosting(lang, t) {
     datePosted: PUBLICADO,
     validThrough: CADUCA,
     employmentType: ['CONTRACTOR', 'PART_TIME'],
-    hiringOrganization: { '@type': 'Organization', name: 'Tony Kansai Guide', sameAs: `${BASE}/`, logo: `${BASE}/firma/sp/mini/tkg-v4.png` },
+    hiringOrganization: { '@type': 'Organization', '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/`, logo: `${BASE}/firma/sp/mini/tkg-v4.png` },
     jobLocation: [lugar('Osaka'), lugar('Kyoto')],
     directApply: false,
     url: BASE + RUTAS[lang],
