@@ -78,7 +78,7 @@ function oferta(lang, temp) {
     <p class="nota">${esc(u.oferta_nota)}</p>
   </div>
   <div class="precio">
-    <s>${yen(PRECIO.normal)}</s>
+    <s>${yen(temp?.id === 'invierno' ? 39999 : PRECIO.normal)}</s>
     <b>${yen(PRECIO.tiktok)}</b>
     <span>${esc(u.oferta_precio)} · ${PRECIO.horas} h</span>
     <small>${esc(u.hasta)} ${esc(fecha(temp.hasta, lang))}</small>
@@ -221,7 +221,7 @@ ${hreflang(temp)}
     <p class="chip">${esc(temp ? temp.t[lang].meses : u.eti)}</p>
     <h1 data-split>${temp ? temp.t[lang].h1 : u.h1}</h1>
     <p class="lead">${esc(temp ? temp.t[lang].intro : u.intro)}</p>
-    <div class="ctas"><a class="btn" href="${wa(lang, t)}" target="_blank" rel="noopener">${esc(u.reservar)}</a>${vigente(t) ? `<span class="pill">${esc(u.oferta_eti)}: <b>${yen(PRECIO.tiktok)}</b> <s>${yen(PRECIO.normal)}</s></span>` : ''}</div>
+    <div class="ctas"><a class="btn" href="${wa(lang, t)}" target="_blank" rel="noopener">${esc(u.reservar)}</a>${vigente(t) ? `<span class="pill">${esc(u.oferta_eti)}: <b>${yen(PRECIO.tiktok)}</b> <s>${yen(temp?.id === 'invierno' ? 39999 : PRECIO.normal)}</s></span>` : ''}</div>
   </div>
 </section>
 ${cuerpo}

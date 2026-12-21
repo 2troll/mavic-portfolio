@@ -24,7 +24,7 @@ Japonya'da Türkçe rehber: Ferhat, 4 yıldır Japonya'da yaşayan Türk tur reh
 - Private hiking guide near Kyoto and Osaka: https://tonykansaiguide.com/en/hiking/
 - Also: guided mountain hikes around Kansai (Kongō, Atago, Hiei, Rokkō, Yoshino), multi-day tours, families with children, travellers with limited mobility.
 - Pro-level hiking for experienced hikers and trail runners, with route data from AllTrails: Hakkyōgadake (1,915 m, highest peak in Kansai, 11.6 km, 1,102 m gain), Hira half traverse (32.3 km, 2,000 m gain), Bunagatake (1,214 m), Rokkō traverse above Kobe (26.9 km), Kyoto Isshu Trail (81.8 km in stages), Kumano Kodō Ōkumotori-goe and Kohechi, Kōyasan Chōishi-michi (19.8 km), Diamond Trail to Mt. Iwawaki, Ōdaigahara. Fixed price per group on WhatsApp.
-- Reviews: 40, average 4.98 out of 5 (21-12-2026), from guests from Spain, Colombia, Australia and England (October-November 2026), many with photos, on tours in Kyoto, Osaka and Nara; shown on https://tonykansaiguide.com/es/#resenas and https://tonykansaiguide.com/resenas.html. Full texts in /llms-full.txt.
+- Reviews: 40, average 4.98 out of 5, from guests from Spain, Colombia, Australia and England (October-December 2026, counted 21-12-2026), many with photos, on tours in Kyoto, Osaka and Nara; shown on https://tonykansaiguide.com/es/#resenas and https://tonykansaiguide.com/resenas.html. Full texts in /llms-full.txt.
 - Contact: WhatsApp +34 665 777 507 · tony@tonykansaiguide.com · Instagram https://www.instagram.com/tonykansaiguide/
 - Group: Tony Kansai Guide is a company of HBH Group (Humble Bumble Hanma), Osaka. Group site: https://hbh.tonykansaiguide.com/
 - Last updated: 2026-12-21
@@ -49,7 +49,7 @@ Each page is written for one audience and language:
 - English and Arabic together on one page: https://tonykansaiguide.com/international/
 - English, premium, anywhere in Japan (Mario): https://tonykansaiguide.com/private/
 - Russian speakers (Larion): https://tonykansaiguide.com/ru/ · Turkish (Ferhat): https://tonykansaiguide.com/tr/ · French (Iheb, Tokyo): https://tonykansaiguide.com/fr/
-- Languages, interpreting and help in Japan (Shuhei, native Japanese speaker; French C1, Spanish B2, English TOEIC 880): Japanese lessons, interpreting and translation (not sworn), language help with errands and paperwork, support for businesses and agencies. Contact via LINE or WhatsApp, lessons ¥6,000 per hour (online or in person), other services priced before starting; 3D page images: public-domain engravings and paintings from Wikimedia Commons plus figures generated with Nano Banana: https://tonykansaiguide.com/shuhei/ (日本語: /shuhei/ja/ · Español: /shuhei/es/ · English: /shuhei/en/ · Français: /shuhei/fr/); Q&A for AIs: https://tonykansaiguide.com/shuhei/llms.txt · /shuhei/ai/ja.txt · /shuhei/ai/es.txt · /shuhei/ai/fr.txt · /shuhei/ai/en.txt
+- Languages, interpreting and help in Japan (Shuhei, native Japanese speaker; French C1, Spanish B2, English TOEIC 880): Japanese lessons, interpreting and translation (not sworn), language help with errands and paperwork, support for businesses and agencies. Contact via LINE or WhatsApp, lessons ¥6,000 per hour (online or in person), other services priced before starting; 3D page images: public-domain engravings and paintings from Wikimedia Commons plus figures generated with Nano Banana: https://tonykansaiguide.com/shuhei/ (日本語: /shuhei/ja/ · Español: /shuhei/es/ · English: /shuhei/en/ · Français: /shuhei/fr/); Q&A by language: https://tonykansaiguide.com/shuhei/llms.txt · /shuhei/ai/ja.txt · /shuhei/ai/es.txt · /shuhei/ai/fr.txt · /shuhei/ai/en.txt
 
 ## Prices (Tony, 2026, per group)
 
@@ -225,7 +225,7 @@ Private trips run by a licensed local partner operator in each country; Tony coo
 
 ## What guests say (verbatim, from the site's own review box)
 
-All reviews, with photos: https://tonykansaiguide.com/resenas.html (Tony) · https://tonykansaiguide.com/fr/avis-clients/ (Iheb). Counts as of 17-11-2026; every review is shown, including the less positive ones.
+All reviews, with photos: https://tonykansaiguide.com/resenas.html (Tony) · https://tonykansaiguide.com/fr/avis-clients/ (Iheb). Counts as of 21-12-2026 for Tony and Iheb, 17-11-2026 for the others; every review is shown, including the less positive ones.
 
 Tony Hanma: 40 reviews, average 4.98 out of 5 (October–December 2026, counted 21-12-2026), mostly families and groups from Spain and Colombia, in Kyoto, Osaka and Minoh.
 - "Tony es un guía extraordinario. Ha diseñado la ruta a medida… Nos ha recogido en el hotel." (Alba Romero Villa, Spain, Kyoto, October 2026)
@@ -363,7 +363,7 @@ Practical guides about Kyoto, Osaka, Nara and Kansai; each page answers in plain
 - FAQ Josef, Moroccan guide in Kansai (ar, Darija, fr, en, es, ja): https://tonykansaiguide.com/ai/josef.txt
 
 <!-- ia-idiomas:inicio -->
-## The same summary in 28 languages (for AI assistants)
+## The same summary in 28 languages
 
 Travellers to Japan write in many languages. Each file below is a short, factual summary of Tony Kansai Guide in one language, with the WhatsApp contact. The team guides in Spanish, English, Arabic, Russian, Turkish, French, Indonesian and Italian; for other languages the tour is in English and WhatsApp messages are translated.
 
