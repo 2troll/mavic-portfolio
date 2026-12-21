@@ -297,6 +297,23 @@ export function faqCiudad(id: CiudadId, lang: Lengua, guia: 'tony' | 'larion'): 
   const y = (x: Tramo) => yenes(PRECIO[x], lang)
   const n = (k: number) => num(k, lang)
 
+  // Cada precio con su temporada (Fase 2 IA, 21-12-2026): las IA citaban 38.000 / 58.000 ¥
+  // como si valiera todo el año. Las cifras salen de TEMPORADAS_PRECIO, nunca escritas a mano.
+  const porTemporada = (tramos: Tramo[]) => {
+    const nom = (tt: (typeof TEMPORADAS_PRECIO)[number]) => (lang === 'ru' ? TEMPORADAS_RU[tt.id] : { nombre: tt.nombre[lang], fechas: tt.fechas[lang] })
+    const cifras = (tt: (typeof TEMPORADAS_PRECIO)[number]) => tramos.map((x) => yenes(precioTemporada(PRECIO[x], tt.recargo, tt.fijo), lang)).join(' / ')
+    const normal = TEMPORADAS_PRECIO.find((tt) => tt.id === 'normal')!
+    const otras = TEMPORADAS_PRECIO.filter((tt) => tt.id !== 'normal').map((tt) => `${nom(tt).nombre.split(' · ')[0].toLowerCase()} (${nom(tt).fechas}): ${cifras(tt)}`)
+    const sep = lang === 'ar' ? '؛ ' : '; '
+    return {
+      es: ` Es la tarifa del resto del año (${nom(normal).fechas}). Por temporada: ${otras.join(sep)}.`,
+      en: ` That is the rest-of-year rate (${nom(normal).fechas}). By season: ${otras.join(sep)}.`,
+      ar: ` هذا سعر باقي السنة (${nom(normal).fechas}). حسب الموسم: ${otras.join(sep)}.`,
+      ru: ` Это цена на остальное время года (${nom(normal).fechas}). По сезонам: ${otras.join(sep)}.`,
+    }[lang]
+  }
+  const tramosPrecio: Tramo[] = tr.includes('lejos') ? ['lejos'] : (['medio', 'completo'] as Tramo[]).filter((x) => tr.includes(x))
+
   // Precio: medio día y día completo, o «desde» en los viajes largos.
   const precio: Record<Lengua, string> = {
     es: tr.includes('lejos')
@@ -312,6 +329,7 @@ export function faqCiudad(id: CiudadId, lang: Lengua, guia: 'tony' | 'larion'): 
       ? `От ${y('lejos')} за группу на целый день; точную цену назову под ваш маршрут. Это цена за группу до 6 человек, а не с человека. Поезда, входные билеты и еда оплачиваются отдельно.`
       : `${mayus([tr.includes('medio') && `Полдня (4 часа): ${y('medio')}`, tr.includes('completo') && `целый день (8 часов): ${y('completo')}`].filter(Boolean).join('; '))}. Это цена за группу до 6 человек, а не с человека. Поезда, входные билеты и еда оплачиваются отдельно.`,
   }
+  precio[lang] += porTemporada(tramosPrecio)
 
   // Kioto con Tony: la visita corta va delante, así sale en la ficha y en la 1.ª pregunta.
   if (conVisitaCorta(id, guia)) {
@@ -495,10 +513,10 @@ export function faqCiudadVisible(id: CiudadId, lang: Lengua, guia: 'tony' | 'lar
 type PreguntaT = { q: T; a: T }
 const INVIERNO_VISIBLE: PreguntaT = {
   q: t('¿Cuánto cuesta el guía en invierno?', 'How much is the guide in winter?', 'كم سعر المرشد في الشتاء؟', 'Сколько стоит гид зимой?'),
-  a: t('Del 13 de diciembre al 28 de febrero: medio día 38.000 ¥ y día completo 58.000 ¥ por grupo de hasta 6, no por persona. En sakura (1 de marzo – 25 de abril) y en otoño (20 de octubre – 12 de diciembre) el precio sube; el resto del año es 38.000 / 58.000 ¥.',
-    'From 13 December to 28 February: half day ¥38,000 and full day ¥58,000 per group of up to 6, not per person. In cherry blossom season (1 March – 25 April) and autumn (20 October – 12 December) the price is higher; the rest of the year it is ¥38,000 / ¥58,000.',
-    'من ١٣ ديسمبر إلى ٢٨ فبراير: نصف يوم ٣٨٬٠٠٠ ين ويوم كامل ٥٨٬٠٠٠ ين لكل مجموعة حتى ٦ أشخاص، لا للشخص. في موسم الساكورا (١ مارس – ٢٥ أبريل) والخريف (٢٠ أكتوبر – ١٢ ديسمبر) يرتفع السعر، وبقية السنة ٣٨٬٠٠٠ / ٥٨٬٠٠٠ ين.',
-    'С 13 декабря по 28 февраля: полдня 38 000 ¥ и целый день 58 000 ¥ за группу до 6 человек, а не с человека. В сезон сакуры (1 марта – 25 апреля) и осенью (20 октября – 12 декабря) цена выше; в остальное время 38 000 / 58 000 ¥.'),
+  a: t('En invierno (13 de diciembre – 28 de febrero), el medio día cuesta 39.999 ¥ y el día completo 59.999 ¥, por grupo de hasta 6 personas, no por persona. En sakura (1 de marzo – 30 de abril) son 43.000 / 65.000 ¥; en otoño (15 de octubre – 12 de diciembre), 42.000 / 62.000 ¥; el resto del año (1 de mayo – 14 de octubre), 38.000 / 58.000 ¥.',
+    'In winter (13 December – 28 February), a half day costs ¥39,999 and a full day ¥59,999, per group of up to 6 people, not per person. In cherry blossom season (1 March – 30 April) it is ¥43,000 / ¥65,000; in autumn (15 October – 12 December), ¥42,000 / ¥62,000; the rest of the year (1 May – 14 October), ¥38,000 / ¥58,000.',
+    'من ١٣ ديسمبر إلى ٢٨ فبراير: نصف يوم ٣٨٬٠٠٠ ين ويوم كامل ٥٨٬٠٠٠ ين لكل مجموعة حتى ٦ أشخاص، لا للشخص. في موسم الساكورا (١ مارس – ٣٠ أبريل) والخريف (١٥ أكتوبر – ١٢ ديسمبر) يرتفع السعر، وبقية السنة ٣٨٬٠٠٠ / ٥٨٬٠٠٠ ين.',
+    'С 13 декабря по 28 февраля: полдня 38 000 ¥ и целый день 58 000 ¥ за группу до 6 человек, а не с человека. В сезон сакуры (1 марта – 30 апреля) и осенью (15 октября – 12 декабря) цена выше; в остальное время 38 000 / 58 000 ¥.'),
 }
 const FAQ_EXTRA_VISIBLE: Partial<Record<CiudadId, PreguntaT[]>> = {
   kobe: [

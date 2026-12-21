@@ -20,7 +20,15 @@ RE_TEMPORADA = re.compile(r"invierno|sakura|otoño|temporada|resto del año|wint
 RE_FECHA_ACT = re.compile(r"actualizad|updated|last update|aggiornat|обновлен|تحديث|mis à jour|güncellen", re.I)
 
 
+LOCAL = __import__("os").environ.get("LOCAL")  # carpeta deploy/ para auditar antes de publicar
+
+
 def get(url):
+    if LOCAL:
+        ruta = __import__("pathlib").Path(LOCAL) / urlparse(url).path.lstrip("/")
+        if ruta.is_dir() or not ruta.suffix:
+            ruta = ruta / "index.html"
+        return (200, ruta.read_text(errors="replace")) if ruta.exists() else (404, "")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -131,7 +139,7 @@ def analiza(url):
     texto = re.sub(r"\s+", " ", " ".join(p.texto)).strip()
     precios = []
     for m in RE_PRECIO.finditer(texto):
-        ctx = texto[max(0, m.start() - 90): m.end() + 40]
+        ctx = texto[max(0, m.start() - 90): m.end() + 200]
         precios.append({"precio": m.group(0), "temporada": bool(RE_TEMPORADA.search(ctx)), "ctx": ctx})
     tipos, err_ld, datos = tipos_ld(p.jsonld)
     path = urlparse(url).path

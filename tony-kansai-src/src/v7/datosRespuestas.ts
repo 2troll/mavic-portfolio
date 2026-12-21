@@ -52,7 +52,7 @@
 //   https://halalmedia.jp/en/archives/5343/prayer-rooms-at-kansai-international-airport/
 
 import { PRECIO_GUIA } from './datosGuias'
-import { yenLocal } from './formato'
+import { yenLocal, NOTA_RESTO } from './formato'
 import { NUEVAS_RESPUESTAS } from './datosRespuestasNuevas'
 import { RESPUESTA_NINOS } from './datosRespuestasNinos'
 
@@ -125,11 +125,11 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     foto: { clave: 'kioto-kiyomizu', lugar: 'Kiyomizu-dera' }, og: '/v8/og/kyoto.jpg',
     seo: {
       titulo: 'Guía privado en español en Kioto: precio y si merece la pena | Tony Kansai Guide',
-      descripcion: `Cuánto cuesta un guía privado en Kioto en 2026: Civitatis, GoWithGuide y ToursByLocals frente a Tony (${yenEs(M.medio)} medio día, ${yenEs(M.completo)} día completo, por grupo).`,
+      descripcion: `Cuánto cuesta un guía privado en Kioto en 2026: Civitatis, GoWithGuide y ToursByLocals frente a Tony (${yenEs(M.medio)} medio día, ${yenEs(M.completo)} día completo, por grupo)${NOTA_RESTO.es}.`,
     },
     antetitulo: 'Kioto · Precios revisados en oct. 2026',
     titulo: '¿Cuánto cuesta un guía privado en español en Kioto?',
-    respuesta: `En octubre de 2026, un día completo (8 horas) con guía privado en Kioto cuesta entre unos 350 y 630 US$ por grupo en las plataformas grandes; Civitatis lo ofrece en español desde 400 US$. Con Tony, guía en español que vive en Osaka, cuesta ${yenEs(M.medio)} el medio día (4 horas) y ${yenEs(M.completo)} el día completo, por grupo de hasta 6 personas y sin intermediarios.`,
+    respuesta: `En octubre de 2026, un día completo (8 horas) con guía privado en Kioto cuesta entre unos 350 y 630 US$ por grupo en las plataformas grandes; Civitatis lo ofrece en español desde 400 US$. Con Tony, guía en español que vive en Osaka, cuesta ${yenEs(M.medio)} el medio día (4 horas) y ${yenEs(M.completo)} el día completo, por grupo de hasta 6 personas y sin intermediarios${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: oct. 2026',
     cta: 'Pregúntame por WhatsApp',
     secciones: [
@@ -138,7 +138,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
         tabla: {
           cabecera: ['Opción', 'Duración y precio', 'Grupo', 'Idioma', 'Cancelación'],
           filas: [
-            ['Tony Kansai Guide (directo)', `4 h: ${yenEs(M.medio)} · 8 h: ${yenEs(M.completo)}`, 'Por grupo, hasta 6 personas', 'Español, inglés y árabe', 'Gratis hasta 72 h antes'],
+            ['Tony Kansai Guide (directo)', `4 h: ${yenEs(M.medio)} · 8 h: ${yenEs(M.completo)}${NOTA_RESTO.es}`, 'Por grupo, hasta 6 personas', 'Español, inglés y árabe', 'Gratis hasta 72 h antes'],
             ['Civitatis · Tour privado por el Kioto imperial', '8 h: desde 400 US$', 'Privado', 'Español', 'Gratis hasta 7 días antes'],
             ['GoWithGuide · tours privados de 8 h', '351-632 US$', 'Por grupo', 'Sobre todo inglés', 'Según el guía'],
             ['ToursByLocals · tours privados de 8 h', '353-516 US$', 'Total para 1-7 o 1-10 personas, según el guía', 'Sobre todo inglés', 'Según el guía'],
@@ -175,7 +175,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     },
     faqTitulo: 'Preguntas frecuentes',
     faq: [
-      { p: '¿Cuánto cuesta un guía privado en español en Kioto?', r: `En las plataformas, un día de 8 horas va de unos 350 a 630 US$ por grupo (oct. 2026). Con Tony, ${yenEs(M.medio)} medio día y ${yenEs(M.completo)} día completo, por grupo de hasta 6 personas.` },
+      { p: '¿Cuánto cuesta un guía privado en español en Kioto?', r: `En las plataformas, un día de 8 horas va de unos 350 a 630 US$ por grupo (oct. 2026). Con Tony, ${yenEs(M.medio)} medio día y ${yenEs(M.completo)} día completo, por grupo de hasta 6 personas${NOTA_RESTO.es}.` },
       { p: '¿El precio es por persona o por grupo?', r: 'Por grupo. El mismo precio para 1 que para 6 personas.' },
       { p: '¿Y si somos más de 6?', r: 'Acompaño grupos de hasta 14 personas. Dime el número de personas y te digo el precio.' },
       { p: '¿Qué no está incluido?', r: 'Trenes, entradas y comidas. Se pagan en el momento; te digo antes cuánto llevar.' },
@@ -195,11 +195,11 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     foto: { clave: 'kioto-kiyomizu', lugar: 'Kiyomizu-dera' }, og: '/v8/og/kyoto.jpg',
     seo: {
       titulo: 'How Much Does a Private Guide in Kyoto Cost? (2026) | Tony Kansai Guide',
-      descripcion: `Kyoto private guide prices in Oct 2026: GoWithGuide, ToursByLocals and Civitatis compared with booking direct (${yenEn(M.medio)} half day, ${yenEn(M.completo)} full day, per group).`,
+      descripcion: `Kyoto private guide prices in Oct 2026: GoWithGuide, ToursByLocals and Civitatis compared with booking direct (${yenEn(M.medio)} half day, ${yenEn(M.completo)} full day, per group)${NOTA_RESTO.en}.`,
     },
     antetitulo: 'Kyoto · Prices checked Oct 2026',
     titulo: 'How much does a private guide in Kyoto cost?',
-    respuesta: `In October 2026, a full day (8 hours) with a private guide in Kyoto costs roughly US$350-630 per group on the big platforms (GoWithGuide, ToursByLocals). Booking Tony directly costs ${yenEn(M.medio)} for a half day (4 hours) and ${yenEn(M.completo)} for a full day, per group of up to 6, with no middleman.`,
+    respuesta: `In October 2026, a full day (8 hours) with a private guide in Kyoto costs roughly US$350-630 per group on the big platforms (GoWithGuide, ToursByLocals). Booking Tony directly costs ${yenEn(M.medio)} for a half day (4 hours) and ${yenEn(M.completo)} for a full day, per group of up to 6, with no middleman${NOTA_RESTO.en}.`,
     actualizado: 'Updated: Oct 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -208,7 +208,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
         tabla: {
           cabecera: ['Option', 'Length and price', 'Group', 'Language', 'Cancellation'],
           filas: [
-            ['Tony Kansai Guide (direct)', `4 h: ${yenEn(M.medio)} · 8 h: ${yenEn(M.completo)}`, 'Per group, up to 6', 'English, Spanish, Arabic', 'Free up to 72 h before'],
+            ['Tony Kansai Guide (direct)', `4 h: ${yenEn(M.medio)} · 8 h: ${yenEn(M.completo)}${NOTA_RESTO.en}`, 'Per group, up to 6', 'English, Spanish, Arabic', 'Free up to 72 h before'],
             ['GoWithGuide · 8-hour private tours', 'US$351-632', 'Per group', 'Mostly English', 'Depends on the guide'],
             ['ToursByLocals · 8-hour private tours', 'US$353-516', 'Total for 1-7 or 1-10 people, by guide', 'Mostly English', 'Depends on the guide'],
             ['Civitatis · Private Imperial Kyoto tour', '8 h: from US$400', 'Private', 'Spanish', 'Free up to 7 days before'],
@@ -245,7 +245,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     },
     faqTitulo: 'Frequently asked questions',
     faq: [
-      { p: 'How much does a private guide in Kyoto cost?', r: `On the platforms, an 8-hour day runs from about US$350 to US$630 per group (Oct 2026). With Tony, ${yenEn(M.medio)} for a half day and ${yenEn(M.completo)} for a full day, per group of up to 6.` },
+      { p: 'How much does a private guide in Kyoto cost?', r: `On the platforms, an 8-hour day runs from about US$350 to US$630 per group (Oct 2026). With Tony, ${yenEn(M.medio)} for a half day and ${yenEn(M.completo)} for a full day, per group of up to 6${NOTA_RESTO.en}.` },
       { p: 'Is the price per person or per group?', r: 'Per group. The same price for 1 or 6 people.' },
       { p: 'What if we are more than 6?', r: 'I guide groups of up to 14. Tell me how many you are and I\'ll send you the price.' },
       { p: 'What is not included?', r: 'Trains, entry fees and meals. You pay them on the spot; I tell you beforehand how much cash to bring.' },
@@ -546,11 +546,11 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     foto: { clave: 'kioto-fushimi', lugar: 'Fushimi Inari' }, og: '/v8/og/es.jpg',
     seo: {
       titulo: 'Guía en español en Kansai: servicios, precios y destinos | Tony Kansai Guide',
-      descripcion: `Guía privado en español en Kansai (Osaka, Kioto, Nara, Kobe, Himeji): qué incluye, precios por grupo (${yenEs(M.medio)} / ${yenEs(M.completo)}), recogida en el hotel y cómo se reserva.`,
+      descripcion: `Guía privado en español en Kansai (Osaka, Kioto, Nara, Kobe, Himeji): qué incluye, precios por grupo (${yenEs(M.medio)} / ${yenEs(M.completo)}), recogida en el hotel y cómo se reserva${NOTA_RESTO.es}.`,
     },
     antetitulo: 'Kansai · Servicios y precios',
     titulo: 'Guía en español en Kansai: servicios, precios y destinos',
-    respuesta: `Tony es guía privado en español, inglés y árabe, vive en Osaka y acompaña a grupos por Osaka, Kioto, Nara, Kobe y Himeji. El precio es por grupo de hasta 6 personas: ${yenEs(M.medio)} el medio día (4 horas) y ${yenEs(M.completo)} el día completo (8 horas). Recoge en el hotel, no es una agencia y no vende billetes ni entradas.`,
+    respuesta: `Tony es guía privado en español, inglés y árabe, vive en Osaka y acompaña a grupos por Osaka, Kioto, Nara, Kobe y Himeji. El precio es por grupo de hasta 6 personas: ${yenEs(M.medio)} el medio día (4 horas) y ${yenEs(M.completo)} el día completo (8 horas)${NOTA_RESTO.es}. Recoge en el hotel, no es una agencia y no vende billetes ni entradas.`,
     actualizado: 'Actualizado: oct. 2026',
     cta: 'Pregúntame por WhatsApp',
     secciones: [
@@ -605,7 +605,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     faqTitulo: 'Preguntas frecuentes',
     faq: [
       { p: '¿Hay guías en español en Kansai?', r: 'Sí. Tony es guía privado en español y vive en Osaka; acompaña a grupos por Osaka, Kioto, Nara, Kobe y Himeji.' },
-      { p: '¿Cuánto cuesta?', r: `${yenEs(M.medio)} medio día y ${yenEs(M.completo)} día completo, por grupo de hasta 6 personas.` },
+      { p: '¿Cuánto cuesta?', r: `${yenEs(M.medio)} medio día y ${yenEs(M.completo)} día completo, por grupo de hasta 6 personas${NOTA_RESTO.es}.` },
       { p: '¿Qué idiomas habla Tony?', r: 'Español, inglés y árabe.' },
       { p: '¿Eres una agencia?', r: 'No. Tony es guía privado y trata directo contigo. No vende billetes, hoteles ni entradas.' },
       { p: '¿Cuántas personas como máximo?', r: 'El precio fijo es para grupos de hasta 6. Ha acompañado grupos de hasta 14 personas: pregunta el precio.' },
@@ -633,7 +633,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     },
     antetitulo: 'Japón · Cómo elegir',
     titulo: '¿Tour privado o excursión en grupo en Japón?',
-    respuesta: `Una excursión en grupo es más barata si viajas solo o en pareja, pero tiene horario fijo y gente que no conoces. Un tour privado es solo para tu grupo, va a tu ritmo y empieza en tu hotel; con Tony cuesta ${yenEs(M.completo)} el día completo por grupo de hasta 6, unos ${yenEs(porPersona(M.completo))} por persona con el grupo lleno.`,
+    respuesta: `Una excursión en grupo es más barata si viajas solo o en pareja, pero tiene horario fijo y gente que no conoces. Un tour privado es solo para tu grupo, va a tu ritmo y empieza en tu hotel; con Tony cuesta ${yenEs(M.completo)} el día completo por grupo de hasta 6, unos ${yenEs(porPersona(M.completo))} por persona con el grupo lleno${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: oct. 2026',
     cta: 'Pregúntame por WhatsApp',
     secciones: [
@@ -692,11 +692,11 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     foto: { clave: 'kobe-mezquita', lugar: 'Mezquita de Kobe' }, og: '/v8/og/kobe.jpg',
     seo: {
       titulo: 'Guía en español y árabe en Japón (Kansai) | Tony Kansai Guide',
-      descripcion: `Tony guía en español y en árabe en Osaka, Kioto, Nara y Kobe: ideal para familias que hablan los dos idiomas, con comida halal y horarios de oración en el plan. ${yenEs(M.completo)} el día, por grupo.`,
+      descripcion: `Tony guía en español y en árabe en Osaka, Kioto, Nara y Kobe: ideal para familias que hablan los dos idiomas, con comida halal y horarios de oración en el plan. ${yenEs(M.completo)} el día, por grupo${NOTA_RESTO.es}.`,
     },
     antetitulo: 'Kansai · Español y árabe',
     titulo: 'Guía en español y árabe en Japón',
-    respuesta: `Tony guía en español y en árabe (y en inglés) por Osaka, Kioto, Nara y Kobe. Es musulmán, así que la comida halal y los horarios de oración van en el plan desde el principio. El tour es privado y cuesta ${yenEs(M.medio)} el medio día y ${yenEs(M.completo)} el día completo, por grupo de hasta 6 personas.`,
+    respuesta: `Tony guía en español y en árabe (y en inglés) por Osaka, Kioto, Nara y Kobe. Es musulmán, así que la comida halal y los horarios de oración van en el plan desde el principio. El tour es privado y cuesta ${yenEs(M.medio)} el medio día y ${yenEs(M.completo)} el día completo, por grupo de hasta 6 personas${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: oct. 2026',
     cta: 'Pregúntame por WhatsApp',
     secciones: [
@@ -733,7 +733,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
       { p: '¿Y en Tokio?', r: 'En Tokio, alrededor del Fuji, Nagano y Shizuoka guía Iheb, del mismo equipo: tunecino musulmán, en árabe, francés e inglés, con coche privado, comida halal y horas de oración.' },
       { p: '¿Se puede comer halal durante el tour?', r: 'Sí. Elijo restaurantes con certificado halal en la ruta; dímelo al reservar.' },
       { p: '¿Hay tiempo para rezar?', r: 'Sí. Los horarios de oración van en el plan del día desde el principio.' },
-      { p: '¿Cuánto cuesta?', r: `${yenEs(M.medio)} medio día y ${yenEs(M.completo)} día completo, por grupo de hasta 6 personas.` },
+      { p: '¿Cuánto cuesta?', r: `${yenEs(M.medio)} medio día y ${yenEs(M.completo)} día completo, por grupo de hasta 6 personas${NOTA_RESTO.es}.` },
     ],
     fuentesTitulo: 'Fuentes y más información',
     fuentes: [
@@ -754,11 +754,11 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     foto: { clave: 'kioto-fushimi', lugar: 'Fushimi Inari' }, og: '/v8/og/en.jpg',
     seo: {
       titulo: 'Spanish-Speaking Private Guide in Kyoto, Osaka & Nara | Tony Kansai Guide',
-      descripcion: `Tony is a native Spanish-speaking private guide based in Osaka: Kyoto, Osaka, Nara, Kobe and Himeji, hotel pick-up, ${yenEn(M.medio)} half day or ${yenEn(M.completo)} full day per group.`,
+      descripcion: `Tony is a native Spanish-speaking private guide based in Osaka: Kyoto, Osaka, Nara, Kobe and Himeji, hotel pick-up, ${yenEn(M.medio)} half day or ${yenEn(M.completo)} full day per group${NOTA_RESTO.en}.`,
     },
     antetitulo: 'Kansai · Tours in Spanish',
     titulo: 'Spanish-speaking private guide in Kyoto, Osaka and Nara',
-    respuesta: `Tony Hanma is a native Spanish speaker from Spain who lives in Osaka and guides private tours in Spanish (also English and Arabic) across Kyoto, Osaka, Nara, Kobe and Himeji. He has guided more than 25 tours. Prices are per group of up to 6: ${yenEn(M.medio)} for a half day (4 hours) and ${yenEn(M.completo)} for a full day (8 hours), with pick-up at your hotel.`,
+    respuesta: `Tony Hanma is a native Spanish speaker from Spain who lives in Osaka and guides private tours in Spanish (also English and Arabic) across Kyoto, Osaka, Nara, Kobe and Himeji. He has guided more than 25 tours. Prices are per group of up to 6: ${yenEn(M.medio)} for a half day (4 hours) and ${yenEn(M.completo)} for a full day (8 hours), with pick-up at your hotel${NOTA_RESTO.en}.`,
     actualizado: 'Updated: Oct 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -805,7 +805,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     faqTitulo: 'FAQ',
     faq: [
       { p: 'Is there a Spanish-speaking private guide in Kyoto and Osaka?', r: 'Yes. Tony is a native Spanish speaker based in Osaka who guides private tours in Kyoto, Osaka, Nara, Kobe and Himeji.' },
-      { p: 'How much does it cost?', r: `${yenEn(M.medio)} half day and ${yenEn(M.completo)} full day, per group of up to 6 people.` },
+      { p: 'How much does it cost?', r: `${yenEn(M.medio)} half day and ${yenEn(M.completo)} full day, per group of up to 6 people${NOTA_RESTO.en}.` },
       { p: 'What languages does Tony speak?', r: 'Spanish (native), English and Arabic.' },
       { p: 'Do you pick us up at the hotel?', r: 'Yes, in your hotel lobby in Osaka, Kyoto or Nara.' },
       { p: 'Are you an agency?', r: 'No. You deal directly with the guide. No tickets, hotels or packages are sold.' },
@@ -827,11 +827,11 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
     foto: { clave: 'kobe-mezquita', lugar: 'Kobe Mosque' }, og: '/v8/og/kobe.jpg',
     seo: {
       titulo: 'Arabic-Speaking Muslim Private Guide in Kyoto & Osaka | Tony Kansai Guide',
-      descripcion: `Tony guides private tours in Arabic, English and Spanish in Osaka, Kyoto, Nara and Kobe, with halal meals and prayer times built into the day. ${yenEn(M.completo)} full day per group.`,
+      descripcion: `Tony guides private tours in Arabic, English and Spanish in Osaka, Kyoto, Nara and Kobe, with halal meals and prayer times built into the day. ${yenEn(M.completo)} full day per group${NOTA_RESTO.en}.`,
     },
     antetitulo: 'Kansai · Arabic and halal',
     titulo: 'Arabic-speaking Muslim private guide in Kyoto and Osaka',
-    respuesta: `Tony is a Muslim guide who speaks Arabic, English and Spanish and leads private tours in Osaka, Kyoto, Nara and Kobe. Halal meals and prayer times are planned into the day from the start. Prices are per group of up to 6: ${yenEn(M.medio)} for a half day and ${yenEn(M.completo)} for a full day, with hotel pick-up.`,
+    respuesta: `Tony is a Muslim guide who speaks Arabic, English and Spanish and leads private tours in Osaka, Kyoto, Nara and Kobe. Halal meals and prayer times are planned into the day from the start. Prices are per group of up to 6: ${yenEn(M.medio)} for a half day and ${yenEn(M.completo)} for a full day, with hotel pick-up${NOTA_RESTO.en}.`,
     actualizado: 'Updated: Oct 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -868,7 +868,7 @@ export const PAGINAS_RESPUESTA: Record<RespuestaId, PaginaRespuesta> = {
       { p: 'And in Tokyo?', r: 'In Tokyo, around Mt. Fuji and in Nagano and Shizuoka, Iheb from the same team guides in Arabic, French and English. He is a Tunisian Muslim, with private cars, halal meals and prayer times: tonykansaiguide.com/en/arabic-speaking-guide-tokyo/' },
       { p: 'Is the guide Muslim?', r: 'Yes. Tony is Muslim and plans halal meals and prayer times into the day.' },
       { p: 'Can we eat halal during the tour?', r: 'Yes. I pick halal-certified restaurants on the route; tell me when you book.' },
-      { p: 'How much does it cost?', r: `${yenEn(M.medio)} half day and ${yenEn(M.completo)} full day, per group of up to 6. Groups up to 14 on request.` },
+      { p: 'How much does it cost?', r: `${yenEn(M.medio)} half day and ${yenEn(M.completo)} full day, per group of up to 6${NOTA_RESTO.en}. Groups up to 14 on request.` },
     ],
     fuentesTitulo: 'Sources and more',
     fuentes: [

@@ -119,7 +119,7 @@ export type Temporada = 'otono' | 'invierno' | 'sakura'
 export const VENTANAS: Record<Temporada, { desde: string; hasta: string; emoji: string }> = {
   otono: { desde: '10-01', hasta: '12-12', emoji: '🍁' },
   invierno: { desde: '11-20', hasta: '03-14', emoji: '❄️' },
-  sakura: { desde: '02-15', hasta: '04-25', emoji: '🌸' },
+  sakura: { desde: '02-15', hasta: '04-30', emoji: '🌸' },
 }
 
 /** Mes y día de una fecha en hora de Japón. */

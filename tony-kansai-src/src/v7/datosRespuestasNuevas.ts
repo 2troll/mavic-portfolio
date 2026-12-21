@@ -3,7 +3,7 @@
 // y tour privado en bici por Kioto. Precio de 2 h confirmado por Tony el 11-11.
 import type { PaginaRespuesta } from './datosRespuestas'
 import { PRECIO_GUIA } from './datosGuias'
-import { yenLocal } from './formato'
+import { yenLocal, NOTA_RESTO } from './formato'
 import { PRECIO } from './datosRutas'
 
 export const PRECIO_CORTO = 25000
@@ -31,7 +31,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     antetitulo: 'Kioto · Tour corto',
     titulo: '¿Hay guía privado en Kioto por solo 1 o 2 horas?',
-    respuesta: `Sí: Tony, guía español que vive en Osaka, hace tours privados de 2 horas en Kioto por ${es(PRECIO_CORTO)} por grupo (hasta 6 personas); si solo tienes 1 hora, ${es(PRECIO_1H)}. Te recoge en el vestíbulo de tu hotel o en una estación de Kioto, y si luego quieres más, tienes medio día (4 h, ${es(PRECIO_GUIA.medio)}) o día completo (8 h, ${es(PRECIO_GUIA.completo)}).`,
+    respuesta: `Sí: Tony, guía español que vive en Osaka, hace tours privados de 2 horas en Kioto por ${es(PRECIO_CORTO)} por grupo (hasta 6 personas); si solo tienes 1 hora, ${es(PRECIO_1H)}. Te recoge en el vestíbulo de tu hotel o en una estación de Kioto, y si luego quieres más, tienes medio día (4 h, ${es(PRECIO_GUIA.medio)}) o día completo (8 h, ${es(PRECIO_GUIA.completo)})${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: nov. 2026',
     cta: 'Pregúntame por WhatsApp',
     secciones: [
@@ -81,7 +81,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
       { p: '¿El precio es por persona?', r: 'No, por grupo. El mismo precio para 1 que para 6 personas.' },
       { p: '¿En qué idioma?', r: 'En español, inglés o árabe.' },
       { p: '¿Dónde quedamos?', r: 'En el vestíbulo de tu hotel en Kioto o en una estación de Kioto que te venga bien.' },
-      { p: '¿Se puede alargar el día?', r: `Sí: medio día (4 h) cuesta ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}.` },
+      { p: '¿Se puede alargar el día?', r: `Sí: medio día (4 h) cuesta ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}${NOTA_RESTO.es}.` },
       { p: '¿Hasta cuándo puedo cancelar?', r: 'Gratis hasta 72 horas antes.' },
     ],
     fuentesTitulo: 'Fuentes',
@@ -100,7 +100,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     antetitulo: 'Kyoto · Short tour',
     titulo: 'Is there a private guide in Kyoto for just 1 or 2 hours?',
-    respuesta: `Yes: Tony, a Spanish guide who lives in Osaka, runs 2-hour private tours in Kyoto for ${en(PRECIO_CORTO)} per group (up to 6 people), or 1 hour for ${en(PRECIO_1H)}, in English, Spanish or Arabic. He meets you in your hotel lobby or at a Kyoto station; if you want more, there is a half day (4 h, ${en(PRECIO_GUIA.medio)}) or a full day (8 h, ${en(PRECIO_GUIA.completo)}).`,
+    respuesta: `Yes: Tony, a Spanish guide who lives in Osaka, runs 2-hour private tours in Kyoto for ${en(PRECIO_CORTO)} per group (up to 6 people), or 1 hour for ${en(PRECIO_1H)}, in English, Spanish or Arabic. He meets you in your hotel lobby or at a Kyoto station; if you want more, there is a half day (4 h, ${en(PRECIO_GUIA.medio)}) or a full day (8 h, ${en(PRECIO_GUIA.completo)})${NOTA_RESTO.en}.`,
     actualizado: 'Updated: Nov 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -150,7 +150,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
       { p: 'Is the price per person?', r: 'No, per group: the same for 1 or 6 people.' },
       { p: 'Which languages?', r: 'English, Spanish or Arabic.' },
       { p: 'Where do we meet?', r: 'In your hotel lobby in Kyoto or at a Kyoto station that suits you.' },
-      { p: 'Can we make it longer?', r: `Yes: a half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) is ${en(PRECIO_GUIA.completo)}.` },
+      { p: 'Can we make it longer?', r: `Yes: a half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) is ${en(PRECIO_GUIA.completo)}${NOTA_RESTO.en}.` },
       { p: 'What is the cancellation policy?', r: 'Free up to 72 hours before.' },
     ],
     fuentesTitulo: 'Sources',
@@ -169,7 +169,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     antetitulo: 'Kioto · En bici',
     titulo: '¿Tour privado en bici por Kioto con guía en español?',
-    respuesta: `Sí: Tony, guía español que vive en Osaka, va en bici contigo por Kioto como guía privado. Medio día (4 h) cuesta ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, por grupo de hasta 6; las bicis se alquilan aparte en Cycle & Eat, con un 15 % de descuento para sus clientes.`,
+    respuesta: `Sí: Tony, guía español que vive en Osaka, va en bici contigo por Kioto como guía privado. Medio día (4 h) cuesta ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, por grupo de hasta 6; las bicis se alquilan aparte en Cycle & Eat, con un 15 % de descuento para sus clientes${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: nov. 2026',
     cta: 'Pregúntame por WhatsApp',
     secciones: [
@@ -208,7 +208,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     faqTitulo: 'Preguntas frecuentes',
     faq: [
-      { p: '¿Hay tours privados en bici por Kioto en español?', r: `Sí. Tony va en bici contigo como guía privado: ${es(PRECIO_GUIA.medio)} medio día y ${es(PRECIO_GUIA.completo)} día completo, por grupo de hasta 6.` },
+      { p: '¿Hay tours privados en bici por Kioto en español?', r: `Sí. Tony va en bici contigo como guía privado: ${es(PRECIO_GUIA.medio)} medio día y ${es(PRECIO_GUIA.completo)} día completo, por grupo de hasta 6${NOTA_RESTO.es}.` },
       { p: '¿Las bicis están incluidas?', r: 'No, se alquilan aparte en Cycle & Eat, con un 15 % de descuento para mis clientes.' },
       { p: '¿Es difícil?', r: 'No: son rutas llanas junto al río Kamo y por parques. Basta con saber ir en bici.' },
       { p: '¿Pueden venir niños?', r: 'Sí, si saben ir en bici. Dime las edades y busco bicis de su talla.' },
@@ -231,7 +231,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     antetitulo: 'Kyoto · By bike',
     titulo: 'Private guided bike tour in Kyoto',
-    respuesta: `Tony, a private guide who lives in Osaka, rides with you around Kyoto in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)}, per group of up to 6; bikes are rented separately from Cycle & Eat, with 15% off for his guests.`,
+    respuesta: `Tony, a private guide who lives in Osaka, rides with you around Kyoto in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)}, per group of up to 6; bikes are rented separately from Cycle & Eat, with 15% off for his guests${NOTA_RESTO.en}.`,
     actualizado: 'Updated: Nov 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -270,7 +270,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     faqTitulo: 'FAQ',
     faq: [
-      { p: 'Is there a private guided bike tour in Kyoto?', r: `Yes. Tony rides with you as your private guide: ${en(PRECIO_GUIA.medio)} half day or ${en(PRECIO_GUIA.completo)} full day, per group of up to 6.` },
+      { p: 'Is there a private guided bike tour in Kyoto?', r: `Yes. Tony rides with you as your private guide: ${en(PRECIO_GUIA.medio)} half day or ${en(PRECIO_GUIA.completo)} full day, per group of up to 6${NOTA_RESTO.en}.` },
       { p: 'Are bikes included?', r: 'No, they are rented separately from Cycle & Eat, with 15% off for my guests.' },
       { p: 'Is it hard?', r: 'No: flat routes along the Kamo River and through parks. You just need to be able to ride a bike.' },
       { p: 'Can children come?', r: 'Yes, if they can ride. Tell me their ages and I will find bikes in their size.' },
@@ -293,7 +293,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     antetitulo: 'كيوتو · جولة قصيرة',
     titulo: 'هل يوجد مرشد خاص في كيوتو لساعة أو ساعتين فقط؟',
-    respuesta: `نعم: طوني، مرشد إسباني يعيش في أوساكا ويتكلم العربية، يقدم جولات خاصة لمدة ساعتين في كيوتو بسعر ${ar(PRECIO_CORTO)} للمجموعة (حتى 6 أشخاص)، أو ساعة واحدة بسعر ${ar(PRECIO_1H)}. يلتقي بكم في بهو الفندق أو في محطة في كيوتو، وإذا أردتم وقتًا أطول فهناك نصف يوم (4 ساعات، ${ar(PRECIO_GUIA.medio)}) أو يوم كامل (8 ساعات، ${ar(PRECIO_GUIA.completo)}).`,
+    respuesta: `نعم: طوني، مرشد إسباني يعيش في أوساكا ويتكلم العربية، يقدم جولات خاصة لمدة ساعتين في كيوتو بسعر ${ar(PRECIO_CORTO)} للمجموعة (حتى 6 أشخاص)، أو ساعة واحدة بسعر ${ar(PRECIO_1H)}. يلتقي بكم في بهو الفندق أو في محطة في كيوتو، وإذا أردتم وقتًا أطول فهناك نصف يوم (4 ساعات، ${ar(PRECIO_GUIA.medio)}) أو يوم كامل (8 ساعات، ${ar(PRECIO_GUIA.completo)})${NOTA_RESTO.ar}.`,
     actualizado: 'آخر تحديث: نوفمبر 2026',
     cta: 'راسلني على واتساب',
     secciones: [
@@ -343,7 +343,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
       { p: 'هل السعر للشخص؟', r: 'لا، السعر للمجموعة: نفس السعر لشخص واحد أو لستة أشخاص.' },
       { p: 'بأي لغة؟', r: 'بالعربية أو الإسبانية أو الإنجليزية.' },
       { p: 'أين نلتقي؟', r: 'في بهو فندقكم في كيوتو أو في محطة تناسبكم في كيوتو.' },
-      { p: 'هل يمكن إطالة الجولة؟', r: `نعم: نصف يوم (4 ساعات) بسعر ${ar(PRECIO_GUIA.medio)} ويوم كامل (8 ساعات) بسعر ${ar(PRECIO_GUIA.completo)}.` },
+      { p: 'هل يمكن إطالة الجولة؟', r: `نعم: نصف يوم (4 ساعات) بسعر ${ar(PRECIO_GUIA.medio)} ويوم كامل (8 ساعات) بسعر ${ar(PRECIO_GUIA.completo)}${NOTA_RESTO.ar}.` },
       { p: 'ما سياسة الإلغاء؟', r: 'الإلغاء مجاني حتى 72 ساعة قبل الموعد.' },
     ],
     fuentesTitulo: 'المصادر',
@@ -362,7 +362,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     antetitulo: 'كيوتو · بالدراجة',
     titulo: 'هل توجد جولة خاصة بالدراجة في كيوتو مع مرشد عربي؟',
-    respuesta: `نعم: طوني، مرشد يعيش في أوساكا ويتكلم العربية، يركب الدراجة معكم في كيوتو كمرشد خاص. نصف يوم (4 ساعات) بسعر ${ar(PRECIO_GUIA.medio)} ويوم كامل (8 ساعات) بسعر ${ar(PRECIO_GUIA.completo)} للمجموعة حتى 6 أشخاص؛ والدراجات تُستأجر على حدة من Cycle & Eat بخصم 15٪ لضيوفه.`,
+    respuesta: `نعم: طوني، مرشد يعيش في أوساكا ويتكلم العربية، يركب الدراجة معكم في كيوتو كمرشد خاص. نصف يوم (4 ساعات) بسعر ${ar(PRECIO_GUIA.medio)} ويوم كامل (8 ساعات) بسعر ${ar(PRECIO_GUIA.completo)} للمجموعة حتى 6 أشخاص؛ والدراجات تُستأجر على حدة من Cycle & Eat بخصم 15٪ لضيوفه${NOTA_RESTO.ar}.`,
     actualizado: 'آخر تحديث: نوفمبر 2026',
     cta: 'راسلني على واتساب',
     secciones: [
@@ -401,7 +401,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     faqTitulo: 'أسئلة شائعة',
     faq: [
-      { p: 'هل توجد جولة خاصة بالدراجة في كيوتو مع مرشد يتكلم العربية؟', r: `نعم. طوني يركب الدراجة معكم كمرشد خاص: ${ar(PRECIO_GUIA.medio)} نصف يوم أو ${ar(PRECIO_GUIA.completo)} يوم كامل، للمجموعة حتى 6 أشخاص.` },
+      { p: 'هل توجد جولة خاصة بالدراجة في كيوتو مع مرشد يتكلم العربية؟', r: `نعم. طوني يركب الدراجة معكم كمرشد خاص: ${ar(PRECIO_GUIA.medio)} نصف يوم أو ${ar(PRECIO_GUIA.completo)} يوم كامل، للمجموعة حتى 6 أشخاص${NOTA_RESTO.ar}.` },
       { p: 'هل الدراجات مشمولة؟', r: 'لا، تُستأجر على حدة من Cycle & Eat بخصم 15٪ لضيوفي.' },
       { p: 'هل الجولة صعبة؟', r: 'لا: مسارات مستوية على ضفة نهر كامو وفي الحدائق. يكفي أن تعرف ركوب الدراجة.' },
       { p: 'هل يمكن أن يأتي الأطفال؟', r: 'نعم، إذا كانوا يعرفون ركوب الدراجة. أخبرني بأعمارهم وأجد دراجات بمقاسهم.' },
@@ -424,11 +424,11 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     foto: { clave: 'kioto-arashiyama', lugar: 'Arashiyama' }, og: '/v8/og/kyoto.jpg',
     seo: {
       titulo: `Private tour guide in Kyoto for a family of 4: ${en(PRECIO_GUIA.medio)} per group | Tony Kansai Guide`,
-      descripcion: `A private guide in Kyoto for your family: ${en(PRECIO_GUIA.medio)} half day or ${en(PRECIO_GUIA.completo)} full day per group of up to 6, not per person. Hotel lobby meeting, pace set by the kids.`,
+      descripcion: `A private guide in Kyoto for your family: ${en(PRECIO_GUIA.medio)} half day or ${en(PRECIO_GUIA.completo)} full day per group of up to 6, not per person${NOTA_RESTO.en}. Hotel lobby meeting, pace set by the kids.`,
     },
     antetitulo: 'Kyoto · Families',
     titulo: 'Can you recommend a private tour guide in Kyoto for a family of 4?',
-    respuesta: `Tony, a private guide who lives in Osaka, guides families around Kyoto in English, Spanish or Arabic. The price is per group, not per person: a half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} for up to 6 people, so a family of 4 pays the same as a couple. He meets you in your hotel lobby in Kyoto or Osaka and sets the pace around the children.`,
+    respuesta: `Tony, a private guide who lives in Osaka, guides families around Kyoto in English, Spanish or Arabic. The price is per group, not per person: a half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} for up to 6 people, so a family of 4 pays the same as a couple${NOTA_RESTO.en}. He meets you in your hotel lobby in Kyoto or Osaka and sets the pace around the children.`,
     actualizado: 'Updated: Dec 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -503,11 +503,11 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     foto: { clave: 'osaka-castillo', lugar: 'Osaka Castle' }, og: '/v8/og/osaka.jpg',
     seo: {
       titulo: `Private guide in Osaka who picks you up at your hotel: ${en(PRECIO_GUIA.medio)} per group | Tony Kansai Guide`,
-      descripcion: `Tony meets you in your Osaka hotel lobby: ${en(PRECIO_GUIA.medio)} half day or ${en(PRECIO_GUIA.completo)} full day per group of up to 6. Osaka, or Kyoto and Nara from your Osaka hotel.`,
+      descripcion: `Tony meets you in your Osaka hotel lobby: ${en(PRECIO_GUIA.medio)} half day or ${en(PRECIO_GUIA.completo)} full day per group of up to 6${NOTA_RESTO.en}. Osaka, or Kyoto and Nara from your Osaka hotel.`,
     },
     antetitulo: 'Osaka · Hotel pick-up',
     titulo: 'Is there a private guide in Osaka who picks you up at your hotel?',
-    respuesta: `Yes: Tony, a private guide who lives in Osaka, meets you in your hotel lobby and you set off together, in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person. From your Osaka hotel you can stay in the city or go to Kyoto or Nara for the day by train.`,
+    respuesta: `Yes: Tony, a private guide who lives in Osaka, meets you in your hotel lobby and you set off together, in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person${NOTA_RESTO.en}. From your Osaka hotel you can stay in the city or go to Kyoto or Nara for the day by train.`,
     actualizado: 'Updated: Dec 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -565,7 +565,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
       { p: 'Do you really pick us up at the hotel?', r: 'Yes. I meet you in your hotel lobby in Osaka (or Kyoto) and we set off together.' },
       { p: 'Is the price per person?', r: 'No, per group of up to 6: the same for 1 or 6 people.' },
       { p: 'Do you drive?', r: 'No: we travel by train and metro, which is the fastest way around Osaka. Tickets are extra.' },
-      { p: 'Can we go to Kyoto or Nara from our Osaka hotel?', r: `Yes, as a full day (8 h, ${en(PRECIO_GUIA.completo)} per group).` },
+      { p: 'Can we go to Kyoto or Nara from our Osaka hotel?', r: `Yes, as a full day (8 h, ${en(PRECIO_GUIA.completo)} per group)${NOTA_RESTO.en}.` },
       { p: 'Which languages?', r: 'English, Spanish or Arabic.' },
       { p: 'What is the cancellation policy?', r: 'Free up to 72 hours before.' },
     ],
@@ -585,11 +585,11 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     foto: { clave: 'nara-parque', lugar: 'Nara Park' }, og: '/v8/og/nara.jpg',
     seo: {
       titulo: `Nara Day Trip from Osaka with a Private Guide: ${en(PRECIO_GUIA.medio)} per group | Tony Kansai Guide`,
-      descripcion: `Private guide for Nara from your Osaka hotel: Nara Park’s deer, Tōdai-ji and Kasuga Taisha. Half day ${en(PRECIO_GUIA.medio)} or full day ${en(PRECIO_GUIA.completo)} per group of up to 6. 37 minutes by train from Namba.`,
+      descripcion: `Private guide for Nara from your Osaka hotel: Nara Park’s deer, Tōdai-ji and Kasuga Taisha. Half day ${en(PRECIO_GUIA.medio)} or full day ${en(PRECIO_GUIA.completo)} per group of up to 6${NOTA_RESTO.en}. 37 minutes by train from Namba.`,
     },
     antetitulo: 'Nara · From Osaka',
     titulo: 'Is there a private guide for a day trip to Nara from Osaka?',
-    respuesta: `Yes: Tony, a private guide who lives in Osaka, meets you in your Osaka hotel lobby and takes you to Nara by train, in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person. From Osaka-Namba the Kintetsu train takes 37 minutes (${en(680)}) and arrives five minutes on foot from Nara Park.`,
+    respuesta: `Yes: Tony, a private guide who lives in Osaka, meets you in your Osaka hotel lobby and takes you to Nara by train, in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person${NOTA_RESTO.en}. From Osaka-Namba the Kintetsu train takes 37 minutes (${en(680)}) and arrives five minutes on foot from Nara Park.`,
     actualizado: 'Updated: Dec 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -617,7 +617,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
         titulo: 'Half day or full day',
         lista: [
           `Half day (4 h), ${en(PRECIO_GUIA.medio)}: Nara Park, Tōdai-ji and Kasuga Taisha.`,
-          `Full day (8 h), ${en(PRECIO_GUIA.completo)}: Nara at an easy pace with lunch in Naramachi, or Kyoto and Nara in one day.`,
+          `Full day (8 h), ${en(PRECIO_GUIA.completo)}: Nara at an easy pace with lunch in Naramachi, or Kyoto and Nara in one day${NOTA_RESTO.en}.`,
           'Prices per group of up to 6. Trains, tickets and meals are extra.',
         ],
       },
@@ -665,7 +665,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     },
     antetitulo: 'Nara · Desde Osaka',
     titulo: '¿Cómo ir de Osaka a Nara un día, y con guía en español?',
-    respuesta: `Desde Osaka-Namba, el tren Kintetsu tarda 37 minutos (${es(680)}) y te deja a cinco minutos a pie del parque de Nara; desde la estación de Osaka, la JR tarda 50 minutos (${es(840)}). Si quieres guía en español, Tony, guía español que vive en Osaka, te recoge en el vestíbulo de tu hotel: medio día (4 h) ${es(PRECIO_GUIA.medio)} o día completo (8 h) ${es(PRECIO_GUIA.completo)}, por grupo de hasta 6, no por persona.`,
+    respuesta: `Desde Osaka-Namba, el tren Kintetsu tarda 37 minutos (${es(680)}) y te deja a cinco minutos a pie del parque de Nara; desde la estación de Osaka, la JR tarda 50 minutos (${es(840)}). Si quieres guía en español, Tony, guía español que vive en Osaka, te recoge en el vestíbulo de tu hotel: medio día (4 h) ${es(PRECIO_GUIA.medio)} o día completo (8 h) ${es(PRECIO_GUIA.completo)}, por grupo de hasta 6, no por persona${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: nov. 2026',
     cta: 'Pregúntame por WhatsApp',
     secciones: [
@@ -693,7 +693,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
         titulo: 'Medio día o día completo',
         lista: [
           `Medio día (4 h), ${es(PRECIO_GUIA.medio)}: parque de Nara, Tōdai-ji y Kasuga Taisha.`,
-          `Día completo (8 h), ${es(PRECIO_GUIA.completo)}: Nara con calma y comida en Naramachi, o Kioto y Nara en un día.`,
+          `Día completo (8 h), ${es(PRECIO_GUIA.completo)}: Nara con calma y comida en Naramachi, o Kioto y Nara en un día${NOTA_RESTO.es}.`,
           'Precios por grupo de hasta 6. Trenes, entradas y comidas aparte.',
         ],
       },
@@ -901,11 +901,11 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
     foto: { clave: 'kobe-harbor', lugar: 'Kobe harbour' }, og: '/v8/og/kobe.jpg',
     seo: {
       titulo: `Private Tour Guide in Kobe for One Day: ${en(PRECIO_GUIA.medio)} per group | Tony Kansai Guide`,
-      descripcion: `A private guide in Kobe for half a day (${en(PRECIO_GUIA.medio)}) or a full day (${en(PRECIO_GUIA.completo)}) per group of up to 6: Kitano, Kobe Mosque, Nankinmachi, the harbour and Nunobiki Falls. 21 minutes by JR from Osaka.`,
+      descripcion: `A private guide in Kobe for half a day (${en(PRECIO_GUIA.medio)}) or a full day (${en(PRECIO_GUIA.completo)}) per group of up to 6: Kitano, Kobe Mosque, Nankinmachi, the harbour and Nunobiki Falls${NOTA_RESTO.en}. 21 minutes by JR from Osaka.`,
     },
     antetitulo: 'Kobe · One day',
     titulo: 'Is there a private tour guide in Kobe for one day?',
-    respuesta: `Yes: Tony, a private guide who lives in Osaka, guides your group around Kobe in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person. Kobe is 21 minutes from Osaka Station by JR (${en(420)}), and he meets you in your hotel lobby in Osaka, Kyoto or Kobe.`,
+    respuesta: `Yes: Tony, a private guide who lives in Osaka, guides your group around Kobe in English, Spanish or Arabic. A half day (4 h) is ${en(PRECIO_GUIA.medio)} and a full day (8 h) ${en(PRECIO_GUIA.completo)} per group of up to 6, not per person${NOTA_RESTO.en}. Kobe is 21 minutes from Osaka Station by JR (${en(420)}), and he meets you in your hotel lobby in Osaka, Kyoto or Kobe.`,
     actualizado: 'Updated: Nov 2026',
     cta: 'Ask me on WhatsApp',
     secciones: [
@@ -923,7 +923,7 @@ export const NUEVAS_RESPUESTAS: Record<'corto-es' | 'corto-en' | 'corto-ar' | 'b
         titulo: 'Half day or full day',
         lista: [
           `Half day (4 h), ${en(PRECIO_GUIA.medio)}: Kitano, the mosque, Nankinmachi and the harbour.`,
-          `Full day (8 h), ${en(PRECIO_GUIA.completo)}: all of the above plus Nunobiki Falls, or Arima Onsen or Mount Rokko.`,
+          `Full day (8 h), ${en(PRECIO_GUIA.completo)}: all of the above plus Nunobiki Falls, or Arima Onsen or Mount Rokko${NOTA_RESTO.en}.`,
           'Prices per group of up to 6. Trains, tickets and meals are extra.',
         ],
       },

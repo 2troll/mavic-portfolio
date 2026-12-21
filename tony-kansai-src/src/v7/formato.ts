@@ -6,7 +6,7 @@ const SEP: Record<string, string> = { es: '.', ru: ' ' }
 
 export const sepMiles = (lang: string) => SEP[lang] ?? ','
 
-export const yenLocal = (n: number, lang: string) => '¥' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, sepMiles(lang))
+export const yenLocal = (n: number, lang: string) => '¥' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, sepMiles(lang))
 
 /** Cambia la coma de miles de un texto ya escrito («¥68,000») por la del idioma. */
 export const milesLocal = (texto: string, lang: string) =>
@@ -30,4 +30,12 @@ export function nombreMonte(titulo: string, lang: string) {
     .replace(/^(.*) Falls$/, 'Cascadas de $1')
     .replace(/^(.*) Valley$/, 'Valle de $1')
     .replace(/^(.*) Tunnels$/, 'Túneles de $1')
+}
+
+/** Coletilla para los precios 38.000 / 58.000 citados sueltos en respuestas:
+ *  son la tarifa del resto del año y nunca deben leerse como precio fijo. */
+export const NOTA_RESTO: Record<string, string> = {
+  es: ' (tarifa del resto del año, 1 de mayo – 14 de octubre; en sakura, otoño e invierno cambia)',
+  en: ' (rest-of-year rate, 1 May – 14 October; it changes in cherry blossom, autumn and winter)',
+  ar: ' (سعر باقي السنة، من 1 مايو إلى 14 أكتوبر؛ يتغير في موسم الساكورا والخريف والشتاء)',
 }

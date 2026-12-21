@@ -7,7 +7,7 @@ La temporada de un precio se deduce de la palabra de temporada MÁS CERCANA ante
 import json, re, collections, sys
 
 OFICIAL = {  # medio día, día completo, excursión larga; 1 h y 2 h valen todo el año
-    "invierno": {39999, 59999},
+    "invierno": {39999, 59999, 70000},
     "sakura": {43000, 65000, 82000},
     "otoño": {42000, 62000, 78000},
     "resto": {38000, 58000, 70000},
@@ -47,7 +47,8 @@ def main(carpeta):
             t = temporada(antes)
             if t and n in set().union(*OFICIAL.values()) | set(VIEJOS) and n not in OFICIAL[t]:
                 malos.append((ajena, p["path"], t, x["precio"], ctx))
-            if n in (38000, 58000) and t is None:
+            despues = ctx[ctx.find(x["precio"]) + len(x["precio"]):]
+            if n in (38000, 58000) and t is None and not re.search(PAL["resto"] + r"|temporada|season|موسم|сезон|sezon|saison|stagion", despues, re.I):
                 sin_temp[p["path"]].append(ctx)
         # JSON-LD frente al texto visible
         vis = {int(RE_N.sub("", x["precio"]) or 0) for x in p["precios"]}

@@ -11,10 +11,10 @@ import './precios-temporada.css'
 
 type L = 'es' | 'en' | 'ar' | 'ru'
 const TXT: Record<L, { titulo: string; desde: string; grupo: string; ver: string }> = {
-  es: { titulo: 'El precio depende de la temporada de tu fecha', desde: 'desde', grupo: 'Precio por grupo, no por persona.', ver: 'Precio según la temporada' },
-  en: { titulo: 'The price depends on the season of your date', desde: 'from', grupo: 'Price per group, not per person.', ver: 'Price by season' },
-  ar: { titulo: 'السعر حسب موسم تاريخ جولتكم', desde: 'ابتداءً من', grupo: 'السعر للمجموعة، لا للشخص.', ver: 'السعر حسب الموسم' },
-  ru: { titulo: 'Цена зависит от сезона вашей даты', desde: 'от', grupo: 'Цена за группу, а не с человека.', ver: 'Цена по сезонам' },
+  es: { titulo: 'El precio depende de la temporada de tu fecha', desde: 'desde', grupo: 'Precio por grupo, no por persona. Precios actualizados: diciembre de 2026.', ver: 'Precio según la temporada' },
+  en: { titulo: 'The price depends on the season of your date', desde: 'from', grupo: 'Price per group, not per person. Prices updated: December 2026.', ver: 'Price by season' },
+  ar: { titulo: 'السعر حسب موسم تاريخ جولتكم', desde: 'ابتداءً من', grupo: 'السعر للمجموعة، لا للشخص. آخر تحديث للأسعار: ديسمبر 2026.', ver: 'السعر حسب الموسم' },
+  ru: { titulo: 'Цена зависит от сезона вашей даты', desde: 'от', grupo: 'Цена за группу, а не с человека. Цены обновлены: декабрь 2026.', ver: 'Цена по сезонам' },
 }
 const lengua = (lang: string): L => (lang === 'es' || lang === 'ar' || lang === 'ru' ? lang : 'en')
 

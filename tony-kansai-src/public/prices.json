@@ -28,7 +28,7 @@
     {
       "id": "sakura",
       "name": "Cherry blossom · peak season",
-      "dates": "1 March – 25 April",
+      "dates": "1 March – 30 April",
       "next_window": {
         "start": "2027-03-01",
         "end": "2027-04-25"
@@ -43,7 +43,7 @@
     {
       "id": "otono",
       "name": "Autumn leaves",
-      "dates": "20 October – 12 December",
+      "dates": "15 October – 12 December",
       "next_window": {
         "start": "2027-10-20",
         "end": "2027-12-12"
@@ -73,7 +73,7 @@
     {
       "id": "normal",
       "name": "Rest of the year",
-      "dates": "late April – mid October",
+      "dates": "1 May – 14 October",
       "surcharge_percent": 0,
       "prices_jpy": {
         "half_day_4h": 38000,

@@ -267,7 +267,7 @@ const es: Pagina = {
       'Se paga en efectivo, en yenes, el día del tour, o por adelantado con Wise o Revolut.',
     ],
     aprox: 'al cambio de hoy',
-    porPersona: (n) => `Siendo 4: ${fmtYen(n / 4, '.')} por persona`,
+    porPersona: (n) => `Siendo 4: ${fmtYen(Math.round(n / 4), '.')} por persona`,
     temporada: {
       titulo: 'Otoño en Kioto',
       texto: 'De mediados de noviembre a principios de diciembre los arces de Kioto se ponen rojos. Llevo un solo grupo al día: reserva tu fecha con antelación.',
@@ -474,7 +474,7 @@ const en: Pagina = {
       'Payment is in cash, in yen, on the day, or in advance with Wise or Revolut.',
     ],
     aprox: 'at today\'s rate',
-    porPersona: (n) => `For 4 people: ${fmtYen(n / 4, ',')} each`,
+    porPersona: (n) => `For 4 people: ${fmtYen(Math.round(n / 4), ',')} each`,
     temporada: {
       titulo: 'Autumn in Kyoto',
       texto: 'From mid-November to early December, Kyoto\'s maples turn red. I take one group a day, so book your date early.',

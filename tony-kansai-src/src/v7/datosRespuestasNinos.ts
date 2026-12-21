@@ -11,7 +11,7 @@
 // las webs oficiales de los lugares citados, comprobadas el 6-12-2026.
 import type { PaginaRespuesta } from './datosRespuestas'
 import { PRECIO_GUIA } from './datosGuias'
-import { yenLocal } from './formato'
+import { yenLocal, NOTA_RESTO } from './formato'
 
 const es = (n: number) => yenLocal(n, 'es')
 
@@ -21,11 +21,11 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
     foto: { clave: 'nara-parque', lugar: 'Parque de Nara' }, og: '/v8/og/nara.jpg',
     seo: {
       titulo: `Japón con niños: guía privado en español para familias, ${es(PRECIO_GUIA.medio)} por grupo | Tony Kansai Guide`,
-      descripcion: `Japón en familia con guía privado en español: Kioto, Osaka y Nara con niños y bebés. ${es(PRECIO_GUIA.medio)} medio día o ${es(PRECIO_GUIA.completo)} día completo por grupo de hasta 6, no por niño.`,
+      descripcion: `Japón en familia con guía privado en español: Kioto, Osaka y Nara con niños y bebés. ${es(PRECIO_GUIA.medio)} medio día o ${es(PRECIO_GUIA.completo)} día completo por grupo de hasta 6, no por niño${NOTA_RESTO.es}.`,
     },
     antetitulo: 'Kansai · Familias',
     titulo: '¿Hay un guía privado en español para ir a Japón con niños?',
-    respuesta: `Sí: Tony, un guía español que vive en Osaka, hace tours privados en español para familias por Kioto, Osaka, Nara, Kobe y Himeji, con recogida en el hotel. El precio es por grupo, no por persona ni por niño: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas. El ritmo y las paradas los marcan los niños.`,
+    respuesta: `Sí: Tony, un guía español que vive en Osaka, hace tours privados en español para familias por Kioto, Osaka, Nara, Kobe y Himeji, con recogida en el hotel. El precio es por grupo, no por persona ni por niño: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas${NOTA_RESTO.es}. El ritmo y las paradas los marcan los niños.`,
     actualizado: 'Actualizado: dic. 2026',
     cta: 'Escríbeme por WhatsApp',
     secciones: [
@@ -130,7 +130,7 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
     },
     antetitulo: 'Kansai · Bebés',
     titulo: '¿Se puede viajar a Japón con un bebé? ¿Hay guía privado en español?',
-    respuesta: `Sí. Japón es un destino fácil y seguro para ir con niños, también con bebés, según Japan Guide: hay cambiadores en muchos baños públicos y salas para dar el pecho en grandes almacenes y parques temáticos. Tony, un guía español que vive en Osaka, hace tours privados en español con recogida en el hotel y ritmo adaptado. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas.`,
+    respuesta: `Sí. Japón es un destino fácil y seguro para ir con niños, también con bebés, según Japan Guide: hay cambiadores en muchos baños públicos y salas para dar el pecho en grandes almacenes y parques temáticos. Tony, un guía español que vive en Osaka, hace tours privados en español con recogida en el hotel y ritmo adaptado. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: dic. 2026',
     cta: 'Escríbeme por WhatsApp',
     secciones: [
@@ -163,12 +163,12 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
       {
         titulo: 'Lo que paga un grupo',
         tabla: {
-          cabecera: ['Duración', 'Precio por grupo'],
+          cabecera: ['Duración', 'Precio por grupo (resto del año, 1 de mayo – 14 de octubre)'],
           filas: [
             ['4 horas (medio día)', es(PRECIO_GUIA.medio)],
             ['8 horas (día completo)', es(PRECIO_GUIA.completo)],
           ],
-          nota: 'Precio por grupo de hasta 6 personas, no por persona. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
+          nota: 'Precio por grupo de hasta 6 personas, no por persona. En sakura, otoño e invierno el precio cambia: ver la página de precios. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
         },
       },
       {
@@ -217,7 +217,7 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
     },
     antetitulo: 'Kansai · Verano',
     titulo: '¿Se puede viajar a Japón en verano con niños? ¿Cómo se lleva el calor?',
-    respuesta: `Sí, pero hay que organizar el día en torno al calor. La guía oficial de turismo de Kioto avisa de que los turistas están especialmente expuestos al golpe de calor porque pasan mucho tiempo al aire libre. Con niños, lo que funciona es salir temprano, hacer pausas con aire acondicionado y beber con frecuencia. Tony, un guía español que vive en Osaka, adapta el tour privado a la hora del día y al calor. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas.`,
+    respuesta: `Sí, pero hay que organizar el día en torno al calor. La guía oficial de turismo de Kioto avisa de que los turistas están especialmente expuestos al golpe de calor porque pasan mucho tiempo al aire libre. Con niños, lo que funciona es salir temprano, hacer pausas con aire acondicionado y beber con frecuencia. Tony, un guía español que vive en Osaka, adapta el tour privado a la hora del día y al calor. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: dic. 2026',
     cta: 'Escríbeme por WhatsApp',
     secciones: [
@@ -242,12 +242,12 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
       {
         titulo: 'Lo que paga un grupo',
         tabla: {
-          cabecera: ['Duración', 'Precio por grupo'],
+          cabecera: ['Duración', 'Precio por grupo (resto del año, 1 de mayo – 14 de octubre)'],
           filas: [
             ['4 horas (medio día)', es(PRECIO_GUIA.medio)],
             ['8 horas (día completo)', es(PRECIO_GUIA.completo)],
           ],
-          nota: 'Precio por grupo de hasta 6 personas, no por persona. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
+          nota: 'Precio por grupo de hasta 6 personas, no por persona. En sakura, otoño e invierno el precio cambia: ver la página de precios. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
         },
       },
       {
@@ -297,7 +297,7 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
     },
     antetitulo: 'Kansai · Movilidad reducida',
     titulo: '¿Se puede viajar a Japón con abuelos o con movilidad reducida?',
-    respuesta: `Sí, con preparación. Kioto tiene una guía oficial de turismo accesible (Universal Sightseeing) con información de instalaciones sin barreras, baños, restaurantes y alquiler de sillas de ruedas, y un conserje de turismo universal que atiende consultas gratis. Tony, un guía español que vive en Osaka, hace tours privados en español para viajeros con movilidad limitada, con recogida en el hotel y ritmo adaptado. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas.`,
+    respuesta: `Sí, con preparación. Kioto tiene una guía oficial de turismo accesible (Universal Sightseeing) con información de instalaciones sin barreras, baños, restaurantes y alquiler de sillas de ruedas, y un conserje de turismo universal que atiende consultas gratis. Tony, un guía español que vive en Osaka, hace tours privados en español para viajeros con movilidad limitada, con recogida en el hotel y ritmo adaptado. El precio es por grupo, no por persona: medio día (4 h) ${es(PRECIO_GUIA.medio)} y día completo (8 h) ${es(PRECIO_GUIA.completo)}, hasta 6 personas${NOTA_RESTO.es}.`,
     actualizado: 'Actualizado: dic. 2026',
     cta: 'Escríbeme por WhatsApp',
     secciones: [
@@ -322,12 +322,12 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
       {
         titulo: 'Lo que paga un grupo',
         tabla: {
-          cabecera: ['Duración', 'Precio por grupo'],
+          cabecera: ['Duración', 'Precio por grupo (resto del año, 1 de mayo – 14 de octubre)'],
           filas: [
             ['4 horas (medio día)', es(PRECIO_GUIA.medio)],
             ['8 horas (día completo)', es(PRECIO_GUIA.completo)],
           ],
-          nota: 'Precio por grupo de hasta 6 personas, no por persona. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
+          nota: 'Precio por grupo de hasta 6 personas, no por persona. En sakura, otoño e invierno el precio cambia: ver la página de precios. Trenes, entradas y comidas no están incluidos. Si sois más de 6, escríbeme.',
         },
       },
       {
