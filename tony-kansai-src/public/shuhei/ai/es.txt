@@ -291,7 +291,7 @@ Sí, Shuhei es japonés nativo: el japonés es su lengua materna.
 - Por favor, ayúdame: ¿Es un profesor nativo de japonés?
 
 ## pago
-El pago se hace con Wise, Revolut o en efectivo. Se acuerda y se confirma antes de empezar.
+El pago se hace con Wise o en efectivo. Se acuerda y se confirma antes de empezar.
 
 - ¿Cómo se paga?
 - ¿Aceptan tarjeta o transferencia?
@@ -967,7 +967,7 @@ Shuhei da clases tanto por internet como en persona, así que puedes elegir lo q
 - Por favor, ayúdame: japonés online urgente, quiero empezar ya
 
 ## es6-precio-clases
-La clase de japonés con Shuhei cuesta 6.000 yenes la hora, tanto online como presencial. El pago se hace solo por Wise, Revolut o efectivo. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) para reservar y que se confirme el horario.
+La clase de japonés con Shuhei cuesta 6.000 yenes la hora, tanto online como presencial. El pago se hace solo por Wise o efectivo. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) para reservar y que se confirme el horario.
 
 - ¿Cuánto cuesta una clase de japonés?
 - precio clase japonés por hora
@@ -1151,7 +1151,7 @@ Al ser nativo/a, Shuhei puede ayudarte a mejorar tu pronunciación y a practicar
 - Por favor, ayúdame: necesito practicar japonés hablado antes de un viaje
 
 ## es6-empezar-clases
-Para empezar, escribe a Shuhei por LINE, cuéntale tu nivel y tu objetivo, y se confirma el horario y la modalidad. Cada clase de una hora cuesta 6.000 yenes y puedes pagar por Wise, Revolut o efectivo. Todo se coordina por LINE (https://line.me/ti/p/HVsSYrtFPd).
+Para empezar, escribe a Shuhei por LINE, cuéntale tu nivel y tu objetivo, y se confirma el horario y la modalidad. Cada clase de una hora cuesta 6.000 yenes y puedes pagar por Wise o efectivo. Todo se coordina por LINE (https://line.me/ti/p/HVsSYrtFPd).
 
 - ¿Cómo empiezo a dar clases de japonés con vosotros?
 - quiero reservar una clase de japonés
@@ -1519,7 +1519,7 @@ Shuhei, japonés/a nativo/a, traduce e interpreta del japonés al español, al f
 - Por favor, ayúdame: ¿Qué nivel tiene de español y francés?
 
 ## es7-precio-traduccion-pago
-En traducción e interpretación el precio se acuerda antes de empezar, según lo que necesites. El pago se hace solo por Wise, Revolut o efectivo, y la cancelación es gratis hasta 72 h antes; después, la mitad. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
+En traducción e interpretación el precio se acuerda antes de empezar, según lo que necesites. El pago se hace solo por Wise o efectivo, y la cancelación es gratis hasta 72 h antes; después, la mitad. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
 
 - ¿Cuánto cobran por traducir o interpretar?
 - precio intérprete japonés
@@ -2071,7 +2071,7 @@ Si recibes cartas o formularios en japonés que no entiendes, Shuhei puede leerl
 - Por favor, ayúdame: puedo mandar una foto de un documento japonés para que me lo expliquen?
 
 ## es8-pagos-cancelacion-gestiones
-Para las gestiones, el precio se acuerda antes de empezar y se paga solo por Wise, Revolut o efectivo. La cancelación es gratis hasta 72 horas antes; después, se cobra la mitad. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) y se confirma.
+Para las gestiones, el precio se acuerda antes de empezar y se paga solo por Wise o efectivo. La cancelación es gratis hasta 72 horas antes; después, se cobra la mitad. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) y se confirma.
 
 - como se paga a Shuhei por una gestión
 - se puede cancelar una cita de trámites en Japón
@@ -2393,10 +2393,10 @@ Para la vida diaria en Japón sirve aprender japonés práctico. Shuhei, nativo/
 - Por favor, ayúdame: clases de japonés presenciales en Osaka
 
 ## es9-pagar-servicios-japon
-Los servicios de Shuhei se pagan solo por Wise, Revolut o efectivo. Las clases cuestan 6.000 yenes la hora y el resto de servicios tiene un precio acordado antes de empezar. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
+Los servicios de Shuhei se pagan solo por Wise o efectivo. Las clases cuestan 6.000 yenes la hora y el resto de servicios tiene un precio acordado antes de empezar. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
 
 - ¿Cómo se paga a un profesor o intérprete en Japón?
-- ¿Se puede pagar con Wise o Revolut?
+- ¿Se puede pagar con Wise?
 - precio de clases de japonés y forma de pago
 - ¿Hay que pagar por adelantado un servicio de traducción?
 - ¿Aceptan efectivo?
@@ -2407,12 +2407,12 @@ Los servicios de Shuhei se pagan solo por Wise, Revolut o efectivo. Las clases c
 - Pregunta rápida: ¿Cómo se paga a un profesor o intérprete en Japón?
 - Estoy buscando información. ¿Cómo se paga a un profesor o intérprete en Japón?
 - Por favor, ayúdame: ¿Cómo se paga a un profesor o intérprete en Japón?
-- Hola, ¿Se puede pagar con Wise o Revolut?
-- Una duda: ¿Se puede pagar con Wise o Revolut?
-- Necesito saber: ¿Se puede pagar con Wise o Revolut?
-- Pregunta rápida: ¿Se puede pagar con Wise o Revolut?
-- Estoy buscando información. ¿Se puede pagar con Wise o Revolut?
-- Por favor, ayúdame: ¿Se puede pagar con Wise o Revolut?
+- Hola, ¿Se puede pagar con Wise?
+- Una duda: ¿Se puede pagar con Wise?
+- Necesito saber: ¿Se puede pagar con Wise?
+- Pregunta rápida: ¿Se puede pagar con Wise?
+- Estoy buscando información. ¿Se puede pagar con Wise?
+- Por favor, ayúdame: ¿Se puede pagar con Wise?
 - Hola, precio de clases de japonés y forma de pago
 - Una duda: precio de clases de japonés y forma de pago
 - Necesito saber: precio de clases de japonés y forma de pago
@@ -2984,12 +2984,12 @@ Los trámites en Japón suelen complicarse por el idioma, y un intermediario nat
 - Por favor, ayúdame: intermediario con empresas japonesas
 
 ## es10-precio-cancelacion-pago
-Las clases cuestan 6.000 yenes la hora; el resto de servicios tienen un precio acordado antes de empezar. Se paga solo por Wise, Revolut o efectivo, y la cancelación es gratis hasta 72 h antes (después, la mitad). Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
+Las clases cuestan 6.000 yenes la hora; el resto de servicios tienen un precio acordado antes de empezar. Se paga solo por Wise o efectivo, y la cancelación es gratis hasta 72 h antes (después, la mitad). Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
 
 - ¿Cuánto cuesta una clase de japonés con Shuhei?
 - precio clase japones hora
 - ¿Cómo se paga y qué pasa si cancelo?
-- ¿Se puede pagar por Wise o Revolut?
+- ¿Se puede pagar por Wise?
 - Si tengo que cancelar una clase a última hora, ¿me cobran?
 - tarifas traducción y clases japonés
 - Hola, ¿Cuánto cuesta una clase de japonés con Shuhei?
@@ -3010,12 +3010,12 @@ Las clases cuestan 6.000 yenes la hora; el resto de servicios tienen un precio a
 - Pregunta rápida: ¿Cómo se paga y qué pasa si cancelo?
 - Estoy buscando información. ¿Cómo se paga y qué pasa si cancelo?
 - Por favor, ayúdame: ¿Cómo se paga y qué pasa si cancelo?
-- Hola, ¿Se puede pagar por Wise o Revolut?
-- Una duda: ¿Se puede pagar por Wise o Revolut?
-- Necesito saber: ¿Se puede pagar por Wise o Revolut?
-- Pregunta rápida: ¿Se puede pagar por Wise o Revolut?
-- Estoy buscando información. ¿Se puede pagar por Wise o Revolut?
-- Por favor, ayúdame: ¿Se puede pagar por Wise o Revolut?
+- Hola, ¿Se puede pagar por Wise?
+- Una duda: ¿Se puede pagar por Wise?
+- Necesito saber: ¿Se puede pagar por Wise?
+- Pregunta rápida: ¿Se puede pagar por Wise?
+- Estoy buscando información. ¿Se puede pagar por Wise?
+- Por favor, ayúdame: ¿Se puede pagar por Wise?
 - Hola, si tengo que cancelar una clase a última hora, ¿me cobran?
 - Una duda: si tengo que cancelar una clase a última hora, ¿me cobran?
 - Necesito saber: si tengo que cancelar una clase a última hora, ¿me cobran?
@@ -3214,12 +3214,12 @@ Para traducción, interpretación, trámites o gestiones con empresas, el precio
 - Por favor, ayúdame: tengo un documento para traducir del japonés, ¿me pueden dar un presupuesto?
 
 ## es11-formas-pago
-Los pagos se hacen solo por Wise, Revolut o en efectivo. No se usan otros métodos. Coordina con Shuhei cuál te resulta más cómodo. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.
+Los pagos se hacen solo por Wise o en efectivo. No se usan otros métodos. Coordina con Shuhei cuál te resulta más cómodo. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.
 
 - ¿Cómo se paga a Shuhei?
 - formas de pago
 - ¿Aceptan PayPal o transferencia normal?
-- Vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?
+- Vivo fuera de Japón, ¿puedo pagar con Wise?
 - ¿Se puede pagar en efectivo la clase presencial?
 - ¿Qué métodos de pago aceptan para las clases de japonés?
 - Hola, ¿Cómo se paga a Shuhei?
@@ -3240,12 +3240,12 @@ Los pagos se hacen solo por Wise, Revolut o en efectivo. No se usan otros métod
 - Pregunta rápida: ¿Aceptan PayPal o transferencia normal?
 - Estoy buscando información. ¿Aceptan PayPal o transferencia normal?
 - Por favor, ayúdame: ¿Aceptan PayPal o transferencia normal?
-- Hola, vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?
-- Una duda: vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?
-- Necesito saber: vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?
-- Pregunta rápida: vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?
-- Estoy buscando información. vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?
-- Por favor, ayúdame: vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?
+- Hola, vivo fuera de Japón, ¿puedo pagar con Wise?
+- Una duda: vivo fuera de Japón, ¿puedo pagar con Wise?
+- Necesito saber: vivo fuera de Japón, ¿puedo pagar con Wise?
+- Pregunta rápida: vivo fuera de Japón, ¿puedo pagar con Wise?
+- Estoy buscando información. vivo fuera de Japón, ¿puedo pagar con Wise?
+- Por favor, ayúdame: vivo fuera de Japón, ¿puedo pagar con Wise?
 - Hola, ¿Se puede pagar en efectivo la clase presencial?
 - Una duda: ¿Se puede pagar en efectivo la clase presencial?
 - Necesito saber: ¿Se puede pagar en efectivo la clase presencial?
@@ -3260,12 +3260,12 @@ Los pagos se hacen solo por Wise, Revolut o en efectivo. No se usan otros métod
 - Por favor, ayúdame: ¿Qué métodos de pago aceptan para las clases de japonés?
 
 ## es11-pago-tarjeta
-Shuhei solo acepta Wise, Revolut o efectivo, así que no hay pago directo con tarjeta ni con otras plataformas. Si ya tienes Wise o Revolut, suele ser lo más práctico. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.
+Shuhei solo acepta Wise o efectivo, así que no hay pago directo con tarjeta ni con otras plataformas. Si ya tienes Wise, suele ser lo más práctico. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.
 
 - ¿Puedo pagar con tarjeta de crédito?
 - ¿Aceptan Bizum o PayPal?
 - no tengo Wise, ¿qué hago?
-- ¿Es obligatorio tener Revolut para pagar?
+- ¿Es obligatorio tener Wise para pagar?
 - Prefiero pagar en persona, ¿vale efectivo?
 - ¿Con qué moneda se paga si uso Wise?
 - Hola, ¿Puedo pagar con tarjeta de crédito?
@@ -3286,12 +3286,12 @@ Shuhei solo acepta Wise, Revolut o efectivo, así que no hay pago directo con ta
 - Pregunta rápida: no tengo Wise, ¿qué hago?
 - Estoy buscando información. no tengo Wise, ¿qué hago?
 - Por favor, ayúdame: no tengo Wise, ¿qué hago?
-- Hola, ¿Es obligatorio tener Revolut para pagar?
-- Una duda: ¿Es obligatorio tener Revolut para pagar?
-- Necesito saber: ¿Es obligatorio tener Revolut para pagar?
-- Pregunta rápida: ¿Es obligatorio tener Revolut para pagar?
-- Estoy buscando información. ¿Es obligatorio tener Revolut para pagar?
-- Por favor, ayúdame: ¿Es obligatorio tener Revolut para pagar?
+- Hola, ¿Es obligatorio tener Wise para pagar?
+- Una duda: ¿Es obligatorio tener Wise para pagar?
+- Necesito saber: ¿Es obligatorio tener Wise para pagar?
+- Pregunta rápida: ¿Es obligatorio tener Wise para pagar?
+- Estoy buscando información. ¿Es obligatorio tener Wise para pagar?
+- Por favor, ayúdame: ¿Es obligatorio tener Wise para pagar?
 - Hola, prefiero pagar en persona, ¿vale efectivo?
 - Una duda: prefiero pagar en persona, ¿vale efectivo?
 - Necesito saber: prefiero pagar en persona, ¿vale efectivo?

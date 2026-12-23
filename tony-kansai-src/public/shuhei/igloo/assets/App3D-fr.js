@@ -1,4 +1,4 @@
-import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-fr.js?v=mxrk0ouf";/**
+import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-fr.js?v=mxs23logo";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4825,7 +4825,7 @@ Et pour la traduction, l'interprétariat ou les démarches ?
 Pour ces services, le prix est convenu avec vous avant de commencer, selon le travail à faire (durée, type de document, déplacement). Vous savez donc exactement ce que vous payez avant le début.
 
 Comment payer ?
-Le paiement se fait par Wise, Revolut ou en espèces. Vous choisissez ce qui vous est le plus pratique.
+Le paiement se fait par Wise ou en espèces. Vous choisissez ce qui vous est le plus pratique.
 
 Comment réserver un cours ?
 Il suffit de remplir le formulaire de réservation du site, puis la suite de l'échange se fait sur LINE pour fixer l'horaire et les détails.

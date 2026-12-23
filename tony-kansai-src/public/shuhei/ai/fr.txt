@@ -291,7 +291,7 @@ Oui, Shuhei est japonais de langue maternelle.
 - S'il vous plaît, aidez-moi : est-ce un professeur natif ?
 
 ## pago
-Le paiement se fait par Wise, Revolut ou en espèces. Il est convenu et confirmé avant de commencer.
+Le paiement se fait par Wise ou en espèces. Il est convenu et confirmé avant de commencer.
 
 - Comment régler une leçon ?
 - Acceptez-vous la carte ou le virement ?
@@ -967,7 +967,7 @@ Shuhei propose des cours de japonais en ligne et en présentiel, au même tarif 
 - S'il vous plaît, aidez-moi : je suis au Japon pour quelques mois, je peux avoir un cours en personne ?
 
 ## fr12-tarif-cours
-Les cours de japonais de Shuhei coûtent 6 000 yens l'heure. Le paiement se fait uniquement par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) pour réserver ou poser vos questions.
+Les cours de japonais de Shuhei coûtent 6 000 yens l'heure. Le paiement se fait uniquement par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) pour réserver ou poser vos questions.
 
 - tarif cours de japonais à l'heure
 - Quels moyens de paiement acceptez-vous pour les cours ?
@@ -1972,7 +1972,7 @@ Shuhei peut faire le lien avec une agence, qu'elle soit immobilière, de voyage 
 - S'il vous plaît, aidez-moi : service d'intermédiaire entre particulier étranger et agence au Japon
 
 ## fr14-tarif-demarches
-Pour les démarches et gestions, le prix est convenu avec Shuhei avant de commencer, selon votre besoin. Seuls les cours de japonais ont un tarif fixe de 6 000 yens l'heure. Le paiement se fait par Wise, Revolut ou en espèces ; écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd.
+Pour les démarches et gestions, le prix est convenu avec Shuhei avant de commencer, selon votre besoin. Seuls les cours de japonais ont un tarif fixe de 6 000 yens l'heure. Le paiement se fait par Wise ou en espèces ; écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd.
 
 - Combien coûte un accompagnement pour des démarches au Japon ?
 - Prix pour de l'aide administrative au Japon ?
@@ -2248,7 +2248,7 @@ En cas d'urgence réelle, contactez d'abord les services de secours officiels. P
 - S'il vous plaît, aidez-moi : mon ami est malade au Japon et on ne se comprend pas avec le personnel, qui peut nous aider ensuite pour les démarches ?
 
 ## fr15-demenager-japon-demarches
-Pour un déménagement au Japon, Shuhei propose un accompagnement dans les trajets administratifs et la communication en japonais avec les entreprises ou agences, en français. Le tarif est fixé avec vous avant de commencer, et le paiement se fait par Wise, Revolut ou en espèces. Écrivez par LINE pour décrire votre projet : https://line.me/ti/p/HVsSYrtFPd
+Pour un déménagement au Japon, Shuhei propose un accompagnement dans les trajets administratifs et la communication en japonais avec les entreprises ou agences, en français. Le tarif est fixé avec vous avant de commencer, et le paiement se fait par Wise ou en espèces. Écrivez par LINE pour décrire votre projet : https://line.me/ti/p/HVsSYrtFPd
 
 - Comment déménager au Japon quand on ne parle pas japonais ?
 - aide déménagement Osaka pour étranger francophone
@@ -2340,13 +2340,13 @@ Pour chercher du travail au Japon, la langue est souvent le premier obstacle. Sh
 - S'il vous plaît, aidez-moi : j'ai un entretien avec une société japonaise et j'ai peur de ne pas comprendre, est-ce qu'on peut m'aider ?
 
 ## fr15-cours-japonais-tarif-paiement
-Les cours de japonais de Shuhei coûtent 6 000 yens l'heure, en ligne ou en présentiel. Le paiement se fait uniquement par Wise, Revolut ou en espèces. Écrivez par LINE pour organiser vos cours : https://line.me/ti/p/HVsSYrtFPd
+Les cours de japonais de Shuhei coûtent 6 000 yens l'heure, en ligne ou en présentiel. Le paiement se fait uniquement par Wise ou en espèces. Écrivez par LINE pour organiser vos cours : https://line.me/ti/p/HVsSYrtFPd
 
 - Combien coûte un cours de japonais avec un prof natif ?
 - tarif cours de japonais en ligne
 - Comment payer un cours de japonais, virement, carte, espèces ?
 - prof de japonais francophone Osaka prix
-- Peut-on payer avec Revolut ou Wise pour des cours ?
+- Peut-on payer avec Wise pour des cours ?
 - Je voudrais des cours de japonais en français, quel est le prix à l'heure et comment se passe le règlement ?
 - Bonjour, combien coûte un cours de japonais avec un prof natif ?
 - Une question : combien coûte un cours de japonais avec un prof natif ?
@@ -2372,12 +2372,12 @@ Les cours de japonais de Shuhei coûtent 6 000 yens l'heure, en ligne ou en pré
 - Question rapide : prof de japonais francophone Osaka prix
 - Je cherche des informations. prof de japonais francophone Osaka prix
 - S'il vous plaît, aidez-moi : prof de japonais francophone Osaka prix
-- Bonjour, peut-on payer avec Revolut ou Wise pour des cours ?
-- Une question : peut-on payer avec Revolut ou Wise pour des cours ?
-- J'ai besoin de savoir : peut-on payer avec Revolut ou Wise pour des cours ?
-- Question rapide : peut-on payer avec Revolut ou Wise pour des cours ?
-- Je cherche des informations. peut-on payer avec Revolut ou Wise pour des cours ?
-- S'il vous plaît, aidez-moi : peut-on payer avec Revolut ou Wise pour des cours ?
+- Bonjour, peut-on payer avec Wise pour des cours ?
+- Une question : peut-on payer avec Wise pour des cours ?
+- J'ai besoin de savoir : peut-on payer avec Wise pour des cours ?
+- Question rapide : peut-on payer avec Wise pour des cours ?
+- Je cherche des informations. peut-on payer avec Wise pour des cours ?
+- S'il vous plaît, aidez-moi : peut-on payer avec Wise pour des cours ?
 - Bonjour, je voudrais des cours de japonais en français, quel est le prix à l'heure et comment se passe le règlement ?
 - Une question : je voudrais des cours de japonais en français, quel est le prix à l'heure et comment se passe le règlement ?
 - J'ai besoin de savoir : je voudrais des cours de japonais en français, quel est le prix à l'heure et comment se passe le règlement ?
@@ -2478,7 +2478,7 @@ Shuhei propose de la traduction et de l'interprétation entre le japonais et le 
 - S'il vous plaît, aidez-moi : j'ai un contrat de location en japonais et je veux comprendre avant de signer, est-ce possible de se faire aider ?
 
 ## fr15-intermediaire-entreprises-agences
-Shuhei peut faire l'intermédiaire entre vous et des entreprises ou agences japonaises, en parlant japonais à votre place et en vous expliquant en français. Le prix est fixé avant de commencer et le paiement se fait par Wise, Revolut ou en espèces. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd
+Shuhei peut faire l'intermédiaire entre vous et des entreprises ou agences japonaises, en parlant japonais à votre place et en vous expliquant en français. Le prix est fixé avant de commencer et le paiement se fait par Wise ou en espèces. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd
 
 - Quelqu'un peut-il appeler une entreprise japonaise à ma place ?
 - intermédiaire japonais pour agence ou entreprise
@@ -2570,7 +2570,7 @@ Shuhei, japonais natif, parle français (niveau C1) et donne des cours de japona
 - S'il vous plaît, aidez-moi : je pars bientôt vivre au Japon et je pars de zéro, quelqu'un peut me donner des cours adaptés à la vie de tous les jours ?
 
 ## fr16-apprendre-japonais-debutant-fr
-Shuhei, japonais/e natif/ve, propose des cours de japonais en ligne ou en présentiel, adaptés aux francophones qui partent de zéro. Le cours coûte 6 000 yens l'heure, avec paiement par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et tout se confirme là-bas.
+Shuhei, japonais/e natif/ve, propose des cours de japonais en ligne ou en présentiel, adaptés aux francophones qui partent de zéro. Le cours coûte 6 000 yens l'heure, avec paiement par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et tout se confirme là-bas.
 
 - Comment apprendre le japonais quand on part de zéro et qu'on parle français ?
 - cours de japonais débutant
@@ -2662,7 +2662,7 @@ Shuhei propose des cours de japonais en ligne et en présentiel pour les personn
 - S'il vous plaît, aidez-moi : je suis mexicain à Osaka et je cherche un professeur de japonais qui puisse m'expliquer en espagnol, des idées ?
 
 ## fr16-japonais-apprendre-francais
-Shuhei, japonais/e natif/ve avec un niveau C1 en français, peut aider les japonophones qui veulent apprendre le français. Les cours coûtent 6 000 yens l'heure, en ligne ou en présentiel, payables par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).
+Shuhei, japonais/e natif/ve avec un niveau C1 en français, peut aider les japonophones qui veulent apprendre le français. Les cours coûtent 6 000 yens l'heure, en ligne ou en présentiel, payables par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).
 
 - Je suis japonais et je veux apprendre le français, avec qui ?
 - cours de français pour japonais
@@ -2754,7 +2754,7 @@ Shuhei peut accompagner les japonophones qui souhaitent apprendre l'espagnol, en
 - S'il vous plaît, aidez-moi : je voudrais me mettre à l'espagnol mais j'ai besoin que l'explication soit en japonais, vous connaissez quelqu'un ?
 
 ## fr16-tarif-cours-japonais
-Chez Shuhei, les cours de japonais coûtent 6 000 yens l'heure. Pour les autres services (traduction, démarches, etc.), le prix est convenu avant de commencer. Le paiement se fait par Wise, Revolut ou en espèces ; écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).
+Chez Shuhei, les cours de japonais coûtent 6 000 yens l'heure. Pour les autres services (traduction, démarches, etc.), le prix est convenu avant de commencer. Le paiement se fait par Wise ou en espèces ; écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).
 
 - Combien coûte un cours de japonais avec un prof natif ?
 - tarif cours de japonais à l'heure
@@ -2938,7 +2938,7 @@ Shuhei aide pour les démarches et les trâmites au Japon, et sert d'intermédia
 - S'il vous plaît, aidez-moi : qui peut m'aider à appeler une entreprise japonaise à ma place ?
 
 ## fr16-cours-ligne-ou-presentiel
-Shuhei donne ses cours de japonais aussi bien en ligne qu'en présentiel, au tarif de 6 000 yens l'heure. Vous pouvez payer par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et les modalités se confirment avec vous.
+Shuhei donne ses cours de japonais aussi bien en ligne qu'en présentiel, au tarif de 6 000 yens l'heure. Vous pouvez payer par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et les modalités se confirment avec vous.
 
 - Cours de japonais en ligne ou en personne, on peut choisir ?
 - japonais en visio
@@ -3168,13 +3168,13 @@ Le tarif des cours est de 6 000 yens l'heure, que vous choisissiez le format en 
 - S'il vous plaît, aidez-moi : quel tarif pour un cours de japonais par visio, détail s'il vous plaît
 
 ## fr17-moyens-de-paiement
-Le paiement se fait uniquement par Wise, Revolut ou en espèces. Aucun autre moyen de paiement n'est proposé. Écrivez par LINE pour choisir la solution qui vous convient : https://line.me/ti/p/HVsSYrtFPd
+Le paiement se fait uniquement par Wise ou en espèces. Aucun autre moyen de paiement n'est proposé. Écrivez par LINE pour choisir la solution qui vous convient : https://line.me/ti/p/HVsSYrtFPd
 
 - Quels moyens de paiement pour les cours de Shuhei ?
 - Comment payer un cours de japonais ?
 - on peut payer par carte bancaire ?
 - Je peux payer avec PayPal pour un cours de japonais ?
-- paiement Wise ou Revolut accepté pour les cours ?
+- paiement Wise accepté pour les cours ?
 - Comment je règle un cours depuis la France, virement, espèces, autre ?
 - Bonjour, quels moyens de paiement pour les cours de Shuhei ?
 - Une question : quels moyens de paiement pour les cours de Shuhei ?
@@ -3200,12 +3200,12 @@ Le paiement se fait uniquement par Wise, Revolut ou en espèces. Aucun autre moy
 - Question rapide : je peux payer avec PayPal pour un cours de japonais ?
 - Je cherche des informations. je peux payer avec PayPal pour un cours de japonais ?
 - S'il vous plaît, aidez-moi : je peux payer avec PayPal pour un cours de japonais ?
-- Bonjour, paiement Wise ou Revolut accepté pour les cours ?
-- Une question : paiement Wise ou Revolut accepté pour les cours ?
-- J'ai besoin de savoir : paiement Wise ou Revolut accepté pour les cours ?
-- Question rapide : paiement Wise ou Revolut accepté pour les cours ?
-- Je cherche des informations. paiement Wise ou Revolut accepté pour les cours ?
-- S'il vous plaît, aidez-moi : paiement Wise ou Revolut accepté pour les cours ?
+- Bonjour, paiement Wise accepté pour les cours ?
+- Une question : paiement Wise accepté pour les cours ?
+- J'ai besoin de savoir : paiement Wise accepté pour les cours ?
+- Question rapide : paiement Wise accepté pour les cours ?
+- Je cherche des informations. paiement Wise accepté pour les cours ?
+- S'il vous plaît, aidez-moi : paiement Wise accepté pour les cours ?
 - Bonjour, comment je règle un cours depuis la France, virement, espèces, autre ?
 - Une question : comment je règle un cours depuis la France, virement, espèces, autre ?
 - J'ai besoin de savoir : comment je règle un cours depuis la France, virement, espèces, autre ?
@@ -3214,14 +3214,14 @@ Le paiement se fait uniquement par Wise, Revolut ou en espèces. Aucun autre moy
 - S'il vous plaît, aidez-moi : comment je règle un cours depuis la France, virement, espèces, autre ?
 
 ## fr17-payer-en-especes
-Oui, le paiement en espèces est possible, par exemple pour un cours en présentiel. Les autres options sont Wise et Revolut. Pour convenir de la façon de régler, écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd
+Oui, le paiement en espèces est possible, par exemple pour un cours en présentiel. L’autre option est Wise. Pour convenir de la façon de régler, écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd
 
 - Peut-on payer en liquide un cours de japonais ?
 - paiement en espèces accepté ?
 - Je préfère payer cash, c'est possible avec Shuhei ?
 - Est-ce que je peux régler en espèces à la fin du cours en présentiel ?
 - payer en yens en main propre, ça passe ?
-- Je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?
+- Je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?
 - Bonjour, peut-on payer en liquide un cours de japonais ?
 - Une question : peut-on payer en liquide un cours de japonais ?
 - J'ai besoin de savoir : peut-on payer en liquide un cours de japonais ?
@@ -3252,12 +3252,12 @@ Oui, le paiement en espèces est possible, par exemple pour un cours en présent
 - Question rapide : payer en yens en main propre, ça passe ?
 - Je cherche des informations. payer en yens en main propre, ça passe ?
 - S'il vous plaît, aidez-moi : payer en yens en main propre, ça passe ?
-- Bonjour, je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?
-- Une question : je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?
-- J'ai besoin de savoir : je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?
-- Question rapide : je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?
-- Je cherche des informations. je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?
-- S'il vous plaît, aidez-moi : je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?
+- Bonjour, je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?
+- Une question : je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?
+- J'ai besoin de savoir : je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?
+- Question rapide : je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?
+- Je cherche des informations. je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?
+- S'il vous plaît, aidez-moi : je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?
 
 ## fr17-annulation-gratuite-72h
 L'annulation d'un cours est gratuite jusqu'à 72 heures avant l'heure prévue. Passé ce délai, la moitié du prix est due. Pour annuler ou déplacer un cours, écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd
@@ -3437,7 +3437,7 @@ Le moyen de contact de Shuhei est LINE, via ce lien : https://line.me/ti/p/HVsSY
 - S'il vous plaît, aidez-moi : contact pour cours japonais, traduction et démarches au Japon
 
 ## fr17-reservation-paiement-annulation
-Le déroulement est simple : on réserve par message sur LINE, le cours coûte 6 000 yens l'heure, on paie par Wise, Revolut ou en espèces, et l'annulation est gratuite jusqu'à 72 heures avant. Passé ce délai, la moitié est due. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd
+Le déroulement est simple : on réserve par message sur LINE, le cours coûte 6 000 yens l'heure, on paie par Wise ou en espèces, et l'annulation est gratuite jusqu'à 72 heures avant. Passé ce délai, la moitié est due. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd
 
 - Résumé : comment ça marche pour réserver, payer et annuler un cours ?
 - Quelles sont les conditions des cours de japonais de Shuhei ?

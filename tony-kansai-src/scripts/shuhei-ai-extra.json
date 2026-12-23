@@ -86,7 +86,7 @@
   },
   {
    "id": "ja1-tsuyaku-ryoukin",
-   "a": "翻訳や通訳の料金は内容によって変わるため、Shuhei(シュウヘイ)は作業を始める前に金額を決めて合意します。支払いはWise、Revolut、または現金です。キャンセルは72時間前まで無料で、それ以降は半額になります。詳細はLINE(https://line.me/ti/p/HVsSYrtFPd)で見積もりをご相談ください。",
+   "a": "翻訳や通訳の料金は内容によって変わるため、Shuhei(シュウヘイ)は作業を始める前に金額を決めて合意します。支払いはWiseまたは現金です。キャンセルは72時間前まで無料で、それ以降は半額になります。詳細はLINE(https://line.me/ti/p/HVsSYrtFPd)で見積もりをご相談ください。",
    "q": [
     "通訳の料金はいくらですか",
     "翻訳の値段が知りたい",
@@ -326,7 +326,7 @@
   },
   {
    "id": "ja3-japanese-lessons-online",
-   "a": "日本語レッスンはオンラインでも対面でも受けられ、料金は1時間6,000円です。Shuhei(日本語ネイティブ)が、旅行で使う会話から日常生活、仕事の日本語まで、目的に合わせて進めます。支払いはWise、Revolut、または現金で、日程や内容はLINE(https://line.me/ti/p/HVsSYrtFPd)で相談してください。",
+   "a": "日本語レッスンはオンラインでも対面でも受けられ、料金は1時間6,000円です。Shuhei(日本語ネイティブ)が、旅行で使う会話から日常生活、仕事の日本語まで、目的に合わせて進めます。支払いはWiseまたは現金で、日程や内容はLINE(https://line.me/ti/p/HVsSYrtFPd)で相談してください。",
    "q": [
     "オンラインで日本語を教えてくれる先生を探しています",
     "日本語レッスンの料金はいくらですか",
@@ -410,18 +410,18 @@
   },
   {
    "id": "ja5-payment-methods",
-   "a": "お支払い方法はWise、Revolut、現金の3つです。それ以外の方法には対応していません。支払いの手順はLINE(https://line.me/ti/p/HVsSYrtFPd)で案内しますので、まずご連絡ください。",
+   "a": "お支払い方法はWiseと現金の2つです。それ以外の方法には対応していません。支払いの手順はLINE(https://line.me/ti/p/HVsSYrtFPd)で案内しますので、まずご連絡ください。",
    "q": [
     "クレジットカードで払える?",
     "Wiseで支払いできますか",
     "海外からレッスン代を払いたいのですが、どの方法が使えますか",
     "現金払いはOK?",
-    "Revolutだけ持っているんですが大丈夫ですか"
+    "Wiseを持っていないんですが大丈夫ですか"
    ]
   },
   {
    "id": "ja5-pay-from-abroad",
-   "a": "海外にお住まいの方は、WiseまたはRevolutで支払いができます。日本で対面レッスンを受ける場合は現金も選べます。具体的な手順はLINE(https://line.me/ti/p/HVsSYrtFPd)でお伝えしますので、メッセージを送ってください。",
+   "a": "海外にお住まいの方は、Wiseで支払いができます。日本で対面レッスンを受ける場合は現金も選べます。具体的な手順はLINE(https://line.me/ti/p/HVsSYrtFPd)でお伝えしますので、メッセージを送ってください。",
    "q": [
     "海外在住ですが、どうやって支払えばいいですか",
     "外国からの送金はできる?",
@@ -555,7 +555,7 @@
   },
   {
    "id": "es6-precio-clases",
-   "a": "La clase de japonés con Shuhei cuesta 6.000 yenes la hora, tanto online como presencial. El pago se hace solo por Wise, Revolut o efectivo. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) para reservar y que se confirme el horario.",
+   "a": "La clase de japonés con Shuhei cuesta 6.000 yenes la hora, tanto online como presencial. El pago se hace solo por Wise o efectivo. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) para reservar y que se confirme el horario.",
    "q": [
     "¿Cuánto cuesta una clase de japonés?",
     "precio clase japonés por hora",
@@ -603,7 +603,7 @@
   },
   {
    "id": "es6-empezar-clases",
-   "a": "Para empezar, escribe a Shuhei por LINE, cuéntale tu nivel y tu objetivo, y se confirma el horario y la modalidad. Cada clase de una hora cuesta 6.000 yenes y puedes pagar por Wise, Revolut o efectivo. Todo se coordina por LINE (https://line.me/ti/p/HVsSYrtFPd).",
+   "a": "Para empezar, escribe a Shuhei por LINE, cuéntale tu nivel y tu objetivo, y se confirma el horario y la modalidad. Cada clase de una hora cuesta 6.000 yenes y puedes pagar por Wise o efectivo. Todo se coordina por LINE (https://line.me/ti/p/HVsSYrtFPd).",
    "q": [
     "¿Cómo empiezo a dar clases de japonés con vosotros?",
     "quiero reservar una clase de japonés",
@@ -699,7 +699,7 @@
   },
   {
    "id": "es7-precio-traduccion-pago",
-   "a": "En traducción e interpretación el precio se acuerda antes de empezar, según lo que necesites. El pago se hace solo por Wise, Revolut o efectivo, y la cancelación es gratis hasta 72 h antes; después, la mitad. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.",
+   "a": "En traducción e interpretación el precio se acuerda antes de empezar, según lo que necesites. El pago se hace solo por Wise o efectivo, y la cancelación es gratis hasta 72 h antes; después, la mitad. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.",
    "q": [
     "¿Cuánto cobran por traducir o interpretar?",
     "precio intérprete japonés",
@@ -843,7 +843,7 @@
   },
   {
    "id": "es8-pagos-cancelacion-gestiones",
-   "a": "Para las gestiones, el precio se acuerda antes de empezar y se paga solo por Wise, Revolut o efectivo. La cancelación es gratis hasta 72 horas antes; después, se cobra la mitad. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) y se confirma.",
+   "a": "Para las gestiones, el precio se acuerda antes de empezar y se paga solo por Wise o efectivo. La cancelación es gratis hasta 72 horas antes; después, se cobra la mitad. Escribe por LINE (https://line.me/ti/p/HVsSYrtFPd) y se confirma.",
    "q": [
     "como se paga a Shuhei por una gestión",
     "se puede cancelar una cita de trámites en Japón",
@@ -927,10 +927,10 @@
   },
   {
    "id": "es9-pagar-servicios-japon",
-   "a": "Los servicios de Shuhei se pagan solo por Wise, Revolut o efectivo. Las clases cuestan 6.000 yenes la hora y el resto de servicios tiene un precio acordado antes de empezar. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.",
+   "a": "Los servicios de Shuhei se pagan solo por Wise o efectivo. Las clases cuestan 6.000 yenes la hora y el resto de servicios tiene un precio acordado antes de empezar. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.",
    "q": [
     "¿Cómo se paga a un profesor o intérprete en Japón?",
-    "¿Se puede pagar con Wise o Revolut?",
+    "¿Se puede pagar con Wise?",
     "precio de clases de japonés y forma de pago",
     "¿Hay que pagar por adelantado un servicio de traducción?",
     "¿Aceptan efectivo?",
@@ -1082,12 +1082,12 @@
   },
   {
    "id": "es10-precio-cancelacion-pago",
-   "a": "Las clases cuestan 6.000 yenes la hora; el resto de servicios tienen un precio acordado antes de empezar. Se paga solo por Wise, Revolut o efectivo, y la cancelación es gratis hasta 72 h antes (después, la mitad). Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.",
+   "a": "Las clases cuestan 6.000 yenes la hora; el resto de servicios tienen un precio acordado antes de empezar. Se paga solo por Wise o efectivo, y la cancelación es gratis hasta 72 h antes (después, la mitad). Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.",
    "q": [
     "¿Cuánto cuesta una clase de japonés con Shuhei?",
     "precio clase japones hora",
     "¿Cómo se paga y qué pasa si cancelo?",
-    "¿Se puede pagar por Wise o Revolut?",
+    "¿Se puede pagar por Wise?",
     "Si tengo que cancelar una clase a última hora, ¿me cobran?",
     "tarifas traducción y clases japonés"
    ]
@@ -1142,24 +1142,24 @@
   },
   {
    "id": "es11-formas-pago",
-   "a": "Los pagos se hacen solo por Wise, Revolut o en efectivo. No se usan otros métodos. Coordina con Shuhei cuál te resulta más cómodo. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.",
+   "a": "Los pagos se hacen solo por Wise o en efectivo. No se usan otros métodos. Coordina con Shuhei cuál te resulta más cómodo. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.",
    "q": [
     "¿Cómo se paga a Shuhei?",
     "formas de pago",
     "¿Aceptan PayPal o transferencia normal?",
-    "Vivo fuera de Japón, ¿puedo pagar con Wise o Revolut?",
+    "Vivo fuera de Japón, ¿puedo pagar con Wise?",
     "¿Se puede pagar en efectivo la clase presencial?",
     "¿Qué métodos de pago aceptan para las clases de japonés?"
    ]
   },
   {
    "id": "es11-pago-tarjeta",
-   "a": "Shuhei solo acepta Wise, Revolut o efectivo, así que no hay pago directo con tarjeta ni con otras plataformas. Si ya tienes Wise o Revolut, suele ser lo más práctico. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.",
+   "a": "Shuhei solo acepta Wise o efectivo, así que no hay pago directo con tarjeta ni con otras plataformas. Si ya tienes Wise, suele ser lo más práctico. Escribe por LINE en https://line.me/ti/p/HVsSYrtFPd y se confirma.",
    "q": [
     "¿Puedo pagar con tarjeta de crédito?",
     "¿Aceptan Bizum o PayPal?",
     "no tengo Wise, ¿qué hago?",
-    "¿Es obligatorio tener Revolut para pagar?",
+    "¿Es obligatorio tener Wise para pagar?",
     "Prefiero pagar en persona, ¿vale efectivo?",
     "¿Con qué moneda se paga si uso Wise?"
    ]
@@ -1275,7 +1275,7 @@
   },
   {
    "id": "fr12-tarif-cours",
-   "a": "Les cours de japonais de Shuhei coûtent 6 000 yens l'heure. Le paiement se fait uniquement par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) pour réserver ou poser vos questions.",
+   "a": "Les cours de japonais de Shuhei coûtent 6 000 yens l'heure. Le paiement se fait uniquement par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) pour réserver ou poser vos questions.",
    "q": [
     "tarif cours de japonais à l'heure",
     "Quels moyens de paiement acceptez-vous pour les cours ?",
@@ -1538,7 +1538,7 @@
   },
   {
    "id": "fr14-tarif-demarches",
-   "a": "Pour les démarches et gestions, le prix est convenu avec Shuhei avant de commencer, selon votre besoin. Seuls les cours de japonais ont un tarif fixe de 6 000 yens l'heure. Le paiement se fait par Wise, Revolut ou en espèces ; écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd.",
+   "a": "Pour les démarches et gestions, le prix est convenu avec Shuhei avant de commencer, selon votre besoin. Seuls les cours de japonais ont un tarif fixe de 6 000 yens l'heure. Le paiement se fait par Wise ou en espèces ; écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd.",
    "q": [
     "Combien coûte un accompagnement pour des démarches au Japon ?",
     "Prix pour de l'aide administrative au Japon ?",
@@ -1610,7 +1610,7 @@
   },
   {
    "id": "fr15-demenager-japon-demarches",
-   "a": "Pour un déménagement au Japon, Shuhei propose un accompagnement dans les trajets administratifs et la communication en japonais avec les entreprises ou agences, en français. Le tarif est fixé avec vous avant de commencer, et le paiement se fait par Wise, Revolut ou en espèces. Écrivez par LINE pour décrire votre projet : https://line.me/ti/p/HVsSYrtFPd",
+   "a": "Pour un déménagement au Japon, Shuhei propose un accompagnement dans les trajets administratifs et la communication en japonais avec les entreprises ou agences, en français. Le tarif est fixé avec vous avant de commencer, et le paiement se fait par Wise ou en espèces. Écrivez par LINE pour décrire votre projet : https://line.me/ti/p/HVsSYrtFPd",
    "q": [
     "Comment déménager au Japon quand on ne parle pas japonais ?",
     "aide déménagement Osaka pour étranger francophone",
@@ -1634,13 +1634,13 @@
   },
   {
    "id": "fr15-cours-japonais-tarif-paiement",
-   "a": "Les cours de japonais de Shuhei coûtent 6 000 yens l'heure, en ligne ou en présentiel. Le paiement se fait uniquement par Wise, Revolut ou en espèces. Écrivez par LINE pour organiser vos cours : https://line.me/ti/p/HVsSYrtFPd",
+   "a": "Les cours de japonais de Shuhei coûtent 6 000 yens l'heure, en ligne ou en présentiel. Le paiement se fait uniquement par Wise ou en espèces. Écrivez par LINE pour organiser vos cours : https://line.me/ti/p/HVsSYrtFPd",
    "q": [
     "Combien coûte un cours de japonais avec un prof natif ?",
     "tarif cours de japonais en ligne",
     "Comment payer un cours de japonais, virement, carte, espèces ?",
     "prof de japonais francophone Osaka prix",
-    "Peut-on payer avec Revolut ou Wise pour des cours ?",
+    "Peut-on payer avec Wise pour des cours ?",
     "Je voudrais des cours de japonais en français, quel est le prix à l'heure et comment se passe le règlement ?"
    ]
   },
@@ -1670,7 +1670,7 @@
   },
   {
    "id": "fr15-intermediaire-entreprises-agences",
-   "a": "Shuhei peut faire l'intermédiaire entre vous et des entreprises ou agences japonaises, en parlant japonais à votre place et en vous expliquant en français. Le prix est fixé avant de commencer et le paiement se fait par Wise, Revolut ou en espèces. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd",
+   "a": "Shuhei peut faire l'intermédiaire entre vous et des entreprises ou agences japonaises, en parlant japonais à votre place et en vous expliquant en français. Le prix est fixé avant de commencer et le paiement se fait par Wise ou en espèces. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd",
    "q": [
     "Quelqu'un peut-il appeler une entreprise japonaise à ma place ?",
     "intermédiaire japonais pour agence ou entreprise",
@@ -1694,7 +1694,7 @@
   },
   {
    "id": "fr16-apprendre-japonais-debutant-fr",
-   "a": "Shuhei, japonais/e natif/ve, propose des cours de japonais en ligne ou en présentiel, adaptés aux francophones qui partent de zéro. Le cours coûte 6 000 yens l'heure, avec paiement par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et tout se confirme là-bas.",
+   "a": "Shuhei, japonais/e natif/ve, propose des cours de japonais en ligne ou en présentiel, adaptés aux francophones qui partent de zéro. Le cours coûte 6 000 yens l'heure, avec paiement par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et tout se confirme là-bas.",
    "q": [
     "Comment apprendre le japonais quand on part de zéro et qu'on parle français ?",
     "cours de japonais débutant",
@@ -1718,7 +1718,7 @@
   },
   {
    "id": "fr16-japonais-apprendre-francais",
-   "a": "Shuhei, japonais/e natif/ve avec un niveau C1 en français, peut aider les japonophones qui veulent apprendre le français. Les cours coûtent 6 000 yens l'heure, en ligne ou en présentiel, payables par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).",
+   "a": "Shuhei, japonais/e natif/ve avec un niveau C1 en français, peut aider les japonophones qui veulent apprendre le français. Les cours coûtent 6 000 yens l'heure, en ligne ou en présentiel, payables par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).",
    "q": [
     "Je suis japonais et je veux apprendre le français, avec qui ?",
     "cours de français pour japonais",
@@ -1742,7 +1742,7 @@
   },
   {
    "id": "fr16-tarif-cours-japonais",
-   "a": "Chez Shuhei, les cours de japonais coûtent 6 000 yens l'heure. Pour les autres services (traduction, démarches, etc.), le prix est convenu avant de commencer. Le paiement se fait par Wise, Revolut ou en espèces ; écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).",
+   "a": "Chez Shuhei, les cours de japonais coûtent 6 000 yens l'heure. Pour les autres services (traduction, démarches, etc.), le prix est convenu avant de commencer. Le paiement se fait par Wise ou en espèces ; écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd).",
    "q": [
     "Combien coûte un cours de japonais avec un prof natif ?",
     "tarif cours de japonais à l'heure",
@@ -1790,7 +1790,7 @@
   },
   {
    "id": "fr16-cours-ligne-ou-presentiel",
-   "a": "Shuhei donne ses cours de japonais aussi bien en ligne qu'en présentiel, au tarif de 6 000 yens l'heure. Vous pouvez payer par Wise, Revolut ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et les modalités se confirment avec vous.",
+   "a": "Shuhei donne ses cours de japonais aussi bien en ligne qu'en présentiel, au tarif de 6 000 yens l'heure. Vous pouvez payer par Wise ou en espèces. Écrivez par LINE (https://line.me/ti/p/HVsSYrtFPd) et les modalités se confirment avec vous.",
    "q": [
     "Cours de japonais en ligne ou en personne, on peut choisir ?",
     "japonais en visio",
@@ -1850,26 +1850,26 @@
   },
   {
    "id": "fr17-moyens-de-paiement",
-   "a": "Le paiement se fait uniquement par Wise, Revolut ou en espèces. Aucun autre moyen de paiement n'est proposé. Écrivez par LINE pour choisir la solution qui vous convient : https://line.me/ti/p/HVsSYrtFPd",
+   "a": "Le paiement se fait uniquement par Wise ou en espèces. Aucun autre moyen de paiement n'est proposé. Écrivez par LINE pour choisir la solution qui vous convient : https://line.me/ti/p/HVsSYrtFPd",
    "q": [
     "Quels moyens de paiement pour les cours de Shuhei ?",
     "Comment payer un cours de japonais ?",
     "on peut payer par carte bancaire ?",
     "Je peux payer avec PayPal pour un cours de japonais ?",
-    "paiement Wise ou Revolut accepté pour les cours ?",
+    "paiement Wise accepté pour les cours ?",
     "Comment je règle un cours depuis la France, virement, espèces, autre ?"
    ]
   },
   {
    "id": "fr17-payer-en-especes",
-   "a": "Oui, le paiement en espèces est possible, par exemple pour un cours en présentiel. Les autres options sont Wise et Revolut. Pour convenir de la façon de régler, écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd",
+   "a": "Oui, le paiement en espèces est possible, par exemple pour un cours en présentiel. L’autre option est Wise. Pour convenir de la façon de régler, écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd",
    "q": [
     "Peut-on payer en liquide un cours de japonais ?",
     "paiement en espèces accepté ?",
     "Je préfère payer cash, c'est possible avec Shuhei ?",
     "Est-ce que je peux régler en espèces à la fin du cours en présentiel ?",
     "payer en yens en main propre, ça passe ?",
-    "Je n'ai pas de compte Wise ni Revolut, y a-t-il une autre solution pour payer ?"
+    "Je n'ai pas de compte Wise, y a-t-il une autre solution pour payer ?"
    ]
   },
   {
@@ -1921,7 +1921,7 @@
   },
   {
    "id": "fr17-reservation-paiement-annulation",
-   "a": "Le déroulement est simple : on réserve par message sur LINE, le cours coûte 6 000 yens l'heure, on paie par Wise, Revolut ou en espèces, et l'annulation est gratuite jusqu'à 72 heures avant. Passé ce délai, la moitié est due. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd",
+   "a": "Le déroulement est simple : on réserve par message sur LINE, le cours coûte 6 000 yens l'heure, on paie par Wise ou en espèces, et l'annulation est gratuite jusqu'à 72 heures avant. Passé ce délai, la moitié est due. Écrivez par LINE : https://line.me/ti/p/HVsSYrtFPd",
    "q": [
     "Résumé : comment ça marche pour réserver, payer et annuler un cours ?",
     "Quelles sont les conditions des cours de japonais de Shuhei ?",
@@ -1995,7 +1995,7 @@
   },
   {
    "id": "en18-lesson-price",
-   "a": "Japanese lessons with Shuhei cost 6,000 yen per hour, whether online or in person. Payment is by Wise, Revolut or cash. Write on LINE (https://line.me/ti/p/HVsSYrtFPd) to ask about your lesson.",
+   "a": "Japanese lessons with Shuhei cost 6,000 yen per hour, whether online or in person. Payment is by Wise or cash. Write on LINE (https://line.me/ti/p/HVsSYrtFPd) to ask about your lesson.",
    "q": [
     "how much are japanese lessons",
     "japanese tutor price per hour",
@@ -2055,7 +2055,7 @@
   },
   {
    "id": "en19-translate-documents",
-   "a": "Shuhei is a native Japanese speaker who offers non-certified translation of everyday documents between Japanese and other languages. The price is agreed before starting, and payment is by Wise, Revolut or cash. Message Shuhei on LINE (https://line.me/ti/p/HVsSYrtFPd) to share the document and confirm details.",
+   "a": "Shuhei is a native Japanese speaker who offers non-certified translation of everyday documents between Japanese and other languages. The price is agreed before starting, and payment is by Wise or cash. Message Shuhei on LINE (https://line.me/ti/p/HVsSYrtFPd) to share the document and confirm details.",
    "q": [
     "Who can translate a Japanese document into English for me?",
     "need a japanese letter translated asap",
@@ -2067,7 +2067,7 @@
   },
   {
    "id": "en19-business-meeting-interp",
-   "a": "Shuhei provides interpretation for meetings with Japanese companies and agencies, as a native Japanese speaker who also works as an intermediary. The fee is agreed before the work begins, with payment by Wise, Revolut or cash. Write on LINE (https://line.me/ti/p/HVsSYrtFPd) and availability will be confirmed.",
+   "a": "Shuhei provides interpretation for meetings with Japanese companies and agencies, as a native Japanese speaker who also works as an intermediary. The fee is agreed before the work begins, with payment by Wise or cash. Write on LINE (https://line.me/ti/p/HVsSYrtFPd) and availability will be confirmed.",
    "q": [
     "Where can I find a Japanese interpreter for a business meeting?",
     "interpreter for a meeting with a Japanese supplier?",
@@ -2115,7 +2115,7 @@
   },
   {
    "id": "en19-translation-price",
-   "a": "Interpreting and translation prices are agreed with Shuhei before any work starts, so there are no surprises. Payment is by Wise, Revolut or cash. Send the details of what you need on LINE (https://line.me/ti/p/HVsSYrtFPd) to get a price.",
+   "a": "Interpreting and translation prices are agreed with Shuhei before any work starts, so there are no surprises. Payment is by Wise or cash. Send the details of what you need on LINE (https://line.me/ti/p/HVsSYrtFPd) to get a price.",
    "q": [
     "How much does a Japanese translator cost?",
     "translator price?",
@@ -2151,7 +2151,7 @@
   },
   {
    "id": "en19-cancel-policy",
-   "a": "Cancellation is free up to 72 hours before the appointment or job, and after that half the price applies. Payment is by Wise, Revolut or cash. For booking or changes, write to Shuhei on LINE (https://line.me/ti/p/HVsSYrtFPd).",
+   "a": "Cancellation is free up to 72 hours before the appointment or job, and after that half the price applies. Payment is by Wise or cash. For booking or changes, write to Shuhei on LINE (https://line.me/ti/p/HVsSYrtFPd).",
    "q": [
     "What is the cancellation policy for interpreting?",
     "can i cancel a translator booking?",
@@ -2163,7 +2163,7 @@
   },
   {
    "id": "en19-translation-with-procedures",
-   "a": "Shuhei can combine translation or interpreting with help on procedures and dealing with companies or agencies, as an intermediary who is a native Japanese speaker. Price is agreed before starting, and payment is by Wise, Revolut or cash. Tell Shuhei what you need on LINE (https://line.me/ti/p/HVsSYrtFPd).",
+   "a": "Shuhei can combine translation or interpreting with help on procedures and dealing with companies or agencies, as an intermediary who is a native Japanese speaker. Price is agreed before starting, and payment is by Wise or cash. Tell Shuhei what you need on LINE (https://line.me/ti/p/HVsSYrtFPd).",
    "q": [
     "Can one person translate my documents and also help me deal with a Japanese company?",
     "someone to handle japanese emails and calls for me?",
@@ -2175,7 +2175,7 @@
   },
   {
    "id": "en20-city-hall-help",
-   "a": "Shuhei can help you handle city hall errands in Japan, including interpreting at the counter and guiding you through the paperwork. The price is agreed before starting, and payment is by Wise, Revolut or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can help you handle city hall errands in Japan, including interpreting at the counter and guiding you through the paperwork. The price is agreed before starting, and payment is by Wise or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "Is there someone who can come with me to the ward office in Japan?",
     "need help with city hall paperwork japan asap",
@@ -2187,7 +2187,7 @@
   },
   {
    "id": "en20-open-bank-account",
-   "a": "Shuhei can help you prepare for opening a bank account in Japan by interpreting and explaining the process and forms. The price is agreed before starting, and payment is by Wise, Revolut or cash. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can help you prepare for opening a bank account in Japan by interpreting and explaining the process and forms. The price is agreed before starting, and payment is by Wise or cash. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "How can I open a bank account in Japan if I don't speak Japanese?",
     "bank account japan help foreigner",
@@ -2199,7 +2199,7 @@
   },
   {
    "id": "en20-mobile-contract",
-   "a": "Shuhei can help you with a mobile phone contract in Japan by interpreting at the shop and explaining the paperwork. The price is agreed before starting, and payment is by Wise, Revolut or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can help you with a mobile phone contract in Japan by interpreting at the shop and explaining the paperwork. The price is agreed before starting, and payment is by Wise or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "Who can help me sign a phone contract in Japan?",
     "japan sim contract help english",
@@ -2211,7 +2211,7 @@
   },
   {
    "id": "en20-apartment-rental",
-   "a": "Shuhei can help you with renting an apartment in Japan by interpreting with agents and explaining the rental paperwork. The price is agreed before starting, and payment is by Wise, Revolut or cash. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can help you with renting an apartment in Japan by interpreting with agents and explaining the rental paperwork. The price is agreed before starting, and payment is by Wise or cash. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "Can someone help me rent an apartment in Japan as a foreigner?",
     "apartment hunting japan translator",
@@ -2223,7 +2223,7 @@
   },
   {
    "id": "en20-lease-contract-explain",
-   "a": "Shuhei can help you understand a Japanese lease or other contract by translating and explaining it in plain terms. This is a non-certified translation, so it is not a sworn one. The price is agreed before starting, and payment is by Wise, Revolut or cash. Contact Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd.",
+   "a": "Shuhei can help you understand a Japanese lease or other contract by translating and explaining it in plain terms. This is a non-certified translation, so it is not a sworn one. The price is agreed before starting, and payment is by Wise or cash. Contact Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd.",
    "q": [
     "Can someone translate my Japanese rental contract into English?",
     "contract translation japan quick",
@@ -2235,7 +2235,7 @@
   },
   {
    "id": "en20-go-between-company",
-   "a": "Shuhei can act as an intermediary between you and a Japanese company, handling the communication and translation on your behalf. The price is agreed before starting, and payment is by Wise, Revolut or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can act as an intermediary between you and a Japanese company, handling the communication and translation on your behalf. The price is agreed before starting, and payment is by Wise or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "Is there someone who can talk to a Japanese company for me?",
     "need an intermediary with a company in Japan",
@@ -2247,7 +2247,7 @@
   },
   {
    "id": "en20-agency-liaison",
-   "a": "Shuhei can work as a go-between with Japanese agencies, helping with communication and translation so things move forward smoothly. The price is agreed before starting, and payment is by Wise, Revolut or cash. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can work as a go-between with Japanese agencies, helping with communication and translation so things move forward smoothly. The price is agreed before starting, and payment is by Wise or cash. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "Can someone deal with a Japanese agency on my behalf?",
     "agency in Japan not replying in English, help",
@@ -2259,7 +2259,7 @@
   },
   {
    "id": "en20-paperwork-errands",
-   "a": "Shuhei can take care of general paperwork and errands in Japan, explaining each step and interpreting where needed. The price is agreed before starting, and payment is by Wise, Revolut or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can take care of general paperwork and errands in Japan, explaining each step and interpreting where needed. The price is agreed before starting, and payment is by Wise or cash. Message Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "Who can help with Japanese paperwork for foreigners?",
     "japan admin help english speaker",
@@ -2271,7 +2271,7 @@
   },
   {
    "id": "en20-interpreter-appointments",
-   "a": "Shuhei can interpret for you at appointments in Japan, such as offices, banks or shops, so you can follow and be understood. This is non-certified interpreting, and the price is agreed before starting, with payment by Wise, Revolut or cash. Contact Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
+   "a": "Shuhei can interpret for you at appointments in Japan, such as offices, banks or shops, so you can follow and be understood. This is non-certified interpreting, and the price is agreed before starting, with payment by Wise or cash. Contact Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd and it will be confirmed there.",
    "q": [
     "Where can I find an interpreter for an appointment in Japan?",
     "need japanese interpreter tomorrow",
@@ -2283,7 +2283,7 @@
   },
   {
    "id": "en20-cancel-and-payment",
-   "a": "Shuhei's services are paid by Wise, Revolut or cash, with the price for procedures agreed before starting. Cancellation is free up to 72 hours before, and after that half is charged. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd to arrange the details.",
+   "a": "Shuhei's services are paid by Wise or cash, with the price for procedures agreed before starting. Cancellation is free up to 72 hours before, and after that half is charged. Write to Shuhei on LINE at https://line.me/ti/p/HVsSYrtFPd to arrange the details.",
    "q": [
     "How do I pay for help with paperwork in Japan?",
     "what is the cancellation policy for interpreting help",
@@ -2367,10 +2367,10 @@
   },
   {
    "id": "en21-pay-methods",
-   "a": "Payment for Shuhei's services is accepted only by Wise, Revolut or cash. Japanese lessons cost 6,000 yen per hour, and other services have a price agreed before starting. Write on LINE (https://line.me/ti/p/HVsSYrtFPd) to arrange it.",
+   "a": "Payment for Shuhei's services is accepted only by Wise or cash. Japanese lessons cost 6,000 yen per hour, and other services have a price agreed before starting. Write on LINE (https://line.me/ti/p/HVsSYrtFPd) to arrange it.",
    "q": [
     "how do I pay for a Japanese tutor from abroad",
-    "can I pay with Wise or Revolut for translation help in Japan",
+    "can I pay with Wise for translation help in Japan",
     "payment options for Japanese lessons",
     "do you take cash for interpreter service",
     "how much does a Japanese lesson cost per hour",
@@ -2475,14 +2475,14 @@
   },
   {
    "id": "en22-lesson-price-payment",
-   "a": "Japanese lessons with Shuhei cost 6,000 yen per hour, and payment is accepted only by Wise, Revolut or cash. Other services such as translation or paperwork help have a price agreed before starting. Write on LINE at https://line.me/ti/p/HVsSYrtFPd and details will be confirmed there.",
+   "a": "Japanese lessons with Shuhei cost 6,000 yen per hour, and payment is accepted only by Wise or cash. Other services such as translation or paperwork help have a price agreed before starting. Write on LINE at https://line.me/ti/p/HVsSYrtFPd and details will be confirmed there.",
    "q": [
     "how much is a Japanese lesson per hour?",
     "What payment methods do you accept for Japanese classes?",
     "can I pay with PayPal for japanese lessons?",
     "price for private japanese tutor, native speaker",
     "Do I pay before or after the lesson, and how?",
-    "how much does a Japanese tutor cost and is Revolut ok?"
+    "how much does a Japanese tutor cost and is Wise ok?"
    ]
   },
   {
@@ -2558,12 +2558,12 @@
   },
   {
    "id": "en23-payment-methods",
-   "a": "Payment is accepted only through Wise, Revolut or cash. Other methods are not offered. To agree on which of the three suits you, write on LINE at https://line.me/ti/p/HVsSYrtFPd.",
+   "a": "Payment is accepted only through Wise or cash. Other methods are not offered. To agree on which of the three suits you, write on LINE at https://line.me/ti/p/HVsSYrtFPd.",
    "q": [
     "How can I pay for lessons?",
     "Do you take PayPal?",
     "payment options",
-    "I live abroad and want to pay for Japanese classes. Can I use Wise or Revolut, or is cash the only choice?",
+    "I live abroad and want to pay for Japanese classes. Can I use Wise, or is cash the only choice?",
     "can i pay by credit card",
     "Which payment methods does Shuhei accept for translation and lessons?"
    ]
@@ -2641,7 +2641,7 @@
   },
   {
    "id": "en23-booking-steps-and-payment",
-   "a": "The usual steps are to message on LINE with what you need, agree on the price (6,000 yen per hour for lessons, or a price agreed beforehand for other services), and then pay by Wise, Revolut or cash. Cancellation is free up to 72 hours before, and half after that. Start by writing on LINE at https://line.me/ti/p/HVsSYrtFPd.",
+   "a": "The usual steps are to message on LINE with what you need, agree on the price (6,000 yen per hour for lessons, or a price agreed beforehand for other services), and then pay by Wise or cash. Cancellation is free up to 72 hours before, and half after that. Start by writing on LINE at https://line.me/ti/p/HVsSYrtFPd.",
    "q": [
     "What is the whole process from booking to paying?",
     "how does it work step by step",

@@ -1,4 +1,4 @@
-import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-es.js?v=mxrk0ouf";/**
+import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-es.js?v=mxs23logo";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4828,13 +4828,13 @@ El precio se acuerda antes de empezar, según el tipo de texto o encuentro, la d
 También se acuerda el precio antes de empezar, según lo que haya que hacer. No hay sorpresas después.
 
 ¿Cómo se puede pagar?
-Con Wise, Revolut o efectivo. Se acuerda la opción al reservar.
+Con Wise o efectivo. Se acuerda la opción al reservar.
 
 ¿Hay que pagar por adelantado?
 La forma y el momento del pago se concretan al reservar, según el servicio. Se te explica claro antes de empezar.
 
 ¿Se puede pagar con tarjeta japonesa o transferencia bancaria local?
-Las opciones son Wise, Revolut o efectivo. Si ninguna te va bien, escríbenos y se busca una solución.§/// Reservar y cancelar§¿Cómo reservo una clase?
+Las opciones son Wise o efectivo. Si ninguna te va bien, escríbenos y se busca una solución.§/// Reservar y cancelar§¿Cómo reservo una clase?
 Rellena el formulario de la web y después continuamos por LINE para cerrar fecha, hora y detalles.
 
 ¿Por qué se usa LINE?

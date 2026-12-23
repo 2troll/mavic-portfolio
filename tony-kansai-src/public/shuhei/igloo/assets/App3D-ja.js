@@ -1,4 +1,4 @@
-import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-ja.js?v=mxrk0ouf";/**
+import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-ja.js?v=mxs23logo";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4776,16 +4776,16 @@ Shuhei自身が日本語話者として外国語を学んできたので、日�
 レッスン以外のサービスは、内容と量を確認して、作業を始める前に金額を決めて合意します。後から金額が変わることはありません。
 
 支払い方法は何がありますか？
-Wise、Revolut、現金に対応しています。海外からのお支払いも、Wiseかカード対応のRevolutで可能です。
+Wise、現金に対応しています。海外からのお支払いも、Wiseで可能です。
 
 海外にいても支払えますか？
-はい、WiseまたはRevolutで海外から支払えます。日本国内で対面の場合は現金でも大丈夫です。
+はい、Wiseで海外から支払えます。日本国内で対面の場合は現金でも大丈夫です。
 
 見積もりだけもらうことはできますか？
 はい、できます。内容を教えていただければ、作業を始める前に金額をお伝えします。納得できなければ、その時点でお断りいただいて問題ありません。
 
 クレジットカードで払えますか？
-Revolutのリンクを使えば、カードやApple Payでの支払いが可能です。ご希望の方法を予約時にお伝えください。§/// 料金と予約の流れ§料金
+カードでの支払いには対応していません。Wiseまたは現金でお支払いください。§/// 料金と予約の流れ§料金
 
 レッスン（オンライン・対面）：1時間 6,000円。
 

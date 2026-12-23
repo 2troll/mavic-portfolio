@@ -103,8 +103,10 @@ section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
 /* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
 /* Portada igloo: con 3D el HTML semantico queda visualmente oculto (accesible); sin 3D se ve normal */
 .ig-skip,.ig-logo{display:none}
-.con-3d:not(.sin-3d) .ig-logo{display:block;position:fixed;left:50%;top:22px;transform:translateX(-50%);width:56px;height:56px;border-radius:12px;z-index:50;pointer-events:none}
-@media (max-width:560px){.con-3d:not(.sin-3d) .ig-logo{left:57%;width:44px;height:44px;border-radius:10px}}
+.con-3d:not(.sin-3d) .ig-logo{display:block;position:fixed;left:216px;top:40px;width:44px;height:44px;border-radius:10px;z-index:50;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.con-3d:not(.sin-3d) .ig-logo.ve{opacity:1}
+@media (max-width:639px){.con-3d:not(.sin-3d) .ig-logo{left:168px;top:22px;width:36px;height:36px;border-radius:8px}}
+@media (min-width:1600px){.con-3d:not(.sin-3d) .ig-logo{left:332px;top:84px;width:54px;height:54px;border-radius:12px}}
 .con-3d:not(.sin-3d) .ig-skip{display:block;position:fixed;left:-9999px;top:0;z-index:99999}.con-3d:not(.sin-3d) .ig-skip:focus{left:16px;top:16px;padding:10px 16px;background:#141413;color:#fff;font:500 13px/1 monospace;text-decoration:none}
 .con-3d:not(.sin-3d) .ig-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .sin-3d #app,.sin-3d body>canvas{display:none!important}
@@ -245,7 +247,10 @@ ${faqHTML(ui, p.faq)}`
   const html = `${head(p)}
 <body>
 ${frag ? montar(frag) : ''}
-<img class="ig-logo" src="/marcas/shuhei.webp" alt="" width="160" height="160"><a class="ig-skip" href="#contenido" onclick="document.documentElement.classList.add('sin-3d')">${lang === 'ja' ? '演出をスキップ · skip' : lang === 'fr' ? 'Passer l’animation · skip' : lang === 'es' ? 'Saltar la animación · skip' : 'Skip the animation'}</a>
+<img class="ig-logo" src="/marcas/shuhei.webp" alt="" width="160" height="160"><script>
+/* Logo junto al nombre: aparece al acabar la entrada y se va al empezar a bajar (la portada no tiene scroll real, se mide la cámara). */
+addEventListener('load',function(){var l=document.querySelector('.ig-logo'),listo=0,t0=0;if(!l)return;setInterval(function(){var g=window.__igloo;if(!g)return;t0=t0||Date.now();var e=g.camera.matrixWorld.elements,r=Math.hypot(e[12],e[14]);if(e[13]>10||Date.now()-t0>12000)listo=1;l.classList.toggle('ve',!!listo&&e[13]<5&&r>15&&r<20.3)},150)});
+</script><a class="ig-skip" href="#contenido" onclick="document.documentElement.classList.add('sin-3d')">${lang === 'ja' ? '演出をスキップ · skip' : lang === 'fr' ? 'Passer l’animation · skip' : lang === 'es' ? 'Saltar la animación · skip' : 'Skip the animation'}</a>
 <div class="ig-sr" id="contenido">
 ${cabecera(ui, id === 'root' ? '' : lang)}
 <main>
