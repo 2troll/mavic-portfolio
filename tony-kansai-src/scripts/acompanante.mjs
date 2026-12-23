@@ -387,6 +387,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f);fo
 .mr-kicker{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 [dir=rtl] .mr-kicker{letter-spacing:0}
 .mr .mr-rotulo{font-family:var(--rot);font-weight:700;font-style:italic;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;font-size:clamp(4.4rem,17vw,12.5rem);margin:.1em 0 .16em;direction:ltr;text-align:start}
+.mr-portada .mr-logo{position:static;object-fit:contain;display:block;width:clamp(96px,11vw,150px);height:auto;margin:.6em 0 0}
 [dir=rtl] .mr-rotulo{text-align:end;padding-inline-start:.08em}
 .mr-portada h1{font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.15;font-weight:650;letter-spacing:-.02em;max-width:26ch}
 [dir=rtl] .mr-portada h1{letter-spacing:0;line-height:1.4}
@@ -610,6 +611,7 @@ ${cabecera}
 <picture><img src="${FOTOS.kix.base}-1920.webp" srcset="${srcset(FOTOS.kix)}" sizes="100vw" width="1920" height="1280" alt="${esc(t.alt.kix)}" fetchpriority="high" decoding="async"></picture>
 <div class="an">
 <p class="mr-kicker">${esc(t.kicker)}</p>
+<img class="mr-logo" src="/marcas/meet-and-ride.webp" alt="" width="480" height="288">
 <p class="mr-rotulo" lang="en">Meet &amp; Ride</p>
 <h1>${esc(t.h1)}</h1>
 <p class="mr-sub">${esc(t.sub)}</p>

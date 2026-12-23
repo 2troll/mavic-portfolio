@@ -119,6 +119,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--shu);outline-offse
 .cab .mini:hover{background:var(--sumi);color:var(--carta)}
 .eroe{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--carta2)}
 .seta{position:absolute;inset:0}
+.leone{display:block;width:clamp(104px,11vw,148px);height:auto;border-radius:18px;margin:0 0 22px}
 .eroe .dentro{position:relative;z-index:2;width:100%;padding:120px clamp(20px,5vw,64px) clamp(36px,7vh,72px)}
 .et{margin:0 0 20px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--shu)}
 h1,.titolo{margin:0;max-width:11.5em;font-family:var(--serif);font-weight:500;font-size:clamp(46px,8.6vw,132px);line-height:.96;letter-spacing:-.025em;text-wrap:balance}
@@ -278,7 +279,7 @@ function pagina() {
 <meta property="og:url" content="${URL_PAGINA}">
 <meta property="og:image" content="${BASE}/familias/foto/fushimi-1920.webp">
 <meta name="theme-color" content="#f4efe4">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marcas/guide-italiane-icono.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -294,6 +295,7 @@ function pagina() {
 <section class="eroe" data-eroe style="padding:0">
 <div class="seta" data-silk aria-hidden="true"></div>
 <div class="dentro">
+<img class="leone" src="/marcas/guide-italiane.webp" alt="" width="320" height="320">
 <p class="et">Tutto il Giappone · Kyoto · Osaka · Tokyo · Hiroshima</p>
 <div data-split data-text="${esc(T.h1)}"><h1>${esc(T.h1)}</h1></div>
 <p class="sub">${esc(T.sub)}</p>

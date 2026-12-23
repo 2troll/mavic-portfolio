@@ -103,7 +103,7 @@ body{margin:0;font:400 16px/1.65 var(--sans);color:#e6f1fa;background:radial-gra
 :root{--sans:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--ice:linear-gradient(180deg,#eaf6ff 0,#a9d4f2 100%);--ink:#0f2238;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.22)}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 header.top{border-bottom:1px solid var(--edge)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#e6f1fa;text-decoration:none;font:500 1rem var(--mono)}.brand img{border-radius:50%;width:34px;height:34px;object-fit:cover}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#e6f1fa;text-decoration:none;font:500 1rem var(--mono)}.brand img{border-radius:9px;width:40px;height:40px}
 nav.lang{display:flex;flex-wrap:wrap}nav.lang a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#bcd6ea;text-decoration:none;font:400 .85rem var(--mono)}nav.lang a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:4px}
 main{padding:36px 0 56px}
 .et{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8fb3cf;margin:0 0 14px}
@@ -202,7 +202,7 @@ export function generarReserva({ root, base, foto, lineUrl, fuentes, etiq }) {
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="icon" href="/shuhei/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marcas/shuhei-icono.png" type="image/png">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="${url}">
 ${['ja', 'es', 'en', 'fr'].map((l) => `<link rel="alternate" hreflang="${l}" href="${base}/shuhei/${l}/reserva/">`).join('\n')}
@@ -211,7 +211,7 @@ ${fuentes}<style>${CSS}</style>
 ${jsonld(lang, url, base, foto)}
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/shuhei/${lang}/"><img src="${foto}" alt="" width="34" height="34"><span>${lang === 'ja' ? 'しゅうへい' : 'Shuhei'}</span></a><nav class="lang" aria-label="Languages">${nav}</nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/shuhei/${lang}/"><img src="/marcas/shuhei.webp" alt="" width="34" height="34"><span>${lang === 'ja' ? 'しゅうへい' : 'Shuhei'}</span></a><nav class="lang" aria-label="Languages">${nav}</nav></div></header>
 <main><div class="wrap">
 <p class="et">${lang === 'ja' ? 'しゅうへい' : 'Shuhei'} · ${esc(etiq[lang])}</p>
 <h1>${esc(t.h1)}</h1>

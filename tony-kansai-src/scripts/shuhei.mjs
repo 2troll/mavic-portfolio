@@ -41,7 +41,7 @@ a{color:inherit}img{max-width:100%;display:block}
 header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--canvas) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;justify-content:space-between}
 .brand{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
-.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top}
+.brand img{width:40px;height:40px;border-radius:9px}
 nav.lang{display:flex;gap:4px;flex-wrap:wrap}
 nav.lang a{padding:6px 12px;border-radius:9999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted)}
 nav.lang a[aria-current]{color:var(--ink);background:var(--card)}
@@ -102,7 +102,9 @@ section.bloque h2{font-size:clamp(1.5rem,3vw,2rem)}
 .contacto .btn.primary{background:var(--coral);border-color:var(--coral)}html[lang=en] .contacto .btn.primary{background:#eef2f5;color:#141413;border-color:#eef2f5}
 /* Portada 3D (referencia igloo.inc): sin JS/WebGL queda como bloque normal */
 /* Portada igloo: con 3D el HTML semantico queda visualmente oculto (accesible); sin 3D se ve normal */
-.ig-skip{display:none}
+.ig-skip,.ig-logo{display:none}
+.con-3d:not(.sin-3d) .ig-logo{display:block;position:fixed;left:50%;top:22px;transform:translateX(-50%);width:56px;height:56px;border-radius:12px;z-index:50;pointer-events:none}
+@media (max-width:560px){.con-3d:not(.sin-3d) .ig-logo{left:57%;width:44px;height:44px;border-radius:10px}}
 .con-3d:not(.sin-3d) .ig-skip{display:block;position:fixed;left:-9999px;top:0;z-index:99999}.con-3d:not(.sin-3d) .ig-skip:focus{left:16px;top:16px;padding:10px 16px;background:#141413;color:#fff;font:500 13px/1 monospace;text-decoration:none}
 .con-3d:not(.sin-3d) .ig-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .sin-3d #app,.sin-3d body>canvas{display:none!important}
@@ -127,7 +129,7 @@ const head = (p) => {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="icon" href="/shuhei/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marcas/shuhei-icono.png" type="image/png">
 <link rel="canonical" href="${u}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tony Kansai Guide">
@@ -157,7 +159,7 @@ function jsonld(p, ui) {
 }
 
 const cabecera = (ui, lang) => `<header class="top"><div class="wrap">
-<a class="brand" href="/shuhei/"><img src="${FOTO}" alt="" width="34" height="34"><span>${esc(ui.nombre)}</span></a>
+<a class="brand" href="/shuhei/"><img src="/marcas/shuhei.webp" alt="" width="34" height="34"><span>${esc(ui.nombre)}</span></a>
 <nav class="lang" aria-label="Languages">${['ja', 'es', 'en', 'fr'].map((l) => `<a href="/shuhei/${l}/" hreflang="${l}"${l === lang ? ' aria-current="page"' : ''}>${ETIQ[l]}</a>`).join('')}</nav>
 </div></header>`
 
@@ -243,7 +245,7 @@ ${faqHTML(ui, p.faq)}`
   const html = `${head(p)}
 <body>
 ${frag ? montar(frag) : ''}
-<a class="ig-skip" href="#contenido" onclick="document.documentElement.classList.add('sin-3d')">${lang === 'ja' ? '演出をスキップ · skip' : lang === 'fr' ? 'Passer l’animation · skip' : lang === 'es' ? 'Saltar la animación · skip' : 'Skip the animation'}</a>
+<img class="ig-logo" src="/marcas/shuhei.webp" alt="" width="160" height="160"><a class="ig-skip" href="#contenido" onclick="document.documentElement.classList.add('sin-3d')">${lang === 'ja' ? '演出をスキップ · skip' : lang === 'fr' ? 'Passer l’animation · skip' : lang === 'es' ? 'Saltar la animación · skip' : 'Skip the animation'}</a>
 <div class="ig-sr" id="contenido">
 ${cabecera(ui, id === 'root' ? '' : lang)}
 <main>
