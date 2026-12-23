@@ -12,7 +12,7 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR } from './contenido'
-import { PagosAdelantado } from './Pagos'
+import { PagoEnEfectivo } from './Pagos'
 import { PAGINAS } from './contenido'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
@@ -142,7 +142,7 @@ export default function GuiaTransporte({ id }: { id: GuiaId }) {
                 <h3>{nombre}</h3>
                 <PreciosPorTemporada tramo={k} lang={p.lang} titulo={false} grupo={false} />
                 <p className="v7-plan-grupo">{visible(p.porGrupo)}</p>
-                <PagosAdelantado lang={p.lang} valor={PRECIO[k]} />
+                <PagoEnEfectivo lang={p.lang} />
               </article>
             ))}
           </div>

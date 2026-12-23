@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR, CREDITOS, enlaceGuia, contactoLd } from './contenido'
-import { PagosAdelantado } from './Pagos'
+import { PagoEnEfectivo } from './Pagos'
 import { PAGINAS } from './contenido'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
@@ -137,7 +137,7 @@ export default function Viajeros({ id }: { id: MercadoId }) {
                 <h3>{m.planes[i]}</h3>
                 <PreciosPorTemporada tramo={i === 0 ? 'medio' : 'completo'} lang={m.lang} titulo={false} grupo={false} />
                 <p className="v7-plan-grupo">{visible(m.porGrupo)}</p>
-                                                {pagar && <PagosAdelantado lang={m.lang} valor={y} />}
+                                                {pagar && <PagoEnEfectivo lang={m.lang} />}
               </article>
             ))}
           </div>

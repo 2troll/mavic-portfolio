@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR, PAGINAS, enlaceGuia, contactoLd } from './contenido'
-import { PagosAdelantado } from './Pagos'
+import { PagoEnEfectivo } from './Pagos'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { foto } from './foto'
@@ -174,7 +174,7 @@ export default function Otono({ id }: { id: OtonoId }) {
                 <p className="v7-plan-precio"><bdi>{yenLocal(PRECIO[k], p.lang)}</bdi></p>
                 <p className="v7-plan-grupo">{visible(p.porGrupo)}</p>
                 <p className="v7-plan-persona">{p.porPersona(yenLocal(PRECIO[k] / 4, p.lang))}</p>
-                {pagar && <PagosAdelantado lang={p.lang} pagina={id} valor={PRECIO[k]} />}
+                {pagar && <PagoEnEfectivo lang={p.lang} />}
               </article>
             ))}
           </div>
@@ -274,7 +274,7 @@ export default function Otono({ id }: { id: OtonoId }) {
 }
 
 /** Los tours de invierno: cada uno con su precio por grupo, fechas, ruta y qué incluye. */
-function Tours({ p, productos, pagar, id }: { p: PaginaOtono; productos: NonNullable<PaginaOtono['productos']>; pagar?: { boton: string; nota: string }; id: OtonoId }) {
+function Tours({ p, productos, pagar, id }: { p: PaginaOtono; productos: NonNullable<PaginaOtono['productos']>; pagar?: { nota: string }; id: OtonoId }) {
   const ex = p.invierno!
   const et = ex.tours.etiquetas
   return (
@@ -293,7 +293,7 @@ function Tours({ p, productos, pagar, id }: { p: PaginaOtono; productos: NonNull
                   <span className="v7-invierno-etiqueta">{t.etiqueta}</span>
                   <span className="v7-plan-precio"><bdi>{yenLocal(t.yen, p.lang)}</bdi></span>
                   <span className="v7-plan-grupo">{visible(p.porGrupo)} · {p.porPersona(yenLocal(t.yen / 4, p.lang))}</span>
-                  {pagar && <PagosAdelantado lang={p.lang} pagina={id} valor={t.yen} />}
+                  {pagar && <PagoEnEfectivo lang={p.lang} />}
                 </div>
               ))}
             </div>

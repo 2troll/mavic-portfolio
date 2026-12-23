@@ -25,7 +25,7 @@ import { Helmet } from 'react-helmet-async'
 import { Mosaico } from '../v8/Mosaico'
 import { LibroSellos } from '../v9/Sellos'
 import { PAGINAS, HERMANAS, GUIAS, NOMBRE_GUIA, CREDITOS, CORREO, PAGAR, enlaceGuia, contactoLd, TG_LARION_URL, TG_LARION_VISIBLE, TG_TONY, WA_LARION_URL, WA_LARION_VISIBLE, NOTA_TG } from './contenido'
-import { PagosAdelantado } from './Pagos'
+import { PagoEnEfectivo } from './Pagos'
 import type { PaginaId, Pagina, DatosContacto } from './contenido'
 import { useLanguage } from '../contexts/LanguageContext'
 import { foto } from './foto'
@@ -717,7 +717,7 @@ function Precios({ p, resenas }: { p: Pagina; resenas: Resena[] }) {
               {(GUIAS[p.guia].tg ? RESERVAR_PLAN_TG : RESERVAR_PLAN)[p.lang] ?? RESERVAR_PLAN.en}
             </a>
             {pagar && !plan.desde && (
-              <PagosAdelantado lang={p.lang} pagina={p.id} valor={plan.yenes} />
+              <PagoEnEfectivo lang={p.lang} />
             )}
             {cambios.length > 0 && (
               <p className="v7-plan-aprox">
@@ -1154,7 +1154,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['En bici', 'Kioto en bici con el guía, al precio de medio día o día completo; las bicis se alquilan aparte'],
     ['Grupos', 'Solo tu grupo; grupos grandes, precio a consultar'],
     ['Recogida', 'En el vestíbulo de tu hotel'],
-    ['Pago', 'Efectivo el día del tour, o por adelantado con Wise o Revolut'],
+    ['Pago', 'Efectivo el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte)'],
     ['Cancelación', 'Gratis hasta 72 horas antes; con menos de 72 horas se cobra la mitad'],
     ['Experiencia', 'Más de 25 tours guiados'],
     ['Contacto', 'WhatsApp +34 665 777 507 · tony@tonykansaiguide.com'],
@@ -1168,7 +1168,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['By bike', 'Kyoto by bike with your guide, at the half-day or full-day price; bikes are rented separately'],
     ['Groups', 'Your group only; larger groups, price on request'],
     ['Pick-up', 'In your hotel lobby'],
-    ['Payment', 'Cash on the day, or in advance with Wise or Revolut'],
+    ['Payment', 'Cash on the day; only what has to be booked ahead (tickets, transport) is paid by Wise'],
     ['Cancellation', 'Free up to 72 hours before; with less than 72 hours, half the price is charged'],
     ['Experience', 'More than 25 tours guided'],
     ['Contact', 'WhatsApp +34 665 777 507 · tony@tonykansaiguide.com'],
@@ -1182,7 +1182,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
     ['بالدراجة', 'كيوتو بالدراجة مع المرشد، بسعر نصف اليوم أو اليوم الكامل؛ والدراجات تُستأجر على حدة'],
     ['المجموعات', 'مجموعتك وحدها؛ المجموعات الكبيرة بسعر حسب الطلب'],
     ['الاستقبال', 'في بهو فندقك'],
-    ['الدفع', 'نقداً يوم الجولة، أو مسبقاً عبر Wise أو Revolut'],
+    ['الدفع', 'نقداً يوم الجولة؛ وعبر Wise فقط ما يلزم حجزه مسبقاً (تذاكر، مواصلات)'],
     ['الإلغاء', 'مجاني حتى ٧٢ ساعة قبل الجولة؛ وقبل أقل من ٧٢ ساعة يُدفع نصف السعر'],
     ['الخبرة', 'أكثر من ٢٥ جولة'],
     ['التواصل', 'واتساب ‎+34 665 777 507 · tony@tonykansaiguide.com'],

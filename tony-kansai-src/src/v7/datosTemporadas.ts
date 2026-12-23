@@ -726,7 +726,7 @@ export const INVIERNO: Record<'w-es' | 'w-en' | 'w-ar', PaginaOtono> = {
     preciosTitulo: 'Precios de invierno, por grupo', porGrupo: 'por grupo',
     porPersona: (y) => `Siendo 4: ${y} por persona`,
     notas: [
-      'Se paga en efectivo el día del tour o por adelantado con Wise o Revolut.',
+      'Se paga en efectivo el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte).',
       'Cancelación sin coste hasta 72 horas antes.',
       'No hay tours los viernes.',
     ],
@@ -889,7 +889,7 @@ export const INVIERNO: Record<'w-es' | 'w-en' | 'w-ar', PaginaOtono> = {
     preciosTitulo: 'Winter prices, per group', porGrupo: 'per group',
     porPersona: (y) => `For 4 people: ${y} each`,
     notas: [
-      'Pay in cash on the day, or in advance with Wise or Revolut.',
+      'Pay in cash on the day; only what has to be booked ahead (tickets, transport) is paid by Wise.',
       'Free cancellation up to 72 hours before.',
       'No tours on Fridays.',
     ],
@@ -1052,7 +1052,7 @@ export const INVIERNO: Record<'w-es' | 'w-en' | 'w-ar', PaginaOtono> = {
     preciosTitulo: 'أسعار الشتاء للمجموعة', porGrupo: 'للمجموعة',
     porPersona: (y) => `لأربعة أشخاص: ${y} للشخص`,
     notas: [
-      'الدفع نقداً يوم الجولة، أو مسبقاً عبر Wise أو Revolut.',
+      'الدفع نقداً يوم الجولة؛ وعبر Wise فقط ما يلزم حجزه مسبقاً (تذاكر، مواصلات).',
       'الإلغاء مجاني حتى 72 ساعة قبل الموعد.',
       'لا جولات يوم الجمعة.',
     ],

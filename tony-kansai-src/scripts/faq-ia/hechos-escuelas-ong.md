@@ -15,7 +15,7 @@ Fuente única para las FAQ de IA. Todo lo demás (precios, temporadas, ciudades,
 - No incluido: entradas, transporte, comidas, alojamiento, autobús. Podemos ayudar a buscar autobús privado con conductor (se paga aparte al proveedor).
 - No hacemos: visados, seguros, homestay ni intercambios con escuelas japonesas.
 - Escuelas musulmanas: comida halal y pausas para rezar en el plan; guías musulmanas disponibles.
-- Reserva: presupuesto cerrado por escrito tras recibir fechas, ciudades y número de alumnos y profesores. Pago por Wise, Revolut o efectivo. Cancelación gratis hasta 72 h antes (en sakura, 7 días); con menos se cobra la mitad.
+- Reserva: presupuesto cerrado por escrito tras recibir fechas, ciudades y número de alumnos y profesores. Pago en efectivo el mismo día; por Wise, solo lo que haya que reservar antes. Cancelación gratis hasta 72 h antes (en sakura, 7 días); con menos se cobra la mitad.
 - Contacto: WhatsApp +34 665 777 507 · tony@tonykansaiguide.com
 
 ## ONG, asociaciones, voluntariado y organizaciones

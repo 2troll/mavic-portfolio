@@ -89,16 +89,11 @@ export interface DatosContacto {
 
 /** WhatsApp de Tony (el de las facturas, perfil.json). */
 export const WA_TONY = '34665777507'
-/** Wisetag de Tony: fijo, pero solo paga quien ya tiene cuenta de Wise. */
-export const WISE_TONY = 'https://wise.com/pay/me/amirk1643'
-/** Revolut y PayPay de Tony (sin PayPal desde el 25-11-2026; PayPay fuera de la web desde el 4-12-2026). Vacío = el botón
- *  abre WhatsApp pidiendo los datos (Pagos.tsx); poner aquí el enlace cuando lo haya. */
-export const REVOLUT_TONY = ''
-export const PAYPAY_TONY = ''
-export const PAGAR: Record<string, { boton: string; wise: string; nota: string }> = {
-  es: { boton: 'Pagar por adelantado', wise: 'Wise (con cuenta Wise)', nota: 'Para reservar la fecha se pagan 5.000 ¥ por adelantado (Wise o Revolut), que se descuentan del total; el resto se paga en efectivo, en yenes, el día del tour. Paga solo cuando hayamos confirmado la fecha por WhatsApp.' },
-  en: { boton: 'Pay in advance', wise: 'Wise (Wise account)', nota: 'To book your date you pay a 5,000 yen booking fee in advance (Wise or Revolut), deducted from your total; the rest is paid in cash, in yen, on the day of the tour. Pay only once we have confirmed your date on WhatsApp.' },
-  ar: { boton: 'ادفع مسبقاً', wise: 'Wise (لأصحاب حساب Wise)', nota: 'لحجز الموعد تدفع 5,000 ين مسبقاً (عبر Wise أو Revolut) وتُخصم من المبلغ الإجمالي، والباقي يُدفع نقداً بالين يوم الجولة. ادفع فقط بعد تأكيد الموعد عبر واتساب.' },
+/** Forma de pago (23-12-2026): efectivo el mismo día; Wise solo para lo que haya que reservar antes. */
+export const PAGAR: Record<string, { nota: string }> = {
+  es: { nota: 'Sin anticipo: ahora no pagas nada, pagas en efectivo el mismo día.' },
+  en: { nota: 'No deposit: you pay nothing now, you pay in cash on the day.' },
+  ar: { nota: 'بلا عربون: لا تدفع شيئاً الآن، بل نقداً في يوم الجولة.' },
 }
 /** Contacto de Larion: Telegram, no WhatsApp (los clientes rusohablantes no usan
  *  WhatsApp). La cuenta es de Tony, que coordina y contesta por Larion; su nombre
@@ -208,7 +203,7 @@ const es: Pagina = {
     titulo: 'Así funciona',
     pasos: [
       { t: 'Me escribes', d: 'Dime las fechas, cuántos sois, dónde os alojáis, de dónde venís y qué os apetece ver.' },
-      { t: 'Te propongo el día', d: 'Te respondo con una ruta sencilla y un precio cerrado para todo el grupo. Sin letra pequeña. Si prefieres pagar por adelantado, te mando un enlace de pago con tarjeta.' },
+      { t: 'Te propongo el día', d: 'Te respondo con una ruta sencilla y un precio cerrado para todo el grupo. Sin letra pequeña. El tour se paga en efectivo, el mismo día.' },
       { t: 'Te recojo en el hotel', d: 'Ese día quedamos en el vestíbulo de tu hotel y salimos directos al destino.' },
     ],
     si: {
@@ -264,7 +259,7 @@ const es: Pagina = {
       { nombre: 'Excursión lejana', detalle: 'Kōyasan, Amanohashidate, Kumano…', precio: fmtYen(YEN.lejos, '.'), yenes: YEN.lejos, desde: true },
     ],
     notas: [
-      'Se paga en efectivo, en yenes, el día del tour, o por adelantado con Wise o Revolut.',
+      'Se paga en efectivo, en yenes, el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte).',
     ],
     aprox: 'al cambio de hoy',
     porPersona: (n) => `Siendo 4: ${fmtYen(Math.round(n / 4), '.')} por persona`,
@@ -295,7 +290,7 @@ const es: Pagina = {
   faq: {
     titulo: 'Preguntas',
     items: [
-      { q: '¿Cómo se paga?', a: 'En efectivo, en yenes, el día del tour. Si prefieres pagar por adelantado, una vez confirmada la fecha por WhatsApp puedes hacerlo con Wise o Revolut, o con un enlace de pago con tarjeta que te mando.' },
+      { q: '¿Cómo se paga?', a: 'En efectivo, en yenes, el día del tour. Ahora no pagas nada. Por Wise, solo lo que haya que reservar antes (entradas, transporte).' },
       { q: '¿Necesito el JR Pass?', a: 'Si os movéis dentro de Kansai, normalmente no. Con una tarjeta ICOCA o Suica pagáis cada tren y autobús. Pregúntame antes de comprar nada.' },
       { q: '¿Y si llueve?', a: 'Por ciudad salimos igual: Kansai con lluvia es precioso y hay menos gente. En montaña decido yo por seguridad; si se cancela, cambiamos de fecha o te devuelvo lo pagado.' },
       { q: '¿Podemos ir con niños?', a: 'Claro. Adapto el ritmo y el recorrido a su edad.' },
@@ -374,7 +369,7 @@ const es: Pagina = {
 // Preguntas de /en/ tal como estaban antes del rediseño (21-11-2026): /larion/
 // hereda de `en` y se queda con ellas; /en/ cambia tres (CAMBIOS_FAQ_EN).
 const FAQ_EN_ANTES: Pregunta[] = [
-  { q: 'How do I pay?', a: 'In cash, in yen, on the day. If you prefer to pay in advance, once we have confirmed your date on WhatsApp you can use Wise or Revolut from the buttons under Prices, or a card payment link I\'ll send you.' },
+  { q: 'How do I pay?', a: 'In cash, in yen, on the day. You pay nothing now. Only what has to be booked ahead (tickets, transport) is paid by Wise.' },
   { q: 'Do I need a JR Pass?', a: 'Not usually, if you\'re staying within Kansai. An ICOCA or Suica card covers almost every train and bus. Ask me before you buy anything.' },
   { q: 'What if it rains?', a: 'City days go ahead: Kansai is lovely in the rain and the crowds thin out. In the mountains I make the call for safety; if we cancel, we move the date or you get your money back.' },
   { q: 'Can we bring children?', a: 'Of course. I adapt the pace and the route to their age.' },
@@ -389,7 +384,7 @@ const FAQ_EN_ANTES: Pregunta[] = [
 // Sin techos en /en/ (Antonio: «nunca cerrar puertas»): el «up to 6» sigue en el JSON-LD y en llms.txt.
 const CAMBIOS_FAQ_EN: Record<string, Pregunta> = {
   // Los botones de PayPal y Wise iban en las tarjetas de precio de la portada, que ya no están.
-  'How do I pay?': { q: 'How do I pay?', a: 'In cash, in yen, on the day. If you prefer to pay in advance, once we have confirmed your date on WhatsApp you can use Wise or Revolut, or a card payment link I\'ll send you.' },
+  'How do I pay?': { q: 'How do I pay?', a: 'In cash, in yen, on the day. You pay nothing now. Only what has to be booked ahead (tickets, transport) is paid by Wise.' },
   'What if there are more than 6 of us?': { q: 'What if we\'re a large group?', a: 'The listed price is per group, not per person. If you\'re a large group, message us: we guide larger groups too and we\'ll tell you how we can organise it.' },
   'Do you organise trips for families or groups of 6 to 10?': { q: 'Do you organise trips for families or groups?', a: 'Yes. Antonio, the team\'s coordinator, arranges tailor-made trips all over Japan in Spanish: guides, itinerary, hotels, ryokan and private transport. Quotes are tailor-made.', enlace: { texto: 'Family and group trips (in Spanish)', href: '/familias/' } },
 }
@@ -415,7 +410,7 @@ const en: Pagina = {
     titulo: 'How it works',
     pasos: [
       { t: 'You message me', d: 'Tell me your dates, how many of you there are, where you\'re staying, where you\'re travelling from and what you\'d like to see.' },
-      { t: 'I suggest a plan', d: 'You get a simple route and one fixed price for the whole group. No small print. If you prefer to pay in advance, I send you a card payment link.' },
+      { t: 'I suggest a plan', d: 'You get a simple route and one fixed price for the whole group. No small print. You pay for the tour in cash, on the day.' },
       { t: 'I meet you at your hotel', d: 'On the day we meet in your hotel lobby and head straight out.' },
     ],
     si: {
@@ -471,7 +466,7 @@ const en: Pagina = {
       { nombre: 'Long day trip', detalle: 'Kōyasan, Amanohashidate, Kumano…', precio: fmtYen(YEN.lejos, ','), yenes: YEN.lejos, desde: true },
     ],
     notas: [
-      'Payment is in cash, in yen, on the day, or in advance with Wise or Revolut.',
+      'Payment is in cash, in yen, on the day; only what has to be booked ahead (tickets, transport) is paid by Wise.',
     ],
     aprox: 'at today\'s rate',
     porPersona: (n) => `For 4 people: ${fmtYen(Math.round(n / 4), ',')} each`,
@@ -579,7 +574,7 @@ const ar: Pagina = {
     titulo: 'كيف نعمل',
     pasos: [
       { t: 'تراسلني', d: 'أخبرني بالتواريخ وعددكم ومكان إقامتكم ومن أين تأتون وما الذي تحبون رؤيته.' },
-      { t: 'أقترح عليك خطة اليوم', d: 'يصلك مسار بسيط وسعر ثابت للمجموعة كلها، بلا شروط مخفية. وإن فضّلت الدفع مسبقاً أرسل لك رابط دفع بالبطاقة.' },
+      { t: 'أقترح عليك خطة اليوم', d: 'يصلك مسار بسيط وسعر ثابت للمجموعة كلها، بلا شروط مخفية. وتدفع ثمن الجولة نقداً في يومها.' },
       { t: 'ألتقيك في الفندق', d: 'في اليوم المحدد نلتقي في بهو الفندق وننطلق مباشرة.' },
     ],
     si: {
@@ -635,7 +630,7 @@ const ar: Pagina = {
       { nombre: 'رحلة بعيدة', detalle: 'كوياسان، أمانوهاشيداتي، كومانو…', precio: fmtYen(YEN.lejos, ','), yenes: YEN.lejos, desde: true },
     ],
     notas: [
-      'الدفع نقداً بالين في يوم الجولة، أو مسبقاً عبر Wise أو Revolut.',
+      'الدفع نقداً بالين في يوم الجولة؛ وعبر Wise فقط ما يلزم حجزه مسبقاً (تذاكر، مواصلات).',
     ],
     aprox: 'بسعر الصرف اليوم',
     temporada: {
@@ -660,7 +655,7 @@ const ar: Pagina = {
   faq: {
     titulo: 'أسئلة',
     items: [
-      { q: 'كيف أدفع؟', a: 'نقداً بالين في يوم الجولة. وإن فضّلت الدفع مسبقاً، فبعد تأكيد الموعد عبر واتساب يمكنك الدفع عبر Wise أو Revolut، أو برابط دفع بالبطاقة أرسله لك.' },
+      { q: 'كيف أدفع؟', a: 'نقداً بالين في يوم الجولة. لا تدفع شيئاً الآن. وعبر Wise فقط ما يلزم حجزه مسبقاً (تذاكر، مواصلات).' },
       { q: 'هل يوجد طعام حلال؟', a: 'نعم. أنا مسلم وأعرف الأماكن الحلال الموثوقة في أوساكا وكيوتو. أخبرني عند الحجز لا في يوم الجولة.' },
       { q: 'أين نصلي أثناء الجولة؟', a: 'في كانساي مسجد أوساكا ومسجد كوبي وجمعية كيوتو الإسلامية، وفي مطار كانساي مصليات في المبنيين. أضع وقفات الصلاة في المسار من البداية.' },
       { q: 'هل أحتاج تذكرة JR Pass؟', a: 'في الغالب لا إذا كانت إقامتك في كانساي. بطاقة ICOCA أو Suica تكفي لمعظم القطارات والحافلات. اسألني قبل أن تشتري.' },
@@ -842,7 +837,7 @@ const ru: Pagina = {
   faq: {
     titulo: 'Вопросы',
     items: [
-      { q: 'Как оплатить?', a: 'Обычно — наличными в иенах в день экскурсии. Российские карты (Visa, Mastercard, «Мир») в Японии не работают, поэтому возьмите наличные с собой. Если хотите заплатить переводом — например, через Wise или картой нероссийского банка, — договоримся об этом при бронировании. Если бронируете больше чем за месяц, могу попросить задаток.' },
+      { q: 'Как оплатить?', a: 'Обычно — наличными в иенах в день экскурсии. Российские карты (Visa, Mastercard, «Мир») в Японии не работают, поэтому возьмите наличные с собой.' },
       { q: 'Сколько это в рублях?', a: 'Цены на сайте указаны в иенах и за всю группу, а не с человека. Рядом с ценой показана примерная сумма в рублях по сегодняшнему курсу — это только ориентир: курс меняется каждый день, а платите вы в иенах.' },
       { q: 'Сколько ехать из Осаки в Хиросиму?', a: 'Около полутора часов на синкансэне: самые быстрые поезда идут от станции Син-Осака примерно 1 час 25 минут. Хиросиму и Миядзиму можно посмотреть за один день.' },
       { q: 'Нужен ли JR Pass?', a: 'Если вы ездите в пределах Кансая, обычно нет: карта ICOCA или Suica подходит почти для всех поездов и автобусов. Для поездки в Хиросиму посчитаем вместе. Спросите меня, прежде чем что-то покупать.' },
@@ -883,7 +878,7 @@ const ru: Pagina = {
 const larion: Pagina = {
   ...en,
   nav: { ...en.nav, contacto: 'Message me' },
-  como: { ...en.como, pasos: en.como.pasos.map((x) => ({ ...x, d: x.d.replace(' If you prefer to pay in advance, I send you a card payment link.', '') })) },
+  como: { ...en.como, pasos: en.como.pasos.map((x) => ({ ...x, d: x.d.replace(' You pay for the tour in cash, on the day.', '') })) },
   faq: { ...en.faq, items: FAQ_EN_ANTES.filter((f) => f.q !== 'How do I pay?') },
   pie: { ...en.pie, lema: 'Private guide in Japan. Booked directly, no agency.' },
   id: 'larion', ruta: '/larion/', guia: 'larion',

@@ -1,8 +1,8 @@
 // «Datos rápidos» y «Para quién es / para quién no es»: el bloque corto que una IA
 // puede citar entero (auditoría de visibilidad IA, fase 4, 21-12-2026).
 // Solo datos que ya están en la web: precios de TEMPORADAS_PRECIO, condiciones de
-// CONDICIONES_SAKURA, pagos (Wise, Revolut, efectivo) y punto de encuentro en Umeda.
-import { TEMPORADAS_PRECIO, precioTemporada, CONDICIONES_SAKURA } from './preciosTemporada'
+// pagos (efectivo el mismo día) y punto de encuentro en Umeda.
+import { TEMPORADAS_PRECIO, precioTemporada } from './preciosTemporada'
 import { yenLocal } from './formato'
 
 type L = 'es' | 'en' | 'ar'
@@ -27,8 +27,8 @@ const T: Record<L, {
       ['Tours cortos', `1 hora: ${yenLocal(20000, 'es')} · 2 horas: ${yenLocal(25000, 'es')}`],
       ['Qué no incluye', 'Entradas a templos y museos, transporte y comidas'],
       ['Encuentro', 'Recogida en tu hotel o punto de encuentro en Umeda (Osaka)'],
-      ['Reserva', `${yenLocal(CONDICIONES_SAKURA.fee, 'es')} por adelantado, que se descuentan del total; el resto, en efectivo el día`],
-      ['Pagos', 'Wise, Revolut o efectivo'],
+      ['Reserva', 'Sin anticipo: ahora no pagas nada. Por Wise, solo lo que haya que reservar antes (entradas, transporte)'],
+      ['Pagos', 'Efectivo el día del tour'],
       ['Cancelación', 'Gratis hasta 72 horas antes; con menos de 72 horas, el 50 %'],
     ],
     tramo: (m, c) => `medio día ${m} · día completo ${c}`,
@@ -57,8 +57,8 @@ const T: Record<L, {
       ['Short tours', `1 hour: ${yenLocal(20000, 'en')} · 2 hours: ${yenLocal(25000, 'en')}`],
       ['Not included', 'Temple and museum tickets, transport and meals'],
       ['Meeting', 'Pick-up at your hotel or a meeting point in Umeda (Osaka)'],
-      ['Booking', `${yenLocal(CONDICIONES_SAKURA.fee, 'en')} in advance, deducted from the total; the rest in cash on the day`],
-      ['Payment', 'Wise, Revolut or cash'],
+      ['Booking', 'No deposit: you pay nothing now. Only what has to be booked ahead (tickets, transport) is paid by Wise'],
+      ['Payment', 'Cash on the day'],
       ['Cancellation', 'Free up to 72 hours before; under 72 hours, 50 %'],
     ],
     tramo: (m, c) => `half day ${m} · full day ${c}`,
@@ -87,8 +87,8 @@ const T: Record<L, {
       ['جولات قصيرة', `ساعة واحدة: ${yenLocal(20000, 'ar')} · ساعتان: ${yenLocal(25000, 'ar')}`],
       ['غير مشمول', 'تذاكر المعابد والمتاحف والمواصلات والوجبات'],
       ['اللقاء', 'الاستقبال من فندقك أو نقطة لقاء في أوميدا (أوساكا)'],
-      ['الحجز', `${yenLocal(CONDICIONES_SAKURA.fee, 'ar')} مقدماً تُخصم من المجموع؛ والباقي نقداً يوم الجولة`],
-      ['الدفع', 'Wise أو Revolut أو نقداً'],
+      ['الحجز', 'بلا عربون: لا تدفع شيئاً الآن. وعبر Wise فقط ما يلزم حجزه مسبقاً (تذاكر، مواصلات)'],
+      ['الدفع', 'نقداً يوم الجولة'],
       ['الإلغاء', 'مجاني حتى 72 ساعة قبل الجولة؛ وقبل أقل من 72 ساعة يُدفع 50 %'],
     ],
     tramo: (m, c) => `نصف يوم ${m} · يوم كامل ${c}`,

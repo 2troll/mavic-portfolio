@@ -69,7 +69,7 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
         titulo: 'Cómo reservar',
         parrafos: [
           'Escríbeme por WhatsApp con la fecha, cuántos sois, las edades de los niños y dónde os alojáis. Contesto yo, no una agencia.',
-          'Se paga en efectivo, en yenes, el día del tour, o por adelantado. La cancelación es gratuita hasta 72 horas antes.',
+          'Se paga en efectivo, en yenes, el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte). La cancelación es gratuita hasta 72 horas antes.',
         ],
       },
     ],
@@ -103,9 +103,9 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
       { p: '¿Dónde alojarse en Osaka o Kioto siendo una familia?', r: 'Las habitaciones japonesas suelen ser pequeñas, así que conviene buscar habitaciones familiares o apartamentos con cocina, y que estén cerca de una estación. Osaka tiene mucha oferta y buenas conexiones. Yo me encargo del tour, no del alojamiento, pero si me dices dónde pensáis quedaros te digo si queda bien situado para el plan.' },
       { p: '¿Se puede ir con adolescentes, con abuelos y con niños pequeños a la vez?', r: 'Sí, es lo habitual en los grupos familiares. Lo que hago es una ruta con un tramo cómodo para todos y alternativas por edades: si los mayores prefieren sentarse a tomar té, los jóvenes pueden seguir al siguiente sitio, y viceversa. Para movilidad reducida, elijo tramos sin escaleras y con ascensor.' },
       { p: '¿Qué pasa si llueve o hace mucho calor?', r: 'Salimos igual: Kansai con lluvia es precioso y hay menos gente. Con calor en verano llevamos agua, hacemos las visitas al aire libre por la mañana y dejamos para el mediodía sitios cubiertos o con aire acondicionado, como museos, centros comerciales o el acuario.' },
-      { p: '¿Cómo se paga el tour si viajamos desde Latinoamérica?', r: 'En efectivo, en yenes, el día del tour; o por adelantado por Wise o Revolut (con Revolut también se puede pagar con tarjeta) una vez confirmada la fecha. En esta página ves el precio en euros al cambio de hoy, y el pago se acuerda por WhatsApp.' },
+      { p: '¿Cómo se paga el tour si viajamos desde Latinoamérica?', r: 'En efectivo, en yenes, el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte). En esta página ves el precio en euros al cambio de hoy, y el pago se acuerda por WhatsApp.' },
       { p: '¿Qué llevar en la mochila para un día de tour con niños?', r: 'Agua, algo de picar, toallitas, una muda ligera, una bolsa para la basura (en Japón hay pocas papeleras, y la basura se lleva uno hasta que encuentra una) y una tarjeta de transporte recargable. Dinero en efectivo: muchos sitios pequeños no aceptan tarjeta. Las propinas no se dejan.' },
-      { p: '¿Cómo reservo y se puede cancelar?', r: 'Escríbeme por WhatsApp (+34 665 777 507) o a tony@tonykansaiguide.com con las fechas, cuántos sois y las edades de los niños. Se paga en efectivo, en yenes, el día del tour, o por adelantado por Wise o Revolut cuando la fecha esté confirmada. La cancelación es gratuita hasta 72 horas antes.' },
+      { p: '¿Cómo reservo y se puede cancelar?', r: 'Escríbeme por WhatsApp (+34 665 777 507) o a tony@tonykansaiguide.com con las fechas, cuántos sois y las edades de los niños. Se paga en efectivo, en yenes, el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte). La cancelación es gratuita hasta 72 horas antes.' },
     ],
     fuentesTitulo: 'Fuentes (comprobadas el 6-12-2026)',
     fuentes: [
@@ -175,7 +175,7 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
         titulo: 'Cómo reservar',
         parrafos: [
           'Escríbeme por WhatsApp con la fecha, cuántos sois y dónde os alojáis. Contesto yo, no una agencia.',
-          'Se paga en efectivo, en yenes, el día del tour, o por adelantado. La cancelación es gratuita hasta 72 horas antes.',
+          'Se paga en efectivo, en yenes, el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte). La cancelación es gratuita hasta 72 horas antes.',
         ],
       },
     ],
@@ -254,7 +254,7 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
         titulo: 'Cómo reservar',
         parrafos: [
           'Escríbeme por WhatsApp con la fecha, cuántos sois y dónde os alojáis. Contesto yo, no una agencia.',
-          'Se paga en efectivo, en yenes, el día del tour, o por adelantado. La cancelación es gratuita hasta 72 horas antes.',
+          'Se paga en efectivo, en yenes, el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte). La cancelación es gratuita hasta 72 horas antes.',
         ],
       },
     ],
@@ -334,7 +334,7 @@ export const RESPUESTA_NINOS: Record<'familia-es' | 'bebes-es' | 'verano-es' | '
         titulo: 'Cómo reservar',
         parrafos: [
           'Escríbeme por WhatsApp con la fecha, cuántos sois y dónde os alojáis. Contesto yo, no una agencia.',
-          'Se paga en efectivo, en yenes, el día del tour, o por adelantado. La cancelación es gratuita hasta 72 horas antes.',
+          'Se paga en efectivo, en yenes, el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte). La cancelación es gratuita hasta 72 horas antes.',
         ],
       },
     ],

@@ -1059,7 +1059,7 @@ export const DETALLE: Record<string, Record<LangDet, Detalle>> = {
 
   wise: {
     es: {
-      intro: 'Wise es una cuenta con tarjeta para pagar en otras monedas al cambio real, con comisiones claras. En Japón pagas en yenes en tiendas, restaurantes y taxis, y también sirve para pagarme el tour.',
+      intro: 'Wise es una cuenta con tarjeta para pagar en otras monedas al cambio real, con comisiones claras. En Japón pagas en yenes en tiendas, restaurantes y taxis.',
       para: [
         'Pagar en yenes en el konbini, el restaurante o el taxi sin la comisión de tu banco.',
         'Sacar yenes en los cajeros de 7-Eleven, que aceptan tarjetas extranjeras.',
@@ -1079,7 +1079,7 @@ export const DETALLE: Record<string, Record<LangDet, Detalle>> = {
       precio: 'Las comisiones se ven en la app antes de cada cambio.',
     },
     en: {
-      intro: 'Wise is an account with a card for paying in other currencies at the real exchange rate, with clear fees. In Japan you pay in yen in shops, restaurants and taxis, and you can use it to pay for your tour with me.',
+      intro: 'Wise is an account with a card for paying in other currencies at the real exchange rate, with clear fees. In Japan you pay in yen in shops, restaurants and taxis.',
       para: [
         'Paying in yen at a konbini, restaurant or taxi without your bank’s fees.',
         'Withdrawing yen at 7-Eleven ATMs, which accept foreign cards.',
@@ -1099,7 +1099,7 @@ export const DETALLE: Record<string, Record<LangDet, Detalle>> = {
       precio: 'Fees are shown in the app before each conversion.',
     },
     ar: {
-      intro: 'Wise حساب مع بطاقة للدفع بعملات أخرى بسعر الصرف الحقيقي ورسوم واضحة. في اليابان تدفع بالين في المتاجر والمطاعم وسيارات الأجرة، ويمكنك الدفع بها ثمن جولتك معي أيضًا.',
+      intro: 'Wise حساب مع بطاقة للدفع بعملات أخرى بسعر الصرف الحقيقي ورسوم واضحة. في اليابان تدفع بالين في المتاجر والمطاعم وسيارات الأجرة.',
       para: [
         'الدفع بالين في الكونبيني أو المطعم أو التاكسي دون رسوم بنكك.',
         'سحب الين من صرافات 7-Eleven التي تقبل البطاقات الأجنبية.',
@@ -1119,7 +1119,7 @@ export const DETALLE: Record<string, Record<LangDet, Detalle>> = {
       precio: 'تظهر الرسوم في التطبيق قبل كل عملية تحويل.',
     },
     ru: {
-      intro: 'Wise — счёт с картой для оплаты в других валютах по реальному курсу и с понятными комиссиями. В Японии вы платите в иенах в магазинах, ресторанах и такси, а ещё можно оплатить экскурсию со мной.',
+      intro: 'Wise — счёт с картой для оплаты в других валютах по реальному курсу и с понятными комиссиями. В Японии вы платите в иенах в магазинах, ресторанах и такси.',
       para: [
         'Платить в иенах в комбини, ресторане или такси без комиссий вашего банка.',
         'Снимать иены в банкоматах 7-Eleven, которые принимают иностранные карты.',

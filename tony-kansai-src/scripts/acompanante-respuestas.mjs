@@ -170,7 +170,7 @@ export const RESPUESTAS_ACOMPANANTE = [
         ]],
       ],
       faq: [
-        ['Can I book it for my parents from another country?', 'Yes. Write to us on WhatsApp with their flight, hotel and the language they speak. You can pay in advance with Wise or Revolut, so they do not need to handle money on arrival.'],
+        ['Can I book it for my parents from another country?', 'Yes. Write to us on WhatsApp with their flight, hotel and the language they speak. Nothing is paid beforehand: you pay in cash, in yen, on arrival at the hotel.'],
         ['What languages do the escorts speak?', 'Spanish, English, Arabic, Russian, Turkish, French, Japanese and Indonesian across the team. It depends on who is free in the area that day; we confirm the language when you book.'],
         ['What about short trips, like the train station to the hotel?', `Station to hotel in the same city is ${y('MR-01', 'en')} per group. It is the same service: we wait on the platform or at the exit and walk them to the front desk.`],
       ],
@@ -198,7 +198,7 @@ export const RESPUESTAS_ACOMPANANTE = [
         ]],
       ],
       faq: [
-        ['¿Puedo reservarlo para mis padres desde otro país?', 'Sí. Escríbenos por WhatsApp con el vuelo, el hotel y el idioma que hablan. Puedes pagar por adelantado con Wise o Revolut, para que ellos no tengan que manejar dinero al llegar.'],
+        ['¿Puedo reservarlo para mis padres desde otro país?', 'Sí. Escríbenos por WhatsApp con el vuelo, el hotel y el idioma que hablan. No se paga nada antes: se paga en efectivo, en yenes, al llegar al hotel.'],
         ['¿Qué idiomas hablan los acompañantes?', 'En el equipo: español, inglés, árabe, ruso, turco, francés, japonés e indonesio. Depende de quién esté libre en la zona ese día; confirmamos el idioma al reservar.'],
         ['¿Y trayectos cortos, como de la estación al hotel?', `De la estación al hotel en la misma ciudad son ${y('MR-01', 'es')} por grupo. Es el mismo servicio: esperamos en el andén o en la salida y los acompañamos hasta recepción.`],
       ],

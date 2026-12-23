@@ -9,7 +9,6 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR } from './contenido'
-import { PagosAdelantado } from './Pagos'
 import { PAGINAS } from './contenido'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
@@ -171,7 +170,7 @@ export default function PaginaRespuesta({ id }: { id: RespuestaId }) {
             {p.precios.notas.map((n) => <li key={n}>{visible(n)}</li>)}
           </ul>
           {!p.precios.lejos && (
-            <p className="v7-pagar-antes">{pagar.nota} <PagosAdelantado lang={p.lang} valor={PRECIO_GUIA.medio} className="v7-pagos-linea" /></p>
+            <p className="v7-pagar-antes">{pagar.nota}</p>
           )}
         </section>
 

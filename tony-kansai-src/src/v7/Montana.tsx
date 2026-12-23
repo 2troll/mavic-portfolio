@@ -6,7 +6,6 @@ import { Helmet } from 'react-helmet-async'
 import { HIKING_ROUTES } from '../lib/data'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR, PAGINAS, enlaceGuia, contactoLd, NOTA_TG } from './contenido'
-import { PagosAdelantado } from './Pagos'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { CabeceraEn } from './CabeceraEn'
@@ -213,7 +212,6 @@ export default function Montana({ id }: { id: MontanaId }) {
         </div>
         {pagar && (
           <p className="v7-monte-pagar">
-            <PagosAdelantado lang={p.lang} pagina={p.id} valor={yenes} className="v7-pagos-linea" />
             <span>{pagar.nota}</span>
           </p>
         )}

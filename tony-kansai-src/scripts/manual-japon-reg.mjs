@@ -9,11 +9,11 @@ export const R = {
     reg: {
       h: 'Regístrate y cuéntanos tu llegada', p: 'Déjanos tus datos y te respondemos por WhatsApp en tu idioma. No guardamos nada en esta página: se abre un mensaje ya escrito que tú envías.',
       campos: [['nombre', 'Nombre del estudiante', 'text'], ['pais', 'País de origen', 'text'], ['idioma', 'Idioma en el que prefieres hablar', 'text'], ['destino', 'Ciudad o universidad en Japón', 'text'], ['fecha', 'Fecha de llegada', 'date'], ['contacto', 'Quién escribe (estudiante, madre, padre…)', 'text']],
-      pasos: [['Nos escribes', 'Rellenas el formulario y se abre WhatsApp con tus datos.'], ['Lo confirmamos', 'Hablamos contigo, acordamos fechas y condiciones por escrito.'], ['Pagas y reservas', 'Revolut, Wise o efectivo en yenes, solo tras la confirmación.']],
+      pasos: [['Nos escribes', 'Rellenas el formulario y se abre WhatsApp con tus datos.'], ['Lo confirmamos', 'Hablamos contigo, acordamos fechas y condiciones por escrito.'], ['Pagas y reservas', 'Efectivo, en yenes, el mismo día, solo tras la confirmación.']],
       btn: 'Enviar por WhatsApp', plantilla: 'Hola, quiero registrar a un estudiante para el acompañamiento en Japón.',
       etiquetas: { nombre: 'Estudiante', pais: 'País', idioma: 'Idioma', destino: 'Destino', fecha: 'Llegada', contacto: 'Escribe' },
     },
-    pago: { h: 'Cuando confirmemos el programa', p: 'Hablamos primero contigo y acordamos fechas y condiciones por escrito. Después eliges cómo pagar: Revolut (tarjeta o Apple Pay), Wise o efectivo en yenes durante el acompañamiento. Nunca pagues antes de recibir nuestra confirmación escrita.', btn: 'Pagar con Revolut (solo tras confirmar)' },
+    pago: { h: 'Cuando confirmemos el programa', p: 'Hablamos primero contigo y acordamos fechas y condiciones por escrito. Se paga en efectivo, en yenes, durante el acompañamiento; por Wise, solo lo que haya que reservar antes (entradas, transporte). Nunca pagues antes de recibir nuestra confirmación escrita.', btn: 'Preguntar por WhatsApp' },
     contacto: { h: 'Escríbenos desde donde estés', p: 'Respondemos en español, inglés y árabe, desde cualquier país.', otros: 'Otros idiomas con ayuda de nuestro equipo.' },
   },
   en: {
@@ -24,11 +24,11 @@ export const R = {
     reg: {
       h: 'Register and tell us about the arrival', p: 'Leave your details and we reply on WhatsApp in your language. Nothing is stored on this page: a ready-written message opens and you send it yourself.',
       campos: [['nombre', 'Student’s name', 'text'], ['pais', 'Home country', 'text'], ['idioma', 'Language you prefer to speak', 'text'], ['destino', 'City or university in Japan', 'text'], ['fecha', 'Arrival date', 'date'], ['contacto', 'Who is writing (student, mother, father…)', 'text']],
-      pasos: [['You write to us', 'Fill in the form and WhatsApp opens with your details.'], ['We confirm', 'We talk with you and agree dates and terms in writing.'], ['You pay and book', 'Revolut, Wise or cash in yen, only after confirmation.']],
+      pasos: [['You write to us', 'Fill in the form and WhatsApp opens with your details.'], ['We confirm', 'We talk with you and agree dates and terms in writing.'], ['You pay and book', 'Cash, in yen, on the day, only after confirmation.']],
       btn: 'Send by WhatsApp', plantilla: 'Hello, I would like to register a student for the arrival support in Japan.',
       etiquetas: { nombre: 'Student', pais: 'Country', idioma: 'Language', destino: 'Destination', fecha: 'Arrival', contacto: 'Writing' },
     },
-    pago: { h: 'Once we confirm the programme', p: 'We talk with you first and agree dates and terms in writing. After that you choose how to pay: Revolut (card or Apple Pay), Wise or cash in yen during the support. Never pay before receiving our written confirmation.', btn: 'Pay with Revolut (only after confirmation)' },
+    pago: { h: 'Once we confirm the programme', p: 'We talk with you first and agree dates and terms in writing. You pay in cash, in yen, during the support; only what has to be booked ahead (tickets, transport) is paid by Wise. Never pay before receiving our written confirmation.', btn: 'Ask on WhatsApp' },
     contacto: { h: 'Write to us from wherever you are', p: 'We answer in Spanish, English and Arabic, from any country.', otros: 'Other languages with help from our team.' },
   },
   ar: {
@@ -39,11 +39,11 @@ export const R = {
     reg: {
       h: 'سجّل وأخبرنا عن موعد الوصول', p: 'اترك بياناتك ونرد عليك في واتساب بلغتك. لا نحفظ شيئاً في هذه الصفحة: تُفتح رسالة جاهزة وترسلها أنت.',
       campos: [['nombre', 'اسم الطالب', 'text'], ['pais', 'بلد الأصل', 'text'], ['idioma', 'اللغة التي تفضّل التحدث بها', 'text'], ['destino', 'المدينة أو الجامعة في اليابان', 'text'], ['fecha', 'تاريخ الوصول', 'date'], ['contacto', 'من يكتب (الطالب، الأم، الأب…)', 'text']],
-      pasos: [['تراسلنا', 'تملأ النموذج فيُفتح واتساب ببياناتك.'], ['نؤكد', 'نتحدث معك ونتفق كتابياً على المواعيد والشروط.'], ['تدفع وتحجز', 'Revolut أو Wise أو نقداً بالين، بعد التأكيد فقط.']],
+      pasos: [['تراسلنا', 'تملأ النموذج فيُفتح واتساب ببياناتك.'], ['نؤكد', 'نتحدث معك ونتفق كتابياً على المواعيد والشروط.'], ['تدفع وتحجز', 'نقداً بالين في اليوم نفسه، بعد التأكيد فقط.']],
       btn: 'أرسل عبر واتساب', plantilla: 'مرحباً، أريد تسجيل طالب للمرافقة في اليابان.',
       etiquetas: { nombre: 'الطالب', pais: 'البلد', idioma: 'اللغة', destino: 'الوجهة', fecha: 'الوصول', contacto: 'الكاتب' },
     },
-    pago: { h: 'بعد أن نؤكد البرنامج', p: 'نتحدث معك أولاً ونتفق كتابياً على المواعيد والشروط. بعدها تختار طريقة الدفع: Revolut (بطاقة أو Apple Pay) أو Wise أو نقداً بالين أثناء المرافقة. لا تدفع قبل أن تصلك موافقتنا الكتابية.', btn: 'ادفع عبر Revolut (بعد التأكيد فقط)' },
+    pago: { h: 'بعد أن نؤكد البرنامج', p: 'نتحدث معك أولاً ونتفق كتابياً على المواعيد والشروط. الدفع نقداً بالين أثناء المرافقة؛ وعبر Wise فقط ما يلزم حجزه مسبقاً (تذاكر، مواصلات). لا تدفع قبل أن تصلك موافقتنا الكتابية.', btn: 'اسأل عبر واتساب' },
     contacto: { h: 'راسلنا من أي مكان', p: 'نرد بالإسبانية والإنجليزية والعربية، من أي بلد.', otros: 'لغات أخرى بمساعدة فريقنا.' },
   },
 }

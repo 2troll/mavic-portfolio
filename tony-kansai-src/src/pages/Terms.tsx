@@ -53,7 +53,7 @@ export default function Terms() {
 
             <Section title={tc('2. Booking Process')}>
               <p>{tc('Bookings are made directly via WhatsApp. A booking is confirmed only when both parties have agreed on the tour date, time, meeting point, and price, and the client has received a written confirmation from the guide.')}</p>
-              <p className="mt-2">{tc('There is no automatic online booking: every date is confirmed personally on WhatsApp. Payment is in cash, in yen, on the day of the tour, or in advance by Wise or Revolut once the date is confirmed (the methods available are shown on each guide page).')}</p>
+              <p className="mt-2">{tc('There is no automatic online booking: every date is confirmed personally on WhatsApp. Payment is in cash, in yen, on the day of the tour; only what has to be booked ahead (tickets, transport) is paid by Wise.')}</p>
             </Section>
 
             <Section title={tc('3. Pricing and Payment')}>
@@ -67,7 +67,7 @@ export default function Terms() {
                 <Li label={tc('Food and drink')}>{tc("All meals, tastings and drinks are at the client's own expense.")}</Li>
                 <Li label={tc('Tips')}>{tc("Gratuities are entirely at the client's discretion and never expected.")}</Li>
               </ul>
-              <p className="mt-3">{tc('The payment method (cash on the day, Wise or Revolut) is confirmed when you book. We reserve the right to request a deposit for tours booked more than 30 days in advance.')}</p>
+              <p className="mt-3">{tc('The tour is paid in cash, in yen, on the day, directly to the guide. No deposit is required.')}</p>
             </Section>
 
             <Section title={tc('4. Cancellation Policy')}>
@@ -165,17 +165,12 @@ export default function Terms() {
                 <p className="mt-2">{tc('The contract is generated from our internal panel and sent to the client by WhatsApp as a PDF before the tour. It can be signed digitally (WhatsApp) or on paper on the day.')}</p>
               </Section>
 
-              <Section title={tc('16. Payment methods and deposits')}>
+              <Section title={tc('16. Payment methods')}>
                 <p>{tc('We accept the following payment methods for hiking services:')}</p>
                 <div className="mt-3 space-y-1.5">
                   <Li label={tc('Cash')}>{tc('Japanese yen (JPY) on the day of the tour. Preferred method.')}</Li>
-                  <Li label="Wise / Revolut">{tc('Payment in advance through Wise or Revolut, once the date is confirmed.')}</Li>
-                  <Li label={tc('Card')}>{tc('On prior request, subject to availability.')}</Li>
+                  <Li label="Wise">{tc('Only for what has to be booked ahead (tickets, transport).')}</Li>
                 </div>
-                <p className="mt-3">
-                  {tc('For Expert Only or Consultation routes we may require a')}{' '}
-                  <strong className="text-white/80">{tc('non-refundable 30% deposit')}</strong> {tc('on confirming the booking, to cover the route planning done beforehand.')}
-                </p>
                 <p className="mt-2">{tc('Prices shown on the site are indicative. The final price is agreed by WhatsApp and confirmed in writing before the tour.')}</p>
               </Section>
             </div>

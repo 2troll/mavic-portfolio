@@ -399,7 +399,7 @@ ${R[lang].reg.campos.map(([n, l, ty]) => `<label><span>${esc(l)}</span><input na
 <button type="submit" class="bt">${esc(R[lang].reg.btn)}</button></form></div></section>
 
 <section class="pago" id="pago"><div class="k"><h2>${esc(R[lang].pago.h)}</h2><p>${esc(R[lang].pago.p)}</p>
-<a class="bt2" href="https://revolut.me/73t" rel="noopener">${esc(R[lang].pago.btn)}</a></div></section>
+<a class="bt2" href="https://wa.me/34665777507" rel="noopener">${esc(R[lang].pago.btn)}</a></div></section>
 
 <section class="fuentes" id="fuentes"><div class="k"><h2>${esc(X[lang].fuentesH)}</h2><p>${esc(X[lang].fuentesP)}</p>
 <ul>${X[lang].fuentes.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul><p class="rev">${esc(X[lang].rev)}: <bdi dir="ltr">${HOY}</bdi></p></div></section>

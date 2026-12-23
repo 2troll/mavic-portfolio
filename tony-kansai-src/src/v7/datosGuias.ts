@@ -143,7 +143,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     medio: 'Medio día · 4 horas', completo: 'Día completo · 8 horas', porGrupo: 'por grupo',
     notas: [
       'Trenes, entradas y comidas no están incluidos: se pagan en el momento y yo te digo cómo.',
-      'Se paga en efectivo el día del tour o por adelantado con Wise o Revolut.',
+      'Se paga en efectivo el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte).',
       'Cancelación sin coste hasta 72 horas antes.',
     ],
     faqTitulo: 'Preguntas frecuentes',
@@ -220,7 +220,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     medio: 'Half day · 4 hours', completo: 'Full day · 8 hours', porGrupo: 'per group',
     notas: [
       'Trains, admissions and meals aren\'t included: you pay as we go and I show you how.',
-      'Pay in cash on the day, or in advance with Wise or Revolut.',
+      'Pay in cash on the day; only what has to be booked ahead (tickets, transport) is paid by Wise.',
       'Free cancellation up to 72 hours before.',
     ],
     faqTitulo: 'Frequently asked questions',
@@ -303,7 +303,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     medio: 'Medio día · 4 horas', completo: 'Día completo · 8 horas', porGrupo: 'por grupo',
     notas: [
       'Trenes, entradas y comidas no están incluidos: se pagan en el momento y yo te digo cómo.',
-      'Se paga en efectivo el día del tour o por adelantado con Wise o Revolut.',
+      'Se paga en efectivo el día del tour; por Wise, solo lo que haya que reservar antes (entradas, transporte).',
       'Cancelación sin coste hasta 72 horas antes.',
     ],
     faqTitulo: 'Preguntas frecuentes',
@@ -384,7 +384,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     medio: 'Half day · 4 hours', completo: 'Full day · 8 hours', porGrupo: 'per group',
     notas: [
       'Trains, admissions and meals aren\'t included: you pay as we go and I show you how.',
-      'Pay in cash on the day, or in advance with Wise or Revolut.',
+      'Pay in cash on the day; only what has to be booked ahead (tickets, transport) is paid by Wise.',
       'Free cancellation up to 72 hours before.',
     ],
     faqTitulo: 'Frequently asked questions',
