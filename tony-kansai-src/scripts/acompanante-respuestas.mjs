@@ -36,6 +36,7 @@ export const RESPUESTAS_ACOMPANANTE = [
         ['Your options, door to door', [
           'JR Haruka limited express: Kansai Airport to Kyoto Station direct, about 80 minutes. You need a basic fare ticket plus a limited express ticket. Luggage racks at the end of each car.',
           'Airport Limousine Bus: from Terminal 1 to Kyoto Station (Hachijō exit), 1 h 25 to 1 h 30 depending on traffic. Suitcases go in the hold, and everyone gets a seat.',
+          'Helicopter (Airport Heli Shuttle): about 25 minutes in the air to a heliport in Fushimi, then about 20 minutes by taxi to Kyoto Station. From ¥20,000 per person one way (checked in December 2026); children aged 3 and over pay the adult fare. It normally needs 4 passengers and depends on the weather. Large suitcases cannot fly, but they can be delivered to your hotel for an extra fee. Book directly at heli-shuttle.com.',
           'Private car: the most comfortable and the most expensive. We do not run cars; we can point you to booking options.',
         ]],
         ['What makes it hard with children', [
@@ -63,6 +64,7 @@ export const RESPUESTAS_ACOMPANANTE = [
         ['Tus opciones, de puerta a puerta', [
           'JR Haruka (limited express): del aeropuerto a la estación de Kioto, directo, unos 80 minutos. Hace falta el billete normal más el de limited express. Hay espacio para maletas al final de cada vagón.',
           'Autobús limusina: de la Terminal 1 a la estación de Kioto (salida Hachijō), entre 1 h 25 y 1 h 30 según el tráfico. Las maletas van en la bodega y todos vais sentados.',
+          'Helicóptero (Airport Heli Shuttle): unos 25 minutos de vuelo hasta un helipuerto en Fushimi y unos 20 minutos más en taxi a la estación de Kioto. Desde 20.000 ¥ por persona y trayecto (consultado en diciembre de 2026); a partir de 3 años se paga como adulto. Suele necesitar 4 pasajeros y depende del tiempo. Las maletas grandes no suben, pero te las pueden llevar al hotel pagando aparte. Se reserva directamente en heli-shuttle.com.',
           'Coche privado: lo más cómodo y lo más caro. Nosotros no tenemos coches; te indicamos dónde reservarlo.',
         ]],
         ['Por qué se hace cuesta arriba con niños', [

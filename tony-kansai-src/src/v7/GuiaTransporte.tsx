@@ -116,6 +116,7 @@ export default function GuiaTransporte({ id }: { id: GuiaId }) {
                 <p><strong>{p.etiquetas.trayecto}:</strong> {o.trayecto}</p>
                 <p><strong>{p.etiquetas.tiempo}:</strong> {o.tiempo}</p>
                 <p><strong>{p.etiquetas.para}</strong> {o.para}</p>
+                {o.enlace && <p><a href={o.enlace.url} target="_blank" rel="noopener noreferrer">{o.enlace.texto}</a></p>}
               </li>
             ))}
           </ul>

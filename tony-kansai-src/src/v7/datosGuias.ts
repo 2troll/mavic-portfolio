@@ -61,7 +61,7 @@ export type GrupoGuia = 'osaka-kioto' | 'aeropuerto'
 
 export const PRECIO_GUIA = { medio: 38000, completo: 58000 }
 
-interface Opcion { kanji: string; nombre: string; trayecto: string; tiempo: string; para: string }
+interface Opcion { kanji: string; nombre: string; trayecto: string; tiempo: string; para: string; enlace?: { texto: string; url: string } }
 export interface PaginaGuia {
   lang: 'es' | 'en'; ruta: string; inicio: string; grupo: GrupoGuia
   // Foto de portada (clave de creditosZonas.json) y su nombre para los créditos.
@@ -248,7 +248,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     titulo: 'Del aeropuerto de Kansai a Osaka y Kioto',
     sub: 'Acabas de aterrizar en KIX y hay varias formas de llegar al hotel. La mejor depende de dónde duermas: Namba, Umeda, Shin-Osaka o Kioto. Aquí tienes cada una, con tiempos aproximados.',
     cta: 'Pregúntame por WhatsApp',
-    opcionesTitulo: 'Las cinco opciones',
+    opcionesTitulo: 'Las seis opciones',
     opcionesIntro: 'Los tiempos son aproximados y salen de los horarios oficiales de cada compañía. Las tarifas cambian, así que consulta la actual en la estación, en el mostrador del autobús o en la web de la compañía.',
     etiquetas: { trayecto: 'Trayecto', tiempo: 'Tiempo', para: 'Te conviene si…' },
     opciones: [
@@ -282,6 +282,13 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
         tiempo: 'Unos 50 minutos a Namba, unos 60 a Osaka y entre 1 h 25 y 1 h 30 a Kioto, según el tráfico.',
         para: 'Llevas mucho equipaje y prefieres no subir y bajar escaleras con maletas. A Osaka no hace falta reservar: se sube por orden de llegada.',
       },
+      {
+        kanji: 'ヘリシャトル', nombre: 'Helicóptero a Kioto · Airport Heli Shuttle',
+        trayecto: 'Terminal 1 de KIX ⇄ helipuerto JPD Kyoto, en Fushimi (sur de Kioto). Solo va a Kioto, no a Osaka. Desde el helipuerto sigues en taxi: unos 20 minutos a la estación de Kioto y unos 30 al centro.',
+        tiempo: 'Unos 25 minutos de vuelo.',
+        para: 'Quieres llegar rápido y ver la bahía de Osaka desde el aire. Desde 20.000 ¥ por persona y trayecto en vuelo compartido (precio consultado en diciembre de 2026). Suele hacer falta un mínimo de 4 pasajeros y depende del tiempo: si no sale por lluvia o viento, te devuelven el dinero. En cabina, una maleta de 55×40×25 cm por persona; las grandes no suben, pero de KIX a Kioto te las pueden llevar al hotel pagando aparte. Lo opera Space Aviation y se reserva y se paga directamente en su web.',
+        enlace: { texto: 'Ver horarios y reservar en la web oficial', url: 'https://www.heli-shuttle.com/en' },
+      },
     ],
     consejosTitulo: 'Consejos',
     consejos: [
@@ -310,6 +317,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     faq: [
       { p: '¿Cuál es la forma más rápida de ir del aeropuerto de Kansai a Namba?', r: 'El Nankai rapi:t, desde unos 34 minutos hasta Nankai Namba. Necesitas un billete de limited express además del normal. El Nankai Airport Express hace el mismo trayecto en unos 45 minutos sin ese suplemento.' },
       { p: '¿Cómo voy del aeropuerto de Kansai a Kioto sin cambiar de transporte?', r: 'En el JR Haruka, unos 80 minutos hasta la estación de Kioto, o en el Airport Limousine Bus, entre 1 h 25 y 1 h 30 hasta la salida Hachijō de la estación de Kioto, según el tráfico.' },
+      { p: '¿Hay helicóptero del aeropuerto de Kansai a Kioto?', r: 'Sí. El Airport Heli Shuttle, de Space Aviation, vuela entre KIX y el helipuerto JPD Kyoto en unos 25 minutos, desde 20.000 ¥ por persona y trayecto en vuelo compartido. Suele necesitar 4 pasajeros, puede cancelarse por el tiempo y deja en Fushimi, a unos 20 minutos en taxi de la estación de Kioto.' },
       { p: '¿Puedo usar ICOCA o Suica desde el aeropuerto?', r: 'Sí, para el billete normal en JR y en Nankai. Para el Haruka y el rapi:t necesitas además un billete de limited express.' },
       { p: '¿Me recoges en el aeropuerto?', r: `Sí, con el servicio Meet & Ride: una persona del equipo te espera en llegadas con tu nombre y va contigo en tren hasta el hotel, desde ${yenAcompanante(precioTrayecto('MR-04'), 'es')} por grupo hasta Osaka. No es un traslado en coche: vamos en transporte público. El día del tour te recojo en el vestíbulo del hotel.` },
     ],
@@ -329,7 +337,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     titulo: 'From Kansai Airport to Osaka and Kyoto',
     sub: 'You\'ve just landed at KIX and there are several ways to reach your hotel. The best one depends on where you stay: Namba, Umeda, Shin-Osaka or Kyoto. Here is each one, with approximate times.',
     cta: 'Ask me on WhatsApp',
-    opcionesTitulo: 'The five options',
+    opcionesTitulo: 'The six options',
     opcionesIntro: 'Times are approximate and taken from each operator\'s official timetables. Fares change, so check the current fare at the station, at the bus counter or on the operator\'s site.',
     etiquetas: { trayecto: 'Route', tiempo: 'Time', para: 'Best if…' },
     opciones: [
@@ -363,6 +371,13 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
         tiempo: 'About 50 minutes to Namba, about 60 to Osaka and 1 h 25 to 1 h 30 to Kyoto, depending on traffic.',
         para: 'You have lots of luggage and would rather not haul suitcases up and down stairs. To Osaka no booking is needed: first come, first served.',
       },
+      {
+        kanji: 'ヘリシャトル', nombre: 'Helicopter to Kyoto · Airport Heli Shuttle',
+        trayecto: 'KIX Terminal 1 ⇄ JPD Kyoto Heliport in Fushimi (south Kyoto). It only serves Kyoto, not Osaka. From the heliport you continue by taxi: about 20 minutes to Kyoto Station and about 30 to the centre.',
+        tiempo: 'About 25 minutes in the air.',
+        para: 'You want to get there fast and see Osaka Bay from above. From ¥20,000 per person one way on a shared flight (price checked in December 2026). It normally needs at least 4 passengers and depends on the weather: if it is cancelled for rain or wind, you get your money back. On board, one 55×40×25 cm case per person; large suitcases cannot fly, but from KIX to Kyoto they can be delivered to your hotel for an extra fee. It is run by Space Aviation, and you book and pay directly on their site.',
+        enlace: { texto: 'See times and book on the official site', url: 'https://www.heli-shuttle.com/en' },
+      },
     ],
     consejosTitulo: 'Tips',
     consejos: [
@@ -391,6 +406,7 @@ export const GUIAS_TRANSPORTE: Record<GuiaId, PaginaGuia> = {
     faq: [
       { p: 'What is the fastest way from Kansai Airport to Namba?', r: 'The Nankai rapi:t, from about 34 minutes to Nankai Namba. You need a limited express ticket on top of the basic fare. The Nankai Airport Express makes the same trip in about 45 minutes without that extra ticket.' },
       { p: 'How do I get from Kansai Airport to Kyoto without changing?', r: 'On the JR Haruka, about 80 minutes to Kyoto Station, or on the Airport Limousine Bus, 1 h 25 to 1 h 30 to Kyoto Station\'s Hachijō exit, depending on traffic.' },
+      { p: 'Is there a helicopter from Kansai Airport to Kyoto?', r: 'Yes. The Airport Heli Shuttle, run by Space Aviation, flies between KIX and JPD Kyoto Heliport in about 25 minutes, from ¥20,000 per person one way on a shared flight. It normally needs 4 passengers, can be cancelled for weather and lands in Fushimi, about 20 minutes by taxi from Kyoto Station.' },
       { p: 'Can I use ICOCA or Suica from the airport?', r: 'Yes, for the basic fare on JR and Nankai. Haruka and rapi:t also need a limited express ticket.' },
       { p: 'Do you pick us up at the airport?', r: `Yes, with the Meet & Ride service: a member of the team waits at arrivals holding your name and rides the train with you to the hotel, from ${yenAcompanante(precioTrayecto('MR-04'), 'en')} per group to Osaka. It is not a car transfer: we travel on public transport. On the day of the tour I meet you in your hotel lobby.` },
     ],
