@@ -75,6 +75,8 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.75rem);
 section.bloque{padding:56px 0;border-top:1px solid var(--line)}
 section.bloque h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2;letter-spacing:-.5px;color:var(--ink);margin:0 0 20px}
 section.bloque p{max-width:68ch;margin:0 0 12px}
+.tabla{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}.tabla th,.tabla td{text-align:left;vertical-align:top;padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}.tabla thead th{font-weight:500;color:var(--muted);font-size:14px}.tabla tbody th{font-weight:500;color:var(--ink);width:30%}.tabla small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}.tabla td:last-child{width:22%}.tabla td a{color:var(--ink);display:inline-block;padding:10px 0;margin:-10px 0}
+@media (max-width:700px){.tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tabla,.tabla tbody,.tabla tr,.tabla tbody th,.tabla td,.tabla td:last-child{display:block;width:auto}.tabla tr{padding:16px 0;border-bottom:1px solid var(--line)}.tabla tbody th,.tabla td{border:0;padding:2px 0}.tabla td a{font-size:14px}}
 ul.lista{margin:0;padding:0;list-style:none;max-width:68ch}
 ul.lista li{padding:12px 0 12px 24px;border-bottom:1px solid var(--line);position:relative}
 ul.lista li a{display:block;padding:12px 0;margin:-12px 0}
@@ -211,6 +213,9 @@ function bloquesHTML(blocks) {
 
 const faqHTML = (ui, faq) => faq?.length ? `<section class="bloque"><div class="wrap"><h2>${esc(ui.preguntas)}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>` : ''
 
+// Tabla con fuentes (lista de colegios)
+const tablaHTML = (t) => t ? `<section class="bloque"><div class="wrap"><h2>${esc(t.h)}</h2><table class="tabla"><thead><tr>${t.cab.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.filas.map(([n, l, x, f, u]) => `<tr><th scope="row">${esc(n)}<small>${esc(l)}</small></th><td>${esc(x)}</td><td><a href="${esc(encodeURI(u))}" rel="noopener nofollow">${esc(f)}</a></td></tr>`).join('')}</tbody></table><p class="nota-t">${esc(t.nota)}</p></div></section>` : ''
+
 // Página de padres: precios (mismos componentes que el resto).
 const tarifaHTML = (t) => t ? `<section class="bloque" id="ryokin-hyo"><div class="wrap"><h2>${esc(t.h)}</h2><ul class="cred">${t.filas.map(([a, b]) => `<li><h3>${esc(a)}</h3><p class="yen">${esc(b)}</p></li>`).join('')}</ul><p class="nota-t">${esc(t.nota)}</p></div></section>` : ''
 
@@ -248,7 +253,7 @@ function pagina(p) {
 ${cabecera(ui, p.lang)}
 <main>
 ${heroP}
-${bloquesHTML(p.blocks)}
+${bloquesHTML(p.blocks)}${tablaHTML(p.tabla)}${bloquesHTML(p.tras || [])}
 ${p.padres ? palabrasHTML() : ''}
 ${pasosHTML(p.pasos)}
 ${tarifaHTML(p.tarifa)}

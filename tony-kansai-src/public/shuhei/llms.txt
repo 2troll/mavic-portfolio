@@ -12,6 +12,7 @@ Languages: Japanese (native), French (C1), Spanish (B2), English (TOEIC 880). Ja
 - [DELF Prim対策のオンライン個人レッスン（小学生・日本人講師・料金）](https://tonykansaiguide.com/shuhei/ja/delf-prim-taisaku/): 小学生のDELF Prim（A1.1・A1・A2）を、フランス語C1の日本人講師が日本語で対策。聞く、読む、書く、話すの4科目を1対1で練習します。1時間20,000円、1回から。
 - [フランス赴任前の子どものフランス語（日本語で教える個人レッスン）](https://tonykansaiguide.com/shuhei/ja/furansu-funin-kodomo/): 家族でフランスへ赴任する前に、お子さまが学校と生活で使うフランス語を準備。フランス語C1の日本人講師が日本語で説明します。オンライン個人レッスン、1回から。
 - [子どものスペイン語オンライン個人レッスン（日本人講師・日本語で説明・料金）](https://tonykansaiguide.com/shuhei/ja/kodomo-supeingo/): 小学生から高校生のためのスペイン語。日本語が母語の講師（スペイン語B2）が、発音と文法を日本語で説明しながら1対1で教えます。サッカー留学や赴任の準備にも。
+- [フランス語を学べる中学校・高校の一覧（必修・選択・週の時間数）](https://tonykansaiguide.com/shuhei/ja/furansugo-chugaku-koko/): フランス語の授業がある日本の中学校・高校11校を、必修か選択か、週の時間数、第一外国語にできるかで整理。各校の出典つき。東京、神奈川、埼玉、宮城、京都、大阪。
 - [目的別の答え（answers by what parents in Japan search for, Japanese）](https://tonykansaiguide.com/shuhei/ai/mokuteki-ja.txt)
 - [日本語](https://tonykansaiguide.com/shuhei/ja/)
 - [Español](https://tonykansaiguide.com/shuhei/es/)
