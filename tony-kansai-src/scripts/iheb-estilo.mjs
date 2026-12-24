@@ -17,7 +17,7 @@ export const ANIME_JS = `<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/d
 <script src="/iheb/movimiento.js" defer></script>`
 
 export const ANIME_CSS = `
-:root{--bg:#fff8ec;--fg:#16132a;--soluk:#4d4866;--kart:#fff;--cizgi:#16132a;--kirmizi:#e8325a;--yesil:#13a05a;--sol:#ffd23f;--gok:#3ec5ff;--mor:#7b5cff;--golge:#16132a;--nokta:rgba(22,19,42,.07)}
+:root{--bg:#fff8ec;--fg:#16132a;--soluk:#4d4866;--kart:#fff;--cizgi:#16132a;--kirmizi:#e8325a;--yesil:#0f7f47;--sol:#ffd23f;--gok:#3ec5ff;--mor:#7b5cff;--golge:#16132a;--nokta:rgba(22,19,42,.07)}
 @media (prefers-color-scheme:dark){:root{--bg:#14112a;--fg:#f4f1ff;--soluk:#bdb6dc;--kart:#1f1a3d;--cizgi:#f4f1ff;--kirmizi:#ff6d8a;--yesil:#2fd27f;--sol:#ffd23f;--gok:#5fd1ff;--mor:#a48bff;--golge:#000;--nokta:rgba(255,255,255,.06)}}
 body{font-family:"M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;background-color:var(--bg);background-image:radial-gradient(var(--nokta) 1.4px,transparent 1.5px);background-size:14px 14px}
 h1,h2,h3{font-family:"Dela Gothic One","M PLUS Rounded 1c",system-ui,sans-serif;font-weight:400;letter-spacing:0}

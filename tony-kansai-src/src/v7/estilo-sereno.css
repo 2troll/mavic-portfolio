@@ -504,7 +504,7 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
 }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-resenas :is(.v7-resena-foto, .v7-resena-sinfoto) { border-radius: 6px; }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-resenas:not(.v7-resenas-clasico) .v7-resena-sinfoto { background: var(--sakura-velo); border: 0; }
-.v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-resenas .v7-resena-sinfoto span { color: var(--sakura-hondo); opacity: 1; }
+.v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-resenas .v7-resena-sinfoto span { color: #b04a6a; opacity: 1; }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-resenas figure::before { color: var(--sakura-hondo); opacity: 0.45; }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-resena-lugar { color: var(--acento); background: var(--verde-velo); }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) :is(.v7-estrellas, .v7-hero-nota span) { color: var(--estrella); }
@@ -567,7 +567,7 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
 /* 2-12-2026: la foto bajó de 48 a 30 svh en el móvil para que titular, frase,
    botón, precio y reseñas quepan en la primera pantalla (Clarity: 4 de cada 5
    no bajaban). */
-.v7-hero-garantia { margin: -4px 0 0; font-size: 15px; color: var(--tinta); opacity: .85; }
+.v7-hero-garantia { margin: -4px 0 0; font-size: 15px; color: var(--tinta); }
 .v7-hero-musulmanes { margin: 0; font-size: 15px; }
 .v7-hero-musulmanes a { color: var(--tinta); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .v7-hero-garantia a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
