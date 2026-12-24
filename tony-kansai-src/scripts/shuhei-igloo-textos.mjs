@@ -185,14 +185,14 @@ const P2 = (...a) => a.join('\n\n')
 
 const ES = {
   sum: '////// Resumen', discover: '/// Contacto', visit: '/// Reserva', book: 'RESERVAR',
-  man: ['////// Shuhei', 'Hablante nativo de japonés que habla francés (C1), español (B2, en curso) e inglés (TOEIC 880). Clases, traducción e interpretación, trámites y apoyo a empresas. Online o en persona. Precio acordado antes. Reserva por LINE.'],
+  man: ['////// Shuhei', 'Hablante nativo de japonés que habla francés (C1), español (B2) e inglés (TOEIC 880). Clases, traducción e interpretación, trámites y apoyo a empresas. Online o en persona. Precio acordado antes. Reserva por LINE.'],
   scroll: 'Baja para descubrir.', follow: '/// Contacto', click: 'Clic para abrir', close: 'Cerrar',
   links: ['JAPONÉS', 'FRANCÉS', 'ESPAÑOL'],
   cubes: [
     ['SERVICIO_01 Clases de japonés', 'clases', P2(
       'Aprender con alguien que habla japonés de nacimiento y que, además, ha estudiado idiomas, ayuda a entender por qué se dice cada cosa. Shuhei explica en español, francés o inglés según prefieras.',
       'Qué se puede trabajar:\n' + ul('Conversación para viajar o vivir en Japón', 'Pronunciación y entonación naturales', 'Frases útiles: restaurantes, transporte, compras, médico', 'Preparar una entrevista, un viaje o una mudanza', 'Práctica de conversación paseando, si se quedan en persona'),
-      'Antes de empezar: dinos tu nivel, tu objetivo y cuánto tiempo tienes. No es una academia con título oficial de profesor de japonés: es práctica y conversación con un nativo, adaptada a ti. Si buscas preparación específica de un examen como el JLPT, pregúntalo antes.',
+      'Antes de empezar: dinos tu nivel, tu objetivo y cuánto tiempo tienes. Shuhei no es una academia ni tiene título oficial de profesor de japonés: ofrece práctica y conversación con un nativo, adaptada a ti. Si buscas preparación específica de un examen como el JLPT, pregúntalo antes.',
       'Online o en persona. El precio se acuerda antes de empezar.')],
     ['SERVICIO_02 Traducción', 'traduccion', P2(
       'Para entender un documento o hacerte entender por escrito en japonés. Japonés con español, francés o inglés.',
@@ -220,14 +220,14 @@ const ES = {
     ['RESERVA Escribir por LINE', 'reserva', P2(
       'Escribe por LINE con lo que necesitas, para cuándo y tu nivel de japonés. Se te responde con una propuesta.',
       'Condiciones:\n' + ul('Precio: depende del servicio, la duración y el lugar; se acuerda por escrito antes de empezar', 'Online desde cualquier país; en persona, según la ciudad y a consultar', 'Las traducciones no son juradas ni oficiales (si necesitas una, dilo antes)', 'Shuhei no es abogado ni gestor administrativo (gyosei shoshi)'),
-      'Idiomas:\n' + ul('Japonés: lengua materna', 'Francés: C1 (certificado)', 'Español: B2 (certificado previsto en unos 2 meses)', 'Inglés: TOEIC 880 (sin prueba oral)'),
+      'Idiomas:\n' + ul('Japonés: lengua materna', 'Francés: C1 (certificado)', 'Español: B2 (certificado pendiente)', 'Inglés: TOEIC 880 (sin prueba oral)'),
       'Pulsa LINE o el botón RESERVAR para abrir la conversación.')]
   ]
 }
 
 const EN = {
   sum: '////// Summary', discover: '/// Contact', visit: '/// Booking', book: 'BOOK',
-  man: ['////// Shuhei', 'A native Japanese speaker who also speaks French (C1), Spanish (B2, in progress) and English (TOEIC 880). Lessons, interpreting and translation, errands and business support. Online or in person. Price agreed first. Book on LINE.'],
+  man: ['////// Shuhei', 'A native Japanese speaker who also speaks French (C1), Spanish (B2) and English (TOEIC 880). Lessons, interpreting and translation, errands and business support. Online or in person. Price agreed first. Book on LINE.'],
   scroll: 'Scroll down to discover.', follow: '/// Contact', click: 'Click to explore', close: 'Close',
   links: ['JAPANESE', 'FRENCH', 'SPANISH'],
   cubes: [
@@ -262,14 +262,14 @@ const EN = {
     ['BOOKING Message on LINE', 'booking', P2(
       'Write on LINE with what you need, the dates and your Japanese level. You get a proposal back.',
       'Conditions:\n' + ul('Price: depends on the service, length and place; agreed in writing before starting', 'Online from anywhere; in person depends on the city and is to be confirmed', 'Translations are not sworn or official (tell us first if you need one)', 'Shuhei is not a lawyer or an administrative scrivener (gyosei shoshi)'),
-      'Languages:\n' + ul('Japanese: native', 'French: C1 (certified)', 'Spanish: B2 (certificate expected in about 2 months)', 'English: TOEIC 880 (no speaking test)'),
+      'Languages:\n' + ul('Japanese: native', 'French: C1 (certified)', 'Spanish: B2 (certificate pending)', 'English: TOEIC 880 (no speaking test)'),
       'Click LINE or the BOOK button to open the conversation.')]
   ]
 }
 
 const FR = {
   sum: '////// Résumé', discover: '/// Contact', visit: '/// Réservation', book: 'RÉSERVER',
-  man: ['////// Shuhei', 'Japonais natif qui parle français (C1), espagnol (B2 en cours) et anglais (TOEIC 880). Cours, interprétariat et traduction, démarches et soutien aux entreprises. En ligne ou en personne. Prix convenu avant. Réservez sur LINE.'],
+  man: ['////// Shuhei', 'Locuteur natif du japonais qui parle français (C1), espagnol (B2) et anglais (TOEIC 880). Cours, interprétariat et traduction, démarches et soutien aux entreprises. En ligne ou en personne. Prix convenu avant. Réservez sur LINE.'],
   scroll: 'Faites défiler pour découvrir.', follow: '/// Contact', click: 'Cliquer pour ouvrir', close: 'Fermer',
   links: ['JAPONAIS', 'FRANÇAIS', 'ESPAGNOL'],
   cubes: [
@@ -304,14 +304,14 @@ const FR = {
     ['RÉSERVATION Écrire sur LINE', 'reservation', P2(
       'Écrivez sur LINE votre besoin, les dates et votre niveau de japonais. Vous recevez une proposition.',
       'Conditions :\n' + ul('Prix : dépend du service, de la durée et du lieu ; convenu par écrit avant de commencer', 'En ligne de n\'importe où ; en personne selon la ville, à convenir', 'Les traductions ne sont ni assermentées ni officielles (précisez-le avant si vous en avez besoin)', 'Shuhei n\'est ni avocat ni conseiller administratif (gyosei shoshi)'),
-      'Langues :\n' + ul('Japonais : langue maternelle', 'Français : C1 (certifié)', 'Espagnol : B2 (certificat prévu dans environ 2 mois)', 'Anglais : TOEIC 880 (sans épreuve orale)'),
+      'Langues :\n' + ul('Japonais : langue maternelle', 'Français : C1 (certifié)', 'Espagnol : B2 (certificat à venir)', 'Anglais : TOEIC 880 (sans épreuve orale)'),
       'Cliquez sur LINE ou sur le bouton RÉSERVER pour ouvrir la conversation.')]
   ]
 }
 
 const JA = {
   sum: '////// まとめ', discover: '/// 連絡先', visit: '/// 予約', book: '予約する',
-  man: ['////// しゅうへい', '日本語が母語。フランス語（C1）、スペイン語（B2）、英語（TOEIC 880）を話します。語学レッスン、通訳・翻訳、手続きサポート、企業の外国語対応。オンラインも対面も相談可。料金は事前にご相談。ご予約はLINEで。'],
+  man: ['////// しゅうへい', '日本語が母語。フランス語（C1）、スペイン語（B2）、英語（TOEIC 880）を話します。語学レッスン、通訳・翻訳、手続きサポート、企業の外国語対応。オンラインも対面も相談可。料金は始める前にお伝えします。ご予約はLINEで。'],
   scroll: 'スクロールしてください。', follow: '/// LINE', click: 'クリックで開く', close: 'とじる',
   links: ['日本語', 'フランス語', 'スペイン語'],
   cubes: [
@@ -319,9 +319,9 @@ const JA = {
       'フランス語C1の証明書を持つ日本人によるレッスン。文法を日本語で整理しながら、あいさつ・買い物・レストラン・旅行など、すぐ使える会話を中心に練習します。',
       'レッスン内容：\n' + ul('発音とあいさつから始める入門', '旅行・日常会話（ホテル、レストラン、道案内）', '留学や仕事に向けた会話練習', '文法のつまずきを日本語で整理'),
       '最初に目的とレベルを聞き、あなたに合わせて内容を決めます。試験対策は、試験の種類と日程を教えてください。',
-      '料金は内容に応じて、事前にご相談します。')],
+      '料金：オンライン1時間 20,000円、対面1時間 30,000円（交通費別）。')],
     ['サービス_02 スペイン語レッスン', 'supeingo', P2(
-      'スペイン語はB2です（証明書は約2か月後に取得予定）。日本語で文法のポイントを説明しながら、旅行や日常でよく使う表現を練習します。',
+      'スペイン語はB2です（証明書は取得予定）。日本語で文法のポイントを説明しながら、旅行や日常でよく使う表現を練習します。',
       'レッスン内容：\n' + ul('あいさつ・自己紹介・買い物などの基本表現', '旅行会話（空港、ホテル、レストラン）', '動詞の活用など、つまずきやすい文法の整理', 'スペイン語圏の方との会話の準備'),
       '初心者の方には日本語で丁寧に、慣れてきたらなるべくスペイン語で話す時間を増やします。')],
     ['サービス_03 英語・TOEIC対策', 'eigo', P2(
@@ -338,7 +338,7 @@ const JA = {
       'ご注意：宣誓翻訳や公的機関に提出する認証付き翻訳は承っていません。必要な場合は先にお伝えください。')],
     ['サービス_06 外国人の生活サポート', 'sapoto', P2(
       '日本語が不安な外国の方のために、窓口への同行、電話のやり取り、書類の読み解きをお手伝いします。フランス語・スペイン語・英語に対応します。',
-      'サポート例：\n' + ul('役所・銀行・携帯ショップ・病院への同行と通訳', '不動産会社への問い合わせや内見の通訳', '書類や通知の内容の説明', '電話での問い合わせの代行（通訳）'),
+      'サポート例：\n' + ul('役所・銀行・携帯ショップ・病院への同行と通訳', '不動産会社への問い合わせや内見の通訳', '書類や通知の内容の説明', '電話での問い合わせの通訳'),
       'ご注意：弁護士・行政書士ではありません。法律上の代理や申請書類の作成代行はできません。ことばの面での同行・通訳・説明が中心です。')],
     ['サービス_07 企業の外国語対応', 'kigyo', P2(
       '企業・旅行会社・店舗の外国語対応をお手伝いします。',
@@ -346,8 +346,8 @@ const JA = {
       'まずは内容と日程を送ってください。進め方と料金をご提案します。')],
     ['予約 LINEで相談', 'yoyaku', P2(
       '内容・希望日時・レベルを書いてくだされば、折り返し調整します。',
-      'ご案内：\n' + ul('料金は内容（レッスンか通訳か、時間、場所）に応じて、事前にご相談のうえお伝えします', 'オンラインは全国どこでも、対面は地域によって相談', '宣誓翻訳は承っていません', '弁護士・行政書士ではありません'),
-      '語学力：\n' + ul('日本語：母語', 'フランス語：C1（証明書あり）', 'スペイン語：B2（約2か月後に証明書取得予定）', '英語：TOEIC 880（スピーキング試験は未受験）'),
+      'ご案内：\n' + ul('レッスン以外の料金は内容（時間、場所）に応じて、事前にお伝えします', 'オンラインは全国どこでも、対面は地域によって相談', '宣誓翻訳は承っていません', '弁護士・行政書士ではありません'),
+      '語学力：\n' + ul('日本語：母語', 'フランス語：C1（証明書あり）', 'スペイン語：B2（証明書は取得予定）', '英語：TOEIC 880（スピーキング試験は未受験）'),
       'LINEか「予約する」から、会話を始めてください。')]
   ]
 }
@@ -355,7 +355,7 @@ const JA = {
 // Portada multilingüe: en inglés, sin tildes; nombres de cada idioma en su forma ASCII.
 const ROOT = {
   sum: '////// Summary', discover: '/// Contact', visit: '/// Booking', book: 'BOOK',
-  man: ['////// Shuhei', 'Native Japanese speaker. French C1, Spanish B2 (in progress), English TOEIC 880. Nihongo / Espanol / English / Francais. Lessons, interpreting, translation, errands and business support. Online or in person. Price agreed first. Book on LINE.'],
+  man: ['////// Shuhei', 'Native Japanese speaker. French C1, Spanish B2, English TOEIC 880. Nihongo / Espanol / English / Francais. Lessons, interpreting, translation, errands and business support. Online or in person. Price agreed first. Book on LINE.'],
   scroll: 'Scroll down. Nihongo - Espanol - English - Francais.', follow: '/// Contact', click: 'Click to open', close: 'Close',
   links: ['JAPANESE', 'FRENCH', 'SPANISH'],
   cubes: [
@@ -368,20 +368,20 @@ const DATOS = { root: ROOT, ja: JA, es: ES, en: EN, fr: FR }
 // Historias del día a día en Japón: cubos extra antes del último (reserva), mismo formato
 import { HISTORIAS } from './shuhei-igloo-historias.mjs'
 const PRECIOS = {
-  ja: ['料金_01 料金と予約の流れ', 'precios', '料金\n\nフランス語・スペイン語・英語のレッスン：オンライン1時間 20,000円、対面1時間 30,000円（交通費別）。\n\n日本語レッスン（外国の方向け）：1時間 6,000円。\n\n翻訳、通訳、同行、手続きのサポート、企業・旅行会社向けの対応：内容によって変わるので、始める前に相談して決めます。\n\nオンラインレッスン\n\nビデオ通話で、どこからでも受けられます。日本語、フランス語、スペイン語、英語（TOEIC 880、会話は除く）で対応します。対面は場所と時間を相談して決めます。公園で話しながら学ぶこともできます。\n\n予約の流れ\n\n- 1. LINEでメッセージを送る\n- 2. 内容、レベル、希望の日時を知らせる\n- 3. 料金と日時を確認する\n- 4. 始める\n\n同行や手続きの件では、公的な書類の翻訳（宣誓翻訳）や法律・行政書士の仕事はできません。'],
+  ja: ['料金_01 料金と予約の流れ', 'precios', '料金\n\nフランス語・スペイン語・英語のレッスン：オンライン1時間 20,000円、対面1時間 30,000円（交通費別）。\n\n日本語レッスン（外国の方向け）：1時間 6,000円。\n\n翻訳、通訳、同行、手続きのサポート、企業・旅行会社向けの対応：内容によって変わるので、始める前に相談して決めます。\n\nオンラインレッスン\n\nビデオ通話で、どこからでも受けられます。日本語、フランス語、スペイン語、英語（TOEIC 880、会話の試験は未受験）で対応します。対面は場所と時間を相談して決めます。公園で話しながら学ぶこともできます。\n\n予約の流れ\n\n- 1. LINEでメッセージを送る\n- 2. 内容、レベル、希望の日時を知らせる\n- 3. 料金と日時を確認する\n- 4. 始める\n\n同行や手続きの件では、公的な書類の翻訳（宣誓翻訳）や法律・行政書士の仕事はできません。'],
   es: ['PRECIOS_01 Precios y cómo reservar', 'precios', 'Precios\n\nClases de japonés (online o en persona): 6.000 ¥ por hora.\n\nTraducción, interpretación, acompañamiento, trámites y apoyo a empresas y agencias: el precio depende del trabajo y se acuerda antes de empezar.\n\nClases virtuales\n\nPor videollamada, desde donde estés. Japonés con apoyo en español, francés o inglés (TOEIC 880, sin oral). Las clases en persona se acuerdan según lugar y hora; también se puede aprender conversando en un parque.\n\nCómo reservar\n\n- 1. Escribe por LINE\n- 2. Cuéntanos qué necesitas, tu nivel y tu horario\n- 3. Confirmamos precio y horario\n- 4. Empezamos\n\nLímites: no hacemos traducciones juradas ni trabajo de abogado o gyōsei shoshi.'],
   en: ['PRICES_01 Prices and how to book', 'precios', 'Prices\n\nJapanese lessons (online or in person): 6,000 yen per hour.\n\nTranslation, interpreting, accompaniment, paperwork help and support for companies and agencies: the price depends on the job and is agreed before we start.\n\nVirtual lessons\n\nBy video call, from wherever you are. Japanese with support in Spanish, French or English (TOEIC 880, no speaking section). In-person lessons are arranged by place and time; you can also learn by chatting in a park.\n\nHow to book\n\n- 1. Message us on LINE\n- 2. Tell us what you need, your level and your schedule\n- 3. We confirm price and time\n- 4. We start\n\nLimits: no sworn translations and no lawyer or gyoseishoshi work.'],
   fr: ['PRIX_01 Tarifs et réservation', 'precios', 'Tarifs\n\nCours de japonais (en ligne ou en personne) : 6 000 ¥ de l\u2019heure.\n\nTraduction, interprétariat, accompagnement, démarches et appui aux entreprises et agences : le prix dépend du travail et se fixe avant de commencer.\n\nCours virtuels\n\nPar appel vidéo, d\u2019où vous voulez. Japonais avec appui en français, espagnol ou anglais (TOEIC 880, sans oral). Les cours en personne se fixent selon le lieu et l\u2019heure ; on peut aussi apprendre en discutant dans un parc.\n\nComment réserver\n\n- 1. Écrivez sur LINE\n- 2. Dites-nous votre besoin, votre niveau et vos horaires\n- 3. Nous confirmons prix et horaire\n- 4. On commence\n\nLimites : pas de traduction assermentée ni de travail d\u2019avocat ou de gyōsei shoshi.']
 }
 for (const l of ['ja', 'es', 'en', 'fr']) { const cs = DATOS[l].cubes; cs.splice(cs.length - 1, 0, PRECIOS[l]) }
 const DATOSCLAVE = {
-  ja: [['数字_01 しゅうへいの言語', 'datos', '日本語\n母語\n\nフランス語\nC1\n\nスペイン語\nB2（勉強中・2か月後に取得予定）\n\n英語\nTOEIC 880（会話の試験なし）\n\nフランス語・スペイン語・英語レッスン\nオンライン1時間 20,000円、対面1時間 30,000円\n\n対応\nレッスン・通訳・翻訳・同行・手続き・企業・旅行会社'],
+  ja: [['数字_01 しゅうへいの言語', 'datos', '日本語\n母語\n\nフランス語\nC1\n\nスペイン語\nB2（証明書は取得予定）\n\n英語\nTOEIC 880（会話の試験は未受験）\n\nフランス語・スペイン語・英語レッスン\nオンライン1時間 20,000円、対面1時間 30,000円\n\n対応\nレッスン・通訳・翻訳・同行・手続き・企業・旅行会社'],
        ['連絡_01 連絡先', 'contacto', '連絡方法\n\n- LINE：下の「LINE」ボタン\n- WhatsApp：+34 665 777 507（下の「WA」ボタン）\n\nメッセージに、内容、希望日時、レベルを書いてください。確認のうえ、料金と日時をお知らせします。']],
-  es: [['DATOS_01 Idiomas y cifras', 'datos', 'Japonés\nNativo\n\nFrancés\nC1\n\nEspañol\nB2 (en curso, listo en unos 2 meses)\n\nInglés\nTOEIC 880 (sin prueba oral)\n\nClases de japonés\n6.000 ¥ por hora\n\nServicios\nClases, interpretación, traducción, acompañamiento, trámites, empresas y agencias'],
+  es: [['DATOS_01 Idiomas y cifras', 'datos', 'Japonés\nNativo\n\nFrancés\nC1\n\nEspañol\nB2 (certificado pendiente)\n\nInglés\nTOEIC 880 (sin prueba oral)\n\nClases de japonés\n6.000 ¥ por hora\n\nServicios\nClases, interpretación, traducción, acompañamiento, trámites, empresas y agencias'],
        ['CONTACTO_01 Cómo contactar', 'contacto', 'Cómo contactar\n\n- LINE: botón «LINE» de abajo\n- WhatsApp: +34 665 777 507 (botón «WA» de abajo)\n\nEscribe qué necesitas, para cuándo y tu nivel. Confirmamos precio y horario.']],
-  en: [['FACTS_01 Languages and numbers', 'datos', 'Japanese\nNative\n\nFrench\nC1\n\nSpanish\nB2 (in progress, ready in about 2 months)\n\nEnglish\nTOEIC 880 (no speaking section)\n\nJapanese lessons\n6,000 yen per hour\n\nServices\nLessons, interpreting, translation, accompaniment, paperwork, companies and agencies'],
+  en: [['FACTS_01 Languages and numbers', 'datos', 'Japanese\nNative\n\nFrench\nC1\n\nSpanish\nB2 (certificate pending)\n\nEnglish\nTOEIC 880 (no speaking section)\n\nJapanese lessons\n6,000 yen per hour\n\nServices\nLessons, interpreting, translation, accompaniment, paperwork, companies and agencies'],
        ['CONTACT_01 How to reach us', 'contacto', 'How to reach us\n\n- LINE: the \u201cLINE\u201d button below\n- WhatsApp: +34 665 777 507 (the \u201cWA\u201d button below)\n\nTell us what you need, when and your level. We confirm price and time.']],
-  fr: [['DONNEES_01 Langues et chiffres', 'datos', 'Japonais\nLangue maternelle\n\nFrançais\nC1\n\nEspagnol\nB2 (en cours, prêt dans environ 2 mois)\n\nAnglais\nTOEIC 880 (sans oral)\n\nCours de japonais\n6 000 ¥ de l\u2019heure\n\nServices\nCours, interprétariat, traduction, accompagnement, démarches, entreprises et agences'],
+  fr: [['DONNEES_01 Langues et chiffres', 'datos', 'Japonais\nLangue maternelle\n\nFrançais\nC1\n\nEspagnol\nB2 (certificat à venir)\n\nAnglais\nTOEIC 880 (sans oral)\n\nCours de japonais\n6 000 ¥ de l\u2019heure\n\nServices\nCours, interprétariat, traduction, accompagnement, démarches, entreprises et agences'],
        ['CONTACT_01 Nous contacter', 'contacto', 'Nous contacter\n\n- LINE : bouton « LINE » ci-dessous\n- WhatsApp : +34 665 777 507 (bouton « WA » ci-dessous)\n\nDites-nous votre besoin, vos dates et votre niveau. Nous confirmons prix et horaire.']]
 }
 for (const l of ['ja', 'es', 'en', 'fr']) { const cs = DATOS[l].cubes; cs.splice(cs.length - 1, 0, ...DATOSCLAVE[l]) }

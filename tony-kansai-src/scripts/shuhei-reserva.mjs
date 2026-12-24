@@ -15,7 +15,7 @@ const T = {
     title: 'Reservar clases o ayuda con Shuhei | Formulario de reserva', desc: 'Cuenta qué necesitas (clases, interpretación, traducción, trámites o mediación) y prepara un resumen para enviar a Shuhei por LINE. No se envía nada a ningún servidor.',
     h1: 'Reserva: cuéntame todo lo que necesitas', lead: 'Rellena solo lo que te sirva. Al final se genera un resumen para pegar en el chat de LINE de Shuhei, que te responderá con disponibilidad y precio.',
     honest: 'Cómo funciona: este formulario no envía nada por internet. Al pulsar el botón, el resumen se copia a tu portapapeles y se abre LINE. LINE no permite precargar texto, así que tienes que pegarlo en el chat (mantén pulsado y elige Pegar).',
-    price: ['Clases de japonés: 6.000 ¥ por hora.', 'Clases de francés, español e inglés: 20.000 ¥ por hora online, 30.000 ¥ por hora en persona (transporte aparte).', 'Otros servicios: el precio se acuerda antes de empezar.', 'Pago con Wise o efectivo.', 'Cancelación gratis hasta 72 horas antes.'],
+    price: ['Clases de japonés: 6.000 ¥ por hora.', 'Clases de francés, español e inglés: 20.000 ¥ por hora online, 30.000 ¥ por hora en persona (transporte aparte).', 'Otros servicios: el precio se acuerda antes de empezar.', 'Pago con Wise o efectivo.', 'Cancelación gratis hasta 72 horas antes; después, la mitad.'],
     contact: 'Tus datos', name: 'Tu nombre', line: 'Tu ID o nombre en LINE', lineHelp: 'Para que Shuhei te encuentre y te responda.', needs: 'Qué necesitas', needsHelp: 'Marca uno o varios; aparecerán sus preguntas.',
     svc: { clases: 'Clases', interp: 'Interpretación y traducción', tramites: 'Trámites y acompañamiento', inter: 'Intermediación con empresas o agentes' },
     notes: 'Algo más que quieras contar', send: 'Enviar por LINE', preview: 'Resumen (puedes editarlo antes de enviar)', copied: 'Resumen copiado. Ahora pégalo en el chat de LINE que se acaba de abrir.', manual: 'No pude copiar solo: selecciona el resumen de abajo, cópialo y pégalo en LINE.', openLine: 'Abrir LINE de nuevo', needSvc: 'Marca al menos un servicio.', back: 'Volver a Shuhei', sumHead: 'Solicitud de reserva (web de Shuhei)', req: 'obligatorio', pick: 'Elige', lang: 'Idioma',
@@ -34,7 +34,7 @@ const T = {
     title: 'Book lessons or help with Shuhei | Booking form', desc: 'Tell us what you need (lessons, interpreting, translation, paperwork or mediation) and prepare a summary to send to Shuhei on LINE. Nothing is sent to any server.',
     h1: 'Booking: tell me everything you need', lead: 'Fill in only what applies. At the end a summary is generated for you to paste into Shuhei\u2019s LINE chat; Shuhei will reply with availability and price.',
     honest: 'How it works: this form sends nothing over the internet. When you press the button, the summary is copied to your clipboard and LINE opens. LINE cannot pre-fill text, so you need to paste it into the chat yourself (long-press, then Paste).',
-    price: ['Japanese lessons: 6,000 yen per hour.', 'French, Spanish and English lessons: 20,000 yen per hour online, 30,000 yen per hour in person (transport extra).', 'Other services: the price is agreed before starting.', 'Payment by Wise or cash.', 'Free cancellation up to 72 hours before.'],
+    price: ['Japanese lessons: 6,000 yen per hour.', 'French, Spanish and English lessons: 20,000 yen per hour online, 30,000 yen per hour in person (transport extra).', 'Other services: the price is agreed before starting.', 'Payment by Wise or cash.', 'Free cancellation up to 72 hours before; after that, half is charged.'],
     contact: 'Your details', name: 'Your name', line: 'Your LINE ID or display name', lineHelp: 'So Shuhei can find you and reply.', needs: 'What do you need', needsHelp: 'Tick one or more; their questions will appear.',
     svc: { clases: 'Lessons', interp: 'Interpreting and translation', tramites: 'Paperwork and accompaniment', inter: 'Mediation with companies or agents' },
     notes: 'Anything else you want to add', send: 'Send via LINE', preview: 'Summary (you can edit it before sending)', copied: 'Summary copied. Now paste it into the LINE chat that just opened.', manual: 'I could not copy automatically: select the summary below, copy it and paste it into LINE.', openLine: 'Open LINE again', needSvc: 'Tick at least one service.', back: 'Back to Shuhei', sumHead: 'Booking request (Shuhei website)', req: 'required', pick: 'Choose', lang: 'Language',
@@ -53,7 +53,7 @@ const T = {
     title: 'Réserver des cours ou une aide avec Shuhei | Formulaire de réservation', desc: 'Indiquez ce dont vous avez besoin (cours, interprétation, traduction, démarches ou médiation) et préparez un résumé à envoyer à Shuhei sur LINE. Rien n\u2019est envoyé à un serveur.',
     h1: 'Réservation : dites-moi tout ce dont vous avez besoin', lead: 'Remplissez seulement ce qui vous concerne. À la fin, un résumé est généré à coller dans le chat LINE de Shuhei, qui vous répondra avec ses disponibilités et le tarif.',
     honest: 'Fonctionnement : ce formulaire n\u2019envoie rien par internet. En appuyant sur le bouton, le résumé est copié dans votre presse-papiers et LINE s\u2019ouvre. LINE ne permet pas de pré-remplir un message : il faut le coller vous-même dans le chat (appui long, puis Coller).',
-    price: ['Cours de japonais : 6 000 yens de l\u2019heure.', 'Cours de français, d\u2019espagnol et d\u2019anglais : 20 000 yens de l\u2019heure en ligne, 30 000 yens en personne (transport en plus).', 'Autres services : le prix est convenu avant de commencer.', 'Paiement par Wise ou en espèces.', 'Annulation gratuite jusqu\u2019à 72 heures avant.'],
+    price: ['Cours de japonais : 6 000 yens de l\u2019heure.', 'Cours de français, d\u2019espagnol et d\u2019anglais : 20 000 yens de l\u2019heure en ligne, 30 000 yens en personne (transport en plus).', 'Autres services : le prix est convenu avant de commencer.', 'Paiement par Wise ou en espèces.', 'Annulation gratuite jusqu\u2019à 72 heures avant ; ensuite, la moitié est due.'],
     contact: 'Vos coordonnées', name: 'Votre nom', line: 'Votre identifiant ou nom LINE', lineHelp: 'Pour que Shuhei vous retrouve et vous réponde.', needs: 'Votre besoin', needsHelp: 'Cochez une ou plusieurs options ; les questions correspondantes apparaissent.',
     svc: { clases: 'Cours', interp: 'Interprétation et traduction', tramites: 'Démarches et accompagnement', inter: 'Médiation avec des entreprises ou des agents' },
     notes: 'Autre chose à ajouter', send: 'Envoyer par LINE', preview: 'Résumé (modifiable avant l\u2019envoi)', copied: 'Résumé copié. Collez-le maintenant dans le chat LINE qui vient de s\u2019ouvrir.', manual: 'Copie automatique impossible : sélectionnez le résumé ci-dessous, copiez-le et collez-le dans LINE.', openLine: 'Rouvrir LINE', needSvc: 'Cochez au moins un service.', back: 'Retour à Shuhei', sumHead: 'Demande de réservation (site de Shuhei)', req: 'obligatoire', pick: 'Choisir', lang: 'Langue',
@@ -69,22 +69,22 @@ const T = {
     }
   },
   ja: {
-    title: 'レッスン・通訳・手続きのご予約フォーム | しゅうへい', desc: 'レッスン、通訳・翻訳、手続きサポート、仲介のご希望を入力して、LINEで送る内容のまとめを作れます。入力内容はどこにも自動送信されません。',
+    title: 'レッスン・通訳・手続きのご予約フォーム | しゅうへい', desc: 'レッスン、通訳・翻訳、手続きサポート、企業との連絡のご希望を入力すると、LINEで送る文章のまとめができます。入力した内容が自動で送信されることはありません。',
     h1: 'ご予約：ご希望をくわしくお知らせください', lead: '当てはまる項目だけ入力してください。最後に、しゅうへいのLINEに貼り付けるまとめが作られます。空き状況と料金は、LINEでお返事します。',
     honest: 'しくみ：このフォームはインターネットに何も送信しません。ボタンを押すと、まとめがクリップボードにコピーされ、LINEが開きます。LINEは文章の事前入力ができないため、トークに貼り付けてください（長押しして「ペースト」）。',
-    price: ['フランス語・スペイン語・英語レッスン：オンライン1時間 20,000円、対面1時間 30,000円（交通費別）。', '日本語レッスン（外国の方向け）：1時間 6,000円。', 'その他のサービス：開始前に料金を相談して決めます。', 'お支払い：Wiseまたは現金。', '72時間前までキャンセル無料。'],
-    contact: 'お客様の情報', name: 'お名前', line: 'LINEのIDまたは表示名', lineHelp: 'しゅうへいがお探しして返信するために必要です。', needs: 'ご希望の内容', needsHelp: '複数選べます。選ぶと、その質問が表示されます。',
+    price: ['フランス語・スペイン語・英語レッスン：オンライン1時間 20,000円、対面1時間 30,000円（交通費別）。', '日本語レッスン（外国の方向け）：1時間 6,000円。', 'その他のサービス：開始前に料金を相談して決めます。', 'お支払い：Wiseまたは現金。', '72時間前までキャンセル無料、それ以降は半額。'],
+    contact: 'お客様の情報', name: 'お名前', line: 'LINEのIDまたは表示名', lineHelp: 'しゅうへいがLINEで見つけて返信するために必要です。', needs: 'ご希望の内容', needsHelp: '複数選べます。選ぶと、その質問が表示されます。',
     svc: { clases: 'レッスン', interp: '通訳・翻訳', tramites: '手続き・同行サポート', inter: '企業・担当者との仲介' },
     notes: 'その他、お伝えしたいこと', send: 'LINEで送る', preview: 'まとめ（送る前に編集できます）', copied: 'まとめをコピーしました。開いたLINEのトークに貼り付けてください。', manual: '自動でコピーできませんでした。下のまとめを選択してコピーし、LINEに貼り付けてください。', openLine: 'LINEをもう一度開く', needSvc: 'サービスを1つ以上選んでください。', back: 'しゅうへいのページへ戻る', sumHead: 'ご予約のご相談（しゅうへいのウェブサイト）', req: '必須', pick: '選択', lang: '言語',
     f: {
       c_idioma: ['学びたい言語', ['フランス語', 'スペイン語', '英語', '日本語']], c_nivel: ['現在のレベル', ['まったくの初心者', '初級', '中級', '上級', 'わからない']],
       c_obj: ['目的（旅行、試験、仕事、会話など）'], c_modo: ['受講方法', ['オンライン', '対面', '公園を散歩しながら']], c_ciudad: ['都市・エリア（対面・散歩の場合）'],
       c_freq: ['ご希望の頻度', ['1回のみ', '週1回', '週2回', '週3回以上', 'まだ決めていない']], c_dias: ['都合のよい曜日'], c_horas: ['都合のよい時間帯（日本時間）'], c_edad: ['生徒さんの年齢（未成年の場合のみ）'],
-      i_de: ['原語', ['日本語', 'フランス語', 'スペイン語', '英語', 'その他']], i_a: ['訳語', ['日本語', 'フランス語', 'スペイン語', '英語', 'その他']],
+      i_de: ['元の言語', ['日本語', 'フランス語', 'スペイン語', '英語', 'その他']], i_a: ['訳す先の言語', ['日本語', 'フランス語', 'スペイン語', '英語', 'その他']],
       i_serv: ['サービス', ['対面通訳', 'オンライン通訳', '書類の翻訳', 'その他']], i_que: ['書類またはイベントの種類（会議、見学、契約書など）'], i_fecha: ['日程または期限'],
       i_quien: ['ご依頼者', ['個人', '企業']], i_urg: ['お急ぎ度', ['急ぎではない', '1週間以内', '48時間以内', '今日か明日']], i_det: ['場所、所要時間、または分量のめやす'],
       t_que: ['手続きの内容（役所、銀行、携帯、病院、賃貸など）'], t_donde: ['場所（都市と窓口・施設）'], t_fecha: ['ご希望の日'], t_det: ['必要な言語、その他の詳細'],
-      m_quien: ['やり取りが必要な企業・担当者'], m_nec: ['実現・解決したいこと'], m_fecha: ['期限'], m_det: ['連絡先や参考になる状況']
+      m_quien: ['やり取りが必要な企業・担当者'], m_nec: ['実現・解決したいこと'], m_fecha: ['期限'], m_det: ['連絡先、参考になる情報']
     }
   }
 }
@@ -111,7 +111,7 @@ h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.2;letter-spacing:-.02em;font
 html[lang=ja] h1,html[lang=ja] p{word-break:auto-phrase;line-break:strict}
 .lead{color:#c9deee;margin:0 0 20px}
 .nota{border:1px solid var(--edge);background:var(--glass);border-radius:16px;padding:16px 18px;margin:0 0 16px;font-size:.95rem;color:#d6e7f4}
-ul.precio{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:6px;font:400 .9rem var(--mono);color:#d6e7f4}ul.precio li::before{content:"\\2014\\00a0";color:#8fb3cf}
+ul.precio{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:6px;font:400 .9rem var(--mono);color:#d6e7f4}ul.precio li::before{content:"\\00b7\\00a0";color:#8fb3cf}
 fieldset,.tarj{border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;padding:20px 18px;margin:0 0 18px;min-width:0}
 legend,h2.leg{font:500 1.05rem var(--mono);color:#fff;padding:0 6px;margin:0}
 .f{margin:0 0 16px;min-width:0}.f:last-child{margin-bottom:0}
@@ -131,7 +131,7 @@ textarea{min-height:96px;resize:vertical}
 #prev{font:400 .85rem/1.5 var(--mono);min-height:180px}
 .vol{display:none}
 footer{border-top:1px solid var(--edge);padding:20px 0 32px;color:#8fb3cf;font-size:.85rem}footer a{color:#cfe8ff;display:inline-flex;min-height:44px;align-items:center}
-.req{color:#8fb3cf;font-size:.8em}
+.req{color:#8fb3cf;font-size:.85em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 `
 
@@ -164,14 +164,15 @@ function lines(root){var o=[];[].slice.call(root.querySelectorAll('.f')).forEach
 function build(){var out=[C.head,''];var top=lines(document.getElementById('datos'));out=out.concat(top);
 svc.forEach(function(c){if(!c.checked)return;var s=document.getElementById('s-'+c.value);out.push('');out.push('['+c.parentNode.textContent.trim()+']');out=out.concat(lines(s))});
 var n=document.getElementById('notas');if(n&&n.value.trim()){out.push('');out.push(lab(n.parentNode)+': '+n.value.trim())}return out.join('\\n')}
-function copiar(txt){var ok=false;try{var a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');document.body.removeChild(a)}catch(e){}
-if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(txt).then(function(){},function(){})}catch(e){}ok=ok||true}return ok}
+function copiar(txt,fin){var ok=false;try{var a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');document.body.removeChild(a)}catch(e){}
+if(ok||!(navigator.clipboard&&navigator.clipboard.writeText)){fin(ok);return}
+navigator.clipboard.writeText(txt).then(function(){fin(true)},function(){fin(false)})}
+function aviso(ok){est.className=ok?'':'err';est.textContent=ok?C.copied:C.manual;if(!ok){prev.focus();prev.select()}}
 f.addEventListener('submit',function(e){e.preventDefault();est.className='';
 var nm=document.getElementById('nombre'),ln=document.getElementById('lineid');if(!nm.value.trim()){est.className='err';est.textContent=C.needName;nm.focus();return}if(!ln.value.trim()){est.className='err';est.textContent=C.needLine;ln.focus();return}
 if(!svc.some(function(c){return c.checked})){est.className='err';est.textContent=C.needSvc;svc[0].focus();return}
-var txt=build();box.hidden=false;prev.value=txt;var ok=copiar(txt);window.open(C.line,'_blank','noopener');
-est.textContent=ok?C.copied:C.manual;if(!ok){prev.focus();prev.select()}});
-document.getElementById('relee').addEventListener('click',function(){var t=prev.value||build();copiar(t);window.open(C.line,'_blank','noopener')});
+var txt=build();box.hidden=false;prev.value=txt;copiar(txt,aviso);window.open(C.line,'_blank','noopener')});
+document.getElementById('relee').addEventListener('click',function(){var t=prev.value||build();copiar(t,aviso);window.open(C.line,'_blank','noopener')});
 })();`
 }
 
@@ -179,14 +180,14 @@ function jsonld(lang, url, base, foto) {
   const t = T[lang]
   return `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@graph': [
-      { '@type': 'WebPage', '@id': url, url, name: t.title, description: t.desc, inLanguage: lang, isPartOf: { '@id': `${base}/shuhei/#shuhei` }, about: { '@id': `${base}/shuhei/#shuhei` } },
+      { '@type': 'WebPage', '@id': url, url, name: t.title, description: t.desc, inLanguage: lang, about: { '@id': `${base}/shuhei/#shuhei` } },
       { '@type': 'Person', '@id': `${base}/shuhei/#shuhei`, name: lang === 'ja' ? 'しゅうへい' : 'Shuhei', image: `${base}${foto}`, url: `${base}/shuhei/` }
     ]
   }).replace(/</g, '\\u003c')}</script>`
 }
 
 // Genera las 4 páginas y devuelve los slugs (para rutas/sitemap).
-export function generarReserva({ root, base, foto, lineUrl, fuentes, etiq }) {
+export function generarReserva({ root, base, foto, og, lineUrl, fuentes, etiq }) {
   const slugs = []
   for (const lang of ['ja', 'es', 'en', 'fr']) {
     const t = T[lang]
@@ -206,7 +207,7 @@ export function generarReserva({ root, base, foto, lineUrl, fuentes, etiq }) {
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="${url}">
 ${['ja', 'es', 'en', 'fr'].map((l) => `<link rel="alternate" hreflang="${l}" href="${base}/shuhei/${l}/reserva/">`).join('\n')}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${foto}"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tony Kansai Guide"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:url" content="${url}">${og(lang)}
 ${fuentes}<style>${CSS}</style>
 ${jsonld(lang, url, base, foto)}
 </head>

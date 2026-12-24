@@ -9,11 +9,11 @@ import { mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 // La escena propia (canvas/hud/cargador) se retiro: las portadas son la experiencia igloo (shuhei-igloo.mjs).
-const FUENTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">'
+const FUENTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media=\'all\'">'
 const CSS_UI = ':root{--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace}'
 let fragmentoIgloo = null
 try { ({ fragmentoIgloo } = await import('./shuhei-igloo.mjs')) } catch (e) { console.warn('shuhei: igloo aun no disponible, portadas solo HTML') }
-import { UI, PAGINAS, RAIZ, LINE_URL, WA_NUMERO, IG_URL } from './shuhei-contenido.mjs'
+import { UI, PAGINAS, RAIZ, ALTERNAS, LINE_URL, WA_NUMERO, IG_URL } from './shuhei-contenido.mjs'
 import { generarReserva } from './shuhei-reserva.mjs'
 import { PAGINA_PADRES, PALABRAS } from './shuhei-padres.mjs'
 import { escribir as escribirIA } from './shuhei-ai.mjs'
@@ -22,6 +22,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
 const HOY = '2026-12-24'
 const FOTO = '/shuhei/foto/shuhei.jpg'
+// Vista previa al compartir: recorte 1200x630 de la foto de profesor (hecha con IA; el texto alternativo lo dice).
+const FOTO_OG = '/shuhei/foto/shuhei-profesor-og.jpg'
+const ogImagen = (l) => `<meta property="og:image" content="${BASE}${FOTO_OG}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(`${ALT_FOTO[l]} (${PIE_FOTO[l]})`)}">
+<meta name="twitter:card" content="summary_large_image">`
+const hreflang = (slug) => { const g = ALTERNAS.find((x) => Object.values(x).includes(slug)); return g ? Object.entries(g).map(([l, s]) => `<link rel="alternate" hreflang="${l}" href="${url(s)}">`).join('\n') + '\n' : '' }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const url = (slug) => `${BASE}/shuhei/${slug ? slug + '/' : ''}`
 const wa = (texto) => `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(texto)}`
@@ -41,10 +49,10 @@ a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--canvas) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;justify-content:space-between}
-.brand{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
+.brand{min-height:44px;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
 .brand img{width:40px;height:40px;border-radius:9px}
 nav.lang{display:flex;gap:4px;flex-wrap:wrap}
-nav.lang a{padding:6px 12px;border-radius:9999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted)}
+nav.lang a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:6px 12px;border-radius:9999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted)}
 nav.lang a[aria-current]{color:var(--ink);background:var(--card)}
 nav.lang a:hover{color:var(--ink)}
 .hero{padding:80px 0 72px}
@@ -69,24 +77,25 @@ section.bloque h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6re
 section.bloque p{max-width:68ch;margin:0 0 12px}
 ul.lista{margin:0;padding:0;list-style:none;max-width:68ch}
 ul.lista li{padding:12px 0 12px 24px;border-bottom:1px solid var(--line);position:relative}
+ul.lista li a{display:block;padding:12px 0;margin:-12px 0}
 ul.lista li::before{content:"";position:absolute;left:0;top:1.3em;width:8px;height:8px;border-radius:50%;background:var(--coral)}
 .cred{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0;margin:0;list-style:none;max-width:800px}
 .cred li{background:var(--card);border-radius:12px;padding:20px 24px;font-size:15.5px;color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{display:block;padding:28px;border-radius:12px;text-decoration:none;background:var(--card);transition:background .2s,transform .2s}
 .card:hover{background:var(--strong);transform:translateY(-2px)}
-.card b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.25;color:var(--ink);margin-bottom:8px}
-.card span{color:var(--muted);font-size:14.5px;line-height:1.5}
-details{border-bottom:1px solid var(--line);max-width:68ch;padding:16px 0}
-summary{cursor:pointer;font-weight:500;color:var(--ink)}details p{margin:10px 0 0;color:var(--muted)}
+section.bloque .card h3{font-family:var(--serif);font-size:1.3rem;line-height:1.25;color:var(--ink);margin:0 0 8px}
+section.bloque .card p{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0}
+details{border-bottom:1px solid var(--line);max-width:68ch}
+summary{cursor:pointer;padding:16px 0;font-weight:500;color:var(--ink)}details p{margin:0 0 16px!important;color:var(--muted)}
 .contacto{background:var(--dark);color:var(--ondark);padding:72px 0;margin-top:24px}
 .contacto h2{font-family:var(--serif);font-weight:400;margin:0 0 12px;font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.5px}.contacto p{max-width:60ch;color:var(--ondark2);margin:0 0 28px}
 .contacto .btn{background:var(--dark2);border-color:var(--dark2);color:var(--ondark)}.contacto .btn.primary{background:var(--coral);border-color:var(--coral)}
-footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(--ink)}
+footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(--ink);display:inline-block;padding:11px 0}
 .waflot{position:fixed;right:18px;bottom:18px;z-index:9;width:54px;height:54px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .waflot svg{width:28px;height:28px;fill:#fff}
 .selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:8px}
-.selector .card b{font-size:1.75rem}
+section.bloque .selector .card h3{font-size:1.75rem}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .hero.con-foto .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:center}
 .foto-profe{margin:0;width:100%;max-width:430px;justify-self:end}.foto-profe .marco{overflow:hidden;border-radius:20px;box-shadow:0 30px 60px -28px rgba(20,34,52,.5)}.foto-profe img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transform:scale(1.06)}.foto-profe figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
@@ -96,8 +105,8 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 .kotoba .cara{background:#fff;color:var(--ink);border:1px solid var(--line)}.kotoba .cruz{background:var(--coral);color:#fff;transform:rotateY(180deg)}.kotoba b{font-weight:500;font-size:1.35rem;line-height:1.25}.kotoba i{font-style:normal;font-size:14px;color:var(--muted)}
 .kotoba button[aria-pressed=true] .cara{transform:rotateY(-180deg)}.kotoba button[aria-pressed=true] .cruz{transform:none}.kotoba button:active{transform:scale(.97)}.kotoba button:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:16px}
 @media (hover:hover){.kotoba button:hover .cara{border-color:var(--coral)}}
-.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.pasos li{border-top:2px solid var(--coral);padding-top:16px}.pasos b{display:block;font-weight:500;font-size:1.25rem;color:var(--ink);margin-bottom:6px}
-.todas{max-width:none;border:0;padding:0}.todas>summary{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;min-height:44px}.todas>div{max-width:68ch;padding-top:8px}.todas h3{margin:26px 0 6px!important;font-size:1.05rem!important}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.pasos li{border-top:2px solid var(--coral);padding-top:16px}section.bloque .pasos h3{margin:0 0 6px}section.bloque .pasos p{margin:0}
+.todas{max-width:none;border:0;padding:0}.todas>summary{padding:0;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;min-height:44px}.todas>div{max-width:68ch;padding-top:8px}.todas h3{margin:26px 0 6px!important;font-size:1.05rem!important}
 .volver{display:none}
 /* La página al final del iglú */
 .con-3d.pag:not(.sin-3d) .ig-sr{position:fixed!important;inset:0;width:100%;height:100%;margin:0;overflow:hidden auto;clip:auto;clip-path:none;white-space:normal;z-index:95;background:var(--canvas);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(100%);border-radius:28px 28px 0 0;transition:transform .95s cubic-bezier(.22,1,.36,1),border-radius .95s;outline:0}
@@ -105,13 +114,15 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 .con-3d.pag:not(.sin-3d) .volver{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 4px max(24px,calc(50vw - 536px));padding:0 18px;border:1px solid var(--line);border-radius:9999px;background:#fff;color:var(--ink);font:500 15px/1 var(--sans);cursor:pointer}
 @media (max-width:820px){.hero.con-foto .wrap{grid-template-columns:1fr}.foto-profe{justify-self:start;max-width:none}.kotoba{grid-template-columns:repeat(2,1fr)}.kotoba button{min-height:124px}.pasos{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.con-3d.pag .ig-sr{transition:none!important}.foto-profe img{transform:none}}
-.yen{font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1.5}.nota-t{margin-top:20px!important}
+section.bloque .cred h3{margin:0;font-size:15.5px;font-weight:400}section.bloque .cred p{margin:0}.yen{font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1.5}.nota-t{margin-top:20px!important}
 section.bloque h3{font-weight:500;font-size:1.25rem;color:var(--ink);margin:40px 0 8px;scroll-margin-top:120px}
 
 /* Formato único (referencia igloo.inc): gris azulado, vidrio, tipografía mono en etiquetas. Un acento por idioma (design-md: ja=notion, es=claude, en=intercom, fr=airbnb). */
 :root{--canvas:#e9edf1;--soft:#dde3e9;--card:rgba(255,255,255,.55);--strong:#cfd7df;--ink:#141413;--body:#2b2f33;--muted:#56616b;--line:#c3ccd5;--dark:#141a20;--dark2:#232c35;--ondark:#eef2f5;--ondark2:#9fabb7;--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace;--serif:var(--sans);--coral:#cc785c;--coral-d:#a9583e}
 html[lang=ja]{--coral:#5645d4;--coral-d:#4534b3}html[lang=en]{--coral:#141413;--coral-d:#000}html[lang=fr]{--coral:#e0214a;--coral-d:#bf1f45}
-h1,section.bloque h2,.card b{font-weight:500;letter-spacing:-.02em}
+/* El coral del español no llega a 4,5:1 con texto blanco: el botón usa el tono oscuro */
+html[lang=es] .btn.primary{background:var(--coral-d);border-color:var(--coral-d)}html[lang=es] .btn.primary:hover{background:#8f4932;border-color:#8f4932}
+h1,section.bloque h2,section.bloque .card h3{font-weight:500;letter-spacing:-.02em}
 html[lang=ja] h1,html[lang=ja] .lead{word-break:auto-phrase;line-break:strict}
 .btn{border-radius:9999px}.btn.primary{color:#fff}html[lang=en] .btn.primary{color:#f5f1ec}
 .card{background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.65);border-radius:16px}
@@ -153,13 +164,12 @@ const head = (p) => {
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="/marcas/shuhei-icono.png" type="image/png">
 <link rel="canonical" href="${u}">
-<meta property="og:type" content="website">
+${hreflang(p.slug)}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Tony Kansai Guide">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${u}">
-<meta property="og:image" content="${BASE}${FOTO}">
-<meta name="twitter:card" content="summary">
+${ogImagen(p.lang)}
 ${FUENTES}<style>${CSS}${CSS_UI}</style>
 ${p.jsonld}
 ${p.ig ? DECIDE : ''}
@@ -190,7 +200,7 @@ const contacto = (ui, tema, waLibre) => `<section class="contacto" id="contacto"
 <div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${wa(waLibre || ui.waTexto + tema)}" rel="noopener">${esc(ui.wa)}</a>${IG_URL ? `<a class="btn ghost" href="${IG_URL}" rel="noopener">Instagram</a>` : ''}</div>
 </div></section>`
 
-const pie = (ui) => `<footer><div class="wrap">${esc(ui.pie)} <a href="/">${esc(ui.pieEnlace)}</a></div></footer>
+const pie = (ui) => `<footer><div class="wrap">${esc(ui.pie)} <a href="/">${esc(ui.pieEnlace)}</a> · <a href="/shuhei/${ui.lang}/reserva/">${esc(ui.reserva)}</a></div></footer>
 <a class="waflot" href="${wa(ui.waTexto)}" aria-label="WhatsApp" rel="noopener">${SVG_WA}</a>`
 
 const credenciales = (ui) => `<section class="bloque"><div class="wrap"><h2>${esc(ui.cred)}</h2><ul class="cred">${ui.credL.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div></section>`
@@ -202,7 +212,7 @@ function bloquesHTML(blocks) {
 const faqHTML = (ui, faq) => faq?.length ? `<section class="bloque"><div class="wrap"><h2>${esc(ui.preguntas)}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>` : ''
 
 // Página de padres: precios (mismos componentes que el resto).
-const tarifaHTML = (t) => t ? `<section class="bloque" id="ryokin-hyo"><div class="wrap"><h2>${esc(t.h)}</h2><ul class="cred">${t.filas.map(([a, b]) => `<li>${esc(a)}<br><b class="yen">${esc(b)}</b></li>`).join('')}</ul><p class="nota-t">${esc(t.nota)}</p></div></section>` : ''
+const tarifaHTML = (t) => t ? `<section class="bloque" id="ryokin-hyo"><div class="wrap"><h2>${esc(t.h)}</h2><ul class="cred">${t.filas.map(([a, b]) => `<li><h3>${esc(a)}</h3><p class="yen">${esc(b)}</p></li>`).join('')}</ul><p class="nota-t">${esc(t.nota)}</p></div></section>` : ''
 
 // Foto de profesor (hecha con Nano Banana a partir de sus fotos; el pie lo dice)
 const V = 'e24'
@@ -210,9 +220,9 @@ const PIE_FOTO = { ja: '写真はAIで制作したイメージです', es: 'Imag
 const ALT_FOTO = { ja: 'スーツ姿で黒板の前に立ち、本を開いて教えるしゅうへい', es: 'Shuhei, de traje, da clase con un libro abierto delante de una pizarra', en: 'Shuhei in a suit, teaching with an open book in front of a blackboard', fr: 'Shuhei en costume, un livre ouvert à la main devant un tableau' }
 const fotoHTML = (l) => `<figure class="foto-profe"><div class="marco"><img src="/shuhei/foto/shuhei-profesor-900.webp" srcset="/shuhei/foto/shuhei-profesor-560.webp 560w, /shuhei/foto/shuhei-profesor-900.webp 900w, /shuhei/foto/shuhei-profesor-1400.webp 1400w" sizes="(max-width:820px) 88vw, 430px" width="900" height="1125" alt="${esc(ALT_FOTO[l])}" fetchpriority="high"></div><figcaption>${esc(PIE_FOTO[l])}</figcaption></figure>`
 const CINTA = [['Bonjour', 'fr'], ['こんにちは', 'ja'], ['Hola', 'es'], ['Merci', 'fr'], ['ありがとう', 'ja'], ['Gracias', 'es']]
-const cintaHTML = () => `<div class="cinta" aria-hidden="true"><div>${[...CINTA, ...CINTA, ...CINTA].map(([t, l]) => `<span lang="${l}">${t}</span>`).join('')}</div></div>`
-const palabrasHTML = () => `<section class="bloque"><div class="wrap"><h2>カードをめくって、声に出してみよう</h2><p>押すと意味が出て、発音が聞こえます。音声は、お使いの端末の合成音声です。</p><div class="kotoba">${PALABRAS.map(([l, t, j]) => `<button type="button" lang="${l}" data-voz="${esc(t)}" aria-pressed="false"><span class="cara"><b>${esc(t)}</b><i lang="ja">${l === 'fr-FR' ? 'フランス語' : 'スペイン語'}</i></span><span class="cruz" lang="ja"><b>${esc(j)}</b></span></button>`).join('')}</div></div></section>`
-const pasosHTML = (x) => x ? `<section class="bloque"><div class="wrap"><h2>${esc(x.h)}</h2><ol class="pasos">${x.li.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol></div></section>` : ''
+const cintaHTML = () => `<div class="cinta" aria-hidden="true"><div>${[...CINTA, ...CINTA, ...CINTA].map(([t, l]) => `<span lang="${l}">${t}</span>`).join(' ')}</div></div>`
+const palabrasHTML = () => `<section class="bloque"><div class="wrap"><h2>カードをめくって、声に出してみましょう</h2><p>カードを押すと意味が表示され、発音が聞こえます。音声はお使いの端末の合成音声です。</p><div class="kotoba">${PALABRAS.map(([l, t, j]) => `<button type="button" lang="${l}" data-voz="${esc(t)}" aria-pressed="false"><span class="cara"><b>${esc(t)}</b> <i lang="ja">${l === 'fr-FR' ? 'フランス語' : 'スペイン語'}</i></span> <span class="cruz" lang="ja"><b>${esc(j)}</b></span></button>`).join('')}</div></div></section>`
+const pasosHTML = (x) => x ? `<section class="bloque"><div class="wrap"><h2>${esc(x.h)}</h2><ol class="pasos">${x.li.map(([a, b]) => `<li><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ol></div></section>` : ''
 // Preguntas: un solo bloque plegado. Las 150 completas van en el texto para IA.
 const bloqueFaq = (faq) => `<section class="bloque" id="shitsumon"><div class="wrap"><details class="todas"><summary>よくある質問</summary><div>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}<p><a href="/shuhei/ai/hogosha-ja.txt">保護者の方からの質問150と回答（テキスト版）</a></p></div></details></div></section>`
 const efectosJS = () => ['gsap.min', 'ScrollTrigger.min', 'SplitText.min', 'pagina'].map((f) => `<script src="/shuhei/efectos/${f}.js?v=${V}" defer></script>`).join('')
@@ -230,7 +240,7 @@ function pagina(p) {
   const hermanas = PAGINAS.filter((x) => x.lang === p.lang && !x.hub && x.slug !== p.slug)
   const hijas = PAGINAS.filter((x) => x.lang === p.lang && !x.hub)
   const lista = p.hub ? hijas : hermanas
-  const tarjetas = lista.length ? `<section class="bloque"><div class="wrap"><h2>${esc(p.hub ? ui.servicios : ui.otros)}</h2><div class="cards">${lista.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.desc.split(/[。.]/)[0])}</span></a>`).join('')}</div></div></section>` : ''
+  const tarjetas = lista.length ? `<section class="bloque"><div class="wrap"><h2>${esc(p.hub ? ui.servicios : ui.otros)}</h2><div class="cards">${lista.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><h3>${esc(x.h1)}</h3><p>${esc(x.desc.split(/[。.]/)[0])}</p></a>`).join('')}</div></div></section>` : ''
   const hero = `<section class="hero hero-ig"><div class="wrap"><p class="et">${esc(ui.nombre)} · ${ETIQ[p.lang]}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${p.wa ? wa(p.wa) : '#contacto'}">${esc(p.wa ? ui.wa : ui.contacto.split('.')[0])}</a></div></div></section>`
   const heroP = p.padres ? hero.replace('hero hero-ig"><div class="wrap">', 'hero hero-ig con-foto"><div class="wrap"><div>').replace(/<\/div><\/section>$/, `</div>${fotoHTML(p.lang)}</div></section>`) + cintaHTML() : hero
   const html = `${head(p)}
@@ -279,11 +289,11 @@ async function portada(p, id) {
   p.ig = !!frag // sin fragmento igloo no se oculta nada
   const hijas = PAGINAS.filter((x) => !x.hub && (id === 'root' || x.lang === lang))
   const cuerpoRaiz = id === 'root'
-    ? `<section class="bloque"><div class="wrap"><h2>Choose your language · 言語を選ぶ</h2><div class="selector">${RAIZ.tarjetas.map((t) => `<a class="card" href="${t.href}" hreflang="${t.lang}" lang="${t.lang}"><b>${esc(t.t)}</b><span>${esc(t.d)}</span></a>`).join('')}</div></div></section>
+    ? `<section class="bloque"><div class="wrap"><h2>Choose your language · 言語を選ぶ</h2><div class="selector">${RAIZ.tarjetas.map((t) => `<a class="card" href="${t.href}" hreflang="${t.lang}" lang="${t.lang}"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></a>`).join('')}</div></div></section>
 ${['ja', 'es', 'en', 'fr'].map((l) => `<section class="bloque" lang="${l}"><div class="wrap"><h2>${esc(UI[l].servicios)}</h2><ul class="lista">${PAGINAS.filter((x) => x.lang === l && !x.hub).map((x) => `<li><a href="/shuhei/${x.slug}/">${esc(x.h1)}</a></li>`).join('')}</ul></div></section>`).join('\n')}
 ${credenciales(ui)}`
     : `${bloquesHTML(p.blocks)}
-<section class="bloque"><div class="wrap"><h2>${esc(ui.servicios)}</h2><div class="cards">${hijas.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.desc.split(/[。.]/)[0])}</span></a>`).join('')}</div></div></section>
+<section class="bloque"><div class="wrap"><h2>${esc(ui.servicios)}</h2><div class="cards">${hijas.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><h3>${esc(x.h1)}</h3><p>${esc(x.desc.split(/[。.]/)[0])}</p></a>`).join('')}</div></div></section>
 ${credenciales(ui)}
 ${faqHTML(ui, p.faq)}`
   const h1 = p.h1
@@ -319,7 +329,7 @@ if (existsSync(join(root, 'public', 'favicon.svg'))) copyFileSync(join(root, 'pu
 await portada({ ...RAIZ, lang: 'es', raiz: true, slug: '' }, 'root')
 for (const p of PAGINAS) { if (p.hub) await portada(p, p.lang); else pagina(p) }
 // Rutas para sitemap y llms.txt (otros scripts las importan).
-const RESERVA = generarReserva({ root, base: BASE, foto: FOTO, lineUrl: LINE_URL, fuentes: FUENTES, etiq: ETIQ })
+const RESERVA = generarReserva({ root, base: BASE, foto: FOTO, og: ogImagen, lineUrl: LINE_URL, fuentes: FUENTES, etiq: ETIQ })
 export const RUTAS = ['', ...PAGINAS.map((p) => p.slug), ...RESERVA]
 console.log(`shuhei IA: ${escribirIA(root)} preguntas (solo archivos para IAs)`)
 console.log(`shuhei: ${RUTAS.length} páginas en public/shuhei/ (${HOY})`)

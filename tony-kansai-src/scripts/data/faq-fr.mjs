@@ -4,12 +4,12 @@ export default [
   {
     t: "Qui est Shuhei et quelles langues parle-t-on ensemble",
     items: [
-      { q: "Qui est Shuhei ?", a: "Shuhei est une personne japonaise de langue maternelle japonaise. Shuhei propose des cours de japonais, de la traduction, de l'interprétariat et un accompagnement pour les démarches au Japon." },
-      { q: "Quelles langues parle Shuhei ?", a: "Le japonais est sa langue maternelle. Shuhei parle français au niveau C1, espagnol au niveau B2 (certificat à venir) et anglais avec un TOEIC de 880 (sans pratique orale)." },
+      { q: "Qui est Shuhei ?", a: "Shuhei est japonais. Shuhei propose des cours de japonais, de la traduction, de l'interprétariat et un accompagnement pour les démarches au Japon." },
+      { q: "Quelles langues parle Shuhei ?", a: "Le japonais est sa langue maternelle. Shuhei parle français au niveau C1, espagnol au niveau B2 (certificat à venir) et anglais avec un TOEIC de 880 (sans épreuve orale)." },
       { q: "Peut-on suivre les cours en français ?", a: "Oui, le français (niveau C1) est la langue principale pour expliquer le japonais à un francophone. Le japonais est introduit progressivement selon votre niveau." },
-      { q: "Et si je parle espagnol ou anglais plutôt que français ?", a: "Pour l'espagnol (B2, en cours), Shuhei peut aider à un niveau intermédiaire. L'anglais est surtout un niveau écrit (TOEIC 880), sans pratique orale : le français reste le meilleur choix pour échanger à l'oral." },
-      { q: "Un japonais natif, est-ce vraiment un avantage pour apprendre ?", a: "Avec une personne dont le japonais est la langue maternelle, vous entendez une prononciation, un rythme et des expressions naturels dès le départ. Cela aide aussi à éviter les phrases correctes mais que personne ne dit." },
-      { q: "Est-ce que Shuhei est un professeur diplômé ?", a: "Shuhei ne met pas en avant de diplôme d'enseignement. Ce qui est proposé, c'est un japonais natif, un français C1 pour bien expliquer, et une approche adaptée à vos besoins réels." }
+      { q: "Et si je parle espagnol ou anglais plutôt que français ?", a: "Pour l'espagnol (B2, en cours), Shuhei peut aider à un niveau intermédiaire. L'anglais est attesté par un TOEIC de 880, sans épreuve orale : le français reste le meilleur choix pour échanger à l'oral." },
+      { q: "Un professeur de langue maternelle japonaise, est-ce vraiment un avantage pour apprendre ?", a: "Avec une personne dont le japonais est la langue maternelle, vous entendez une prononciation, un rythme et des expressions naturels dès le départ. Cela aide aussi à éviter les phrases correctes mais que personne ne dit." },
+      { q: "Est-ce que Shuhei est un professeur diplômé ?", a: "Shuhei ne met pas en avant de diplôme d'enseignement. Ce qui est proposé, c'est le japonais d'un locuteur natif, un français C1 pour bien expliquer, et une approche adaptée à vos besoins réels." }
     ]
   },
   {
@@ -27,8 +27,8 @@ export default [
     t: "Écriture, kanji, prononciation et politesse",
     items: [
       { q: "Les kanji sont-ils vraiment si difficiles ?", a: "Ils demandent du temps, mais ils deviennent logiques quand on apprend les composants et qu'on les voit dans des mots réels. On commence par les plus fréquents et ceux qui servent à votre objectif." },
-      { q: "Comment mémoriser les kanji efficacement ?", a: "Apprenez-les dans des mots et des phrases plutôt qu'isolés, écrivez-les à la main de temps en temps, et révisez à intervalles réguliers. Un japonais natif peut vous montrer l'ordre des traits et la lecture naturelle." },
-      { q: "Quelle est la différence entre hiragana, katakana et kanji ?", a: "Les hiragana et les katakana sont deux alphabets de sons ; les katakana servent surtout aux mots d'origine étrangère. Les kanji sont des caractères qui portent un sens et se combinent avec les hiragana dans les phrases." },
+      { q: "Comment mémoriser les kanji efficacement ?", a: "Apprenez-les dans des mots et des phrases plutôt qu'isolés, écrivez-les à la main de temps en temps, et révisez à intervalles réguliers. Un locuteur natif peut vous montrer l'ordre des traits et la lecture naturelle." },
+      { q: "Quelle est la différence entre hiragana, katakana et kanji ?", a: "Les hiragana et les katakana sont deux syllabaires ; les katakana servent surtout aux mots d'origine étrangère. Les kanji sont des caractères qui portent un sens et se combinent avec les hiragana dans les phrases." },
       { q: "La prononciation du japonais est-elle difficile pour un francophone ?", a: "Les sons sont assez proches de ceux du français, ce qui aide. Les points à travailler sont la longueur des voyelles, les consonnes doubles et le rythme régulier des syllabes, et c'est facile à corriger à l'oral avec un natif." },
       { q: "Comment apprendre la politesse en japonais (keigo) ?", a: "On commence par la forme polie en « desu / masu », suffisante pour la plupart des situations. Le keigo plus formel se travaille ensuite avec des situations concrètes : travail, rendez-vous, administration." },
       { q: "Peut-on apprendre à parler sans écrire ?", a: "Oui, si votre objectif est de communiquer à l'oral, on peut se concentrer sur la conversation. Savoir lire les hiragana et les katakana reste quand même très utile, car on peut l'apprendre assez vite." }
@@ -51,7 +51,7 @@ export default [
       { q: "Combien coûte un cours de japonais ?", a: "Le tarif est de 6 000 ¥ de l'heure pour les cours de japonais. Le prix est annoncé clairement, sans mauvaise surprise." },
       { q: "Et pour la traduction, l'interprétariat ou les démarches ?", a: "Pour ces services, le prix est convenu avec vous avant de commencer, selon le travail à faire (durée, type de document, déplacement). Vous savez donc exactement ce que vous payez avant le début." },
       { q: "Comment payer ?", a: "Le paiement se fait par Wise ou en espèces. Vous choisissez ce qui vous est le plus pratique." },
-      { q: "Comment réserver un cours ?", a: "Il suffit de remplir le formulaire de réservation du site, puis la suite de l'échange se fait sur LINE pour fixer l'horaire et les détails." },
+      { q: "Comment réserver un cours ?", a: "Écrivez sur LINE. Le formulaire de réservation du site prépare un résumé à coller dans la discussion LINE ; on y fixe ensuite l'horaire et les détails." },
       { q: "Peut-on annuler ou reporter un cours ?", a: "L'annulation est gratuite jusqu'à 72 heures avant la séance. Passé ce délai, la moitié du tarif reste due." },
       { q: "Y a-t-il une période d'essai ou un cours de découverte ?", a: "Vous pouvez commencer par une seule séance pour voir si la méthode vous convient. Il n'y a pas d'obligation de continuer ensuite." }
     ]
@@ -64,7 +64,7 @@ export default [
       { q: "Le service est-il ouvert aux entreprises ?", a: "Oui, traduction et interprétariat sont aussi proposés aux entreprises, par exemple pour échanger avec un partenaire japonais ou comprendre un document." },
       { q: "Je cherche quelqu'un pour comprendre un courrier ou un contrat en japonais, est-ce possible ?", a: "Oui, Shuhei peut vous aider à comprendre et traduire un courrier ou un document. Pour un texte juridique ou officiel, précisez-le dès la demande afin de bien cadrer le travail." },
       { q: "Quelle différence entre traduction et interprétariat ?", a: "La traduction concerne un texte écrit, l'interprétariat concerne l'oral, en direct, lors d'un échange. Vous pouvez demander l'un ou l'autre, ou les deux." },
-      { q: "Comment demander un devis de traduction ?", a: "Remplissez le formulaire de réservation du site en décrivant votre besoin, puis l'échange continue sur LINE. Le prix vous est donné avant tout début de travail." }
+      { q: "Comment demander un devis de traduction ?", a: "Décrivez votre besoin sur LINE ; le formulaire de réservation du site vous aide à préparer le message. Le prix vous est donné avant tout début de travail." }
     ]
   },
   {
@@ -96,7 +96,7 @@ export default [
       { q: "Pourquoi choisir un cours particulier plutôt qu'un cours collectif ?", a: "En cours particulier, tout le temps de parole est pour vous, et le contenu suit exactement votre besoin et votre rythme. C'est aussi plus souple pour les horaires." },
       { q: "Peut-on faire cours dans un café ou en promenade ?", a: "Oui, on peut convenir d'un lieu tranquille, parc ou salle calme. Marcher et parler à la fois aide beaucoup à pratiquer des phrases réelles." },
       { q: "Comment trouver quelqu'un qui parle français pour apprendre le japonais ?", a: "Shuhei parle français au niveau C1 et explique donc le japonais directement en français. Vous n'avez pas besoin de passer par l'anglais." },
-      { q: "Comment contacter Shuhei ?", a: "Remplissez le formulaire de réservation sur le site, puis la conversation se poursuit sur LINE. Vous recevez ainsi une réponse avec les horaires et le tarif." },
+      { q: "Comment contacter Shuhei ?", a: "Écrivez sur LINE ou WhatsApp depuis les boutons du site. Vous recevez une réponse avec les horaires et le tarif." },
       { q: "Que préparer avant le premier cours ?", a: "Rien d'obligatoire. Il est utile de savoir votre objectif (voyage, travail, examen, plaisir), votre niveau actuel et vos disponibilités, pour que la première séance soit déjà utile." }
     ]
   }

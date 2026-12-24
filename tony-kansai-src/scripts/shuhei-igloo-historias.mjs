@@ -159,7 +159,7 @@ export const HISTORIAS = {
         'Un texto cortés en japonés, traducido palabra por palabra, suele quedar demasiado largo o demasiado indirecto. En español o en francés se espera con frecuencia que el motivo del mensaje aparezca antes.',
         'Al revés, muchos japoneses temen resultar maleducados si escriben breve. Lo importante es elegir el grado de cortesía natural en el idioma de destino: saludo, forma de pedir y despedida cambian de una lengua a otra.',
         'Por ejemplo, escribir a un hotel, una escuela o un socio en el extranjero: basta con explicar en japonés lo que se quiere decir, y Shuhei ayuda a darle forma para que el destinatario lo entienda.',
-        'Sus puntos fuertes: francés (C1), español (B2, en progreso) e inglés escrito. Shuhei no ha hecho prueba oral de inglés; para interpretar en inglés conviene hablarlo antes.') },
+        'Sus puntos fuertes: francés (C1), español (B2) e inglés escrito. Shuhei no ha hecho prueba oral de inglés; para interpretar en inglés conviene hablarlo antes.') },
     { id: 'aprender', titulo: 'Aprender japonés de verdad: del aula al parque',
       resumen: 'Con el libro no basta para hablar. Clases presenciales, a veces al aire libre, para practicar conversación real.',
       cuerpo: P(

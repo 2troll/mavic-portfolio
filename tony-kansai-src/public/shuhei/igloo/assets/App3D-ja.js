@@ -1,4 +1,4 @@
-import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-ja.js?v=my171krq";/**
+import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-ja.js?v=my1829ey";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4737,17 +4737,17 @@ uniform vec2 kernel[STEPS];varying vec2 vOffset;varying vec2 vUv;void main(){vec
                             vUv = uv;
                             gl_Position = vec4(position, 1.0);
                         }
-                    `,fragmentShader:o()});this.fsQuad.material=l;const c=Je.webgl.autoClear,h=Je.webgl.getRenderTarget();Je.webgl.autoClear=!1,Je.webgl.setRenderTarget(this.rt1),this.fsQuad.render(Je.webgl),Je.webgl.setRenderTarget(this.rt2),this.fsQuad.render(Je.webgl),Je.webgl.autoClear=c,Je.webgl.setRenderTarget(h),l.dispose()}this.computationMaterial=s.material,this.fsQuad.material=this.computationMaterial,s.afterCompute&&(this.afterCompute=s.afterCompute),s.autoCompute!==!1&&(this.onBeforeRender=this.compute.bind(this))}compute(t=Je.webgl,s,n){const r=this.computationMaterial.uniforms.uModelMatrix,a=this.computationMaterial.uniforms.uViewMatrix,o=this.computationMaterial.uniforms.uProjMatrix;r&&r.value.copy(this.matrixWorld),a&&a.value.copy(n.matrixWorldInverse),o&&o.value.copy(n.projectionMatrix);const l=this.rtCurrent===0?this.rt1:this.rt2,c=this.rtCurrent===0?this.rt2:this.rt1;this.rtCurrent=(this.rtCurrent+1)%2;for(let f=0;f<c.textures.length;f++){const p=this.computationMaterial.uniforms[`tTexture${f+1}`];p&&(p.value=c.textures[f])}const h=t.autoClear;t.autoClear=!1;const d=t.getRenderTarget();t.setRenderTarget(l),t.getClearColor(Lx);const u=t.getClearAlpha();t.setClearColor(s3,0),t.clear(!0,!1,!1),this.fsQuad.render(t),t.autoClear=h,t.setRenderTarget(d),t.setClearColor(Lx,u);for(let f=0;f<l.textures.length;f++){const p=this.material.uniforms[`tTexture${f+1}`];p&&(p.value=l.textures[f]);const A=this.material.uniforms[`tTexture${f+1}Prev`];A&&(A.value=c.textures[f])}this.afterCompute&&this.afterCompute(t,s,n)}dispose(){var t;this.fsQuad.dispose(),this.computationMaterial.dispose(),this.rt1.dispose(),this.rt2.dispose(),(t=super.dispose)==null||t.call(this)}}}function gE(i={},e={}){const t=i.geometry,s=i.material,n=i.count||1024,r=n3(t,n),a=r3(t);return new a({geometry:r,material:s,count:n},e)}var lo,co,tr,Jr,Ol,Fu,kl;class a3{constructor({base:e="",onChange:t=()=>{},routes:s=[{}],autoStart:n=!1}={}){te(this,lo,!1),te(this,co,!1),te(this,tr,null),te(this,Jr,()=>!U(this,co)&&U(this,tr).run()),te(this,Ol,r=>U(this,tr).format(r===""?"/":r)),te(this,Fu,()=>{}),te(this,kl,[]),et(this,Fu,t),et(this,kl,s.map(r=>{const a=r.path||"/",o={path:a,...r.data||{}};return{path:a,data:o,cb:l=>U(this,Fu).call(this,{params:l,...o})}})),et(this,tr,new nP(e,()=>this.redirect(U(this,kl)[0].path))),U(this,kl).forEach(({path:r,cb:a})=>U(this,tr).on(U(this,Ol).call(this,r),a)),n&&this.start()}get blocked(){return U(this,co)}set blocked(e){et(this,co,!!e)}start(){U(this,lo)||(et(this,lo,!0),window.addEventListener("popstate",U(this,Jr)),U(this,Jr).call(this))}stop(){U(this,lo)&&(et(this,lo,!1),window.removeEventListener("popstate",U(this,Jr)))}go(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!1),U(this,Jr).call(this)}redirect(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!0),U(this,Jr).call(this)}dispose(){this.stop(),et(this,co,!1)}}lo=new WeakMap,co=new WeakMap,tr=new WeakMap,Jr=new WeakMap,Ol=new WeakMap,Fu=new WeakMap,kl=new WeakMap;console.log("by https://abeto.co");class vE{constructor(){this.isPass=!0,this.enabled=!0,this.needsSwap=!0,this.clear=!1,this.renderToScreen=!1}setSize(){}render(){console.error("THREE.Pass: .render() must be implemented in derived pass.")}dispose(){}}const o3=new Ln(-1,1,1,-1,0,1);class l3 extends ot{constructor(){super(),this.setAttribute("position",new nt([-1,3,0,-1,-1,0,3,-1,0],3)),this.setAttribute("uv",new nt([0,2,0,0,2,0],2))}}const c3=new l3;class wg{constructor(e){this._mesh=new Ce(c3,e)}dispose(){this._mesh.geometry.dispose()}render(e){e.render(this._mesh,o3)}get material(){return this._mesh.material}set material(e){this._mesh.material=e}}class h3 extends vE{constructor(e,t,s=null,n=null,r=null){super(),this.scene=e,this.camera=t,this.overrideMaterial=s,this.clearColor=n,this.clearAlpha=r,this.clear=!0,this.clearDepth=!1,this.needsSwap=!1,this._oldClearColor=new Z}render(e,t,s){const n=e.autoClear;e.autoClear=!1;let r,a;this.overrideMaterial!==null&&(a=this.scene.overrideMaterial,this.scene.overrideMaterial=this.overrideMaterial),this.clearColor!==null&&(e.getClearColor(this._oldClearColor),e.setClearColor(this.clearColor,e.getClearAlpha())),this.clearAlpha!==null&&(r=e.getClearAlpha(),e.setClearAlpha(this.clearAlpha)),this.clearDepth==!0&&e.clearDepth(),e.setRenderTarget(this.renderToScreen?null:s),this.clear===!0&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil),e.render(this.scene,this.camera),this.clearColor!==null&&e.setClearColor(this._oldClearColor),this.clearAlpha!==null&&e.setClearAlpha(r),this.overrideMaterial!==null&&(this.scene.overrideMaterial=a),e.autoClear=n}}const Be={gridSize:125,gridSizeLow:50,gridSizeMobile:25,topMargin:90,topMarginLow:45,topMarginMobile:25,breakpointW:1600,breakpointH:800,breakPointMobile:640,colorLogo:"#ffffff",colorTitle:"#5645d4",colorText:"#ffffff",colorProjectTitle:"#7a6fd8",colorProjectText:"#b9b3ea",manifesto:{title:"////// しゅうへい",text:"日本語が母語。フランス語（C1）、スペイン語（B2）、英語（TOEIC 880）を話します。語学レッスン、通訳・翻訳、手続きサポート、企業の外国語対応。オンラインも対面も相談可。料金は事前にご相談。ご予約はLINEで。"},copyright:"// Shuhei",rights:`tonykansaiguide.com`,scroll:"スクロールしてください。",follow:"/// LINE",click:"クリックで開く",clickDisabled:"- - - - - - -",close:"とじる",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],cubes:[{title:"サービス_01 お子さまのフランス語",hash:"piedra-1",tint:"#b36bff",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// お子さまのフランス語§子どもにフランス語を日本語で教えてくれる先生はいますか？
+                    `,fragmentShader:o()});this.fsQuad.material=l;const c=Je.webgl.autoClear,h=Je.webgl.getRenderTarget();Je.webgl.autoClear=!1,Je.webgl.setRenderTarget(this.rt1),this.fsQuad.render(Je.webgl),Je.webgl.setRenderTarget(this.rt2),this.fsQuad.render(Je.webgl),Je.webgl.autoClear=c,Je.webgl.setRenderTarget(h),l.dispose()}this.computationMaterial=s.material,this.fsQuad.material=this.computationMaterial,s.afterCompute&&(this.afterCompute=s.afterCompute),s.autoCompute!==!1&&(this.onBeforeRender=this.compute.bind(this))}compute(t=Je.webgl,s,n){const r=this.computationMaterial.uniforms.uModelMatrix,a=this.computationMaterial.uniforms.uViewMatrix,o=this.computationMaterial.uniforms.uProjMatrix;r&&r.value.copy(this.matrixWorld),a&&a.value.copy(n.matrixWorldInverse),o&&o.value.copy(n.projectionMatrix);const l=this.rtCurrent===0?this.rt1:this.rt2,c=this.rtCurrent===0?this.rt2:this.rt1;this.rtCurrent=(this.rtCurrent+1)%2;for(let f=0;f<c.textures.length;f++){const p=this.computationMaterial.uniforms[`tTexture${f+1}`];p&&(p.value=c.textures[f])}const h=t.autoClear;t.autoClear=!1;const d=t.getRenderTarget();t.setRenderTarget(l),t.getClearColor(Lx);const u=t.getClearAlpha();t.setClearColor(s3,0),t.clear(!0,!1,!1),this.fsQuad.render(t),t.autoClear=h,t.setRenderTarget(d),t.setClearColor(Lx,u);for(let f=0;f<l.textures.length;f++){const p=this.material.uniforms[`tTexture${f+1}`];p&&(p.value=l.textures[f]);const A=this.material.uniforms[`tTexture${f+1}Prev`];A&&(A.value=c.textures[f])}this.afterCompute&&this.afterCompute(t,s,n)}dispose(){var t;this.fsQuad.dispose(),this.computationMaterial.dispose(),this.rt1.dispose(),this.rt2.dispose(),(t=super.dispose)==null||t.call(this)}}}function gE(i={},e={}){const t=i.geometry,s=i.material,n=i.count||1024,r=n3(t,n),a=r3(t);return new a({geometry:r,material:s,count:n},e)}var lo,co,tr,Jr,Ol,Fu,kl;class a3{constructor({base:e="",onChange:t=()=>{},routes:s=[{}],autoStart:n=!1}={}){te(this,lo,!1),te(this,co,!1),te(this,tr,null),te(this,Jr,()=>!U(this,co)&&U(this,tr).run()),te(this,Ol,r=>U(this,tr).format(r===""?"/":r)),te(this,Fu,()=>{}),te(this,kl,[]),et(this,Fu,t),et(this,kl,s.map(r=>{const a=r.path||"/",o={path:a,...r.data||{}};return{path:a,data:o,cb:l=>U(this,Fu).call(this,{params:l,...o})}})),et(this,tr,new nP(e,()=>this.redirect(U(this,kl)[0].path))),U(this,kl).forEach(({path:r,cb:a})=>U(this,tr).on(U(this,Ol).call(this,r),a)),n&&this.start()}get blocked(){return U(this,co)}set blocked(e){et(this,co,!!e)}start(){U(this,lo)||(et(this,lo,!0),window.addEventListener("popstate",U(this,Jr)),U(this,Jr).call(this))}stop(){U(this,lo)&&(et(this,lo,!1),window.removeEventListener("popstate",U(this,Jr)))}go(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!1),U(this,Jr).call(this)}redirect(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!0),U(this,Jr).call(this)}dispose(){this.stop(),et(this,co,!1)}}lo=new WeakMap,co=new WeakMap,tr=new WeakMap,Jr=new WeakMap,Ol=new WeakMap,Fu=new WeakMap,kl=new WeakMap;console.log("by https://abeto.co");class vE{constructor(){this.isPass=!0,this.enabled=!0,this.needsSwap=!0,this.clear=!1,this.renderToScreen=!1}setSize(){}render(){console.error("THREE.Pass: .render() must be implemented in derived pass.")}dispose(){}}const o3=new Ln(-1,1,1,-1,0,1);class l3 extends ot{constructor(){super(),this.setAttribute("position",new nt([-1,3,0,-1,-1,0,3,-1,0],3)),this.setAttribute("uv",new nt([0,2,0,0,2,0],2))}}const c3=new l3;class wg{constructor(e){this._mesh=new Ce(c3,e)}dispose(){this._mesh.geometry.dispose()}render(e){e.render(this._mesh,o3)}get material(){return this._mesh.material}set material(e){this._mesh.material=e}}class h3 extends vE{constructor(e,t,s=null,n=null,r=null){super(),this.scene=e,this.camera=t,this.overrideMaterial=s,this.clearColor=n,this.clearAlpha=r,this.clear=!0,this.clearDepth=!1,this.needsSwap=!1,this._oldClearColor=new Z}render(e,t,s){const n=e.autoClear;e.autoClear=!1;let r,a;this.overrideMaterial!==null&&(a=this.scene.overrideMaterial,this.scene.overrideMaterial=this.overrideMaterial),this.clearColor!==null&&(e.getClearColor(this._oldClearColor),e.setClearColor(this.clearColor,e.getClearAlpha())),this.clearAlpha!==null&&(r=e.getClearAlpha(),e.setClearAlpha(this.clearAlpha)),this.clearDepth==!0&&e.clearDepth(),e.setRenderTarget(this.renderToScreen?null:s),this.clear===!0&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil),e.render(this.scene,this.camera),this.clearColor!==null&&e.setClearColor(this._oldClearColor),this.clearAlpha!==null&&e.setClearAlpha(r),this.overrideMaterial!==null&&(this.scene.overrideMaterial=a),e.autoClear=n}}const Be={gridSize:125,gridSizeLow:50,gridSizeMobile:25,topMargin:90,topMarginLow:45,topMarginMobile:25,breakpointW:1600,breakpointH:800,breakPointMobile:640,colorLogo:"#ffffff",colorTitle:"#5645d4",colorText:"#ffffff",colorProjectTitle:"#7a6fd8",colorProjectText:"#b9b3ea",manifesto:{title:"////// しゅうへい",text:"日本語が母語。フランス語（C1）、スペイン語（B2）、英語（TOEIC 880）を話します。語学レッスン、通訳・翻訳、手続きサポート、企業の外国語対応。オンラインも対面も相談可。料金は始める前にお伝えします。ご予約はLINEで。"},copyright:"// Shuhei",rights:`tonykansaiguide.com`,scroll:"スクロールしてください。",follow:"/// LINE",click:"クリックで開く",clickDisabled:"- - - - - - -",close:"とじる",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],cubes:[{title:"サービス_01 お子さまのフランス語",hash:"piedra-1",tint:"#b36bff",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// お子さまのフランス語§子どもにフランス語を日本語で教えてくれる先生はいますか？
 はい。しゅうへいは日本語が母語で、フランス語C1の証明書を持っています。文法も発音も日本語で説明しながら、お子さまに1対1で教えます。
 
 子どものフランス語レッスンの料金はいくらですか？
-しゅうへいのフランス語レッスンは、オンラインが1時間20,000円、対面が1時間30,000円です。対面は交通費を別にいただきます。
+しゅうへいのフランス語レッスンは、オンラインが1時間20,000円、対面が1時間30,000円です。対面の場合、交通費は別途頂戴します。
 
 フランス語は何歳から始められますか？
 年齢の決まりはありません。小さいうちは歌や絵で音に慣れ、文字が読めるようになったら読み書きを加える、という順番が無理のない進め方です。
 
 学校のフランス語の授業についていけません。助けてもらえますか？
-はい。どこでわからなくなったかを一緒に探し、そこに戻って日本語で説明します。ノートとテストを見せていただくと早く進みます。
+はい。つまずいている箇所を見つけ、そこから日本語で丁寧に説明します。ノートやテストを見せていただくと、原因を早く把握できます。
 
 子どもが受けられるフランス語の検定はありますか？
 はい。フランス国民教育省のDELF Prim（小学生向け）とDELF Junior（中高生向け）、日本の仏検（実用フランス語技能検定試験）があります。
@@ -4759,10 +4759,10 @@ uniform vec2 kernel[STEPS];varying vec2 vOffset;varying vec2 vUv;void main(){vec
 はい、いつでも見学できます。未成年のお子さまの対面レッスンでは、保護者の方の同席をお願いします。
 
 しゅうへい先生のレッスンは、どうやって申し込みますか？
-このページのボタンから、LINEかWhatsAppでメッセージを送ってください。内容と日時、料金を確認してから始めます。§/// Shuheiについて§Shuheiさんはどんな人ですか？
-Shuheiは日本語ネイティブの語学講師・通訳翻訳者です。フランス語、スペイン語、英語を使って、レッスン、翻訳、通訳、各種手続きのサポートを行っています。
+このページのボタンから、LINEかWhatsAppでメッセージを送ってください。内容と日時、料金を確認してから始めます。§/// しゅうへいについて§しゅうへいさんはどんな人ですか？
+しゅうへいは日本語を母語とする語学講師で、通訳・翻訳も行います。フランス語・スペイン語・英語のレッスン、翻訳、通訳のほか、手続きに同行して言葉の面をお手伝いします。
 
-Shuheiさんは何語ができますか？
+しゅうへいさんは何語ができますか？
 日本語がネイティブで、フランス語はC1、スペイン語はB2、英語はTOEIC 880点です。スペイン語の証明書は取得予定です。
 
 フランス語のレベルはどのくらいですか？
@@ -4774,9 +4774,9 @@ Shuheiさんは何語ができますか？
 英語のレベルを教えてください。
 英語はTOEIC 880点です。リスニングとリーディングが中心の試験なので、会話の試験は受けていません。読み書きと聞く力を伸ばすレッスンが得意です。
 
-ネイティブの先生ではないのはなぜ良いのですか？
-Shuhei自身が日本語話者として外国語を学んできたので、日本語話者がどこでつまずくかを日本語で説明できます。逆に、外国の方には日本語ネイティブとして自然な表現をお教えできます。§/// サービス内容§どんなサービスを提供していますか？
-オンラインと対面のレッスン、翻訳と通訳（企業のご依頼も可）、各種手続きの代行・同行、企業やエージェントとのやり取りの仲介を行っています。
+日本人の先生に外国語を習う利点は何ですか？
+しゅうへい自身が日本語話者として外国語を学んできたので、日本語話者がどこでつまずくかを日本語で説明できます。逆に、外国の方には日本語ネイティブとして自然な表現をお教えできます。§/// サービス内容§どんなサービスを提供していますか？
+オンラインと対面のレッスン、翻訳と通訳（企業のご依頼も可）、手続きへの同行と通訳、企業やエージェントとのやり取りの仲介を行っています。
 
 語学レッスンの対象言語は何ですか？
 フランス語、スペイン語、英語、そして外国の方向けの日本語です。目的やレベルに合わせて内容を組み立てます。
@@ -4785,7 +4785,7 @@ Shuhei自身が日本語話者として外国語を学んできたので、日�
 はい、個人の方にも企業にも対応しています。内容と分量を確認したうえで、作業を始める前に料金をお伝えして合意します。
 
 役所や学校などの手続きを手伝ってもらえますか？
-はい、言葉の面での手続きサポートを行っています。書類の読み解き、記入、窓口での通訳など、内容に応じて対応します。
+はい、言葉の面での手続きサポートを行っています。書類の内容の説明や、窓口での通訳などです。申請の代理や書類の作成代行はできません。
 
 企業やエージェントとの間に入ってもらえますか？
 はい、海外の企業やエージェントと日本側の間に立ち、言語と段取りの両面で橋渡しをします。まず状況をお聞きして、できる範囲をご説明します。
@@ -4801,7 +4801,7 @@ Shuhei自身が日本語話者として外国語を学んできたので、日�
 
 オンラインレッスン
 
-ビデオ通話で、どこからでも受けられます。日本語、フランス語、スペイン語、英語（TOEIC 880、会話は除く）で対応します。対面は場所と時間を相談して決めます。公園で話しながら学ぶこともできます。
+ビデオ通話で、どこからでも受けられます。日本語、フランス語、スペイン語、英語（TOEIC 880、会話の試験は未受験）で対応します。対面は場所と時間を相談して決めます。公園で話しながら学ぶこともできます。
 
 予約の流れ
 
@@ -4827,10 +4827,10 @@ Wiseと現金に対応しています。海外からのお支払いも、Wiseで
 
 クレジットカードで払えますか？
 お支払いはWiseか現金の2つです。カードでの直接のお支払いには対応していません。§/// 予約とキャンセル§レッスンはどうやって予約しますか？
-まずサイトの予約フォームを送信してください。そのあとLINEで日時や内容を相談して確定します。
+LINEで希望の内容と日時を送ってください。サイトの予約フォームを使うと、LINEに貼り付ける文章を作れます。日時と料金を確認して確定します。
 
 予約のあとの連絡はどこでしますか？
-フォーム送信後はLINEでやり取りします。日程の調整、場所、教材の相談もLINEで行います。
+LINEでやり取りします。日程の調整、場所、教材の相談もLINEで行います。
 
 キャンセルはできますか？
 はい、レッスンの72時間前までなら無料でキャンセルできます。
@@ -4846,7 +4846,7 @@ LINEでご連絡ください。72時間前までなら、無料で日程を変�
 フランス語・スペイン語・英語は、オンラインが1時間20,000円、対面が1時間30,000円（交通費別）です。海外や遠方の方、移動時間を省きたい方はオンライン、会話の練習や気分転換をしたい方は対面がおすすめです。
 
 公園を歩きながらのレッスンはできますか？
-はい、歩きながら話すレッスンができます。座って勉強するより会話が自然に出やすく、緊張しやすい方にも好評な形式です。
+はい、歩きながら話すレッスンができます。座って勉強するより会話が自然に出やすく、緊張しやすい方にも向いています。
 
 歩きながらだとノートは取れませんか？
 歩いている間は会話に集中し、休憩のときに大事な表現をメモします。あとで復習用にまとめてお渡しすることもできます。
@@ -4944,13 +4944,13 @@ TOEICの対策はできますか？
 はい、企業の資料、メール、ウェブサイトなどの翻訳に対応しています。分量と納期を確認して、先に金額をお伝えします。
 
 海外の会社との交渉や連絡の仲介は頼めますか？
-はい、言語の橋渡しと、連絡の段取りの整理をお手伝いします。契約の最終判断はご本人や御社が行い、Shuheiは意思疎通を正確にすることに集中します。
+はい、言語の橋渡しと、連絡の段取りの整理をお手伝いします。契約の最終判断はご本人や御社が行い、しゅうへいは意思疎通を正確にすることに集中します。
 
 個人情報や書類の扱いは安全ですか？
 預かった書類や情報は、依頼の目的以外には使いません。送っていただく前に、共有してよい範囲を一緒に確認しましょう。
 
 どう連絡すれば、早く相談できますか？
-サイトの予約フォームを送り、その後のやり取りはLINEで行います。内容を簡単に書いていただくと、話が早く進みます。§/// 役所・銀行・スマホ・部屋探し§手続きは書類も言葉もむずかしく感じます。両方の言語が分かる人がいると、何を聞かれているのかが見えてきます。
+LINEで直接ご連絡ください。内容と希望日時を簡単に書いていただくと、話が早く進みます。§/// 役所・銀行・スマホ・部屋探し§手続きは書類も言葉もむずかしく感じます。両方の言語が分かる人がいると、何を聞かれているのかが見えてきます。
 
 「引っ越したら役所に行く」「銀行口座をつくる」「スマホを契約する」「部屋を借りる」。日本で暮らすなら、どれもよく出てくる手続きです。ただし、必要な書類や順番は、市区町村や会社によって違います。
 
