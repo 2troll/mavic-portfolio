@@ -1,4 +1,4 @@
-import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-ja.js?v=mxs23logo";/**
+import{S as CA,i as SA,s as MA,e as Tp,a as $r,n as qh,d as ea,b as Ip,c as DE,t as ir,f as ho,g as Ug,o as RE,h as ny,m as ry,j as ay,k as UE,l as Lg,p as LE,q as FE}from"./index-ja.js?v=my16ldec";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4737,17 +4737,39 @@ uniform vec2 kernel[STEPS];varying vec2 vOffset;varying vec2 vUv;void main(){vec
                             vUv = uv;
                             gl_Position = vec4(position, 1.0);
                         }
-                    `,fragmentShader:o()});this.fsQuad.material=l;const c=Je.webgl.autoClear,h=Je.webgl.getRenderTarget();Je.webgl.autoClear=!1,Je.webgl.setRenderTarget(this.rt1),this.fsQuad.render(Je.webgl),Je.webgl.setRenderTarget(this.rt2),this.fsQuad.render(Je.webgl),Je.webgl.autoClear=c,Je.webgl.setRenderTarget(h),l.dispose()}this.computationMaterial=s.material,this.fsQuad.material=this.computationMaterial,s.afterCompute&&(this.afterCompute=s.afterCompute),s.autoCompute!==!1&&(this.onBeforeRender=this.compute.bind(this))}compute(t=Je.webgl,s,n){const r=this.computationMaterial.uniforms.uModelMatrix,a=this.computationMaterial.uniforms.uViewMatrix,o=this.computationMaterial.uniforms.uProjMatrix;r&&r.value.copy(this.matrixWorld),a&&a.value.copy(n.matrixWorldInverse),o&&o.value.copy(n.projectionMatrix);const l=this.rtCurrent===0?this.rt1:this.rt2,c=this.rtCurrent===0?this.rt2:this.rt1;this.rtCurrent=(this.rtCurrent+1)%2;for(let f=0;f<c.textures.length;f++){const p=this.computationMaterial.uniforms[`tTexture${f+1}`];p&&(p.value=c.textures[f])}const h=t.autoClear;t.autoClear=!1;const d=t.getRenderTarget();t.setRenderTarget(l),t.getClearColor(Lx);const u=t.getClearAlpha();t.setClearColor(s3,0),t.clear(!0,!1,!1),this.fsQuad.render(t),t.autoClear=h,t.setRenderTarget(d),t.setClearColor(Lx,u);for(let f=0;f<l.textures.length;f++){const p=this.material.uniforms[`tTexture${f+1}`];p&&(p.value=l.textures[f]);const A=this.material.uniforms[`tTexture${f+1}Prev`];A&&(A.value=c.textures[f])}this.afterCompute&&this.afterCompute(t,s,n)}dispose(){var t;this.fsQuad.dispose(),this.computationMaterial.dispose(),this.rt1.dispose(),this.rt2.dispose(),(t=super.dispose)==null||t.call(this)}}}function gE(i={},e={}){const t=i.geometry,s=i.material,n=i.count||1024,r=n3(t,n),a=r3(t);return new a({geometry:r,material:s,count:n},e)}var lo,co,tr,Jr,Ol,Fu,kl;class a3{constructor({base:e="",onChange:t=()=>{},routes:s=[{}],autoStart:n=!1}={}){te(this,lo,!1),te(this,co,!1),te(this,tr,null),te(this,Jr,()=>!U(this,co)&&U(this,tr).run()),te(this,Ol,r=>U(this,tr).format(r===""?"/":r)),te(this,Fu,()=>{}),te(this,kl,[]),et(this,Fu,t),et(this,kl,s.map(r=>{const a=r.path||"/",o={path:a,...r.data||{}};return{path:a,data:o,cb:l=>U(this,Fu).call(this,{params:l,...o})}})),et(this,tr,new nP(e,()=>this.redirect(U(this,kl)[0].path))),U(this,kl).forEach(({path:r,cb:a})=>U(this,tr).on(U(this,Ol).call(this,r),a)),n&&this.start()}get blocked(){return U(this,co)}set blocked(e){et(this,co,!!e)}start(){U(this,lo)||(et(this,lo,!0),window.addEventListener("popstate",U(this,Jr)),U(this,Jr).call(this))}stop(){U(this,lo)&&(et(this,lo,!1),window.removeEventListener("popstate",U(this,Jr)))}go(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!1),U(this,Jr).call(this)}redirect(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!0),U(this,Jr).call(this)}dispose(){this.stop(),et(this,co,!1)}}lo=new WeakMap,co=new WeakMap,tr=new WeakMap,Jr=new WeakMap,Ol=new WeakMap,Fu=new WeakMap,kl=new WeakMap;console.log("by https://abeto.co");class vE{constructor(){this.isPass=!0,this.enabled=!0,this.needsSwap=!0,this.clear=!1,this.renderToScreen=!1}setSize(){}render(){console.error("THREE.Pass: .render() must be implemented in derived pass.")}dispose(){}}const o3=new Ln(-1,1,1,-1,0,1);class l3 extends ot{constructor(){super(),this.setAttribute("position",new nt([-1,3,0,-1,-1,0,3,-1,0],3)),this.setAttribute("uv",new nt([0,2,0,0,2,0],2))}}const c3=new l3;class wg{constructor(e){this._mesh=new Ce(c3,e)}dispose(){this._mesh.geometry.dispose()}render(e){e.render(this._mesh,o3)}get material(){return this._mesh.material}set material(e){this._mesh.material=e}}class h3 extends vE{constructor(e,t,s=null,n=null,r=null){super(),this.scene=e,this.camera=t,this.overrideMaterial=s,this.clearColor=n,this.clearAlpha=r,this.clear=!0,this.clearDepth=!1,this.needsSwap=!1,this._oldClearColor=new Z}render(e,t,s){const n=e.autoClear;e.autoClear=!1;let r,a;this.overrideMaterial!==null&&(a=this.scene.overrideMaterial,this.scene.overrideMaterial=this.overrideMaterial),this.clearColor!==null&&(e.getClearColor(this._oldClearColor),e.setClearColor(this.clearColor,e.getClearAlpha())),this.clearAlpha!==null&&(r=e.getClearAlpha(),e.setClearAlpha(this.clearAlpha)),this.clearDepth==!0&&e.clearDepth(),e.setRenderTarget(this.renderToScreen?null:s),this.clear===!0&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil),e.render(this.scene,this.camera),this.clearColor!==null&&e.setClearColor(this._oldClearColor),this.clearAlpha!==null&&e.setClearAlpha(r),this.overrideMaterial!==null&&(this.scene.overrideMaterial=a),e.autoClear=n}}const Be={gridSize:125,gridSizeLow:50,gridSizeMobile:25,topMargin:90,topMarginLow:45,topMarginMobile:25,breakpointW:1600,breakpointH:800,breakPointMobile:640,colorLogo:"#ffffff",colorTitle:"#5645d4",colorText:"#ffffff",colorProjectTitle:"#7a6fd8",colorProjectText:"#b9b3ea",manifesto:{title:"////// しゅうへい",text:"日本語が母語。フランス語（C1）、スペイン語（B2）、英語（TOEIC 880）を話します。語学レッスン、通訳・翻訳、手続きサポート、企業の外国語対応。オンラインも対面も相談可。料金は事前にご相談。ご予約はLINEで。"},copyright:"// Shuhei",rights:`tonykansaiguide.com`,scroll:"スクロールしてください。",follow:"/// LINE",click:"クリックで開く",clickDisabled:"- - - - - - -",close:"とじる",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],cubes:[{title:"サービス_01 Shuheiについて",hash:"piedra-1",tint:"#b36bff",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// Shuheiについて§Shuheiさんはどんな人ですか？
+                    `,fragmentShader:o()});this.fsQuad.material=l;const c=Je.webgl.autoClear,h=Je.webgl.getRenderTarget();Je.webgl.autoClear=!1,Je.webgl.setRenderTarget(this.rt1),this.fsQuad.render(Je.webgl),Je.webgl.setRenderTarget(this.rt2),this.fsQuad.render(Je.webgl),Je.webgl.autoClear=c,Je.webgl.setRenderTarget(h),l.dispose()}this.computationMaterial=s.material,this.fsQuad.material=this.computationMaterial,s.afterCompute&&(this.afterCompute=s.afterCompute),s.autoCompute!==!1&&(this.onBeforeRender=this.compute.bind(this))}compute(t=Je.webgl,s,n){const r=this.computationMaterial.uniforms.uModelMatrix,a=this.computationMaterial.uniforms.uViewMatrix,o=this.computationMaterial.uniforms.uProjMatrix;r&&r.value.copy(this.matrixWorld),a&&a.value.copy(n.matrixWorldInverse),o&&o.value.copy(n.projectionMatrix);const l=this.rtCurrent===0?this.rt1:this.rt2,c=this.rtCurrent===0?this.rt2:this.rt1;this.rtCurrent=(this.rtCurrent+1)%2;for(let f=0;f<c.textures.length;f++){const p=this.computationMaterial.uniforms[`tTexture${f+1}`];p&&(p.value=c.textures[f])}const h=t.autoClear;t.autoClear=!1;const d=t.getRenderTarget();t.setRenderTarget(l),t.getClearColor(Lx);const u=t.getClearAlpha();t.setClearColor(s3,0),t.clear(!0,!1,!1),this.fsQuad.render(t),t.autoClear=h,t.setRenderTarget(d),t.setClearColor(Lx,u);for(let f=0;f<l.textures.length;f++){const p=this.material.uniforms[`tTexture${f+1}`];p&&(p.value=l.textures[f]);const A=this.material.uniforms[`tTexture${f+1}Prev`];A&&(A.value=c.textures[f])}this.afterCompute&&this.afterCompute(t,s,n)}dispose(){var t;this.fsQuad.dispose(),this.computationMaterial.dispose(),this.rt1.dispose(),this.rt2.dispose(),(t=super.dispose)==null||t.call(this)}}}function gE(i={},e={}){const t=i.geometry,s=i.material,n=i.count||1024,r=n3(t,n),a=r3(t);return new a({geometry:r,material:s,count:n},e)}var lo,co,tr,Jr,Ol,Fu,kl;class a3{constructor({base:e="",onChange:t=()=>{},routes:s=[{}],autoStart:n=!1}={}){te(this,lo,!1),te(this,co,!1),te(this,tr,null),te(this,Jr,()=>!U(this,co)&&U(this,tr).run()),te(this,Ol,r=>U(this,tr).format(r===""?"/":r)),te(this,Fu,()=>{}),te(this,kl,[]),et(this,Fu,t),et(this,kl,s.map(r=>{const a=r.path||"/",o={path:a,...r.data||{}};return{path:a,data:o,cb:l=>U(this,Fu).call(this,{params:l,...o})}})),et(this,tr,new nP(e,()=>this.redirect(U(this,kl)[0].path))),U(this,kl).forEach(({path:r,cb:a})=>U(this,tr).on(U(this,Ol).call(this,r),a)),n&&this.start()}get blocked(){return U(this,co)}set blocked(e){et(this,co,!!e)}start(){U(this,lo)||(et(this,lo,!0),window.addEventListener("popstate",U(this,Jr)),U(this,Jr).call(this))}stop(){U(this,lo)&&(et(this,lo,!1),window.removeEventListener("popstate",U(this,Jr)))}go(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!1),U(this,Jr).call(this)}redirect(e="/"){U(this,tr).route(U(this,Ol).call(this,e),!0),U(this,Jr).call(this)}dispose(){this.stop(),et(this,co,!1)}}lo=new WeakMap,co=new WeakMap,tr=new WeakMap,Jr=new WeakMap,Ol=new WeakMap,Fu=new WeakMap,kl=new WeakMap;console.log("by https://abeto.co");class vE{constructor(){this.isPass=!0,this.enabled=!0,this.needsSwap=!0,this.clear=!1,this.renderToScreen=!1}setSize(){}render(){console.error("THREE.Pass: .render() must be implemented in derived pass.")}dispose(){}}const o3=new Ln(-1,1,1,-1,0,1);class l3 extends ot{constructor(){super(),this.setAttribute("position",new nt([-1,3,0,-1,-1,0,3,-1,0],3)),this.setAttribute("uv",new nt([0,2,0,0,2,0],2))}}const c3=new l3;class wg{constructor(e){this._mesh=new Ce(c3,e)}dispose(){this._mesh.geometry.dispose()}render(e){e.render(this._mesh,o3)}get material(){return this._mesh.material}set material(e){this._mesh.material=e}}class h3 extends vE{constructor(e,t,s=null,n=null,r=null){super(),this.scene=e,this.camera=t,this.overrideMaterial=s,this.clearColor=n,this.clearAlpha=r,this.clear=!0,this.clearDepth=!1,this.needsSwap=!1,this._oldClearColor=new Z}render(e,t,s){const n=e.autoClear;e.autoClear=!1;let r,a;this.overrideMaterial!==null&&(a=this.scene.overrideMaterial,this.scene.overrideMaterial=this.overrideMaterial),this.clearColor!==null&&(e.getClearColor(this._oldClearColor),e.setClearColor(this.clearColor,e.getClearAlpha())),this.clearAlpha!==null&&(r=e.getClearAlpha(),e.setClearAlpha(this.clearAlpha)),this.clearDepth==!0&&e.clearDepth(),e.setRenderTarget(this.renderToScreen?null:s),this.clear===!0&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil),e.render(this.scene,this.camera),this.clearColor!==null&&e.setClearColor(this._oldClearColor),this.clearAlpha!==null&&e.setClearAlpha(r),this.overrideMaterial!==null&&(this.scene.overrideMaterial=a),e.autoClear=n}}const Be={gridSize:125,gridSizeLow:50,gridSizeMobile:25,topMargin:90,topMarginLow:45,topMarginMobile:25,breakpointW:1600,breakpointH:800,breakPointMobile:640,colorLogo:"#ffffff",colorTitle:"#5645d4",colorText:"#ffffff",colorProjectTitle:"#7a6fd8",colorProjectText:"#b9b3ea",manifesto:{title:"////// しゅうへい",text:"日本語が母語。フランス語（C1）、スペイン語（B2）、英語（TOEIC 880）を話します。語学レッスン、通訳・翻訳、手続きサポート、企業の外国語対応。オンラインも対面も相談可。料金は事前にご相談。ご予約はLINEで。"},copyright:"// Shuhei",rights:`tonykansaiguide.com`,scroll:"スクロールしてください。",follow:"/// LINE",click:"クリックで開く",clickDisabled:"- - - - - - -",close:"とじる",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],cubes:[{title:"サービス_01 お子さまのフランス語",hash:"piedra-1",tint:"#b36bff",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// お子さまのフランス語§子どもにフランス語を日本語で教えてくれる先生はいますか？
+はい。しゅうへいは日本語が母語で、フランス語C1の証明書を持っています。文法も発音も日本語で説明しながら、お子さまに1対1で教えます。
+
+子どものフランス語レッスンの料金はいくらですか？
+しゅうへいのフランス語レッスンは、オンラインが1時間20,000円、対面が1時間30,000円です。対面は交通費を別にいただきます。
+
+フランス語は何歳から始められますか？
+年齢の決まりはありません。小さいうちは歌や絵で音に慣れ、文字が読めるようになったら読み書きを加える、という順番が無理のない進め方です。
+
+学校のフランス語の授業についていけません。助けてもらえますか？
+はい。どこでわからなくなったかを一緒に探し、そこに戻って日本語で説明します。ノートとテストを見せていただくと早く進みます。
+
+子どもが受けられるフランス語の検定はありますか？
+はい。フランス国民教育省のDELF Prim（小学生向け）とDELF Junior（中高生向け）、日本の仏検（実用フランス語技能検定試験）があります。
+
+子どもにスペイン語を日本語で教えてくれる先生はいますか？
+はい。しゅうへいはスペイン語（B2、証明書は取得予定）も教えています。文法のポイントを日本語で説明しながら、1対1で進めます。
+
+保護者がレッスンを見学できますか？
+はい、いつでも見学できます。未成年のお子さまの対面レッスンでは、保護者の方の同席をお願いします。
+
+しゅうへい先生のレッスンは、どうやって申し込みますか？
+このページのボタンから、LINEかWhatsAppでメッセージを送ってください。内容と日時、料金を確認してから始めます。§/// Shuheiについて§Shuheiさんはどんな人ですか？
 Shuheiは日本語ネイティブの語学講師・通訳翻訳者です。フランス語、スペイン語、英語を使って、レッスン、翻訳、通訳、各種手続きのサポートを行っています。
 
 Shuheiさんは何語ができますか？
-日本語がネイティブで、フランス語はC1、スペイン語はB2、英語はTOEIC 880点です。スペイン語は学習を始めて約2か月でB2に到達しました。
+日本語がネイティブで、フランス語はC1、スペイン語はB2、英語はTOEIC 880点です。スペイン語の証明書は取得予定です。
 
 フランス語のレベルはどのくらいですか？
 フランス語はC1レベルです。日本語話者がつまずきやすい発音や冠詞、動詞の活用の考え方を、日本語で説明できます。
 
 スペイン語はどのくらい話せますか？
-スペイン語はB2で、学習を始めて約2か月です。短期間で伸ばした学び方そのものも、レッスンでお伝えできます。
+スペイン語はB2です（証明書は取得予定）。日本語話者として学んだ経験をもとに、つまずきやすい点を日本語で説明できます。
 
 英語のレベルを教えてください。
 英語はTOEIC 880点です。リスニングとリーディングが中心の試験なので、会話の試験は受けていません。読み書きと聞く力を伸ばすレッスンが得意です。
@@ -4769,25 +4791,11 @@ Shuhei自身が日本語話者として外国語を学んできたので、日�
 はい、海外の企業やエージェントと日本側の間に立ち、言語と段取りの両面で橋渡しをします。まず状況をお聞きして、できる範囲をご説明します。
 
 フランス語やスペイン語の通訳は頼めますか？
-はい、日本語とフランス語、スペイン語、英語の間で対応しています。内容が専門的な場合は、事前に資料をいただくと精度が上がります。§/// 料金と支払い§レッスンの料金はいくらですか？
-レッスンは1時間6,000円です。
+はい、日本語とフランス語、スペイン語、英語の間で対応しています。内容が専門的な場合は、事前に資料をいただくと精度が上がります。§/// 料金と予約の流れ§料金
 
-翻訳や通訳の料金はどう決まりますか？
-レッスン以外のサービスは、内容と量を確認して、作業を始める前に金額を決めて合意します。後から金額が変わることはありません。
+フランス語・スペイン語・英語のレッスン：オンライン1時間 20,000円、対面1時間 30,000円（交通費別）。
 
-支払い方法は何がありますか？
-Wise、現金に対応しています。海外からのお支払いも、Wiseで可能です。
-
-海外にいても支払えますか？
-はい、Wiseで海外から支払えます。日本国内で対面の場合は現金でも大丈夫です。
-
-見積もりだけもらうことはできますか？
-はい、できます。内容を教えていただければ、作業を始める前に金額をお伝えします。納得できなければ、その時点でお断りいただいて問題ありません。
-
-クレジットカードで払えますか？
-カードでの支払いには対応していません。Wiseまたは現金でお支払いください。§/// 料金と予約の流れ§料金
-
-レッスン（オンライン・対面）：1時間 6,000円。
+日本語レッスン（外国の方向け）：1時間 6,000円。
 
 翻訳、通訳、同行、手続きのサポート、企業・旅行会社向けの対応：内容によって変わるので、始める前に相談して決めます。
 
@@ -4802,7 +4810,23 @@ Wise、現金に対応しています。海外からのお支払いも、Wiseで
 - 3. 料金と日時を確認する
 - 4. 始める
 
-同行や手続きの件では、公的な書類の翻訳（宣誓翻訳）や法律・行政書士の仕事はできません。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"サービス_02 予約とキャンセル",hash:"piedra-2",tint:"#ff5fae",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// 予約とキャンセル§レッスンはどうやって予約しますか？
+同行や手続きの件では、公的な書類の翻訳（宣誓翻訳）や法律・行政書士の仕事はできません。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.1}},{title:"サービス_02 料金と支払い",hash:"piedra-2",tint:"#ff5fae",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// 料金と支払い§レッスンの料金はいくらですか？
+フランス語・スペイン語・英語のレッスンはオンラインが1時間20,000円、対面が1時間30,000円（交通費別）、外国の方向けの日本語レッスンは1時間6,000円です。
+
+翻訳や通訳の料金はどう決まりますか？
+レッスン以外のサービスは、内容と量を確認して、作業を始める前に金額を決めて合意します。後から金額が変わることはありません。
+
+支払い方法は何がありますか？
+Wiseと現金に対応しています。海外からのお支払いも、Wiseで可能です。
+
+海外にいても支払えますか？
+はい、Wiseで海外から支払えます。日本国内で対面の場合は現金でも大丈夫です。
+
+見積もりだけもらうことはできますか？
+はい、できます。内容を教えていただければ、作業を始める前に金額をお伝えします。納得できなければ、その時点でお断りいただいて問題ありません。
+
+クレジットカードで払えますか？
+お支払いはWiseか現金の2つです。カードでの直接のお支払いには対応していません。§/// 予約とキャンセル§レッスンはどうやって予約しますか？
 まずサイトの予約フォームを送信してください。そのあとLINEで日時や内容を相談して確定します。
 
 予約のあとの連絡はどこでしますか？
@@ -4819,7 +4843,7 @@ LINEでご連絡ください。72時間前までなら、無料で日程を変�
 
 1回だけ試しに受けることはできますか？
 はい、単発でも受けられます。継続の義務はありません。まず1回受けてみて、合うかどうか決めてください。§/// オンラインと対面、公園でのレッスン§オンラインと対面のどちらがいいですか？
-どちらも同じ料金です。海外や遠方の方、移動時間を省きたい方はオンライン、会話の練習や気分転換をしたい方は対面がおすすめです。
+フランス語・スペイン語・英語は、オンラインが1時間20,000円、対面が1時間30,000円（交通費別）です。海外や遠方の方、移動時間を省きたい方はオンライン、会話の練習や気分転換をしたい方は対面がおすすめです。
 
 公園を歩きながらのレッスンはできますか？
 はい、歩きながら話すレッスンができます。座って勉強するより会話が自然に出やすく、緊張しやすい方にも好評な形式です。
@@ -4834,7 +4858,11 @@ LINEでご連絡ください。72時間前までなら、無料で日程を変�
 通常のビデオ通話でレッスンします。接続方法は予約後にLINEでお伝えするので、特別な準備は要りません。
 
 飲食しながらのレッスンはありますか？
-基本は歩きながら、または静かな場所での会話です。お店で行う場合は、お茶やコーヒーなどお互いが気持ちよく過ごせる場所を選びます。§/// 初心者・不安のある方§完全な初心者でも大丈夫ですか？
+基本は歩きながら、または静かな場所での会話です。お店で行う場合は、お茶やコーヒーなどお互いが気持ちよく過ごせる場所を選びます。§/// 連絡先§連絡方法
+
+- LINE：下の「LINE」ボタン
+
+メッセージに、内容、希望日時、レベルを書いてください。確認のうえ、料金と日時をお知らせします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_03 初心者・不安のある方",hash:"piedra-3",tint:"#34f08a",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// 初心者・不安のある方§完全な初心者でも大丈夫ですか？
 はい、大丈夫です。文字の読み方や基本のあいさつなど、最初の一歩から日本語で説明します。
 
 話すのが怖くて、間違えるのが恥ずかしいです。
@@ -4850,11 +4878,7 @@ LINEでご連絡ください。72時間前までなら、無料で日程を変�
 無理のない量の復習を提案しますが、必須ではありません。忙しい方には、数分でできる短い練習をおすすめしています。
 
 どれくらいの期間で話せるようになりますか？
-個人差が大きいので、何か月で何級と断言はしません。目標を聞いたうえで、現実的な進め方とペースをお伝えします。§/// 連絡先§連絡方法
-
-- LINE：下の「LINE」ボタン
-
-メッセージに、内容、希望日時、レベルを書いてください。確認のうえ、料金と日時をお知らせします。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_03 目的別：旅行・仕事・子ども・試験",hash:"piedra-3",tint:"#34f08a",date:"16/12/2026",temp:0,obj:"cube3",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// 目的別：旅行・仕事・子ども・試験§旅行で使う会話だけ学びたいです。
+個人差が大きいので、何か月で何級と断言はしません。目標を聞いたうえで、現実的な進め方とペースをお伝えします。§/// 目的別：旅行・仕事・子ども・試験§旅行で使う会話だけ学びたいです。
 はい、できます。空港、ホテル、レストラン、買い物、道案内など、場面ごとによく使う表現を実際に声に出して練習します。
 
 仕事で使う外国語を学べますか？
@@ -4871,7 +4895,7 @@ TOEICの対策はできますか？
 
 英会話の試験対策や面接練習はできますか？
 はい、自己紹介や想定質問への答え方を一緒に組み立てて練習します。英語の会話の試験の資格は持っていないので、受験向けではなく実践的な会話練習として行います。§/// 外国語の学び方・上達のコツ§短期間で外国語を伸ばすコツはありますか？
-毎日短くても声に出すこと、覚えた表現をすぐ使うこと、間違いを恐れないことの3つが基本です。スペイン語も、この方法で約2か月でB2まで伸ばしました。
+毎日短くても声に出すこと、覚えた表現をすぐ使うこと、間違いを恐れないことの3つが基本です。レッスンでも、この3つを大切にします。
 
 単語はどうやって覚えればいいですか？
 単語だけでなく、短い例文ごと覚えるのがおすすめです。場面と一緒に覚えると、会話で思い出しやすくなります。
@@ -4894,15 +4918,7 @@ TOEICの対策はできますか？
 
 ごみは「燃えるごみ」「プラスチック」「びん・かん」など、曜日と分け方が地域ごとに決まっています。出す時間や袋の指定もあり、最初は戸惑う人が多いです。分からないときは、住んでいる市区町村の案内を見るのが確実です。
 
-こうした小さな「あたりまえ」は、説明されないと気づけません。しゅうへいは、日本語と外国語の両方で、生活のこまかい疑問をいっしょに整理するお手伝いができます。§/// 役所・銀行・スマホ・部屋探し§手続きは書類も言葉もむずかしく感じます。両方の言語が分かる人がいると、何を聞かれているのかが見えてきます。
-
-「引っ越したら役所に行く」「銀行口座をつくる」「スマホを契約する」「部屋を借りる」。日本で暮らすなら、どれもよく出てくる手続きです。ただし、必要な書類や順番は、市区町村や会社によって違います。
-
-ありがちな場面を想像してみましょう。窓口で書類を渡されたのに、専門用語ばかりで何を書けばよいか分からない。部屋探しで「敷金」「礼金」「保証会社」と言われても、意味がつかめない。こうしたとき、困るのは言語だけでなく、日本のしくみそのものです。
-
-しゅうへいは、書類や説明の内容を、日本語とフランス語・スペイン語・英語のあいだで分かりやすく伝えるお手伝いをします。ただし、法律の相談や代理申請はできません。翻訳は公的な証明つき翻訳ではありません。正式な判断が必要なことは、役所や専門家に確認してください。
-
-「何を聞かれているのか」が分かるだけで、手続きはぐっと楽になります。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_04 日本語を学びたい方へ",hash:"piedra-4",tint:"#35c9ff",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// 日本語を学びたい方へ§日本語のひらがなとカタカナはどう覚えればいいですか？
+こうした小さな「あたりまえ」は、説明されないと気づけません。しゅうへいは、日本語と外国語の両方で、生活のこまかい疑問をいっしょに整理するお手伝いができます。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}},{title:"サービス_04 日本語を学びたい方へ",hash:"piedra-4",tint:"#35c9ff",date:"16/12/2026",temp:-3,obj:"cube1",innerobject:"cubo",interior:{enabled:!0,title:"////// まとめ",content:`/// 日本語を学びたい方へ§日本語のひらがなとカタカナはどう覚えればいいですか？
 まずひらがなを音と一緒に覚え、次にカタカナへ進むのが基本です。書いて、声に出して、身近な単語で使うと定着しやすくなります。
 
 漢字が難しくて挫折しそうです。
@@ -4934,7 +4950,15 @@ TOEICの対策はできますか？
 預かった書類や情報は、依頼の目的以外には使いません。送っていただく前に、共有してよい範囲を一緒に確認しましょう。
 
 どう連絡すれば、早く相談できますか？
-サイトの予約フォームを送り、その後のやり取りはLINEで行います。内容を簡単に書いていただくと、話が早く進みます。§/// 日本の会社と話すとき§会議、根回し、メールの書き方。外国の人が日本の会社と仕事をするとき、つまずきやすいポイントを紹介します。
+サイトの予約フォームを送り、その後のやり取りはLINEで行います。内容を簡単に書いていただくと、話が早く進みます。§/// 役所・銀行・スマホ・部屋探し§手続きは書類も言葉もむずかしく感じます。両方の言語が分かる人がいると、何を聞かれているのかが見えてきます。
+
+「引っ越したら役所に行く」「銀行口座をつくる」「スマホを契約する」「部屋を借りる」。日本で暮らすなら、どれもよく出てくる手続きです。ただし、必要な書類や順番は、市区町村や会社によって違います。
+
+ありがちな場面を想像してみましょう。窓口で書類を渡されたのに、専門用語ばかりで何を書けばよいか分からない。部屋探しで「敷金」「礼金」「保証会社」と言われても、意味がつかめない。こうしたとき、困るのは言語だけでなく、日本のしくみそのものです。
+
+しゅうへいは、書類や説明の内容を、日本語とフランス語・スペイン語・英語のあいだで分かりやすく伝えるお手伝いをします。ただし、法律の相談や代理申請はできません。翻訳は公的な証明つき翻訳ではありません。正式な判断が必要なことは、役所や専門家に確認してください。
+
+「何を聞かれているのか」が分かるだけで、手続きはぐっと楽になります。§/// 日本の会社と話すとき§会議、根回し、メールの書き方。外国の人が日本の会社と仕事をするとき、つまずきやすいポイントを紹介します。
 
 日本の会社では、会議の場で結論を出すより、会議の前に関係者へ説明して合意を整える「根回し（ねまわし）」が大切にされることがあります。会議で相手が静かでも、反対というより「持ち帰って確認したい」という場合が少なくありません。
 
@@ -4942,17 +4966,7 @@ TOEICの対策はできますか？
 
 想像してみてください。外国の会社が日本の会社に提案を送ったものの、返事が来ない。実は日本側は、上司や関係部署に確認している最中だった。こういうとき、「待ってください」と「断られた」を取り違えないことが大切です。
 
-しゅうへいは、会議やメールの場面で、言葉だけでなく文化の背景も合わせて説明するお手伝いができます。ビジネスの契約や法律の判断は、専門家に相談してください。§/// 教室から、公園へ§日本語は、教科書だけでは話せるようになりません。外へ出て、本物の会話をする練習のすすめ。
-
-日本語の勉強で、文法も単語も分かるのに、いざ話そうとすると言葉が出てこない。多くの学習者が通る道です。理由はかんたんで、話す練習の回数が足りないからです。
-
-そこで、机の上だけでなく、外で話す練習もおすすめです。たとえば、天気のよい日に公園を歩きながら、季節の話、食べ物の話、きょうの予定を、日本語でゆっくり話します。会話は自然に続き、緊張も少なくなります。
-
-レッスンの内容は、レベルと目的に合わせて決めます。旅行で使う日本語、生活の日本語、仕事の場面など、必要なものから練習できます。説明は、日本語だけでなく、フランス語・スペイン語・英語を使うこともできます。
-
-対面は場所や日程を相談して決めます。オンラインも相談できます。まずはレベルと目的を教えてください。
-
-おまけに、日本語の豆知識です。日本語は、ひらがな、カタカナ、漢字の3種類の文字をまぜて書きます。また、ものを数えるときは、薄いものは「枚」、細長いものは「本」のように、形で数え方が変わります。ここが面白いところで、学ぶとすぐ使えます。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}}],links:[{title:"日本語",url:"https://line.me/ti/p/HVsSYrtFPd",vdb:"peachesbody_64",scale:1.2},{title:"フランス語",url:"https://line.me/ti/p/HVsSYrtFPd",vdb:"peachesbody_64",scale:1.3},{title:"スペイン語",url:"https://line.me/ti/p/HVsSYrtFPd",vdb:"peachesbody_64",scale:1.25}],volume:1,muted:!0};class u3{constructor(e){this.mainController=e,this._controller=new HU({volume:Be.volume,muted:Be.muted}),this.init()}init(){this._controller.addAudio({name:"music-bg",url:"music-highq.ogg",volume:.2,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"room-bg",url:"room.ogg",volume:.45,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"wind",url:"wind.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"igloo",url:"igloo.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"beeps",url:"beeps.ogg",volume:.5,minTimeBetweenPlays:.4}),this._controller.addAudio({name:"beeps2",url:"beeps2.ogg",volume:.5,minTimeBetweenPlays:.4}),this._controller.addAudio({name:"beeps3",url:"beeps3.ogg",volume:.5,minTimeBetweenPlays:.4}),this._controller.addAudio({name:"click-project",url:"click-project.ogg",volume:.5}),this._controller.addAudio({name:"enter-project",url:"enter-project.ogg",volume:.5}),this._controller.addAudio({name:"leave-project",url:"leave-project.ogg",volume:.5}),this._controller.addAudio({name:"shard",url:"shard.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"project-text",url:"project-text.ogg",volume:.5}),this._controller.addAudio({name:"portals",url:"circles.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"particles",url:"particles.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"logo",url:"logo.ogg",volume:.3}),this._controller.addAudio({name:"ui-long",url:"ui-long.ogg",volume:.3}),this._controller.addAudio({name:"ui-short",url:"ui-short.ogg",volume:.3}),this._controller.addAudio({name:"manifesto",url:"manifesto.ogg",volume:.3}),Q.on("webgl_set_audio_volume",this.setAudioVolume,this),Q.on("webgl_play_audio",this.playAudio,this)}setAudioVolume(e,t=1){this._controller.setAudioVolume(e,t)}playAudio(e){this._controller.playAudio(e)}}var Ht="float efit(float x,float a1,float a2,float b1,float b2){return b1+((x-a1)*(b2-b1))/(a2-a1);}float fit(float x,float a1,float a2,float b1,float b2){return clamp(efit(x,a1,a2,b1,b2),min(b1,b2),max(b1,b2));}float fit01(float x,float a1,float a2){return fit(x,0.0,1.0,a1,a2);}float fit10(float x,float a1,float a2){return fit(x,1.0,0.0,a1,a2);}float fit11(float x,float a1,float a2){return fit(x,-1.0,1.0,a1,a2);}vec3 efit(vec3 x,vec3 a1,vec3 a2,vec3 b1,vec3 b2){return b1+((x-a1)*(b2-b1))/(a2-a1);}vec3 fit(vec3 x,vec3 a1,vec3 a2,vec3 b1,vec3 b2){return clamp(efit(x,a1,a2,b1,b2),min(b1,b2),max(b1,b2));}vec3 fit01(vec3 x,vec3 a1,vec3 a2){return fit(x,vec3(0.0),vec3(1.0),a1,a2);}vec3 fit10(vec3 x,vec3 a1,vec3 a2){return fit(x,vec3(1.0),vec3(0.0),a1,a2);}vec3 fit11(vec3 x,vec3 a1,vec3 a2){return fit(x,vec3(-1.0),vec3(1.0),a1,a2);}",d3=`float ca_linterp(float t){return clamp(1.0-abs(2.0*t-1.0),0.0,1.0);}float ca_remap(float t,float a,float b){return clamp((t-a)/(b-a),0.0,1.0);}vec2 ca_barrelDistortion(vec2 coord,float amt){vec2 cc=coord-0.5;float dist=dot(cc,cc);return coord+cc*dist*amt;}vec4 ca_spectrum_offset(float t){vec4 ret;float lo=step(t,0.5);float hi=1.0-lo;float w=ca_linterp(ca_remap(t,1.0/6.0,5.0/6.0));ret=vec4(lo,1.0,hi,1.0)*vec4(1.0-w,w,1.0-w,1.0);return pow(ret,vec4(1.0/2.2));}
+しゅうへいは、会議やメールの場面で、言葉だけでなく文化の背景も合わせて説明するお手伝いができます。ビジネスの契約や法律の判断は、専門家に相談してください。`,socialTitle:"/// 連絡先",social:[{name:"LINE",link:"https://line.me/ti/p/HVsSYrtFPd"}],linkTitle:"/// 予約",links:[{name:"予約する",link:"https://line.me/ti/p/HVsSYrtFPd"}],obj:"../images/ui/shuhei_ring",objScale:1.2}}],links:[{title:"日本語",url:"https://line.me/ti/p/HVsSYrtFPd",vdb:"peachesbody_64",scale:1.2},{title:"フランス語",url:"https://line.me/ti/p/HVsSYrtFPd",vdb:"peachesbody_64",scale:1.3},{title:"スペイン語",url:"https://line.me/ti/p/HVsSYrtFPd",vdb:"peachesbody_64",scale:1.25}],volume:1,muted:!0};class u3{constructor(e){this.mainController=e,this._controller=new HU({volume:Be.volume,muted:Be.muted}),this.init()}init(){this._controller.addAudio({name:"music-bg",url:"music-highq.ogg",volume:.2,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"room-bg",url:"room.ogg",volume:.45,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"wind",url:"wind.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"igloo",url:"igloo.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"beeps",url:"beeps.ogg",volume:.5,minTimeBetweenPlays:.4}),this._controller.addAudio({name:"beeps2",url:"beeps2.ogg",volume:.5,minTimeBetweenPlays:.4}),this._controller.addAudio({name:"beeps3",url:"beeps3.ogg",volume:.5,minTimeBetweenPlays:.4}),this._controller.addAudio({name:"click-project",url:"click-project.ogg",volume:.5}),this._controller.addAudio({name:"enter-project",url:"enter-project.ogg",volume:.5}),this._controller.addAudio({name:"leave-project",url:"leave-project.ogg",volume:.5}),this._controller.addAudio({name:"shard",url:"shard.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"project-text",url:"project-text.ogg",volume:.5}),this._controller.addAudio({name:"portals",url:"circles.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"particles",url:"particles.ogg",volume:0,autoPlay:!0,loop:!0}),this._controller.addAudio({name:"logo",url:"logo.ogg",volume:.3}),this._controller.addAudio({name:"ui-long",url:"ui-long.ogg",volume:.3}),this._controller.addAudio({name:"ui-short",url:"ui-short.ogg",volume:.3}),this._controller.addAudio({name:"manifesto",url:"manifesto.ogg",volume:.3}),Q.on("webgl_set_audio_volume",this.setAudioVolume,this),Q.on("webgl_play_audio",this.playAudio,this)}setAudioVolume(e,t=1){this._controller.setAudioVolume(e,t)}playAudio(e){this._controller.playAudio(e)}}var Ht="float efit(float x,float a1,float a2,float b1,float b2){return b1+((x-a1)*(b2-b1))/(a2-a1);}float fit(float x,float a1,float a2,float b1,float b2){return clamp(efit(x,a1,a2,b1,b2),min(b1,b2),max(b1,b2));}float fit01(float x,float a1,float a2){return fit(x,0.0,1.0,a1,a2);}float fit10(float x,float a1,float a2){return fit(x,1.0,0.0,a1,a2);}float fit11(float x,float a1,float a2){return fit(x,-1.0,1.0,a1,a2);}vec3 efit(vec3 x,vec3 a1,vec3 a2,vec3 b1,vec3 b2){return b1+((x-a1)*(b2-b1))/(a2-a1);}vec3 fit(vec3 x,vec3 a1,vec3 a2,vec3 b1,vec3 b2){return clamp(efit(x,a1,a2,b1,b2),min(b1,b2),max(b1,b2));}vec3 fit01(vec3 x,vec3 a1,vec3 a2){return fit(x,vec3(0.0),vec3(1.0),a1,a2);}vec3 fit10(vec3 x,vec3 a1,vec3 a2){return fit(x,vec3(1.0),vec3(0.0),a1,a2);}vec3 fit11(vec3 x,vec3 a1,vec3 a2){return fit(x,vec3(-1.0),vec3(1.0),a1,a2);}",d3=`float ca_linterp(float t){return clamp(1.0-abs(2.0*t-1.0),0.0,1.0);}float ca_remap(float t,float a,float b){return clamp((t-a)/(b-a),0.0,1.0);}vec2 ca_barrelDistortion(vec2 coord,float amt){vec2 cc=coord-0.5;float dist=dot(cc,cc);return coord+cc*dist*amt;}vec4 ca_spectrum_offset(float t){vec4 ret;float lo=step(t,0.5);float hi=1.0-lo;float w=ca_linterp(ca_remap(t,1.0/6.0,5.0/6.0));ret=vec4(lo,1.0,hi,1.0)*vec4(1.0-w,w,1.0-w,1.0);return pow(ret,vec4(1.0/2.2));}
 #ifndef CA_ITERATIONS
 const int CA_ITERATIONS=5;
 #endif
@@ -7292,7 +7306,7 @@ fi.alt="";fi.draggable=!1;fc.appendChild(fi);fc.appendChild(fcap);fc.appendChild
 X.SCK.forEach(function(k,j){var im=new Image();im.src="/shuhei/igloo/assets/fig-"+k+".webp";var d=mk("button","ig-pbf-dt","");d.type="button";d.setAttribute("aria-label",String(j+1));d.onclick=function(){fset(j);frst()};fd.appendChild(d)});
 function fset(j){fk=(j+X.SCK.length)%X.SCK.length;fi.classList.remove("in");void fi.offsetWidth;fi.src="/shuhei/igloo/assets/fig-"+X.SCK[fk]+".webp";fi.classList.add("in");fcap.textContent=ph[fk]||"";Array.prototype.forEach.call(fd.children,function(d,m){d.classList.toggle("on",m===fk)})}
 function frst(){clearInterval(ft);ft=setInterval(function(){if(root.classList.contains("on"))fset(fk+1)},4200)}
-var FB={es:"Hola, soy Shuhei. Doy clases de japonés, traduzco y ayudo con trámites y gestiones en Japón.",fr:"Bonjour, je suis Shuhei. Je donne des cours de japonais, je traduis et je vous aide dans vos démarches au Japon.",ja:"こんにちは、しゅうへいです。日本語のレッスン、通訳・翻訳、手続きのサポートをしています。",en:"Hello, I am Shuhei. I teach Japanese, translate and help with paperwork and errands in Japan."};var bk=mk("div","ig-pbf-bk",FB[lg]||FB.en);fc.appendChild(bk);fc.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))return;fc.classList.toggle("fl")});fset(0);frst();bd.appendChild(fc);
+var FB={es:"Hola, soy Shuhei. Doy clases de japonés, traduzco y ayudo con trámites y gestiones en Japón.",fr:"Bonjour, je suis Shuhei. Je donne des cours de japonais, je traduis et je vous aide dans vos démarches au Japon.",ja:"こんにちは、しゅうへいです。フランス語とスペイン語を日本語で教えています。お子さまのレッスンもご相談ください。",en:"Hello, I am Shuhei. I teach Japanese, translate and help with paperwork and errands in Japan."};var bk=mk("div","ig-pbf-bk",FB[lg]||FB.en);fc.appendChild(bk);fc.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))return;fc.classList.toggle("fl")});fset(0);frst();bd.appendChild(fc);
 root.appendChild(bd);document.body.appendChild(root);
 var st=document.createElement("style");
 st.textContent=".ig-pb{position:fixed;z-index:65;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1120px,88vw);height:min(70vh,600px);box-sizing:border-box;padding:18px 20px;display:none;overflow:auto;border-radius:22px;border:1px solid var(--tn);background:linear-gradient(120deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 35%,rgba(185,225,255,.12) 60%,rgba(255,255,255,.2));backdrop-filter:blur(28px) saturate(2);-webkit-backdrop-filter:blur(28px) saturate(2);box-shadow:0 18px 60px rgba(40,70,120,.25),inset 0 1px 1px rgba(255,255,255,.85),inset 0 0 26px rgba(190,225,255,.18);color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;animation:igpbo .55s cubic-bezier(.2,.8,.2,1)}.ig-pb.on{display:block}@keyframes igpbo{from{opacity:0;clip-path:inset(0 0 0 100%)}to{opacity:1;clip-path:inset(0 0 0 0)}}.ig-pb-h{margin:0 0 10px;font:inherit;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--tn)}.ig-pb-body{display:flex;gap:18px;height:calc(100% - 34px)}.ig-pb-body sl-tab-group{flex:1;min-width:0;height:100%}.ig-pbf{flex:none;width:min(300px,26vw);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;border-radius:16px;padding:10px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}.ig-pbf img{flex:1;min-height:0;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(30,60,110,.45))}.ig-pbf img.in{animation:igpbfi .6s ease-out}@keyframes igpbfi{from{opacity:0;transform:translateX(24px) rotateY(25deg)}to{opacity:1;transform:none}}.ig-pbf-cap{margin:0;min-height:2.6em;text-align:center;font-size:13px;line-height:1.35;color:#fff;text-shadow:0 1px 6px rgba(30,60,110,.45)}.ig-pbf-dots{display:flex;gap:6px}.ig-pbf-dt{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer}.ig-pbf-dt.on{background:#fff;box-shadow:0 0 8px #fff}sl-tab-group{--indicator-color:var(--tn);--track-color:rgba(255,255,255,.25);--track-width:2px}sl-tab::part(base){color:#dff1ff;font-size:12px;padding:8px 12px;letter-spacing:.04em}sl-tab[active]::part(base){color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.12));border-radius:12px;box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}sl-tab-panel{--padding:0 0 0 22px}sl-tab-panel::part(base){padding:0 0 0 22px;display:grid;grid-template-columns:1fr;gap:12px;align-items:start}sl-tab::part(base){white-space:normal;text-align:left;width:230px;font-size:14px;padding:14px}sl-tab-group::part(tabs){overflow:auto}sl-details{--sl-panel-background-color:transparent;margin:0;--sl-panel-border-color:rgba(255,255,255,.3);--sl-border-radius-medium:12px;}sl-details::part(base){background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 55%,rgba(210,235,255,.2));border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 4px 14px rgba(40,70,120,.12);backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8)}sl-details::part(header){background:transparent;padding:12px 16px}sl-details::part(summary){color:#fff;text-shadow:0 1px 6px rgba(30,60,110,.45);font-weight:700;font-size:13px;line-height:1.4}sl-details[open]::part(summary){color:#fff}sl-details::part(content){color:#fff;padding:0 16px 8px}.ig-pb-a{margin:0 0 8px;font-size:14px;line-height:1.65;color:#fff;text-shadow:0 1px 6px rgba(30,60,110,.45)}/* tarjeta con brillo: idea de Glowing Card (animata.design, MIT), en CSS puro */sl-details::part(base){border:2px solid transparent;border-radius:18px;background:linear-gradient(135deg,rgba(12,28,58,.62),rgba(20,44,84,.42)) padding-box,linear-gradient(90deg,var(--tn),#bff0ff,var(--tn)) border-box;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 10px 28px rgba(10,24,52,.35);transition:box-shadow .5s ease,filter .5s ease,transform .5s ease}sl-details:hover::part(base){box-shadow:0 0 24px var(--tn),0 10px 28px rgba(10,24,52,.35);filter:brightness(1.22);transform:translateY(-2px)}sl-details[open]::part(base){box-shadow:0 0 16px var(--tn),0 10px 28px rgba(10,24,52,.35)}@media(prefers-reduced-motion:reduce){sl-details::part(base){transition:none}}/* tarjeta que gira: idea de Flip Card (animata.design, MIT), en CSS puro */.ig-pbf{position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .6s ease-out}.ig-pbf>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}.ig-pbf:hover,.ig-pbf.fl{transform:perspective(1000px) rotateY(180deg)}.ig-pbf-bk{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;font-size:15px;line-height:1.7;color:#fff;border-radius:16px;background:linear-gradient(160deg,rgba(12,28,58,.7),rgba(30,64,110,.5));border:1px solid rgba(255,255,255,.4)}@media(prefers-reduced-motion:reduce){.ig-pbf{transition:none}}@media(max-width:899px){.ig-pbf{display:none}.ig-pb{top:auto;bottom:70px;transform:translateX(-50%);width:calc(100vw - 20px);height:62vh}sl-tab-panel::part(base){grid-template-columns:1fr}sl-tab::part(base){width:110px;font-size:11px;padding:8px}}";document.head.appendChild(st);loadSl()}

@@ -13,13 +13,13 @@ const FUENTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><lin
 const CSS_UI = ':root{--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace}'
 let fragmentoIgloo = null
 try { ({ fragmentoIgloo } = await import('./shuhei-igloo.mjs')) } catch (e) { console.warn('shuhei: igloo aun no disponible, portadas solo HTML') }
-import { UI, PAGINAS, RAIZ, LINE_URL, WA_NUMERO } from './shuhei-contenido.mjs'
+import { UI, PAGINAS, RAIZ, LINE_URL, WA_NUMERO, IG_URL } from './shuhei-contenido.mjs'
 import { generarReserva } from './shuhei-reserva.mjs'
 import { escribir as escribirIA } from './shuhei-ai.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const HOY = '2026-12-16'
+const HOY = '2026-12-24'
 const FOTO = '/shuhei/foto/shuhei.jpg'
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const url = (slug) => `${BASE}/shuhei/${slug ? slug + '/' : ''}`
@@ -87,6 +87,9 @@ footer{padding:32px 0 96px;color:var(--muted);font-size:14px}footer a{color:var(
 .selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:8px}
 .selector .card b{font-size:1.75rem}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.yen{font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1.5}.nota-t{margin-top:20px!important}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.indice a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:9999px;text-decoration:none;color:var(--ink);background:var(--card)}.indice a:hover{border-color:var(--coral)}
+section.bloque h3{font-weight:500;font-size:1.25rem;color:var(--ink);margin:40px 0 8px;scroll-margin-top:120px}
 
 /* Formato único (referencia igloo.inc): gris azulado, vidrio, tipografía mono en etiquetas. Un acento por idioma (design-md: ja=notion, es=claude, en=intercom, fr=airbnb). */
 :root{--canvas:#e9edf1;--soft:#dde3e9;--card:rgba(255,255,255,.55);--strong:#cfd7df;--ink:#141413;--body:#2b2f33;--muted:#56616b;--line:#c3ccd5;--dark:#141a20;--dark2:#232c35;--ondark:#eef2f5;--ondark2:#9fabb7;--mono:ui-monospace,"IBM Plex Mono",Menlo,monospace;--serif:var(--sans);--coral:#cc785c;--coral-d:#a9583e}
@@ -154,7 +157,7 @@ function jsonld(p, ui) {
   }
   const grafo = [persona]
   if (!p.raiz) {
-    grafo.push({ '@type': 'Service', name: p.h1, description: p.desc, inLanguage: p.lang, provider: { '@id': persona['@id'] }, url: p.url })
+    grafo.push({ '@type': 'Service', name: p.h1, description: p.desc, inLanguage: p.lang, provider: { '@id': persona['@id'] }, url: p.url, ...(p.tarifa ? { serviceType: '子ども向けフランス語・スペイン語個人レッスン', areaServed: { '@type': 'Country', name: 'Japan' }, audience: { '@type': 'EducationalAudience', educationalRole: 'student' }, offers: [{ '@type': 'Offer', name: 'オンライン 1時間', price: '20000', priceCurrency: 'JPY' }, { '@type': 'Offer', name: '対面 1時間（交通費別）', price: '30000', priceCurrency: 'JPY' }] } : {}) })
     if (p.faq?.length) grafo.push({ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   }
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo })}</script>`
@@ -165,9 +168,9 @@ const cabecera = (ui, lang) => `<header class="top"><div class="wrap">
 <nav class="lang" aria-label="Languages">${['ja', 'es', 'en', 'fr'].map((l) => `<a href="/shuhei/${l}/" hreflang="${l}"${l === lang ? ' aria-current="page"' : ''}>${ETIQ[l]}</a>`).join('')}</nav>
 </div></header>`
 
-const contacto = (ui, tema) => `<section class="contacto" id="contacto"><div class="wrap">
+const contacto = (ui, tema, waLibre) => `<section class="contacto" id="contacto"><div class="wrap">
 <h2>${esc(ui.contacto)}</h2><p>${esc(ui.contactoP)}</p>
-<div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${wa(ui.waTexto + tema)}" rel="noopener">${esc(ui.wa)}</a></div>
+<div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${wa(waLibre || ui.waTexto + tema)}" rel="noopener">${esc(ui.wa)}</a>${IG_URL ? `<a class="btn ghost" href="${IG_URL}" rel="noopener">Instagram</a>` : ''}</div>
 </div></section>`
 
 const pie = (ui) => `<footer><div class="wrap">${esc(ui.pie)} <a href="/">${esc(ui.pieEnlace)}</a></div></footer>
@@ -180,6 +183,10 @@ function bloquesHTML(blocks) {
 }
 
 const faqHTML = (ui, faq) => faq?.length ? `<section class="bloque"><div class="wrap"><h2>${esc(ui.preguntas)}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>` : ''
+
+// Página de padres: tabla de precios y preguntas agrupadas con índice (mismos componentes que el resto).
+const tarifaHTML = (t) => t ? `<section class="bloque" id="ryokin-hyo"><div class="wrap"><h2>${esc(t.h)}</h2><ul class="cred">${t.filas.map(([a, b]) => `<li>${esc(a)}<br><b class="yen">${esc(b)}</b></li>`).join('')}</ul><p class="nota-t">${esc(t.nota)}</p></div></section>` : ''
+const gruposHTML = (p) => `<section class="bloque" id="shitsumon"><div class="wrap"><h2>${esc(p.faqTitulo)}</h2><nav class="indice" aria-label="${esc(p.faqTitulo)}">${p.grupos.map((g) => `<a href="#${g.id}">${esc(g.t)}</a>`).join('')}</nav>${p.grupos.map((g) => `<h3 id="${g.id}">${esc(g.t)}</h3>${g.qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`).join('')}</div></section>`
 
 function escribir(slug, html) {
   const dir = join(root, 'public', 'shuhei', slug)
@@ -195,17 +202,17 @@ function pagina(p) {
   const hijas = PAGINAS.filter((x) => x.lang === p.lang && !x.hub)
   const lista = p.hub ? hijas : hermanas
   const tarjetas = lista.length ? `<section class="bloque"><div class="wrap"><h2>${esc(p.hub ? ui.servicios : ui.otros)}</h2><div class="cards">${lista.map((x) => `<a class="card" href="/shuhei/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.desc.split(/[。.]/)[0])}</span></a>`).join('')}</div></div></section>` : ''
-  const hero = `<section class="hero hero-ig"><div class="wrap"><p class="et">${esc(ui.nombre)} · ${ETIQ[p.lang]}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="#contacto">${esc(ui.contacto.split('.')[0])}</a></div></div></section>`
+  const hero = `<section class="hero hero-ig"><div class="wrap"><p class="et">${esc(ui.nombre)} · ${ETIQ[p.lang]}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="cta"><a class="btn primary" href="${LINE_URL}" rel="noopener">${esc(ui.line)}</a><a class="btn ghost" href="${p.wa ? wa(p.wa) : '#contacto'}">${esc(p.wa ? ui.wa : ui.contacto.split('.')[0])}</a></div></div></section>`
   const html = `${head(p)}
 <body>
 ${cabecera(ui, p.lang)}
 <main>
 ${hero}
 ${bloquesHTML(p.blocks)}
-${tarjetas}
-${faqHTML(ui, p.faq)}
+${tarifaHTML(p.tarifa)}
+${p.grupos ? gruposHTML(p) + '\n' + credenciales(ui) + '\n' + tarjetas : tarjetas + '\n' + faqHTML(ui, p.faq)}
 </main>
-${contacto(ui, p.h1)}
+${contacto(ui, p.h1, p.wa)}
 ${pie(ui)}
 </body></html>
 `

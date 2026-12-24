@@ -143,7 +143,7 @@ const paginas = [
   // Shuhei (idiomas, japonés nativo): HTML estático de scripts/shuhei.mjs (16-12-2026).
   { loc: '/shuhei', priority: '0.9', changefreq: 'weekly', v7: 'shuhei' },
   ...['ai/ja.txt','ai/es.txt','ai/fr.txt','ai/en.txt','llms.txt','llms-full.txt'].map((c) => ({ loc: `/shuhei/${c}`, priority: '0.5', changefreq: 'monthly', v7: 'shuhei' })),
-  ...['ja','es','en','fr','ja/reserva','es/reserva','en/reserva','fr/reserva','ja/furansugo-lesson','ja/supeingo-lesson','ja/eigo-toeic-lesson','ja/online-taimen-lesson','ja/tsuyaku-honyaku','ja/gaikokujin-sapoto','es/clases-de-japones','es/traductor-interprete-japones','es/acompanante-tramites-japon','es/para-empresas-y-agencias','en/japanese-conversation-lessons','en/interpreter-translator-japan','en/paperwork-and-errands-japan','fr/cours-de-japonais','fr/interprete-traducteur-japon'].map((c) => ({ loc: `/shuhei/${c}`, priority: '0.8', changefreq: 'monthly', v7: 'shuhei' })),
+  ...['ja','es','en','fr','ja/reserva','es/reserva','en/reserva','fr/reserva','ja/kodomo-furansugo','ja/furansugo-lesson','ja/supeingo-lesson','ja/eigo-toeic-lesson','ja/online-taimen-lesson','ja/tsuyaku-honyaku','ja/gaikokujin-sapoto','es/clases-de-japones','es/traductor-interprete-japones','es/acompanante-tramites-japon','es/para-empresas-y-agencias','en/japanese-conversation-lessons','en/interpreter-translator-japan','en/paperwork-and-errands-japan','fr/cours-de-japonais','fr/interprete-traducteur-japon'].map((c) => ({ loc: `/shuhei/${c}`, priority: '0.8', changefreq: 'monthly', v7: 'shuhei' })),
   // Ferhat, guía turco: HTML estático de scripts/turkce.mjs, sin traducciones (sin hreflang).
   { loc: '/tr', priority: '1.0', changefreq: 'weekly', v7: 'turkce' },
   ...['kyoto', 'osaka', 'nara', 'kobe', 'himeji', 'japonya-vize', 'helal-yemek-cami', 'osakadan-kyotoya-ulasim', 'kansai-havalimani-ulasim', 'japonya-gezi-plani', 'turkce-rehber-japonya', 'japonya-ne-zaman-gidilir', 'japonya-oncesi-bilinmesi-gerekenler', 'kyoto-bir-gunde', 'osaka-bir-gunde', 'tokyodan-kyotoya', 'japonya-balayi', 'japonya-aile-cocuk', 'kyoto-helal-restoranlar', 'osaka-helal-restoranlar', 'japonyada-namaz-vakitleri-ve-mescitler', 'ramazanda-japonya', 'japonya-balayi-7-gun', 'turkiyeden-japonyaya-ucus', 'japonya-butce-hesabi', 'kyoto-kimono-kiralama', 'seyahat-acenteleri-icin-turkce-rehber-japonya', 'turkish-speaking-guide-japan'].map((c) => ({ loc: `/tr/${c}`, priority: '0.85', changefreq: 'monthly', v7: 'turkce' })),
@@ -325,7 +325,7 @@ const V7 = {
 const HOY = new Date().toISOString().slice(0, 10)
 const FUENTE = {
   portada: ['src/v7/contenido.ts', 'src/v7/PaginaGuia.tsx'], tony: ['src/v7/contenido.ts', 'src/v7/PaginaGuia.tsx'], larion: ['src/v7/contenido.ts', 'src/v7/PaginaGuia.tsx'],
-  shuhei: ['scripts/shuhei.mjs', 'scripts/shuhei-contenido.mjs'],
+  shuhei: ['scripts/shuhei.mjs', 'scripts/shuhei-contenido.mjs', 'scripts/shuhei-padres.mjs'],
   turkce: ['scripts/turkce.mjs', 'scripts/turkce-cevaplar-yeni.mjs', 'scripts/turkce-cevaplar-musluman.mjs'],
   leyendas: ['scripts/leyendas.mjs', 'scripts/leyendas.src.html', 'scripts/leyendas-en.mjs', 'scripts/legends.src.html', 'scripts/leyendas-ar.mjs', 'scripts/asatir.src.html', 'scripts/leyendas-expedientes.mjs', 'scripts/leyendas-sub-textos.mjs', 'scripts/leyendas-fotos.json'],
   leyendasTerror: ['scripts/leyendas-terror.mjs', 'scripts/leyendas-terror-ar.mjs', 'scripts/leyendas-expedientes.mjs', 'scripts/leyendas-sub-textos.mjs'],

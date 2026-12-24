@@ -111,7 +111,7 @@ Se puede practicar conversación y lectura para exámenes. Indica el tipo de exa
 - Por favor, ayúdame: tengo un examen de japonés, ¿hay clases de refuerzo?
 
 ## precio
-Las clases cuestan 6.000 yenes por hora (online o presencial). Traducción, interpretación y acompañamiento dependen de la tarea (tiempo, lugar) y se acuerdan antes de empezar.
+Las clases de japonés cuestan 6.000 yenes por hora (online o presencial); las de francés, español e inglés, 20.000 yenes por hora online y 30.000 en persona, transporte aparte. Traducción, interpretación y acompañamiento dependen de la tarea (tiempo, lugar) y se acuerdan antes de empezar.
 
 - ¿Cuánto cuesta una clase?
 - ¿Cuál es el precio por hora?
@@ -2754,7 +2754,7 @@ Para un viaje a Japón basta con frases útiles: saludos, comida, transporte y c
 - Por favor, ayúdame: clase corta de japonés antes de mi viaje
 
 ## es10-japonesa-aprender-espanol
-Si eres japonés/a y quieres aprender español, lo más eficaz es practicar con alguien que haya pasado por el mismo proceso. Shuhei es japonés/a nativo/a con nivel B2 de español tras unos 2 meses, y ofrece traducción e interpretación y acompañamiento. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
+Si eres japonés/a y quieres aprender español, lo más eficaz es practicar con alguien que haya pasado por el mismo proceso. Shuhei es japonés/a nativo/a con nivel B2 de español, y ofrece traducción e interpretación y acompañamiento. Escribe por LINE https://line.me/ti/p/HVsSYrtFPd y se confirma.
 
 - 日本人がスペイン語を勉強するには、どうしたらいいですか? en español
 - Soy japonés y quiero aprender español, ¿cómo empiezo?

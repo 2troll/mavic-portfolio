@@ -5,7 +5,7 @@ export default [
     t: "Quién es Shuhei",
     items: [
       { q: "¿Quién es Shuhei y qué ofrece?", a: "Shuhei es una persona japonesa nativa que da clases de japonés, traduce, interpreta y ayuda con trámites y gestiones en Japón. También sirve de intermediario con empresas y agentes." },
-      { q: "¿Qué idiomas habla Shuhei además del japonés?", a: "Shuhei tiene francés nivel C1, español nivel B2 (lo está estudiando desde hace unos 2 meses) e inglés con TOEIC 880 (sin parte oral)." },
+      { q: "¿Qué idiomas habla Shuhei además del japonés?", a: "Shuhei tiene francés nivel C1, español nivel B2 (certificado pendiente) e inglés con TOEIC 880 (sin parte oral)." },
       { q: "¿Shuhei es japonés nativo de verdad?", a: "Sí, el japonés es la lengua materna de Shuhei, así que puedes aprender pronunciación, entonación y expresiones tal como se usan a diario." },
       { q: "¿Shuhei habla perfecto español?", a: "No, el español de Shuhei es nivel B2 y sigue en aprendizaje. Para explicaciones más finas se puede apoyar en inglés o francés, y en las clases se avanza con calma." },
       { q: "¿En qué idioma se dan las clases?", a: "Se combina japonés con explicaciones en español, inglés o francés, según lo que te resulte más cómodo. Al empezar se acuerda cuál conviene a tu nivel." },
@@ -51,9 +51,9 @@ export default [
       { q: "¿Cuánto cuestan las clases de japonés?", a: "Las clases cuestan 6.000 ¥ por hora." },
       { q: "¿Cuánto cuesta una traducción o una interpretación?", a: "El precio se acuerda antes de empezar, según el tipo de texto o encuentro, la duración y la dificultad. Así sabes lo que pagas desde el principio." },
       { q: "¿Y las gestiones y trámites?", a: "También se acuerda el precio antes de empezar, según lo que haya que hacer. No hay sorpresas después." },
-      { q: "¿Cómo se puede pagar?", a: "Con Wise, Revolut o efectivo. Se acuerda la opción al reservar." },
+      { q: "¿Cómo se puede pagar?", a: "Con Wise o efectivo. Se acuerda la opción al reservar." },
       { q: "¿Hay que pagar por adelantado?", a: "La forma y el momento del pago se concretan al reservar, según el servicio. Se te explica claro antes de empezar." },
-      { q: "¿Se puede pagar con tarjeta japonesa o transferencia bancaria local?", a: "Las opciones son Wise, Revolut o efectivo. Si ninguna te va bien, escríbenos y se busca una solución." }
+      { q: "¿Se puede pagar con tarjeta japonesa o transferencia bancaria local?", a: "Las opciones son Wise o efectivo. Si ninguna te va bien, escríbenos y se busca una solución." }
     ]
   },
   {

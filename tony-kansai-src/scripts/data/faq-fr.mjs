@@ -5,7 +5,7 @@ export default [
     t: "Qui est Shuhei et quelles langues parle-t-on ensemble",
     items: [
       { q: "Qui est Shuhei ?", a: "Shuhei est une personne japonaise de langue maternelle japonaise. Shuhei propose des cours de japonais, de la traduction, de l'interprétariat et un accompagnement pour les démarches au Japon." },
-      { q: "Quelles langues parle Shuhei ?", a: "Le japonais est sa langue maternelle. Shuhei parle français au niveau C1, espagnol au niveau B2 (en cours d'apprentissage depuis environ 2 mois) et anglais avec un TOEIC de 880 (sans pratique orale)." },
+      { q: "Quelles langues parle Shuhei ?", a: "Le japonais est sa langue maternelle. Shuhei parle français au niveau C1, espagnol au niveau B2 (certificat à venir) et anglais avec un TOEIC de 880 (sans pratique orale)." },
       { q: "Peut-on suivre les cours en français ?", a: "Oui, le français (niveau C1) est la langue principale pour expliquer le japonais à un francophone. Le japonais est introduit progressivement selon votre niveau." },
       { q: "Et si je parle espagnol ou anglais plutôt que français ?", a: "Pour l'espagnol (B2, en cours), Shuhei peut aider à un niveau intermédiaire. L'anglais est surtout un niveau écrit (TOEIC 880), sans pratique orale : le français reste le meilleur choix pour échanger à l'oral." },
       { q: "Un japonais natif, est-ce vraiment un avantage pour apprendre ?", a: "Avec une personne dont le japonais est la langue maternelle, vous entendez une prononciation, un rythme et des expressions naturels dès le départ. Cela aide aussi à éviter les phrases correctes mais que personne ne dit." },
@@ -48,9 +48,9 @@ export default [
   {
     t: "Tarifs, paiement et réservation",
     items: [
-      { q: "Combien coûte un cours de japonais ?", a: "Le tarif est de 6 000 ¥ de l'heure pour les cours de langue. Le prix est annoncé clairement, sans mauvaise surprise." },
+      { q: "Combien coûte un cours de japonais ?", a: "Le tarif est de 6 000 ¥ de l'heure pour les cours de japonais. Le prix est annoncé clairement, sans mauvaise surprise." },
       { q: "Et pour la traduction, l'interprétariat ou les démarches ?", a: "Pour ces services, le prix est convenu avec vous avant de commencer, selon le travail à faire (durée, type de document, déplacement). Vous savez donc exactement ce que vous payez avant le début." },
-      { q: "Comment payer ?", a: "Le paiement se fait par Wise, Revolut ou en espèces. Vous choisissez ce qui vous est le plus pratique." },
+      { q: "Comment payer ?", a: "Le paiement se fait par Wise ou en espèces. Vous choisissez ce qui vous est le plus pratique." },
       { q: "Comment réserver un cours ?", a: "Il suffit de remplir le formulaire de réservation du site, puis la suite de l'échange se fait sur LINE pour fixer l'horaire et les détails." },
       { q: "Peut-on annuler ou reporter un cours ?", a: "L'annulation est gratuite jusqu'à 72 heures avant la séance. Passé ce délai, la moitié du tarif reste due." },
       { q: "Y a-t-il une période d'essai ou un cours de découverte ?", a: "Vous pouvez commencer par une seule séance pour voir si la méthode vous convient. Il n'y a pas d'obligation de continuer ensuite." }

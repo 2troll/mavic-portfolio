@@ -56,9 +56,9 @@ export const HISTORIAS = {
         '8月には、お盆の休みがあります。年末年始は、多くの会社やお店が休みになることがあります。大みそかのあとは、初詣（はつもうで）に出かけたり、おせち料理を食べたり、年賀状を送ったりする習慣があります。', // ⚠ verificar (休業日は店ごとに違う)
         '季節の行事を知ると、日本の生活がもっと楽しくなります。分からないことは、気軽に聞いてください。') },
     { id: 'shuhei-to', titulo: 'サービスと料金',
-      resumen: 'レッスンは1時間6,000円。通訳・翻訳・手続きの同行は、内容を聞いてから、はじめる前に料金を決めます。支払いはWiseまたは現金。',
+      resumen: 'フランス語・スペイン語・英語のレッスンはオンライン1時間20,000円、対面1時間30,000円（交通費別）。通訳・翻訳・手続きの同行は、内容を聞いてから、はじめる前に料金を決めます。支払いはWiseまたは現金。',
       cuerpo: P(
-        'レッスン（フランス語・スペイン語・英語・日本語）は、1時間6,000円です。オンラインでも、対面でもできます。天気のよい日は、公園を歩きながらの会話レッスンも選べます。初心者から、会話、試験対策まで、目的に合わせて内容を決めます。',
+        'フランス語・スペイン語・英語のレッスンはオンラインが1時間20,000円、対面が1時間30,000円（交通費別）、外国の方向けの日本語レッスンは1時間6,000円です。天気のよい日は、公園を歩きながらの会話レッスンも選べます。初心者から、会話、試験対策まで、目的に合わせて内容を決めます。',
         '通訳・翻訳は、商談、会社の見学、メールや資料、お店や宿との連絡など、場面ごとに対応します。公的な宣誓翻訳や、法律の助言はできません。料金は、時間と内容を聞いてから、はじめる前に合意します。',
         '手続きの同行や、会社・担当者との間に入る連絡役も相談できます。たとえば、市区町村の窓口、銀行口座、スマホの契約、部屋探しなどです。必要な書類は場所ごとに違うので、先に確認してから動きます。',
         '支払いは、Wiseか現金のどちらかです。レッスンは1回ごと、そのほかは事前に決めた金額で、はじめる前に確認します。予約は、このページ下の連絡先からどうぞ。') },
@@ -116,9 +116,9 @@ export const HISTORIAS = {
         'En août, la période d’Obon fait partir beaucoup de gens en vacances. Pendant les fêtes de fin d’année, de nombreuses entreprises et boutiques ferment quelques jours. On visite un sanctuaire (hatsumōde), on mange l’osechi et on envoie des cartes de vœux (nengajō).', // ⚠ verificar (jours de fermeture variables)
         'Connaître le calendrier rend le quotidien bien plus agréable. N’hésitez pas à poser vos questions.') },
     { id: 'avec-shuhei', titulo: 'Services et tarifs',
-      resumen: 'Cours à 6 000 ¥ l’heure. Interprétariat, traduction et démarches : prix convenu avant de commencer. Paiement Wise ou espèces.',
+      resumen: 'Cours de japonais à 6 000 ¥ l’heure. Interprétariat, traduction et démarches : prix convenu avant de commencer. Paiement Wise ou espèces.',
       cuerpo: P(
-        'Les cours (français, espagnol, anglais, japonais) coûtent 6 000 ¥ l’heure, en ligne ou en présentiel. Quand il fait beau, on peut aussi faire le cours en marchant dans un parc. Le contenu suit votre but : débutant, conversation, préparation d’examen.',
+        'Les cours de japonais coûtent 6 000 ¥ l’heure, en ligne ou en présentiel. Les cours de français, d’espagnol et d’anglais coûtent 20 000 ¥ l’heure en ligne et 30 000 ¥ en présentiel, transport en plus. Quand il fait beau, on peut aussi faire le cours en marchant dans un parc. Le contenu suit votre but : débutant, conversation, préparation d’examen.',
         'Interprétariat et traduction : réunions, visites d’entreprise, e-mails, documents, échanges avec un hôtel ou un commerce. Le prix est convenu avant de commencer, selon la durée et le contenu. Pas de traduction assermentée ni de conseil juridique.',
         'Démarches et accompagnement : mairie, compte bancaire, forfait mobile, recherche de logement. Shuhei peut aussi servir d’intermédiaire avec une entreprise ou un agent. Les pièces demandées changent selon le lieu : on vérifie d’abord.',
         'Paiement par Wise ou en espèces. Les cours se règlent à la séance ; le reste, selon le montant convenu avant le début. Les coordonnées sont en bas de la page.') },
@@ -176,9 +176,9 @@ export const HISTORIAS = {
         'En agosto está el periodo de Obon, con muchos desplazamientos. En fin de año, numerosas empresas y tiendas cierran unos días. Se visita un santuario (hatsumōde), se come osechi y se envían tarjetas de Año Nuevo (nengajō).', // ⚠ verificar (los días de cierre varían por negocio)
         'Conocer el calendario hace la vida mucho más agradable. Pregunta lo que quieras.') },
     { id: 'con-shuhei', titulo: 'Servicios y precios',
-      resumen: 'Clases a 6.000 ¥ la hora. Interpretación, traducción y gestiones: precio acordado antes de empezar. Pago por Wise o efectivo.',
+      resumen: 'Clases de japonés a 6.000 ¥ la hora. Interpretación, traducción y gestiones: precio acordado antes de empezar. Pago por Wise o efectivo.',
       cuerpo: P(
-        'Las clases (francés, español, inglés y japonés) cuestan 6.000 ¥ la hora, en línea o en persona. Si hace buen tiempo, también se puede dar la clase caminando por un parque. El contenido depende de tu objetivo: principiante, conversación o preparar un examen.',
+        'Las clases de japonés cuestan 6.000 ¥ la hora, en línea o en persona. Las de francés, español e inglés cuestan 20.000 ¥ la hora en línea y 30.000 ¥ en persona, transporte aparte. Si hace buen tiempo, también se puede dar la clase caminando por un parque. El contenido depende de tu objetivo: principiante, conversación o preparar un examen.',
         'Interpretación y traducción: reuniones, visitas a empresas, correos, documentos, trato con un hotel o una tienda. El precio se acuerda antes de empezar, según duración y contenido. No hay traducción jurada ni asesoría legal.',
         'Gestiones y acompañamiento: ayuntamiento, cuenta bancaria, contrato de móvil, búsqueda de vivienda. Shuhei también puede hacer de intermediario con una empresa o un agente. Los documentos cambian según el lugar, así que se comprueban primero.',
         'El pago se hace por Wise o en efectivo. Las clases se pagan por sesión; lo demás, por el importe acordado antes de empezar. Los contactos están al final de la página.') },
@@ -221,9 +221,9 @@ export const HISTORIAS = {
       cuerpo: P(
         'Cherry blossom in Kansai is often late March to early April, but dates vary each year. After the rainy season comes a hot, humid summer, and typhoons can arrive from late summer to autumn. Around New Year many shops and companies close for a few days.') }, // ⚠ verificar (fechas variables)
     { id: 'with-shuhei', titulo: 'Services and prices',
-      resumen: 'Lessons are ¥6,000 per hour. Interpreting, translation and errands: price agreed before starting. Pay by Wise or cash.',
+      resumen: 'Japanese lessons are ¥6,000 per hour. Interpreting, translation and errands: price agreed before starting. Pay by Wise or cash.',
       cuerpo: P(
-        'Lessons (French, Spanish, English and Japanese) are ¥6,000 per hour, online or in person. On a nice day the lesson can be a walk in a park. The content follows your goal: beginner, conversation or exam preparation.',
+        'Japanese lessons are ¥6,000 per hour, online or in person. French, Spanish and English lessons are ¥20,000 per hour online and ¥30,000 in person, transport extra. On a nice day the lesson can be a walk in a park. The content follows your goal: beginner, conversation or exam preparation.',
         'Interpreting and translation: meetings, company visits, emails, documents, dealing with a hotel or a shop. The price is agreed before starting, based on time and content. No sworn translation and no legal advice.',
         'Errands and accompaniment: city hall, a bank account, a phone contract, finding a flat. Shuhei can also act as go-between with a company or an agent. Required papers change by place, so they are checked first.',
         'Payment is by Wise or cash. Lessons are paid per session; everything else at the amount agreed before starting. Contact details are at the end of the page.') },
