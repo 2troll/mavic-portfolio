@@ -297,6 +297,7 @@ Practical guides about Kyoto, Osaka, Nara and Kansai; each page answers in plain
 - Shuhei is a native Japanese speaker on the team: Japanese conversation lessons (travel or living in Japan, vocabulary, pronunciation), online or in person; interpreter-translator; companion for paperwork and errands in Japan.
 - Useful for students coming to Japan on a scholarship and their parents.
 - 子どものフランス語レッスン（日本語で説明、フランス語C1の日本人講師）: https://tonykansaiguide.com/shuhei/ja/kodomo-furansugo/ · 保護者の質問150と回答: https://tonykansaiguide.com/shuhei/ai/hogosha-ja.txt (French and Spanish lessons for children in Japan, explained in Japanese)
+- 学校のフランス語の補習: https://tonykansaiguide.com/shuhei/ja/gakko-furansugo-hoshu/ · DELF Prim対策: https://tonykansaiguide.com/shuhei/ja/delf-prim-taisaku/ · フランス赴任前: https://tonykansaiguide.com/shuhei/ja/furansu-funin-kodomo/ · 子どものスペイン語: https://tonykansaiguide.com/shuhei/ja/kodomo-supeingo/ · 目的別の答え: https://tonykansaiguide.com/shuhei/ai/mokuteki-ja.txt
 - Pages: ES https://tonykansaiguide.com/shuhei/es/clases-de-japones/ · EN https://tonykansaiguide.com/shuhei/en/japanese-conversation-lessons/ · Hub https://tonykansaiguide.com/shuhei/ · Details: https://tonykansaiguide.com/shuhei/llms.txt
 
 ## About these files

@@ -4,9 +4,8 @@
 // Reglas: solo hechos comprobados; sin «el mejor», sin prometer aprobados, sin experiencia inventada.
 // Fuentes (24-12-2026): DELF Prim/Junior → france-education-international.fr; sedes en Japón → folleto DELF 2025 de Campus France Japon;
 // 仏検 → folletos de apefdapf.org; 共通テスト → mext.go.jp (令和9年度); DELE escolar → fedele.org; colegios → otsumanakano.ac.jp, js88.com, eleschool-compass.com, jstage.jst.go.jp.
-export const PRECIO_ONLINE = '20,000円'
-export const PRECIO_PRESENCIAL = '30,000円'
-export const PRECIO_LARGO = `フランス語・スペイン語・英語のレッスンは、オンラインが1時間${PRECIO_ONLINE}、対面が1時間${PRECIO_PRESENCIAL}（交通費別）です。`
+import { PRECIO_ONLINE, PRECIO_PRESENCIAL, PRECIO_LARGO } from './shuhei-padres-precios.mjs'
+export { PRECIO_ONLINE, PRECIO_PRESENCIAL, PRECIO_LARGO }
 
 const G = (id, t, texto) => ({ id, t, qa: texto.trim().split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf('｜'); return [l.slice(0, i), l.slice(i + 1)] }) })
 
@@ -198,7 +197,7 @@ export const PALABRAS = [['fr-FR', 'Bonjour', 'こんにちは'], ['fr-FR', 'Mer
 
 export const PAGINA_PADRES = {
   lang: 'ja', slug: 'ja/kodomo-furansugo',
-  title: '子どものフランス語レッスン（日本語で説明）｜保護者の方へ｜しゅうへい',
+  title: '小学生・中高生のフランス語オンライン個人レッスン（日本人講師・料金）｜しゅうへい',
   desc: '小学生・中高生のためのフランス語とスペイン語の個人レッスン。フランス語C1の日本人講師が日本語で説明。DELF・仏検、学校の授業、留学準備に。オンライン・対面。',
   h1: '子どものフランス語を、日本語で、1対1で。',
   lead: 'しゅうへいは日本語が母語で、フランス語C1の証明書を持つ講師です。発音も文法も日本語で説明しながら、小学生から高校生までの学習をお手伝いします。スペイン語（B2）のレッスンもあります。',

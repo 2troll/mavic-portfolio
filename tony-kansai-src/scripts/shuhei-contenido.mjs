@@ -4,6 +4,7 @@
 // Hasta que Shuhei dé su propio contacto, el LINE es el de trabajo de Tony y el WhatsApp es de prueba.
 
 import { PAGINA_PADRES } from './shuhei-padres.mjs'
+import { PAGINAS_BUSQUEDA } from './shuhei-busquedas.mjs'
 
 // Instagram de Shuhei: poner aquí la URL completa cuando la dé; vacío = no sale en la web.
 export const IG_URL = ''
@@ -61,6 +62,7 @@ export const PAGINAS = [
     ],
     faq: [['料金はいくらですか？', 'フランス語・スペイン語・英語のレッスンはオンラインが1時間20,000円、対面が1時間30,000円（交通費別）、外国の方向けの日本語レッスンは1時間6,000円です。通訳・翻訳・同行などは内容（時間、場所）によって変わるため、ご相談のうえ事前にお伝えします。'], ['初心者でも大丈夫ですか？', 'はい。日本語で説明できるので、初心者の方にも向いています。'], ['対面はどこでできますか？', 'お住まいの地域に合わせて相談します。オンラインなら全国どこでも可能です。']] },
   PAGINA_PADRES,
+  ...PAGINAS_BUSQUEDA,
   { lang: 'ja', slug: 'ja/furansugo-lesson', title: 'フランス語レッスン（日本語で説明）｜しゅうへい（フランス語C1）',
     desc: 'フランス語C1の日本人講師によるレッスン。初心者の入門、旅行・日常会話、留学準備まで。日本語でていねいに説明。オンライン・対面の相談可。',
     h1: 'フランス語レッスン｜日本語で説明、実際に話せるように',

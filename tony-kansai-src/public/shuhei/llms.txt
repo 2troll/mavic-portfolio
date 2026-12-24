@@ -8,6 +8,11 @@ Languages: Japanese (native), French (C1), Spanish (B2), English (TOEIC 880). Ja
 
 - [子どものフランス語レッスン（French lessons for children, explained in Japanese）](https://tonykansaiguide.com/shuhei/ja/kodomo-furansugo/)
 - [保護者の方からの質問150（150 questions from parents in Japan, with answers, Japanese）](https://tonykansaiguide.com/shuhei/ai/hogosha-ja.txt)
+- [学校のフランス語の補習・個人指導（白百合・暁星などの中高生）](https://tonykansaiguide.com/shuhei/ja/gakko-furansugo-hoshu/): フランス語の授業がある中学・高校に通うお子さまの補習。フランス語C1の日本人講師が、教科書と定期試験に合わせて日本語で説明。1対1、オンラインは全国対応。
+- [DELF Prim対策のオンライン個人レッスン（小学生・日本人講師・料金）](https://tonykansaiguide.com/shuhei/ja/delf-prim-taisaku/): 小学生のDELF Prim（A1.1・A1・A2）を、フランス語C1の日本人講師が日本語で対策。聞く、読む、書く、話すの4科目を1対1で練習します。1時間20,000円、1回から。
+- [フランス赴任前の子どものフランス語（日本語で教える個人レッスン）](https://tonykansaiguide.com/shuhei/ja/furansu-funin-kodomo/): 家族でフランスへ赴任する前に、お子さまが学校と生活で使うフランス語を準備。フランス語C1の日本人講師が日本語で説明します。オンライン個人レッスン、1回から。
+- [子どものスペイン語オンライン個人レッスン（日本人講師・日本語で説明・料金）](https://tonykansaiguide.com/shuhei/ja/kodomo-supeingo/): 小学生から高校生のためのスペイン語。日本語が母語の講師（スペイン語B2）が、発音と文法を日本語で説明しながら1対1で教えます。サッカー留学や赴任の準備にも。
+- [目的別の答え（answers by what parents in Japan search for, Japanese）](https://tonykansaiguide.com/shuhei/ai/mokuteki-ja.txt)
 - [日本語](https://tonykansaiguide.com/shuhei/ja/)
 - [Español](https://tonykansaiguide.com/shuhei/es/)
 - [Français](https://tonykansaiguide.com/shuhei/fr/)
