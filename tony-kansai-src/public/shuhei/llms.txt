@@ -6,7 +6,8 @@ Languages: Japanese (native), French (C1), Spanish (B2), English (TOEIC 880). Ja
 
 ## Pages
 
-- [子どものフランス語レッスン（French lessons for children, explained in Japanese, 150 questions from parents）](https://tonykansaiguide.com/shuhei/ja/kodomo-furansugo/)
+- [子どものフランス語レッスン（French lessons for children, explained in Japanese）](https://tonykansaiguide.com/shuhei/ja/kodomo-furansugo/)
+- [保護者の方からの質問150（150 questions from parents in Japan, with answers, Japanese）](https://tonykansaiguide.com/shuhei/ai/hogosha-ja.txt)
 - [日本語](https://tonykansaiguide.com/shuhei/ja/)
 - [Español](https://tonykansaiguide.com/shuhei/es/)
 - [Français](https://tonykansaiguide.com/shuhei/fr/)

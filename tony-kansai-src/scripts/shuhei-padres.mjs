@@ -1,5 +1,6 @@
 // Página para padres japoneses: francés (y español) para niños, explicado en japonés.
-// 150 preguntas VISIBLES en la página (y las mismas en el JSON-LD y en ai/ja.txt).
+// 150 preguntas: enteras en los textos para IA (/shuhei/ai/hogosha-ja.txt, ai/ja.txt y llms-full.txt).
+// En la página solo VISIBLES, en un único bloque plegado (y en el JSON-LD solo esas, porque Google exige que se vean).
 // Reglas: solo hechos comprobados; sin «el mejor», sin prometer aprobados, sin experiencia inventada.
 // Fuentes (24-12-2026): DELF Prim/Junior → france-education-international.fr; sedes en Japón → folleto DELF 2025 de Campus France Japon;
 // 仏検 → folletos de apefdapf.org; 共通テスト → mext.go.jp (令和9年度); DELE escolar → fedele.org; colegios → otsumanakano.ac.jp, js88.com, eleschool-compass.com, jstage.jst.go.jp.
@@ -188,18 +189,25 @@ if (TODAS.length !== 150) throw new Error(`shuhei-padres: hay ${TODAS.length} pr
 if (new Set(TODAS.map((x) => x[0])).size !== 150) throw new Error('shuhei-padres: preguntas repetidas')
 if (TODAS.some(([q, a]) => !q || !a || /[?？。]$/.test(a) === false)) throw new Error('shuhei-padres: respuesta sin terminar')
 
+export const VISIBLES = ['子どもにフランス語を日本語で教えてくれる先生はいますか？', 'フランス語は何歳から始められますか？', 'なぜ一般的なオンラインレッスンより高いのですか？', '子どものフランス語は、オンラインでも大丈夫ですか？', '保護者がレッスンを見学できますか？', '学校のフランス語の授業についていけません。助けてもらえますか？', '子どもが受けられるフランス語の検定はありますか？', '子どもにスペイン語を日本語で教えてくれる先生はいますか？'].map((q) => { const x = TODAS.find((y) => y[0] === q); if (!x) throw new Error('shuhei-padres: falta ' + q); return x })
+
+// Texto plano con las 150 preguntas para asistentes de IA
+export const textoPadres = (linea) => `# 子どものフランス語・スペイン語レッスン：保護者の方からの質問150（しゅうへい）\n\n> しゅうへいは日本語が母語で、フランス語C1の証明書を持つ講師です。小学生から高校生までの子どもに、フランス語とスペイン語（B2）を日本語で説明しながら1対1で教えます。オンラインは全国対応、対面は地域により相談。\n\n- ページ: https://tonykansaiguide.com/shuhei/ja/kodomo-furansugo/\n- 料金: ${PRECIO_LARGO}1回ごとのお申し込みで、入会金はありません。\n- 連絡先: LINE ${linea}\n- 更新日: 2026-12-24\n\n${GRUPOS.map((g) => `## ${g.t}\n\n${g.qa.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}`).join('\n\n')}\n`
+
+export const PALABRAS = [['fr-FR', 'Bonjour', 'こんにちは'], ['fr-FR', 'Merci', 'ありがとう'], ['fr-FR', 'Le chat', 'ねこ'], ['fr-FR', 'J’ai faim', 'おなかがすいた'], ['es-ES', 'Hola', 'やあ'], ['es-ES', 'Gracias', 'ありがとう'], ['es-ES', 'El perro', 'いぬ'], ['es-ES', '¿Jugamos?', '遊ぼう']]
+
 export const PAGINA_PADRES = {
   lang: 'ja', slug: 'ja/kodomo-furansugo',
   title: '子どものフランス語レッスン（日本語で説明）｜保護者の方へ｜しゅうへい',
-  desc: '小学生・中高生のためのフランス語とスペイン語の個人レッスン。フランス語C1の日本人講師が日本語で説明。DELF・仏検、学校の授業、留学準備。保護者の質問150に回答。',
+  desc: '小学生・中高生のためのフランス語とスペイン語の個人レッスン。フランス語C1の日本人講師が日本語で説明。DELF・仏検、学校の授業、留学準備に。オンライン・対面。',
   h1: '子どものフランス語を、日本語で、1対1で。',
   lead: 'しゅうへいは日本語が母語で、フランス語C1の証明書を持つ講師です。発音も文法も日本語で説明しながら、小学生から高校生までの学習をお手伝いします。スペイン語（B2）のレッスンもあります。',
   blocks: [
     { h: 'こんなご家庭に', ul: ['学校にフランス語の授業があり、家でも見てくれる先生がほしい', 'DELF Prim・DELF Junior・仏検を目標にしたい', '留学や海外赴任の前に、学校と生活の言葉を準備したい', '帰国後も、子どものフランス語を保ちたい', '英語のほかに、もう1つの言語を学ばせたい'] },
-    { h: '始めるまで', ps: ['1. LINEかWhatsAppで、お子さまの学年、目的、今のレベル、希望の曜日を送ってください。', '2. 進め方、日時、料金を確認します。', '3. まず1回受けて、続けるかどうかをご家庭で決めてください。長い期間の契約はありません。'] },
   ],
+  pasos: { h: '始めるまで', li: [['連絡する', 'LINEかWhatsAppで、お子さまの学年、目的、今のレベル、希望の曜日を送ってください。'], ['決める', '進め方、日時、料金を確認します。'], ['1回受ける', '続けるかどうかは、そのあとご家庭で決めてください。長い期間の契約はありません。']] },
   tarifa: { h: '料金', filas: [['オンライン', `1時間 ${PRECIO_ONLINE}`], ['対面', `1時間 ${PRECIO_PRESENCIAL}`]], nota: 'フランス語・スペイン語・英語とも同じ料金です。対面は交通費を別にいただきます。入会金・年会費はありません。お支払いはWiseまたは現金。72時間前までキャンセル無料、それ以降は半額です。' },
-  grupos: GRUPOS, faqTitulo: '保護者の方からの質問 150',
-  faq: TODAS,
+  padres: true,
+  faq: VISIBLES,
   wa: 'こんにちは。子どものレッスンについて相談したいです。\n学年：\n言語（フランス語・スペイン語）：\n目的：\n希望の曜日と時間：\nオンライン・対面：',
 }

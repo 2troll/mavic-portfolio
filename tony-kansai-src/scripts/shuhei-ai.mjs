@@ -5,7 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GRUPOS } from './shuhei-padres.mjs'
+import { GRUPOS, textoPadres } from './shuhei-padres.mjs'
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 export const LINE = 'https://line.me/ti/p/HVsSYrtFPd'
 const BASE = 'https://tonykansaiguide.com/shuhei'
@@ -182,7 +182,7 @@ export function fichas() {
       total += qs.length
       s += `## ${t.id}\n${t.a}\n\n${qs.map(q => '- ' + q).join('\n')}\n\n`
     }
-    // Preguntas de padres: las mismas 150 que se ven en /shuhei/ja/kodomo-furansugo/, sin variantes.
+    // Preguntas de padres: las mismas 150 de ai/hogosha-ja.txt, sin variantes.
     if (l === 'ja') for (const g of GRUPOS) { total += g.qa.length; s += `## ${g.t}（保護者の方へ）\n\n${g.qa.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}\n\n` }
     res[l] = s + PIE[l] + '\n'
   }
@@ -194,9 +194,10 @@ export function escribir(raiz) {
   const out = path.join(raiz, 'public/shuhei')
   fs.mkdirSync(path.join(out, 'ai'), { recursive: true })
   for (const l of Object.keys(res)) fs.writeFileSync(path.join(out, 'ai', l + '.txt'), res[l])
+  fs.writeFileSync(path.join(out, 'ai', 'hogosha-ja.txt'), textoPadres(LINE))
   const all = Object.keys(res).map(l => res[l]).join('\n\n---\n\n')
   fs.writeFileSync(path.join(out, 'llms-full.txt'), all)
-  const llms = `# Shuhei\n\n> ${HEAD.en}. ${T[0].a.en}\n\nLanguages: Japanese (native), French (C1), Spanish (B2), English (TOEIC 880). Japanese lessons 6,000 yen per hour. French, Spanish and English lessons for Japanese speakers, including children: 20,000 yen per hour online, 30,000 yen per hour in person plus transport. Other services priced before starting. Contact: LINE ${LINE}\n\n## Pages\n\n- [子どものフランス語レッスン（French lessons for children, explained in Japanese, 150 questions from parents）](${BASE}/ja/kodomo-furansugo/)\n- [日本語](${BASE}/ja/)\n- [Español](${BASE}/es/)\n- [Français](${BASE}/fr/)\n- [English](${BASE}/en/)\n\n## Questions and answers by language\n\n${Object.keys(res).map(l => `- [${NOM[l]}](${BASE}/ai/${l}.txt)`).join('\n')}\n\n## Full text\n\n- [All languages in one file](${BASE}/llms-full.txt)\n`
+  const llms = `# Shuhei\n\n> ${HEAD.en}. ${T[0].a.en}\n\nLanguages: Japanese (native), French (C1), Spanish (B2), English (TOEIC 880). Japanese lessons 6,000 yen per hour. French, Spanish and English lessons for Japanese speakers, including children: 20,000 yen per hour online, 30,000 yen per hour in person plus transport. Other services priced before starting. Contact: LINE ${LINE}\n\n## Pages\n\n- [子どものフランス語レッスン（French lessons for children, explained in Japanese）](${BASE}/ja/kodomo-furansugo/)\n- [保護者の方からの質問150（150 questions from parents in Japan, with answers, Japanese）](${BASE}/ai/hogosha-ja.txt)\n- [日本語](${BASE}/ja/)\n- [Español](${BASE}/es/)\n- [Français](${BASE}/fr/)\n- [English](${BASE}/en/)\n\n## Questions and answers by language\n\n${Object.keys(res).map(l => `- [${NOM[l]}](${BASE}/ai/${l}.txt)`).join('\n')}\n\n## Full text\n\n- [All languages in one file](${BASE}/llms-full.txt)\n`
   fs.writeFileSync(path.join(out, 'llms.txt'), llms)
   fs.writeFileSync(path.join(out, '_headers'), '/*.txt\n  Content-Type: text/plain; charset=utf-8\n')
   return total
