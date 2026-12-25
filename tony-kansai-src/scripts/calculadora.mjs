@@ -14,6 +14,16 @@ import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
 const BASE = 'https://tonykansaiguide.com'
 const WA = '34665777507'
 const PRECIO = { medio: 38000, dia: 58000, max: 6 }
+// Regla de Tony (9-12-2026): primero la temporada con sus fechas y después su precio. El
+// resultado enseñaba siempre 38.000 / 58.000 en grande, también en invierno. Mismas cifras y
+// fechas que TEMPORADAS_PRECIO de la web (si cambian allí, cambiarlas aquí y en `nota`).
+const TEMPORADAS = [
+  { md: ['03-01', '04-30'], medio: 43000, dia: 65000, es: '🌸 Sakura (1 mar – 30 abr)', en: '🌸 Cherry blossom (1 Mar – 30 Apr)', ar: '🌸 الساكورا (1 مارس – 30 أبريل)' },
+  { md: ['05-01', '10-14'], medio: 38000, dia: 58000, es: '☀️ Resto del año (1 may – 14 oct)', en: '☀️ Rest of the year (1 May – 14 Oct)', ar: '☀️ باقي السنة (1 مايو – 14 أكتوبر)' },
+  { md: ['10-15', '12-12'], medio: 42000, dia: 62000, es: '🍁 Otoño (15 oct – 12 dic)', en: '🍁 Autumn (15 Oct – 12 Dec)', ar: '🍁 الخريف (15 أكتوبر – 12 ديسمبر)' },
+  { md: ['12-13', '02-28'], medio: 39999, dia: 59999, es: '❄️ Invierno (13 dic – 28 feb)', en: '❄️ Winter (13 Dec – 28 Feb)', ar: '❄️ الشتاء (13 ديسمبر – 28 فبراير)' },
+]
+const TEMP_TXT = { es: 'Temporada de vuestro viaje', en: 'Season of your trip', ar: 'موسم رحلتكم' }
 const RUTA = { es: '/es/calculadora-guia/', en: '/en/private-guide-calculator/', ar: '/ar/private-guide-calculator/' }
 
 const T = {
@@ -140,7 +150,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // 24-11-2026: la paleta «sakura empolvado» solo va en español; EN/AR siguen con la hoja de siempre.
 const CSS_ES = `:root{--f:#fdeff2;--t:#1e2a36;--g:#515b67;--b:#eccdd5;--c:#ffffff;--a:#8e3b55;--ok:#2d684c}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI","Geeza Pro","Noto Kufi Arabic",sans-serif}
-.res ul{padding-inline-start:20px}
+.res ul{padding-inline-start:20px}.temp{display:grid;gap:6px;margin:10px 0 0}.temp[hidden]{display:none}.temp label{font-size:14px;color:var(--g)}.temp select{font:600 16px/1.3 inherit;font-family:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:12px;min-height:48px;padding:0 12px;width:100%;max-width:24rem}
 a{color:inherit}.w{width:min(760px,100% - 32px);margin-inline:auto}
 header{padding:18px 0;border-bottom:1px solid var(--b)}header a{font-weight:700;text-decoration:none}
 .eti{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin:40px 0 8px}
@@ -168,7 +178,7 @@ footer{padding:30px 0 50px;color:var(--g);font-size:14px}
 .faq summary{padding-block:10px}`
 const CSS = `:root{--f:#fbfaf7;--t:#17151a;--g:#5d5a63;--b:#e4e0d8;--c:#ffffff;--a:#c8402c;--ok:#1d7a4f}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI","Geeza Pro","Noto Kufi Arabic",sans-serif}
-.res ul{padding-inline-start:20px}
+.res ul{padding-inline-start:20px}.temp{display:grid;gap:6px;margin:10px 0 0}.temp[hidden]{display:none}.temp label{font-size:14px;color:var(--g)}.temp select{font:600 16px/1.3 inherit;font-family:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:12px;min-height:48px;padding:0 12px;width:100%;max-width:24rem}
 a{color:inherit}.w{width:min(760px,100% - 32px);margin-inline:auto}
 header{padding:18px 0;border-bottom:1px solid var(--b)}header a{font-weight:700;text-decoration:none}
 .eti{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin:40px 0 8px}
@@ -234,6 +244,7 @@ ${lang === 'es' ? cabeceraEsHTML({ actual: RUTA.es, idiomas: Object.keys(RUTA).f
 <section class="res" aria-live="polite">
 <p class="eti">${esc(t.res)}</p>
 <h2 id="r-t"></h2>
+<p class="temp"><label for="r-temp">${esc(TEMP_TXT[lang])}</label><select id="r-temp">${TEMPORADAS.map((x, i) => `<option value="${i}">${esc(x[lang])}</option>`).join('')}</select></p>
 <div class="precio" id="r-p"></div>
 <ul id="r-why"></ul>
 <p class="nota" id="r-nota">${esc(t.nota)}</p>
@@ -249,6 +260,10 @@ ${lang === 'es' ? pieEsHTML({ idiomas: Object.keys(RUTA).filter((l) => l !== 'es
 (function(){
 var T=${JSON.stringify({ medio: t.medio, dia: t.dia, solo: t.solo, porque: t.porque, per: t.per, grupo: t.grupo, grande: t.grande, msg: t.msg, labels: t.labels, d: t.d, who: t.who, want: t.want })};
 var P=${JSON.stringify(PRECIO)},WA="${WA}",lang="${lang}";
+var S=${JSON.stringify(TEMPORADAS.map((x) => ({ md: x.md, medio: x.medio, dia: x.dia, txt: x[lang] })))},temp=document.getElementById('r-temp');
+var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit'}).format(new Date());
+S.forEach(function(x,i){var a=x.md[0],b=x.md[1];if(a<=b?hoy>=a&&hoy<=b:hoy>=a||hoy<=b)temp.value=String(i)});
+temp.addEventListener('change',function(){calc()});
 var f=document.getElementById('calc'),pers=document.getElementById('pers'),n=2;
 var yen=function(v){return '<bdi dir="ltr">¥'+Math.round(v).toLocaleString(lang==='es'?'es-ES':'en-US')+'</bdi>'};
 document.querySelectorAll('[data-n]').forEach(function(b){b.addEventListener('click',function(){n=Math.max(1,Math.min(20,n+Number(b.dataset.n)));pers.textContent=n;calc()})});
@@ -267,10 +282,11 @@ function calc(){
   document.getElementById('r-t').textContent=T[tipo];
   var p=document.getElementById('r-p'),solo=document.getElementById('r-solo');
   if(tipo==='solo'){p.innerHTML='';solo.hidden=false}
-  else{solo.hidden=true;var g=P[tipo];
+  else{solo.hidden=true;var g=S[Number(temp.value)][tipo];
     p.innerHTML=n>P.max?'<span>'+T.grande+'</span>':'<b>'+yen(g/n)+'</b><span>'+T.per+' · '+yen(g)+' '+T.grupo+'</span>'}
+  temp.parentNode.hidden=tipo==='solo'||n>P.max;
   document.getElementById('r-why').innerHTML=why.map(function(w){return '<li>'+w+'</li>'}).join('');
-  var L=T.labels,txt=T.msg+'\\n\\n'+L.dias+': '+T.d[dias]+'\\n'+L.personas+': '+n+(con.length?'\\n'+L.con+': '+con.map(function(i){return T.who[i]}).join(', '):'')+(ver.length?'\\n'+L.ver+': '+ver.map(function(i){return T.want[i]}).join(', '):'')+'\\n'+L.ruta+': '+T[tipo];
+  var L=T.labels,txt=T.msg+'\\n\\n'+L.dias+': '+T.d[dias]+'\\n'+L.personas+': '+n+(con.length?'\\n'+L.con+': '+con.map(function(i){return T.who[i]}).join(', '):'')+(ver.length?'\\n'+L.ver+': '+ver.map(function(i){return T.want[i]}).join(', '):'')+'\\n'+L.ruta+': '+T[tipo]+(tipo==='solo'?'':' · '+S[Number(temp.value)].txt);
   document.getElementById('r-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
 }
 calc();

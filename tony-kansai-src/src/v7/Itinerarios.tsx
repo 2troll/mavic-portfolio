@@ -161,11 +161,11 @@ export default function Itinerarios({ id }: { id: ItinPaginaId }) {
                   <div><h3>{et.ojo}</h3><p>{t.ojo}</p></div>
                 </div>
                 <div className="v7-itin-pie">
-                  <p className="v7-itin-precio">
+                  <div className="v7-itin-precio">
                     <span>{ETIQUETAS[lang].nombres[m.tramo]}</span>
                     <PreciosPorTemporada tramo={m.tramo} lang={lang} grupo={false} />
                     <small>{et.porGrupo}{m.viajeGuia ? ` ${et.viajeGuia}` : ''}</small>
-                  </p>
+                  </div>
                   <a className="v7-boton" href={wa(t.titulo)} target="_blank" rel="noopener noreferrer"
                     onClick={() => window.gtag?.('event', 'generate_lead', { pagina: id, ruta: i, canal: 'whatsapp_itinerario' })}>
                     {et.pedir}

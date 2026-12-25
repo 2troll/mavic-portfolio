@@ -214,8 +214,8 @@ const PAGINA_DIA: Record<string, string> = { '/es': '/es/rutas/', '/en': '/en/ro
 const PAGINA_MONTE: Record<string, string> = { '/es': '/es/montana/', '/en': '/en/hiking/', '/ar': '/ar/hiking/', '/ru': '/ru/hiking/', '/larion': '/en/hiking/' }
 /** La página de respuesta de cada ciudad, enlazada desde el texto (25-11-2026): antes
  *  solo se llegaba a ellas por el menú. Clave: ruta de la ciudad. Solo páginas de Tony. */
-const RESPUESTA_HERMANA: Record<string, { antes: string; texto: string; ruta: string }> = {
-  '/en/kyoto/': { antes: 'Travelling with children or grandparents?', texto: 'Kyoto private guide for families', ruta: '/en/kyoto-private-guide-family/' },
+const RESPUESTA_HERMANA: Record<string, { antes: string; texto: string; ruta: string; coche?: { antes: string; texto: string; ruta: string } }> = {
+  '/en/kyoto/': { antes: 'Travelling with children or grandparents?', texto: 'Kyoto private guide for families', ruta: '/en/kyoto-private-guide-family/', coche: { antes: 'Prefer to go by car?', texto: 'Kyoto private tour with car, driver and guide', ruta: '/private/kyoto-private-tour-car-driver/' } },
   '/en/osaka/': { antes: 'Staying in Osaka?', texto: 'Private guide with hotel pickup', ruta: '/en/osaka-private-guide-hotel-pickup/' },
   '/en/nara/': { antes: 'Coming from Osaka?', texto: 'Nara day trip from Osaka with a private guide', ruta: '/en/nara-day-trip-from-osaka/' },
   '/en/kobe/': { antes: 'Only one day?', texto: 'Kobe in one day with a private guide', ruta: '/en/kobe-private-guide-one-day/' },
@@ -391,7 +391,14 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
 
         {guia === 'tony' && RESPUESTA_HERMANA[`${prefijo}/${c.id}/`] && (() => {
           const h = RESPUESTA_HERMANA[`${prefijo}/${c.id}/`]
-          return <p className="v7-entradilla v7-seccion">{h.antes} <Link to={h.ruta}>{h.texto} {lang === 'ar' ? '←' : '→'}</Link></p>
+          return (
+            <div className="v7-seccion">
+              <p className="v7-entradilla">{h.antes} <Link to={h.ruta}>{h.texto} {lang === 'ar' ? '←' : '→'}</Link></p>
+              {/* 25-12-2026: la página del coche (2.348 impresiones al mes en Google, puesto 31) no
+                  tenía ni un enlace desde Kioto. <a> y no <Link>: es HTML suelto, fuera de la app. */}
+              {h.coche && <p className="v7-entradilla">{h.coche.antes} <a href={h.coche.ruta}>{h.coche.texto} →</a></p>}
+            </div>
+          )
         })()}
 
         {/* Preguntas frecuentes: las del FAQPage, sin techos ni primera persona en lo

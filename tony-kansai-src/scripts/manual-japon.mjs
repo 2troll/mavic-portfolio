@@ -287,7 +287,7 @@ const JS = `
   var f=document.getElementById('regf');
   if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var et=JSON.parse(f.getAttribute('data-et')),m=f.getAttribute('data-msg'),l=[];
     Object.keys(et).forEach(function(k){var v=(f.elements[k]&&f.elements[k].value||'').trim();if(v)l.push(et[k]+': '+v)});
-    window.open(f.getAttribute('data-wa')+'?text='+encodeURIComponent(m+(l.length?'\n'+l.join('\n'):'')),'_blank','noopener')});
+    window.open(f.getAttribute('data-wa')+'?text='+encodeURIComponent(m+(l.length?'\\n'+l.join('\\n'):'')),'_blank','noopener')});
   // Movimiento: desplazamiento suave (Lenis) y las fotos se revelan al entrar (GSAP). Nada si el usuario pide menos movimiento.
   window.addEventListener('load',function(){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap||!window.ScrollTrigger||!window.Lenis)return;
