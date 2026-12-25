@@ -280,7 +280,7 @@ function arPortada() {
 <p><a class="btn" href="${L.ar.waGenel}">اكتب لإيهاب على واتساب</a></p>`)}
 <div class="kap">
 <ul class="rozetler"><li>العربية</li><li>الفرنسية</li><li>الإنجليزية</li><li>طعام حلال</li><li>أوقات الصلاة</li><li>أنمي</li><li>بطاقات بوكيمون</li><li>عائلات</li><li>وكالات السفر</li></ul>
-<p class="cevap">إيهاب مرشد سياحي تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية والفرنسية والإنجليزية في طوكيو ومنطقة كانتو، وحول جبل فوجي، وفي شيزوكا وناغانو. يبني يومك حول ما تحبّه: الأنمي وبطاقات بوكيمون، والتسوّق، والطبيعة، مع وجبات حلال ووقفات للصلاة. السعر حسب المجموعة، على واتساب: <span dir="ltr">${WA_VISIBLE}</span>.</p>
+<p class="cevap">إيهاب مرشد سياحي تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية والفرنسية والإنجليزية في طوكيو ومنطقة كانتو، وحول جبل فوجي، وفي شيزوكا وناغانو. يبني يومك حول ما تحبّه: الأنمي وبطاقات بوكيمون، والتسوّق، والطبيعة، مع وجبات حلال ووقفات للصلاة. المرشد الخاص: 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.</p>
 <section class="guide"><div>${cartaIheb('ar')}</div><div>
 <p class="cevap">للعائلات الخليجية من قطر والإمارات والسعودية والبحرين وعُمان والكويت: سيارة خاصة مع سائق، حلال، وخصوصية تامة. <a href="/ar/tokyo/fakhira/">رحلات خاصة لعائلات الخليج ←</a></p>
 <h2>لماذا إيهاب؟</h2>
@@ -316,7 +316,7 @@ ${faqHTML(AR_FAQ_PORTADA)}
 </div>`
   return ecrire('ar/tokyo', page({ lang: 'ar', ruta: '/ar/tokyo/', alterna: 'portada',
     titre: 'مرشد سياحي عربي مسلم في طوكيو: إيهاب | جولات خاصة بالعربية',
-    desc: 'إيهاب، مرشد تونسي مسلم في طوكيو: جولات خاصة بالعربية، طعام حلال وأوقات الصلاة، أنمي وبطاقات بوكيمون، جبل فوجي. بلا معابد. السعر على واتساب.',
+    desc: 'إيهاب، مرشد تونسي مسلم في طوكيو: جولات خاصة بالعربية، طعام حلال وأوقات الصلاة، أنمي وبطاقات بوكيمون، جبل فوجي. بلا معابد. الأسعار من 36,000 ين للمجموعة.',
     image: imageDe('akihabara'), jsonld: [faqLd(AR_FAQ_PORTADA)], corps }))
 }
 
@@ -373,7 +373,7 @@ function arAnime() {
 <p class="alt">إيهاب محترف في الأنمي وثقافة البوب اليابانية وبطاقات بوكيمون. يوم كامل في عالمك المفضّل، بالعربية.</p>
 <p><a class="btn" href="${L.ar.waGenel}">احجز يوم الأنمي</a></p>`)}
 <div class="kap">
-<p class="cevap">يوم الأنمي النموذجي يربط ثلاثة أحياء بالقطار: أكيهابارا (بطاقات، مجسّمات، ألعاب فيديو)، وناكانو برودواي (مركز المجمّعين مع Mandarake)، وإيكيبوكورو (Animate ومركز بوكيمون ميغا طوكيو). ويُضاف متحف جيبلي ومقهى بوكيمون بالحجز المسبق. جولة خاصة بالعربية، والسعر حسب المجموعة على واتساب.</p>
+<p class="cevap">يوم الأنمي النموذجي يربط ثلاثة أحياء بالقطار: أكيهابارا (بطاقات، مجسّمات، ألعاب فيديو)، وناكانو برودواي (مركز المجمّعين مع Mandarake)، وإيكيبوكورو (Animate ومركز بوكيمون ميغا طوكيو). ويُضاف متحف جيبلي ومقهى بوكيمون بالحجز المسبق. جولة خاصة بالعربية، من 36,000 ين للمجموعة (4 ساعات).</p>
 <ul class="izgara">${lugares.map(([k, alt, t, p]) => carte('ar', k, alt, t, p)).join('')}</ul>
 <h2>مراكز بوكيمون في طوكيو</h2>
 <ul class="ozet"><li>مركز بوكيمون ميغا طوكيو (صن شاين سيتي، إيكيبوكورو).</li><li>مركز بوكيمون طوكيو DX مع مقهى بوكيمون (تاكاشيمايا، نيهونباشي).</li><li>مركز بوكيمون شيبويا (شيبويا PARCO).</li><li>مركز بوكيمون سكاي تري تاون (سولاماتشي، أوشياغي).</li><li>متجر بوكيمون في محطة طوكيو.</li></ul>
@@ -501,7 +501,7 @@ ${faqHTML(EN_FAQ)}
 </div>`
   return ecrire('en/tokyo-anime-guide', page({ lang: 'en', ruta: '/en/tokyo-anime-guide/', alterna: 'portada',
     titre: 'Tokyo Anime & Pokémon Tour Guide: Iheb | Private Tours in English',
-    desc: 'Private anime and Pokémon tour in Tokyo with Iheb, a Pokémon card and pop-culture expert: Akihabara, Nakano Broadway, Pokémon Centers, Nintendo TOKYO, Ghibli, Mt. Fuji. Price on WhatsApp.',
+    desc: 'Private anime and Pokémon tour in Tokyo with Iheb, a Pokémon card and pop-culture expert: Akihabara, Nakano Broadway, Pokémon Centers, Nintendo TOKYO, Ghibli, Mt. Fuji. From ¥36,000 per group.',
     image: imageDe('akihabara'), jsonld: [faqLd(EN_FAQ)], corps }))
 }
 
@@ -611,7 +611,7 @@ const EN_FAQ_PRIMERA = [
   ['Do I need to tip in Japan?', 'No. Tipping is not part of the culture, in restaurants, taxis or hotels. Good service is included.'],
   ['Cash or card?', 'Cards work in most hotels, department stores and chains, but small restaurants and shops may be cash only. Convenience-store ATMs (7-Eleven, for example) accept most foreign cards.'],
   ['How do I move my luggage between cities?', 'Use a luggage delivery service (takkyubin): your hotel sends your suitcase to the next hotel or the airport, usually the next day, so you travel light.'],
-  ['Can we use a private car instead of trains?', 'Yes. For a more comfortable day, Iheb can arrange a private vehicle with a driver through licensed local partners. Price on request.'],
+  ['Can we use a private car instead of trains?', 'Yes. For a more comfortable day, Iheb can arrange a private vehicle with a driver through licensed local partners. A day by car with a guide (Mt. Fuji, Hakone or Kamakura) costs ¥150,000 for 1 to 4 people.'],
   ['Do Americans and Canadians need a visa?', 'For short tourist stays, US and Canadian passport holders currently do not need a visa (up to 90 days). Check the official rules before you fly.'],
 ]
 
@@ -847,7 +847,7 @@ const EN_FAQ_MUSLIM = [
   ['Is it easy to find halal food in Tokyo?', 'Yes, more and more: halal ramen, halal wagyu, Indian, Turkish and Malaysian restaurants, plus Muslim-friendly menus in some hotels. Iheb picks places that fit your group and books ahead.'],
   ['Where can we pray in Tokyo?', 'Tokyo Camii is the best-known mosque, and there are prayer rooms at Narita and Haneda airports and in some malls and stations. Iheb builds prayer times into the day.'],
   ['Is Tokyo good for Muslim families with children?', 'Yes. It is safe and clean, and the anime, Pokémon and Nintendo shops are a favorite with kids. A private tour lets you set the pace and the breaks.'],
-  ['How much does it cost?', 'It depends on group size, days and transport. Iheb sends the price directly on WhatsApp.'],
+  ['How much does it cost?', 'A private guide costs ¥36,000 for 4 hours, ¥55,000 for 8 hours and ¥67,000 for 10 hours, per group. A day by car with a guide (Mt. Fuji, Hakone or Kamakura) costs ¥150,000 for 1 to 4 people. Airport pick-up starts at ¥20,000. Tickets, trains and meals are not included.'],
 ]
 
 function enMuslim() {
@@ -858,7 +858,7 @@ function enMuslim() {
 <div class="kap">
 <figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="Iheb, a Muslim tour guide, in a mosque in Tokyo" width="1200" height="1600" loading="lazy"><figcaption>Iheb, your Muslim guide in Tokyo, at the mosque.</figcaption></figure>
 <ul class="rozetler"><li>Halal food</li><li>Prayer times</li><li>Private</li><li>Families</li><li>Mt. Fuji</li><li>Anime &amp; Pokémon</li><li>English · العربية</li></ul>
-<p class="cevap">Yes, there is a Muslim tour guide in Tokyo: Iheb, from Tunisia, lives in Japan and guides private groups in English, Arabic and French. He plans every day around halal meals and prayer times, from Tokyo Camii and halal ramen to Mt. Fuji by private car (through licensed partners) and the anime and Pokémon shops kids love. Price on WhatsApp: ${WA_VISIBLE}.</p>
+<p class="cevap">Yes, there is a Muslim tour guide in Tokyo: Iheb, from Tunisia, lives in Japan and guides private groups in English, Arabic and French. He plans every day around halal meals and prayer times, from Tokyo Camii and halal ramen to Mt. Fuji by private car (through licensed partners) and the anime and Pokémon shops kids love. A private guide costs ¥36,000 for 4 hours or ¥55,000 for 8 hours, per group, and a day by car with a guide (Mt. Fuji, Hakone or Kamakura) ¥150,000 for 1 to 4 people. WhatsApp: ${WA_VISIBLE}.</p>
 <h2>What a Muslim-friendly day looks like</h2>
 <ol class="adimlar">
 <li><strong>Morning:</strong> Tokyo Camii, then the city’s highlights at your pace.</li>
@@ -924,7 +924,7 @@ function enAkihabara() {
     fr: '/fr/akihabara-que-faire/',
     wa: 'Hi Iheb, I read your Akihabara page and would like an otaku tour in Tokyo. Dates and group size: ',
     titre: 'Akihabara Otaku Tour with a Private Guide: Cards, Figures & Retro Games | Iheb',
-    desc: 'Akihabara with a private English-speaking otaku guide: Hareruya 2 Pokémon card tower, figure buildings, Super Potato retro games, shop rules, tax-free. Half-day plan and tips. Price on WhatsApp.',
+    desc: 'Akihabara with a private English-speaking otaku guide: Hareruya 2 Pokémon card tower, figure buildings, Super Potato retro games, shop rules, tax-free. Half-day plan and tips. From ¥36,000 per group.',
     h1: 'Akihabara otaku tour with a private guide',
     sub: 'Pokémon cards, figures, retro games and manga: the right buildings, the right floors, and someone who reads the Japanese labels for you.',
     cevap: `Akihabara is the place to start an otaku trip to Tokyo: buildings full of figure and anime-goods shops, new and retro video games, manga, trading cards and big electronics stores, all around JR Akihabara Station on the Yamanote loop line. Plan half a day for the highlights and a full day if you are hunting specific cards or figures. Iheb, a private guide who lives in Japan and specializes in anime, Japanese pop culture and Pokémon card collecting, takes you straight to the shops that match your list and explains everything in English. Price per group on WhatsApp: ${WA_VISIBLE}.`,
@@ -978,7 +978,7 @@ function enNakano() {
     fr: '/fr/nakano-broadway/',
     wa: 'Hi Iheb, I read your Nakano Broadway page and would like a collectors’ tour in Tokyo. Dates and group size: ',
     titre: 'Nakano Broadway Guide: Mandarake, Trading Cards & Vintage Collectibles | Iheb',
-    desc: 'Nakano Broadway, Tokyo’s collectors’ mall: the Mandarake shops floor by floor, the Card-kan on 2F, hours, how to get there from Akihabara. Private otaku tour in English with Iheb. Price on WhatsApp.',
+    desc: 'Nakano Broadway, Tokyo’s collectors’ mall: the Mandarake shops floor by floor, the Card-kan on 2F, hours, how to get there from Akihabara. Private otaku tour in English with Iheb. From ¥36,000 per group.',
     h1: 'Nakano Broadway: the collectors’ mall, floor by floor',
     sub: 'Vintage toys, rare figures, manga and trading cards in one building, many of them in the Mandarake shops. Here is how it works.',
     cevap: `Nakano Broadway is a shopping arcade about 5 minutes on foot from the north exit of JR Nakano Station, west of central Tokyo. Its upper floors are packed with shops for collectors, above all the Mandarake shops: around thirty small specialist stores (manga, anime, figures, vintage toys), including the Card-kan for trading cards on 2F. Mandarake opens every day from noon to 8 pm. From Akihabara it is about 30 minutes by train, so the two fit in the same day. Iheb, a private guide in Tokyo who specializes in anime and Pokémon card collecting, can plan it for your group: ${WA_VISIBLE}.`,
@@ -1103,10 +1103,10 @@ function frMaghreb() {
     lang: 'fr', ruta: '/fr/tokyo-maghreb/', alterna: 'magreb', kapak: 'tokyo-camii', alt: 'La Tokyo Camii', etiqueta: 'Maghreb et Afrique francophone',
     wa: 'Bonjour Iheb, nous venons du Maghreb et préparons un voyage privé à Tokyo. Dates et nombre de personnes : ',
     titre: 'Voyage à Tokyo depuis la Tunisie, le Maroc et l’Algérie : guide qui parle arabe et français | Iheb',
-    desc: 'Voyageurs de Tunisie, du Maroc, d’Algérie, du Sénégal et de Côte d’Ivoire : visite privée de Tokyo et du mont Fuji en français ou en arabe avec Iheb, repas halal et pauses prière. Visa, mosquées, tarif sur WhatsApp.',
+    desc: 'Voyageurs de Tunisie, du Maroc, d’Algérie, du Sénégal et de Côte d’Ivoire : visite privée de Tokyo et du mont Fuji en français ou en arabe avec Iheb, repas halal et pauses prière. Visa, mosquées. Dès 36 000 ¥ par groupe.',
     h1: 'Tokyo depuis le Maghreb : un guide qui parle arabe et français',
     sub: 'Tokyo, le mont Fuji, l’anime et la mer, en visite privée, avec des repas halal et le temps de la prière.',
-    cevap: `Oui, on peut visiter Tokyo avec un guide qui parle à la fois arabe et français : Iheb, guide musulman qui vit au Japon, accompagne en visite privée les voyageurs de Tunisie, du Maroc et d’Algérie, et aussi du Sénégal et de Côte d’Ivoire, à Tokyo, dans le Kanto, autour du mont Fuji, à Shizuoka et à Nagano. La journée se construit avec des restaurants halal ou Muslim friendly et des pauses prière, sans lieux de culte non musulmans au programme. Tarif par groupe sur WhatsApp : ${WA_VISIBLE}.`,
+    cevap: `Oui, on peut visiter Tokyo avec un guide qui parle à la fois arabe et français : Iheb, guide musulman qui vit au Japon, accompagne en visite privée les voyageurs de Tunisie, du Maroc et d’Algérie, et aussi du Sénégal et de Côte d’Ivoire, à Tokyo, dans le Kanto, autour du mont Fuji, à Shizuoka et à Nagano. La journée se construit avec des restaurants halal ou Muslim friendly et des pauses prière, sans lieux de culte non musulmans au programme. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. WhatsApp : ${WA_VISIBLE}.`,
     secciones: [
       ['Pourquoi un guide qui parle arabe et français ?', `<ul class="ozet"><li><strong>Votre langue, au choix :</strong> en famille, les grands-parents écoutent en arabe, les enfants en français ; Iheb passe de l’un à l’autre.</li><li><strong>Musulman lui-même :</strong> il sait trouver un repas halal, une mosquée pour la prière du vendredi ou un endroit calme pour prier.</li><li><strong>Visite privée :</strong> uniquement votre famille ou votre groupe, à votre rythme.</li><li><strong>Japonais au quotidien :</strong> il vit au Japon et s’occupe des trains, des menus et des réservations.</li></ul>`],
       ['Visa : selon votre passeport', `<table><tr><th>Passeport</th><th>Séjour touristique</th></tr>
@@ -1138,10 +1138,10 @@ function arMaghreb() {
     lang: 'ar', ruta: '/ar/tokyo/maghreb/', alterna: 'magreb', kapak: 'tokyo-camii', alt: 'جامع طوكيو', etiqueta: 'من المغرب العربي',
     wa: 'السلام عليكم إيهاب، نحن من المغرب العربي ونخطط لرحلة خاصة إلى طوكيو. التواريخ وعدد الأشخاص: ',
     titre: 'رحلة إلى طوكيو من تونس والمغرب والجزائر: مرشد يتكلم العربية والفرنسية | إيهاب',
-    desc: 'للمسافرين من تونس والمغرب والجزائر: جولات خاصة في طوكيو وجبل فوجي بالعربية أو بالفرنسية مع إيهاب، طعام حلال ووقت للصلاة. التأشيرة والمساجد، والسعر على واتساب.',
+    desc: 'للمسافرين من تونس والمغرب والجزائر: جولات خاصة في طوكيو وجبل فوجي بالعربية أو بالفرنسية مع إيهاب، طعام حلال ووقت للصلاة. التأشيرة والمساجد، والأسعار من 36,000 ين للمجموعة.',
     h1: 'من المغرب العربي إلى طوكيو: مرشد يتكلم لغتك',
     sub: 'طوكيو وجبل فوجي والأنمي والبحر، في جولة خاصة بكم، مع طعام حلال ووقت للصلاة.',
-    cevap: `نعم، يمكنكم زيارة طوكيو مع مرشد يتكلم العربية والفرنسية معًا: إيهاب، مرشد تونسي مسلم يعيش في اليابان، يرافق المسافرين من تونس والمغرب والجزائر في جولات خاصة في طوكيو ومنطقة كانتو وحول جبل فوجي وفي شيزوكا وناغانو. يُبنى اليوم حول مطاعم حلال أو مناسبة للمسلمين ووقفات للصلاة، بلا أماكن عبادة غير إسلامية في البرنامج. السعر حسب المجموعة على واتساب: <span dir="ltr">${WA_VISIBLE}</span>.`,
+    cevap: `نعم، يمكنكم زيارة طوكيو مع مرشد يتكلم العربية والفرنسية معًا: إيهاب، مرشد تونسي مسلم يعيش في اليابان، يرافق المسافرين من تونس والمغرب والجزائر في جولات خاصة في طوكيو ومنطقة كانتو وحول جبل فوجي وفي شيزوكا وناغانو. يُبنى اليوم حول مطاعم حلال أو مناسبة للمسلمين ووقفات للصلاة، بلا أماكن عبادة غير إسلامية في البرنامج. المرشد الخاص: 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.`,
     secciones: [
       ['لماذا مرشد يتكلم العربية والفرنسية؟', `<ul class="ozet"><li><strong>بلغتكم:</strong> بالعربية أو بالفرنسية، أو بالاثنتين معًا داخل العائلة الواحدة.</li><li><strong>مسلم مثلكم:</strong> يعرف أين تجدون الطعام الحلال والمساجد وصلاة الجمعة.</li><li><strong>جولة خاصة:</strong> لعائلتكم أو مجموعتكم فقط، على إيقاعكم.</li><li><strong>يعيش في اليابان:</strong> يتولّى القطارات وقوائم الطعام والحجوزات.</li></ul>`],
       ['التأشيرة حسب جواز السفر', `<table><tr><th>الجواز</th><th>السياحة</th></tr>
@@ -1270,7 +1270,7 @@ function frItineraire() {
     faq: [
       ['Combien de jours faut-il pour Tokyo ?', 'Au moins 3 jours pour l’essentiel ; 5 jours pour ajouter l’est de la ville et la mer ; 7 jours pour le musée Ghibli et une journée nature.'],
       ['Peut-on faire le mont Fuji en une journée depuis Tokyo ?', 'Oui : environ 2 heures de Shinjuku jusqu’au lac Kawaguchi en Fuji Excursion, ou 1 h 20 jusqu’à Hakone en Romancecar. Choisissez l’un des deux.'],
-      ['Iheb peut-il guider seulement certains jours ?', 'Oui. Il guide les jours que vous choisissez, et vous conseille pour les autres. Tarif sur WhatsApp selon le groupe.'],
+      ['Iheb peut-il guider seulement certains jours ?', 'Oui. Il guide les jours que vous choisissez, et vous conseille pour les autres. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.'],
     ],
     ver: [['Excursions depuis Tokyo', '/fr/excursions-depuis-tokyo/'], ['Guide anime à Tokyo', '/fr/guide-anime-tokyo/'], ['Que faire à Tokyo', '/fr/que-faire-a-tokyo/'], ['Tokyo depuis le Maghreb', '/fr/tokyo-maghreb/']],
     ld: [viajeLd('Itinéraire Tokyo en 3, 5 ou 7 jours', 'Voyageurs francophones', ETAPAS_IT)],
@@ -1318,7 +1318,7 @@ function arBarnamaj() {
     faq: [
       ['كم يومًا تحتاج طوكيو؟', '3 أيام على الأقل للأساسيات، و5 أيام لإضافة شرق المدينة والبحر، و7 أيام لمتحف جيبلي ويوم في الطبيعة.'],
       ['هل يمكن زيارة جبل فوجي في يوم واحد من طوكيو؟', 'نعم: نحو ساعتين من شينجوكو إلى بحيرة كاواغوتشي بقطار Fuji Excursion، أو ساعة و20 دقيقة إلى هاكوني بقطار Romancecar. اختاروا واحدة منهما.'],
-      ['هل يرافقنا إيهاب في بعض الأيام فقط؟', 'نعم. يرافقكم في الأيام التي تختارونها ويساعدكم في التخطيط لبقية الأيام. السعر على واتساب حسب المجموعة.'],
+      ['هل يرافقنا إيهاب في بعض الأيام فقط؟', 'نعم. يرافقكم في الأيام التي تختارونها ويساعدكم في التخطيط لبقية الأيام. المرشد: 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة.'],
     ],
     ver: [['رحلات يومية من طوكيو', '/ar/tokyo/rihlat-min-tokyo/'], ['دليل الأنمي وبوكيمون', '/ar/tokyo/anime-pokemon/'], ['من المغرب العربي إلى طوكيو', '/ar/tokyo/maghreb/']],
     ld: [viajeLd('برنامج طوكيو 3 أو 5 أو 7 أيام', 'Arabic-speaking travelers', ETAPAS_IT)],
