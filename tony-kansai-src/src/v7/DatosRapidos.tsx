@@ -29,7 +29,7 @@ const T: Record<L, {
       ['Encuentro', 'Recogida en tu hotel o punto de encuentro en Umeda (Osaka)'],
       ['Reserva', 'Sin anticipo: ahora no pagas nada. Por Wise, solo lo que haya que reservar antes (entradas, transporte)'],
       ['Pagos', 'Efectivo el día del tour'],
-      ['Cancelación', 'Gratis hasta 72 horas antes; con menos de 72 horas, el 50 %'],
+      ['Cancelación', 'Gratis hasta 72 horas antes (7 días del 1 de marzo al 30 de abril); con menos tiempo, el 50 %'],
     ],
     tramo: (m, c) => `medio día ${m} · día completo ${c}`,
     si: [
@@ -59,7 +59,7 @@ const T: Record<L, {
       ['Meeting', 'Pick-up at your hotel or a meeting point in Umeda (Osaka)'],
       ['Booking', 'No deposit: you pay nothing now. Only what has to be booked ahead (tickets, transport) is paid by Wise'],
       ['Payment', 'Cash on the day'],
-      ['Cancellation', 'Free up to 72 hours before; under 72 hours, 50 %'],
+      ['Cancellation', 'Free up to 72 hours before (7 days from 1 March to 30 April); with less notice, 50 %'],
     ],
     tramo: (m, c) => `half day ${m} · full day ${c}`,
     si: [
@@ -89,7 +89,7 @@ const T: Record<L, {
       ['اللقاء', 'الاستقبال من فندقك أو نقطة لقاء في أوميدا (أوساكا)'],
       ['الحجز', 'بلا عربون: لا تدفع شيئاً الآن. وعبر Wise فقط ما يلزم حجزه مسبقاً (تذاكر، مواصلات)'],
       ['الدفع', 'نقداً يوم الجولة'],
-      ['الإلغاء', 'مجاني حتى 72 ساعة قبل الجولة؛ وقبل أقل من 72 ساعة يُدفع 50 %'],
+      ['الإلغاء', 'مجاني حتى 72 ساعة قبل الجولة (7 أيام من 1 مارس إلى 30 أبريل)؛ وبعد ذلك يُدفع 50 %'],
     ],
     tramo: (m, c) => `نصف يوم ${m} · يوم كامل ${c}`,
     si: [

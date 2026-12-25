@@ -82,6 +82,7 @@ export default function Terms() {
                   <span>{tc('50% of the agreed tour price is charged.')}</span>
                 </div>
               </div>
+              <p className="mt-3">{tc('Cherry blossom season (1 March to 30 April): the deadline is 7 days before the tour instead of 72 h.')}</p>
               <p className="mt-3">{tc('Cancellations must be communicated directly via WhatsApp. The time of the WhatsApp message is used to determine the notice period.')}</p>
               <p className="mt-2">{tc('In the rare event that we must cancel (illness, force majeure, extreme weather), a full refund of any deposit will be issued and we will offer to reschedule at no extra cost.')}</p>
             </Section>

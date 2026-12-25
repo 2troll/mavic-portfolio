@@ -76,13 +76,13 @@ export const CONDICIONES_SAKURA = { horaExtra: 8000, deposito: 0, fee: 0, cancel
 export const TXT_TEMPORADAS: Record<'es' | 'en' | 'ar', { titulo: string; temporada: string; fechas: string; medio: string; completo: string; lejos: string; nota: string; condiciones: string }> = {
   es: { titulo: 'Precio según la temporada', temporada: 'Temporada', fechas: 'Fechas', medio: 'Medio día (4 h)', completo: 'Día completo (8 h)', lejos: 'Excursión lejana (desde)',
     nota: 'Precio por grupo de hasta 6 personas, no por persona. Cuenta la fecha del tour. En sakura y en otoño Kansai se llena: reserva con tiempo.',
-    condiciones: 'Condiciones de temporada alta (sakura, 1 de marzo – 30 de abril): hora extra 8.000 ¥, pago en efectivo el mismo día y cancelación gratuita hasta 72 horas antes del tour (con menos de 72 horas, el 50 %).' },
+    condiciones: 'Condiciones de temporada alta (sakura, 1 de marzo – 30 de abril): hora extra 8.000 ¥, pago en efectivo el mismo día y cancelación gratuita hasta 7 días antes del tour (con menos de 7 días, el 50 %).' },
   en: { titulo: 'Price by season', temporada: 'Season', fechas: 'Dates', medio: 'Half day (4 h)', completo: 'Full day (8 h)', lejos: 'Day trip further away (from)',
     nota: 'Price per group of up to 6 people, not per person. The tour date decides the season. Cherry blossom and autumn book up fast.',
-    condiciones: 'Peak-season terms (cherry blossom, 1 March – 30 April): extra hour ¥8,000, payment in cash on the day, and free cancellation up to 72 hours before the tour (under 72 hours, 50 %).' },
+    condiciones: 'Peak-season terms (cherry blossom, 1 March – 30 April): extra hour ¥8,000, payment in cash on the day, and free cancellation up to 7 days before the tour (under 7 days, 50 %).' },
   ar: { titulo: 'السعر حسب الموسم', temporada: 'الموسم', fechas: 'التواريخ', medio: 'نصف يوم (4 ساعات)', completo: 'يوم كامل (8 ساعات)', lejos: 'رحلة بعيدة (ابتداءً من)',
     nota: 'السعر للمجموعة حتى 6 أشخاص، وليس للشخص. يُحتسب الموسم حسب تاريخ الجولة. موسما الساكورا والخريف يمتلئان بسرعة.',
-    condiciones: 'شروط ذروة الموسم (الساكورا، 1 مارس – 30 أبريل): الساعة الإضافية \u2066¥8,000\u2069، الدفع نقداً في يوم الجولة، والإلغاء مجاني حتى 72 ساعة قبل الجولة (وأقل من 72 ساعة: 50 %).' },
+    condiciones: 'شروط ذروة الموسم (الساكورا، 1 مارس – 30 أبريل): الساعة الإضافية \u2066¥8,000\u2069، الدفع نقداً في يوم الجولة، والإلغاء مجاني حتى 7 أيام قبل الجولة (وأقل من 7 أيام: 50 %).' },
 }
 
 /** Ruso (página de Larion, /ru/): mismas temporadas y precios (Tony, 3-12-2026:
