@@ -60,6 +60,14 @@ export function arbolEs(): ArbolEs {
       { texto: 'Tailandia, Camboya y Vietnam', ruta: '/es/viaje-tailandia-camboya-vietnam/', nuevo: true },
       { texto: 'Acompañante aeropuerto ⇄ hotel', ruta: '/es/acompanante-aeropuerto-hotel-japon/', nuevo: true },
       { texto: 'Aeropuerto de Kansai', ruta: '/es/aeropuerto-kansai/', app: true },
+      // 25-12-2026: Google las conocía pero no las leía («Descubierta: sin indexar»):
+      // solo las enlazaban 3 o 4 páginas. Desde el menú y el pie, las enlazan todas.
+      { texto: 'Del aeropuerto a Kioto con niños y maletas', ruta: '/es/aeropuerto-kansai-a-kioto-con-ninos-y-maletas/' },
+      { texto: 'Llegar de noche', ruta: '/es/llegar-de-noche-aeropuerto-kansai/' },
+      { texto: 'Aeropuerto con personas mayores', ruta: '/es/asistencia-aeropuerto-japon-personas-mayores/' },
+      { texto: 'Viaje cómodo: coche privado y guía', ruta: '/es/viaje-comodo/' },
+      { texto: 'Estudiantes en Japón', ruta: '/es/estudiantes-en-japon/' },
+      { texto: 'Manual de vida para estudiantes', ruta: '/es/manual-vida-en-japon/' },
       { texto: 'De Osaka a Kioto', ruta: '/es/osaka-kioto/', app: true },
       { texto: 'Herramientas gratis', ruta: '/es/herramientas/' },
       { texto: '¿Te compensa un guía? Calculadora', ruta: '/es/calculadora-guia/' },

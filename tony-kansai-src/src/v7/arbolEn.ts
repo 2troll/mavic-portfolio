@@ -59,6 +59,14 @@ export function arbolEn(): ArbolEn {
       { texto: 'Perks and discounts', ruta: '/en/perks/', app: true },
       { texto: 'Airport ⇄ hotel escort', ruta: '/en/airport-to-hotel-escort-japan/', nuevo: true },
       { texto: 'Kansai Airport', ruta: '/en/kansai-airport/', app: true },
+      // 25-12-2026: Google las conocía pero no las leía («Descubierta: sin indexar»):
+      // solo las enlazaban 3 o 4 páginas. Desde el menú y el pie, las enlazan todas.
+      { texto: 'Airport to Kyoto with kids and luggage', ruta: '/en/kansai-airport-to-kyoto-with-kids-and-luggage/' },
+      { texto: 'Landing late at night', ruta: '/en/arriving-late-at-night-kansai-airport/' },
+      { texto: 'Airport help for elderly parents', ruta: '/en/airport-assistance-japan-elderly-parents/' },
+      { texto: 'Comfortable trip: private car and guide', ruta: '/en/comfortable-tours/' },
+      { texto: 'International students in Japan', ruta: '/en/international-students-japan/' },
+      { texto: 'Student life manual', ruta: '/en/japan-student-life-manual/' },
       { texto: 'Osaka to Kyoto', ruta: '/en/osaka-to-kyoto/', app: true },
       ...respuestas.filter((r) => VIAJE.has(r.ruta)),
       { texto: 'Free Kansai travel tools', ruta: '/en/tools/' },

@@ -40,6 +40,11 @@ export const DESTINOS_EXTRA: Record<string, { texto: string; ruta: string; estat
     { texto: 'الخريف في كيوتو', ruta: '/ar/kyoto-autumn/' },
     { texto: 'أزهار الكرز في كيوتو', ruta: '/ar/kyoto-cherry-blossom/' },
     { texto: 'كل الوجهات', ruta: '/ar/destinations/', estatica: true },
+    // 25-12-2026: casi sin enlaces internos, Google las conocía pero no las leía.
+    { texto: 'مرافق من المطار إلى الفندق', ruta: '/ar/airport-to-hotel-escort-japan/', estatica: true },
+    { texto: 'رحلة مريحة بسيارة خاصة ومرشد', ruta: '/ar/comfortable-tours/', estatica: true },
+    { texto: 'الطلاب الدوليون في اليابان', ruta: '/ar/international-students-japan/', estatica: true },
+    { texto: 'دليل الحياة في اليابان للطلاب', ruta: '/ar/japan-student-life-manual/', estatica: true },
   ],
 }
 export function Creditos({ p }: { p: Pagina }) {

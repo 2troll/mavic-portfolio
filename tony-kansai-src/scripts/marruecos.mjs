@@ -111,7 +111,7 @@ const T = {
     ],
     preciosH: 'Prices by season', preciosNota: 'Per private group of up to 6 people, in yen. The date of the tour decides the season.',
     colTour: 'Tour',
-    temporadas: { otono: ['Autumn', '15 Oct - 12 Dec'], invierno: ['Winter', '13 Dec - 28 Feb'], sakura: ['Sakura', '1 Mar - 30 Apr'], normal: ['Rest of the year', 'late Apr - mid Oct'] },
+    temporadas: { otono: ['Autumn', '15 Oct - 12 Dec'], invierno: ['Winter', '13 Dec - 28 Feb'], sakura: ['Sakura', '1 Mar - 30 Apr'], normal: ['Rest of the year', '1 May - 14 Oct'] },
     filas: { corto: ['Short tour in Kyoto', '2 hours'], medio: ['Half day', '4 hours'], dia: ['Full day', '8 hours'], largo: ['Long day trip', 'Koyasan, Amanohashidate, Kumano…'] },
     desdeCorto: 'from',
     incluye: 'The price includes the planned route, meeting in your hotel lobby, help with trains, buses and IC cards, and restaurant ideas (halal or vegetarian too). Train tickets, admissions, meals and activities are paid separately. Groups of up to 14 on request.',
