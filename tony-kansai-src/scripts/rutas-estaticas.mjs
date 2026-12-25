@@ -292,7 +292,7 @@ const portada = `
       <img class="foto" src="/v7/fotos/portada.webp" srcset="/v7/fotos/portada-600.webp 600w, /v7/fotos/portada-900.webp 900w, /v7/fotos/portada-1200.webp 1200w, /v7/fotos/portada.webp 1800w" sizes="(max-width: 1100px) 100vw, 1088px" alt="The white castle of Himeji among cherry blossoms, under a blue sky" width="1800" height="1200" fetchpriority="high" />
       <h1>Private guides across Japan</h1>
       <a class="wa" href="${WA_RAIZ}">${ICONO_WA}Message us on WhatsApp</a>
-      <p>Tony Kansai Guide: private tours for your group only, in Spanish, English, Arabic, Russian, French and Turkish. We meet you at your hotel and the day goes at your pace, in Kyoto, Osaka, Tokyo, Mount Fuji or wherever you want to go. From ${yen(P.medio)} per group, not per person.</p>
+      <p>Tony Kansai Guide: private tours for your group only, in Spanish, English, Arabic, Russian, French and Turkish. We meet you at your hotel and the day goes at your pace, in Kyoto, Osaka, Tokyo, Mount Fuji or wherever you want to go. The price is per group, not per person, and depends on the season of your date: from ${yen(P.medio)} (1 May – 14 October).</p>
 
       <h2>Choose your language</h2>
       <ul class="idi">

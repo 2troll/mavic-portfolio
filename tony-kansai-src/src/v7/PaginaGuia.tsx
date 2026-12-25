@@ -1129,15 +1129,6 @@ function desdeHero(lang: string): string {
   return `${temp}: ` + (({ es: `desde ¥${n} por grupo`, en: `from ¥${n} per group`, ar: `ابتداءً من ${n} ين للمجموعة`, ru: `от ${n} ¥ за группу` } as Record<string, string>)[lang] ?? `from ¥${n} per group`)
 }
 
-/** Nombre corto de la temporada en curso para la línea de la portada (ruso: sin traducción en TEMPORADAS_PRECIO). */
-const NOMBRE_RU: Record<string, string> = { sakura: 'Сакура', otono: 'Осень', invierno: 'Зима', normal: 'Сейчас' }
-function temporadaCorta(lang: string): string {
-  const t = temporadaHoy()
-  if (t.id === 'normal') return ''
-  if (lang === 'ru') return `${t.emoji} ${NOMBRE_RU[t.id]}`
-  const nombre = t.nombre[(lang === 'es' || lang === 'ar' ? lang : 'en') as 'es' | 'en' | 'ar']
-  return `${t.emoji} ${nombre.split(' · ')[0]}`
-}
 
 
 /** Ficha rápida de Tony: plegada en el precio de la portada troncal. Solo datos
@@ -1512,7 +1503,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               {g.tg && <a className="v7-boton v7-boton-wa" href={waLarion(msgCorto)} target="_blank" rel="noopener noreferrer" aria-label={`${p.hero.cta} — WhatsApp`}><IconoCanal tg={false} /> WhatsApp</a>}
               {!troncal && <a className="v9-enlace" href="#contacto">{p.hero.cta2}</a>}
             </div>
-            {troncal && <p className="v7-hero-garantia"><a href="#precios">{/* En español desdeHero ya empieza por la temporada: sin prefijo, que salía dos veces. */}{p.lang !== 'es' && temporadaCorta(p.lang) && `${temporadaCorta(p.lang)}: `}{desdeHero(p.lang)}</a> · {GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}</p>}
+            {troncal && <p className="v7-hero-garantia"><a href="#precios">{/* desdeHero ya empieza por la temporada: sin prefijo, que salía dos veces. */}{desdeHero(p.lang)}</a> · {GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}</p>}
             {troncal && MUSULMANES[p.lang] && <p className="v7-hero-musulmanes"><a href={MUSULMANES[p.lang].ruta}>☪ {MUSULMANES[p.lang].txt} {p.dir === 'rtl' ? '←' : '→'}</a></p>}
             {g.tg && <p className="v7-nota-tg">Telegram {TG_LARION_VISIBLE} · {notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
             {/* La nota sale de las reseñas reales; sin reseñas no se enseña nada. */}

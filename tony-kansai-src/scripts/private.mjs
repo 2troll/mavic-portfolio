@@ -1131,6 +1131,10 @@ ${tabla(['Item', 'Typical cost'], [
   ['Admissions, per person', 'About ¥300 – ¥1,000 per site'],
   ['Kaiseki lunch, per person', 'Varies widely by restaurant; paid at cost'],
 ])}
+<h2>Guide, driver and car: the total for your group</h2>
+<p>Two people look after you: a driver at the wheel and Mario as your guide. These are estimates for one full day (8 hours) and one private group: Mario’s fee for the season plus the usual ¥50,000 to ¥120,000 for the car. Mario confirms the exact figure before you book.</p>
+${tabla(['Season', 'Mario, full day', 'Estimated total with car and driver'], TEMPORADAS_MARIO.map(([n, f, , c]) => [`${n} (${f})`, yen(c), `About ${yen(c + 50000)} – ${yen(c + 120000)} per group`]))}
+<p>Not included: admissions, meals, tolls and parking.</p>
 <h2>A sample day by car</h2>
 <ol>
 <li><strong>07:30</strong> Hotel lobby pick-up.</li>
@@ -1152,6 +1156,7 @@ ${tabla(['Item', 'Typical cost'], [
 <h2>Booking with Mario</h2>
 <p>Send Mario your dates, the number of guests, your hotel area and what you would most like to see. He proposes a timed plan, arranges the car with driver if you want one, reserves meals and experiences in Japanese, and confirms everything before the day. Free cancellation up to 72 hours before.</p>`,
     faq: [
+      ['How much is a private Kyoto tour with car, driver and English-speaking guide in total?', `As an estimate for one full day and one private group: ${TEMPORADAS_MARIO.map(([n, f, , c]) => `${n.toLowerCase()} (${f}) about ${yen(c + 50000)} to ${yen(c + 120000)}`).join('; ')}. It adds Mario’s guide fee and the car with driver; admissions, meals, tolls and parking are extra.`],
       ['How much is a private car with driver in Kyoto?', 'Roughly ¥50,000 to ¥120,000 for a full day of eight to ten hours, depending on the vehicle and season. With Mario the car is paid separately, at cost, in addition to his guide fee.'],
       ['Can we see Fushimi Inari, Kiyomizu-dera and Arashiyama in one day?', 'Yes, with an early start and a car with driver. By public transport it is possible but rushed.'],
       ['Does the driver also guide?', 'Usually not. Drivers in Japan typically focus on driving. Mario guides and coordinates, while the driver handles the car.'],

@@ -42,12 +42,28 @@ export function CookieBanner({ compacto = false }: { compacto?: boolean } = {}) 
 
   useEffect(() => {
     const stored = leeEleccion()
+    if (!stored && compacto) {
+      // 25-12-2026: en el móvil el aviso tapaba el botón de WhatsApp de la primera
+      // pantalla (ciudades y respuestas) y, mientras nadie lo tocaba, dejaba oculta
+      // la barra fija de WhatsApp. Sale al empezar a bajar y, si se ignora, se
+      // aparta a los 12 s: sin respuesta todo sigue en «denied» (sin cookies), y
+      // vuelve a preguntar en la siguiente página.
+      let fuera = 0
+      const alBajar = () => {
+        if (scrollY < innerHeight * 0.35) return
+        removeEventListener('scroll', alBajar)
+        setVisible(true)
+        fuera = window.setTimeout(() => setVisible(false), 12000)
+      }
+      addEventListener('scroll', alBajar, { passive: true })
+      return () => { removeEventListener('scroll', alBajar); clearTimeout(fuera) }
+    }
     if (!stored) {
       const timer = setTimeout(() => setVisible(true), 1500)
       return () => clearTimeout(timer)
     }
     if (stored === 'accepted') grantAnalytics()
-  }, [])
+  }, [compacto])
 
   const accept = () => {
     guardaEleccion('accepted')

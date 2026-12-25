@@ -38,6 +38,15 @@ export function cargarClarity() {
   if (cargado || !CLARITY_ID || !hayNavegador()) return
   // Las pruebas en el Mac (localhost) se colaban en los datos como visitas reales.
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) return
+  // Tampoco los navegadores automáticos ni los nuestros: abrir una vez la web con
+  // ?interno=1 deja ese navegador fuera de los datos (?interno=0 lo vuelve a contar).
+  if (navigator.webdriver) return
+  try {
+    const interno = new URLSearchParams(window.location.search).get('interno')
+    if (interno === '1') localStorage.setItem('tkg-interno', '1')
+    if (interno === '0') localStorage.removeItem('tkg-interno')
+    if (localStorage.getItem('tkg-interno')) return
+  } catch { /* sin almacenamiento */ }
   cargado = true
   const w = window as unknown as { clarity?: Clarity }
   // Cola provisional: lo que se llame antes de que llegue el script se guarda
@@ -60,7 +69,7 @@ export function ponerConsentimiento(aceptado: boolean) {
 // sueltas de los demás guías usan la misma tabla en public/medicion.js: si cambia
 // un número, cambiarlo en los dos sitios.
 const GUIA_POR_CONTACTO: Record<string, string> = {
-  '34634193106': 'tony', '818085067586': 'larion', '817089968582': 'mario',
+  '34665777507': 'tony', '34634193106': 'tony', '818085067586': 'larion', '817089968582': 'mario',
   '818024786402': 'ferhat', '817090508554': 'antonio', '818080155322': 'iheb',
   '34658694189': 'zahra',
   larik_yokota: 'larion', luigi19: 'tony',

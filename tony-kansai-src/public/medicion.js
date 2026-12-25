@@ -7,10 +7,11 @@
  * Lo añade a cada página scripts/medicion.mjs al publicar. Si cambia un número o
  * un usuario, cambiarlo también en GUIA_POR_CONTACTO de src/lib/clarity.ts. */
 (function () {
-  if (window.clarity) return
+  if (window.clarity || navigator.webdriver) return
+  try { if (localStorage.getItem('tkg-interno')) return } catch (e) { /* Safari privado */ }
   var ID = 'yw7l1mlvxu'
   var WA = {
-    '34634193106': 'tony', '818085067586': 'larion', '817089968582': 'mario',
+    '34665777507': 'tony', '34634193106': 'tony', '818085067586': 'larion', '817089968582': 'mario',
     '818024786402': 'ferhat', '817090508554': 'antonio', '818080155322': 'iheb',
     '34658694189': 'zahra',
   }

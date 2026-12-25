@@ -611,7 +611,7 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
 }
 @media (max-width: 760px) {
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v8-portada {
-    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: min(40svh, 84vw) auto;
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: min(28svh, 60vw) auto; /* 25-12: con 40svh el WhatsApp quedaba bajo el borde */
     align-items: stretch; min-height: 0; color: var(--tinta); background: var(--fondo);
   }
   /* Solo un toque arriba para que la cabecera respire; abajo ya no hay texto sobre la foto. */

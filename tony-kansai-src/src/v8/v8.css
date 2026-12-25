@@ -52,7 +52,7 @@
     align-items: stretch; min-height: 0; color: var(--tinta); background: var(--fondo);
   }
   .v8-portada-foto {
-    position: relative; inset: auto; height: 40vh; height: min(40svh, 84vw);
+    position: relative; inset: auto; height: 28vh; height: min(28svh, 60vw);
     border-radius: 0 0 28px 28px; background: color-mix(in srgb, var(--tinta) 8%, var(--fondo));
   }
   /* Solo un velo arriba para que se lea la cabecera; abajo ya no hay texto. */

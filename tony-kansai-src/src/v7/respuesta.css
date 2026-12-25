@@ -16,6 +16,9 @@
   .v7-respuesta-hero .v7-respuesta-directa { font-size: 1.06rem; line-height: 1.5; }
   .v7-respuesta-hero .v7-boton { width: 100%; min-height: 52px; }
   .v7-respuesta-hero .v7-actualizado { order: 1; margin-top: 0 !important; }
+  /* 25-12-2026: con respuestas largas el botón se quedaba fuera de la primera
+     pantalla. Va tras el titular, como en la portada; el HTML no cambia. */
+  .v7-respuesta-hero .v7-respuesta-directa { order: 1; }
 }
 
 /* Tabla comparativa (TablaRespuesta en PaginaRespuesta.tsx).
