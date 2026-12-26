@@ -96,6 +96,18 @@ jobs:
         working-directory: tony-kansai-src
         run: node scripts/correo-visible.mjs ../deploy
 
+      # Foto real de cada guía en og:image, JSON-LD y sitemap-fotos.xml. Sobre una
+      # copia: si falla, se publica como estaba.
+      - name: Fotos correctas de los guías (Google, Bing y las IAs)
+        run: |
+          cp -r deploy deploy-fotos
+          if node tony-kansai-src/scripts/fotos-guias.mjs deploy-fotos; then
+            rm -rf deploy && mv deploy-fotos deploy
+          else
+            rm -rf deploy-fotos
+            echo "::warning::fotos-guias.mjs ha fallado: se publica sin las fotos de los guías"
+          fi
+
       # iPhone 6s/7 (iOS 15 como máximo) no entienden color-mix(), overflow:clip ni cqi:
       # se añade un plan B a los estilos ya compilados. No toca textos ni cabeceras SEO.
       # Se trabaja sobre una copia: si fallara, se publica la web tal cual, sin el plan B.

@@ -9,6 +9,7 @@ import type { ReactNode } from 'react'
 import type { Pagina } from './contenido'
 import type { Tramo } from './datosRutas'
 import { foto } from './foto'
+import { FotoTony } from './FotoTony'
 import { IconoWa } from './IconoWa'
 import './portada-tony.css'
 
@@ -73,7 +74,10 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
       <section className="pt-heroe">
         <div className="pt-heroe-texto">
           <h1>{p.hero.titulo}</h1>
-          <p className="pt-lead">{p.hero.sub}</p>
+          <div className="pt-quien">
+            <FotoTony l={l} clase="pt-foto" lado={104} perezosa={false} />
+            <p className="pt-lead">{p.hero.sub}</p>
+          </div>
           <div className="pt-acciones">
             {botonWa(p.hero.cta)}
             <a className="pt-pildora" href="#precios">{TXT.desde[l]} <bdi dir="ltr">{precio.medio}</bdi> {TXT.grupo[l]}</a>

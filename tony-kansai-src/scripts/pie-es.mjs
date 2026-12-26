@@ -3,6 +3,7 @@
 //
 //   import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 //   <style>…${pieEsCSS}</style> … ${pieEsHTML({ idiomas, creditos, extra, equipo })}
+import { fotoTony } from './foto-tony.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,7 +40,7 @@ export function pieEsHTML({ idiomas = [], creditos = '', extra = '', equipo = ''
   }).join('')
   const comunes = CREDITOS.map((c) => `<li>${esc(c.tr?.es ?? c.foto)}: <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.autor)}</a>, ${esc(c.licencia)}</li>`).join('')
   return `<footer class="pie-es"><div class="pie-es-in">`
-    + `<div class="pie-es-cabeza"><a href="/es/" class="pie-es-marca" aria-label="Tony Kansai Guide, inicio">${logoEs}</a><p class="pie-es-lema">${esc(ARBOL.lema)}</p>`
+    + `<div class="pie-es-cabeza"><a href="/es/" class="pie-es-marca" aria-label="Tony Kansai Guide, inicio">${logoEs}</a>${fotoTony('es', 'pie-es-foto')}<p class="pie-es-lema">${esc(ARBOL.lema)}</p>`
     + `<p class="pie-es-contacto"><a href="${esc(ARBOL.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} WhatsApp</a><a href="mailto:${ARBOL.correo}">${ARBOL.correo}</a></p></div>`
     + `<nav class="pie-es-primeros" aria-label="Lo principal">${ARBOL.primeros.map(enlace).join('')}</nav>`
     + `<div class="pie-es-cols">${cols}</div>`

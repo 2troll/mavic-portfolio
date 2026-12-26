@@ -17,6 +17,7 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, enlaceGuia, NOTA_TG } from '../v7/contenido'
 import { PAGINAS } from '../v7/contenido'
 import { CabeceraEs } from '../v7/CabeceraEs'
+import { FotoTony } from '../v7/FotoTony'
 import { PieEs } from '../v7/PieEs'
 import { CabeceraEn } from '../v7/CabeceraEn'
 import { PieEn } from '../v7/PieEn'
@@ -481,7 +482,7 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
       )}
       {prefijo === '/es' ? <PieEs p={PAGINAS.es} creditos={[...c.zonas.flatMap((z) => CREDITOS[z.id] ? [{ foto: z.nombre.es, ...CREDITOS[z.id] }] : []), { foto: 'Tiempo', autor: 'Open-Meteo', licencia: 'CC BY 4.0', url: 'https://open-meteo.com/' }, { foto: 'Tifones', autor: 'Agencia Meteorológica de Japón', url: 'https://www.jma.go.jp/bosai/map.html#contents=typhoon' }]} idiomas={idiomasOtros} /> : prefijo === '/en' ? <PieEn p={PAGINAS.en} /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong>Tony Kansai Guide</strong>{prefijo === '/ar' && <FotoTony l="ar" clase="v7-pie-foto" lado={64} />}<p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
           <nav>
             <Link to={`${prefijo}/`}>{et.volver}</Link>
             <Link to={`/legal/?lang=${lang}`}>{(PIE[lang] ?? PIE.en).legal}</Link>

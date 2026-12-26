@@ -1040,3 +1040,6 @@ html[data-tema='oscuro'] .v7 .v7-temporadas-tabla tr.v7-tp-sakura { background: 
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-temporadas-tabla td { align-self: end; padding: 6px 14px 14px; border: 0; font-size: 1rem; white-space: normal; }
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-temporadas-tabla td::before { content: attr(data-l); display: block; font-family: var(--letra); font-size: 0.72rem; font-weight: 500; color: var(--tenue); margin-bottom: 2px; }
 }
+/* Foto de Tony en el pie de las ciudades en árabe. */
+.v7 .v7-pie-foto { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 600; }
+.v7 .v7-pie-foto img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }

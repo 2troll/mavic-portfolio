@@ -1,0 +1,54 @@
+{
+  "_nota": "Foto oficial de cada guía. La leen scripts/tarjetas-guias.mjs (dibuja las tarjetas, a mano y una vez) y scripts/fotos-guias.mjs (paso del despliegue). «rutas»: páginas cuya imagen genérica pasa a ser la tarjeta del guía. Solo datos ya publicados en scripts/equipo.json.",
+  "tony": {
+    "ld": "https://tonykansaiguide.com/#tony", "nombres": ["Tony Hanma", "طوني هانما"],
+    "foto": "/guias/tony-hanma-guia-privado-japon.jpg", "ancho": 1030, "alto": 1095, "pos": "50% 30%",
+    "tarjetas": {
+      "es": { "archivo": "/guias/tony-hanma-guia-en-espanol-japon-tarjeta.jpg", "nombre": "Tony Hanma", "linea": "Guía privado en Japón, en español", "zona": "Kioto · Osaka · Nara · Kobe · Himeji", "idiomas": "Español · English · العربية", "alt": "Foto de Tony Hanma, guía privado en español en Kioto, Osaka y Nara" },
+      "en": { "archivo": "/guias/tony-hanma-private-guide-japan-card.jpg", "nombre": "Tony Hanma", "linea": "Private tour guide in Japan", "zona": "Kyoto · Osaka · Nara · Kobe · Himeji", "idiomas": "English · Español · العربية", "alt": "Photo of Tony Hanma, private tour guide in Kyoto, Osaka and Nara" },
+      "ar": { "archivo": "/guias/tony-hanma-arabic-guide-japan-card.jpg", "nombre": "طوني هانما", "linea": "مرشد سياحي خاص في اليابان بالعربية", "zona": "كيوتو · أوساكا · نارا · كوبي · هيميجي", "idiomas": "العربية · English · Español", "alt": "صورة طوني هانما، مرشد خاص بالعربية في كيوتو وأوساكا ونارا" }
+    }
+  },
+  "larion": {
+    "ld": "https://tonykansaiguide.com/#larion", "nombres": ["Larion", "Ларион"],
+    "foto": "/guias/larion-private-guide-japan.jpg", "ancho": 1279, "alto": 1644, "pos": "50% 12%",
+    "tarjetas": {
+      "ru": { "archivo": "/guias/larion-russkiy-gid-yaponiya-tarjeta.jpg", "nombre": "Ларион", "linea": "Частный гид в Японии на русском", "zona": "Киото · Осака · Нара · Хиросима", "idiomas": "Русский", "alt": "Фото Лариона, русскоязычного гида в Японии" },
+      "en": { "archivo": "/guias/larion-private-guide-japan-card.jpg", "nombre": "Larion", "linea": "Private guide in Kansai and Hiroshima", "zona": "Kyoto · Osaka · Nara · Hiroshima", "idiomas": "Русский · English", "alt": "Photo of Larion, private guide in Kansai and Hiroshima" }
+    }
+  },
+  "mario": {
+    "ld": "https://tonykansaiguide.com/private/#mario", "nombres": ["Mario"],
+    "foto": "/guias/mario-private-guide-japan.jpg", "ancho": 960, "alto": 960, "pos": "50% 30%",
+    "tarjetas": { "en": { "archivo": "/guias/mario-private-guide-japan-card.jpg", "nombre": "Mario", "linea": "Private English-speaking tour guide", "zona": "All over Japan", "idiomas": "English", "alt": "Photo of Mario, private English-speaking tour guide in Japan" } }
+  },
+  "iheb": {
+    "ld": "https://tonykansaiguide.com/fr/#iheb", "nombres": ["Iheb", "إيهاب"],
+    "foto": "/guias/iheb-guide-prive-japon.jpg", "ancho": 1080, "alto": 1080, "pos": "35% 30%",
+    "tarjetas": {
+      "fr": { "archivo": "/guias/iheb-guide-francophone-tokyo-tarjeta.jpg", "nombre": "Iheb", "linea": "Guide privé francophone au Japon", "zona": "Tokyo · Kanto · Mont Fuji · Nagano", "idiomas": "Français · العربية · English", "alt": "Photo d’Iheb, guide privé francophone à Tokyo" },
+      "en": { "archivo": "/guias/iheb-tokyo-anime-guide-card.jpg", "nombre": "Iheb", "linea": "Anime & Pokémon guide in Tokyo", "zona": "Tokyo · Kanto · Mount Fuji · Nagano", "idiomas": "English · Français · العربية", "alt": "Photo of Iheb, private guide in Tokyo" },
+      "ar": { "archivo": "/guias/iheb-arabic-guide-tokyo-card.jpg", "nombre": "إيهاب", "linea": "مرشد عربي مسلم في طوكيو", "zona": "طوكيو · كانتو · جبل فوجي · ناغانو", "idiomas": "العربية · Français · English", "alt": "صورة إيهاب، مرشد عربي في طوكيو" }
+    }
+  },
+  "ferhat": {
+    "ld": "https://tonykansaiguide.com/tr/#ferhat", "nombres": ["Ferhat"],
+    "foto": "/guias/ferhat-turkce-rehber-japonya.jpg", "ancho": 1080, "alto": 1080, "pos": "50% 40%",
+    "tarjetas": { "tr": { "archivo": "/guias/ferhat-turkce-rehber-japonya-tarjeta.jpg", "nombre": "Ferhat", "linea": "Japonya'da Türkçe özel rehber", "zona": "Kyoto · Osaka · Nara · Kobe · Himeji", "idiomas": "Türkçe", "alt": "Ferhat'ın fotoğrafı, Japonya'da Türkçe özel rehber" } }
+  },
+  "antonio": {
+    "ld": "https://tonykansaiguide.com/familias/#antonio", "nombres": ["Antonio"],
+    "foto": "/guias/antonio-coordinador-viajes-japon.jpg", "ancho": 640, "alto": 640, "pos": "50% 30%",
+    "tarjetas": { "es": { "archivo": "/guias/antonio-viajes-japon-familias-tarjeta.jpg", "nombre": "Antonio", "linea": "Coordinador de viajes en Japón", "zona": "Familias y grupos, a medida", "idiomas": "Español · Català · English · 日本語", "alt": "Foto de Antonio, coordinador de viajes a Japón para familias y grupos" } }
+  },
+  "filipp": {
+    "ld": "https://tonykansaiguide.com/ru/filipp/#filipp", "nombres": ["Filipp", "Филипп"],
+    "foto": "/guias/filipp-russkiy-gid-yaponiya.jpg", "ancho": 1080, "alto": 1080, "pos": "50% 30%",
+    "tarjetas": { "ru": { "archivo": "/guias/filipp-russkiy-gid-kansai-tarjeta.jpg", "nombre": "Филипп", "linea": "Частный гид в Кансае на русском", "zona": "Киото · Осака · Нара · Кобе", "idiomas": "Русский", "alt": "Фото Филиппа, русскоязычного гида в Кансае" } }
+  },
+  "maks": {
+    "ld": "https://tonykansaiguide.com/ru/maks/#maks", "nombres": ["Maks", "Макс"],
+    "foto": "/guias/maks-soprovozhdayushchiy.jpg", "ancho": 640, "alto": 640, "pos": "30% 40%",
+    "tarjetas": { "ru": { "archivo": "/guias/maks-soprovozhdayushchiy-tarjeta.jpg", "nombre": "Макс", "linea": "Сопровождающий туров в КНДР", "zona": "Владивосток · Пхеньян", "idiomas": "Русский", "alt": "Фото Макса, сопровождающего туров в КНДР" } }
+  }
+}

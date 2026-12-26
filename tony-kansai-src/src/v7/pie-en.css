@@ -42,6 +42,8 @@ html .pie-en .pie-en-marca .v7-logo svg.v7-logo-sakura { color: var(--pn-rosa); 
 /* Clase repetida a propósito: gana a estilo-sereno §21 y a la montaña sin !important. */
 html .pie-en.pie-en .pie-en-marca .v7-logo .v7-logo-texto.v7-logo-texto { font-family: var(--pn-letra); font-weight: 600; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--pn-tinta); padding: 2px 0 5px; background: linear-gradient(#a8843f 0 0) 0 100% / 100% 1px no-repeat; }
 .pie-en .v7-logo-texto { display: inline; font-family: var(--pn-titular); font-weight: 600; font-size: 18px; letter-spacing: .01em; color: var(--pn-tinta); }
+.pie-en .pie-en-foto { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; color: var(--pn-tinta); }
+.pie-en .pie-en-foto img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
 .pie-en .pie-en-lema { flex: 1 1 260px; color: var(--pn-tenue); text-wrap: balance; }
 .pie-en .pie-en-contacto { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .pie-en .pie-en-contacto a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--pn-tinta); font-weight: 600; }

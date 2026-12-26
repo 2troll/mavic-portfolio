@@ -3,6 +3,7 @@
 //
 //   import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
 //   <style>…${pieEnCSS}</style> … ${pieEnHTML({ idiomas, creditos, extra, equipo })}
+import { fotoTony } from './foto-tony.mjs'
 import { ARBOL_EN, cssDe, esc, iconoWa, logoEn, idiomasEnHTML } from './cabecera-en.mjs'
 
 const { CREDITOS } = await import('../src/v7/contenido.ts')
@@ -34,7 +35,7 @@ export function pieEnHTML({ idiomas = [], creditos = '', extra = '', equipo = ''
   }).join('')
   const comunes = CREDITOS.map((c) => `<li>${esc(c.tr?.en ?? c.foto)}: <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.autor)}</a>, ${esc(c.licencia)}</li>`).join('')
   return `<footer class="pie-en"><div class="pie-en-in">`
-    + `<div class="pie-en-cabeza"><a href="/en/" class="pie-en-marca" aria-label="Tony Kansai Guide, home">${logoEn}</a><p class="pie-en-lema">${esc(ARBOL_EN.lema)}</p>`
+    + `<div class="pie-en-cabeza"><a href="/en/" class="pie-en-marca" aria-label="Tony Kansai Guide, home">${logoEn}</a>${fotoTony('en', 'pie-en-foto')}<p class="pie-en-lema">${esc(ARBOL_EN.lema)}</p>`
     + `<p class="pie-en-contacto"><a href="${esc(ARBOL_EN.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} WhatsApp</a><a href="mailto:${ARBOL_EN.correo}">${ARBOL_EN.correo}</a></p></div>`
     + `<nav class="pie-en-primeros" aria-label="Main">${ARBOL_EN.primeros.map(enlace).join('')}</nav>`
     + `<div class="pie-en-cols">${cols}</div>`

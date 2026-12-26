@@ -45,6 +45,8 @@ html[data-tema='oscuro'] .pie-es {
 html .pie-es.pie-es .pie-es-marca .v7-logo .v7-logo-texto.v7-logo-texto { display: inline-flex; align-items: baseline; gap: 7px; font-family: 'Zen Old Mincho', 'Zen Mincho TK', 'Hiragino Mincho ProN', serif; font-weight: 500; font-size: 20px; letter-spacing: .01em; line-height: 1; text-transform: none; color: var(--pe-tinta); padding: 0; background: none; }
 html .pie-es.pie-es .pie-es-marca .v7-logo .v7-logo-guia { font-family: 'Geist Variable', 'Geist TK', system-ui, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--pe-vino); }
 .pie-es .v7-logo-texto { display: inline; font-family: var(--pe-titular); font-weight: 600; font-size: 18px; letter-spacing: .01em; color: var(--pe-tinta); }
+.pie-es .pie-es-foto { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; color: var(--pe-tinta); }
+.pie-es .pie-es-foto img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
 .pie-es .pie-es-lema { flex: 1 1 260px; color: var(--pe-tenue); text-wrap: balance; }
 .pie-es .pie-es-contacto { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .pie-es .pie-es-contacto a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--pe-tinta); font-weight: 600; }

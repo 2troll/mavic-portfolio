@@ -12,6 +12,7 @@ import { CREDITOS } from './contenido'
 import type { Pagina } from './contenido'
 import { CREDITOS_SONIDO } from './sonido'
 import { Logo } from './Logo'
+import { FotoTony } from './FotoTony'
 import { IconoWa } from './IconoWa'
 import { arbolEs } from './arbolEs'
 import type { EnlaceArbol } from './arbolEs'
@@ -95,6 +96,7 @@ export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
       <div className="pie-es-in">
         <div className="pie-es-cabeza">
           <Link to="/es/" className="pie-es-marca" aria-label="Tony Kansai Guide, inicio"><Logo /></Link>
+          <FotoTony l="es" clase="pie-es-foto" lado={64} />
           <p className="pie-es-lema">{p.pie.lema}</p>
           <p className="pie-es-contacto">
             <a href={ARBOL.whatsapp.href} target="_blank" rel="noopener noreferrer"><IconoWa /> WhatsApp</a>
