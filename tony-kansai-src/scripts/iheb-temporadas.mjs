@@ -23,8 +23,8 @@ const T = {
     t: { primavera: ['Printemps, saison des cerisiers en fleurs', 'Du 1er mars au 25 avril'], otono: ['Automne', 'Du 20 octobre au 12 décembre'], invierno: ['Hiver', 'Du 13 décembre à la fin février'], baja: ['Hors saison', 'Du 26 avril au 19 octobre'] },
     grupo: 'Tarifs en yens japonais pour un groupe privé de 1 à 4 personnes, et non par personne. Pour les groupes de plus de 4 personnes, les tarifs sont ajustés en fonction du nombre de participants.',
     si: 'Prestations incluses', siL: ['Les services d’un guide privé pendant la durée choisie.', 'Les déplacements du guide en train classique et en transports en commun.', 'Les visites guidées à pied.'],
-    no: 'Prestations non incluses', noL: ['Le déjeuner du guide.', 'Les transports, les repas et les dépenses personnelles des clients.', 'Les billets d’entrée et les activités.', 'Les véhicules privés, les taxis et le Shinkansen.'],
-    btn: 'Réservez votre visite privée', mas: 'Tous les tarifs, transferts et excursions', url: '/fr/tarifs-transferts-excursions/',
+    no: 'Prestations non incluses', noL: ['Le déjeuner du guide.', 'Les transports, les repas et les dépenses personnelles des clients.', 'Les billets d’entrée et les activités payantes.', 'Les véhicules privés, les taxis et les billets de Shinkansen.'],
+    btn: 'Réserver votre visite privée', mas: 'Tous les tarifs, transferts et excursions', url: '/fr/tarifs-transferts-excursions/',
   },
   ar: {
     h: 'أسعار الجولات السياحية الخاصة', intro: 'أسعار واضحة وشفافة، تختلف حسب الموسم ومدة الجولة، دون رسوم خفية.',
