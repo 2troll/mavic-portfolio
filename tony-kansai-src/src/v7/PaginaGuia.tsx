@@ -48,7 +48,7 @@ import './figuras.css'
 import './portada.css'
 import './resenas-es.css'
 import './pie-es.css'
-import { Experiencias } from './Experiencias'
+import { PortadaTony } from './PortadaTony'
 import { useAparicion } from './aparicion'
 import { HistoriaManga } from '../v8/HistoriaManga'
 import { DIA, HISTORIA_LISTA, ROTULOS } from '../v8/historia'
@@ -318,30 +318,6 @@ const TXT_RS: Record<'es' | 'en', { fotos: string; verDe: string; media: (m: str
   en: { fotos: 'Photos from our guests', verDe: 'Read the review by', media: (m, n) => `Average rating ${m} out of 5 from ${n} reviews`, clientes: 'guest reviews', conFotos: 'with photos of their trip', desliza: (n) => `Swipe to read all ${n}`, ant: 'Previous review', sig: 'Next review' },
 }
 const txtRs = (lang: string) => TXT_RS[lang === 'en' ? 'en' : 'es']
-
-function FotosViajeros({ lista, lang = 'es' }: { lista: Resena[]; lang?: string }) {
-  const conMini = lista.filter((r) => r.photo && MINIS[r.photo]).slice(0, 8)
-  if (conMini.length < 4) return null
-  const ir = (e: { preventDefault(): void }, id: string) => {
-    const t = document.getElementById(`resena-${id}`)
-    if (!t) return
-    e.preventDefault()
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    t.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'nearest', inline: 'start' })
-  }
-  return (
-    <div className="rs-fotos">
-      <p className="rs-fotos-titulo">{txtRs(lang).fotos}</p>
-      <ul>
-        {conMini.map((r) => (
-          <li key={r.id}><a href={`#resena-${r.id}`} onClick={(e) => ir(e, r.id)} aria-label={`${txtRs(lang).verDe} ${r.name}`}>
-            <img src={MINIS[r.photo!].mini} alt="" width={160} height={160} loading="lazy" decoding="async" />
-          </a></li>
-        ))}
-      </ul>
-    </div>
-  )
-}
 
 /** Portada española: nota media y número real de reseñas, calculados de la
  *  lista que se pinta (reviews.json + las aprobadas en el Worker), nunca a mano. */
@@ -865,67 +841,56 @@ function TablaTemporadas({ lang, titulo = true }: { lang: string; titulo?: boole
   )
 }
 
-function PrecioReferencia({ p }: { p: Pagina }) {
-  const otono = useEsOtono()
-  const r = p.precioRef
-  if (!r) return null
-  const flecha = p.dir === 'rtl' ? '←' : '→'
-  const temporada = p.precios.temporada?.enlace
-  return (
-    <section id="precios" className="v7-seccion v7-precio-seccion" aria-label={r.titulo}>
-      {/* Un solo titular: la cifra. Antes «Cuánto cuesta» (mincho) y debajo otra cifra
-          en negrita casi igual de grande: dos titulares en dos letras (crítica, 21-11). */}
-      <div className="v7-precio-ref" data-aparece="">
-        <h2 className="v7-precio-cifra">{desdeHero(p.lang)}</h2>
-        <p>{r.texto}</p>
-        {/* HTML estático (scripts/precios.mjs): <a>, no <Link>, para salir de la SPA. */}
-        <a className="v9-enlace" href={r.ruta}>{r.enlace} {flecha}</a>
-        {p.guia === 'tony' && <TablaTemporadas lang={p.lang} />}
-        {/* Temporada que toca o se acerca (otoño, invierno o sakura; datosInvierno.ts):
-            solo en español (Tony, 24-11). EN/AR siguen con la línea de los arces de
-            Kioto (1-oct a 7-dic, hora de Japón), como antes. */}
-        {p.lang === 'es' ? <TemporadaPortada p={p} /> : otono && temporada && (
-          <p className="v7-precio-otono">{r.otono} <Link to={temporada.ruta}>{temporada.texto} {flecha}</Link></p>
-        )}
-        {FICHA_RAPIDA[p.lang] && (
-          <details className="v7-plegado">
-            <summary>{r.plegado}</summary>
-            <dl className="v9-ficha">
-              {FICHA_RAPIDA[p.lang].map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
-            </dl>
-          </details>
-        )}
-      </div>
-    </section>
-  )
-}
 
-/** Contacto de la portada troncal: WhatsApp grande primero, número y correo a
- *  la vista, y el formulario de siempre plegado debajo (Antonio: el contacto
- *  antes que los formularios). form.v7-formulario no cambia: Clarity lo marca. */
-function ContactoTroncal({ p, msg }: { p: Pagina; msg: string }) {
+/** Contacto de la portada troncal: formulario corto a la vista (Luigi, 26-12-2026:
+ *  «actualiza el formulario, todo más fácil»). Tres datos y unas etiquetas, ninguno
+ *  obligatorio; el botón abre WhatsApp con el mensaje escrito. Nombre, hotel y lo demás
+ *  se preguntan luego en el chat. form.v7-formulario conserva la clase: Clarity lo marca. */
+function ContactoTroncal({ p }: { p: Pagina }) {
   const g = GUIAS[p.guia]
   const c = p.contactoWa
+  const [d, setD] = useState<DatosContacto>(VACIO)
+  const msg = useMemo(() => p.contacto.plantilla(d), [d, p])
   if (!c) return null
+  const cambia = (k: 'fechas' | 'personas' | 'pais') => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setD((x) => ({ ...x, [k]: e.target.value }))
+  const alterna = (i: string) => setD((x) => ({ ...x, intereses: x.intereses.includes(i) ? x.intereses.filter((y) => y !== i) : [...x.intereses, i] }))
+  const avisaAnalytics = (canal: string) => window.gtag?.('event', 'generate_lead', { pagina: p.id, pais: d.pais || 'sin_decir', canal })
   return (
     <section id="contacto" className="v7-seccion">
       <h2>{p.contacto.titulo}</h2>
-      <p className="v7-entradilla">{c.sub}</p>
-      <div className="v7-contacto-wa" data-aparece="">
-        <a className={`v7-boton${g.tg ? ' v7-tg' : ''}`} href={enlaceGuia(p.guia, msg)} target="_blank" rel="noopener noreferrer" aria-label={`${c.boton} — ${canal(p)}`}>
-          <IconoCanal tg={!!g.tg} /> {c.boton}
-        </a>
-        <p className="v7-contacto-otros">
-          {p.lang === 'ar' ? 'واتساب' : 'WhatsApp'} <bdi dir="ltr">{telefono(g.wa ?? '')}</bdi> · {c.correo} <a href={`mailto:${CORREO}`}>{CORREO}</a>
-        </p>
-      </div>
-      {/* Fuera de .v7-contacto-wa (que mide 40rem) para que el formulario y la
-          vista previa del mensaje tengan el ancho de siempre en escritorio. */}
-      <details className="v7-plegado">
-        <summary>{c.formulario}</summary>
-        <p className="v7-entradilla">{p.contacto.sub}</p>
-        <Contacto p={p} />
-      </details>
+      <p className="v7-entradilla">{p.contacto.sub}</p>
+      <form className="v7-formulario pt-form" onSubmit={(e) => {
+        e.preventDefault()
+        avisaAnalytics('whatsapp')
+        window.open(enlaceGuia(p.guia, msg), '_blank', 'noopener')
+      }}>
+        <div className="v7-campos">
+          <label><span>{p.contacto.fechas}</span><input value={d.fechas} onChange={cambia('fechas')} placeholder={EJ_FECHAS[p.lang] ?? EJ_FECHAS.en} autoComplete="off" /></label>
+          <label><span>{p.contacto.personas}</span>
+            <select value={d.personas} onChange={cambia('personas')}>
+              <option value="">—</option>
+              {['1', '2', '3', '4', '5', '6', '7+'].map((x) => <option key={x}>{x}</option>)}
+            </select>
+          </label>
+          <label><span>{p.contacto.pais}</span>
+            <select value={d.pais} onChange={cambia('pais')}>
+              <option value="">—</option>
+              {p.contacto.paises.map((x) => <option key={x}>{x}</option>)}
+            </select>
+          </label>
+        </div>
+        <fieldset className="v7-intereses">
+          <legend>{p.contacto.intereses}</legend>
+          {p.contacto.opcionesIntereses.map((i) => (
+            <button type="button" key={i} aria-pressed={d.intereses.includes(i)} onClick={() => alterna(i)}>{i}</button>
+          ))}
+        </fieldset>
+        <button type="submit" className="v7-boton"><IconoCanal tg={false} /> {p.contacto.wa}</button>
+      </form>
+      <p className="v7-contacto-otros">
+        {p.lang === 'ar' ? 'واتساب' : 'WhatsApp'} <bdi dir="ltr">{telefono(g.wa ?? '')}</bdi> · {c.correo}{' '}
+        <a href={`mailto:${CORREO}?subject=${encodeURIComponent(p.contacto.asuntoMail)}&body=${encodeURIComponent(msg)}`} onClick={() => avisaAnalytics('email')}>{CORREO}</a>
+      </p>
     </section>
   )
 }
@@ -946,7 +911,7 @@ function BarraMovil({ p, href, conResenas, troncal }: { p: Pagina; href: string;
   const activa = useSeccionActiva(conResenas ? [primera, 'precios', 'resenas'] : [primera, 'precios'])
   useEffect(() => {
     // La portada actual es .v9-portada (con .v7-hero, la de antes, la barra no salía nunca).
-    const hero = document.querySelector('.v9-portada, .v7-hero')
+    const hero = document.querySelector('.pt-heroe, .v9-portada, .v7-hero')
     const contacto = document.getElementById('contacto')
     const pie = troncal ? document.querySelector('.v7-pie') : null
     if (!hero) return
@@ -1121,6 +1086,16 @@ function temporadaHoy(): (typeof TEMPORADAS_PRECIO)[number] {
   return TEMPORADAS_PRECIO.find((t) => t.md && dentro(t.md)) ?? TEMPORADAS_PRECIO.find((t) => t.id === 'normal')!
 }
 
+/** Precio de hoy de cada tramo (PRECIO con la temporada en curso), ya escrito. */
+const preciosHoy = (lang: string) => {
+  const f = filaTemporada(PRECIO, temporadaHoy())
+  return { medio: yenLocal(f.medio, lang), completo: yenLocal(f.completo, lang), lejos: yenLocal(f.lejos, lang) }
+}
+const temporadaTxt = (lang: string) => {
+  const t = temporadaHoy(), l = (lang === 'es' || lang === 'ar' ? lang : 'en') as 'es' | 'en' | 'ar'
+  return `${t.emoji} ${t.nombre[l]} (${t.fechas[l]})`
+}
+
 function desdeHero(lang: string): string {
   const t = temporadaHoy()
   const n = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-US' : 'es-ES').format(filaTemporada(PRECIO, t).medio)
@@ -1184,57 +1159,17 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
 /* Las placas de marca sobre la foto (PlacaEs / PlacaEn) se quitaron el 25-11-2026:
    Tony no quería ese cuadro en mitad de la foto. La marca va en la cabecera. */
 
-/** «Lo que hay» de la portada española: las experiencias (montaña incluida) y,
- *  en la misma sección, el precio cerrado por grupo (#precios sigue existiendo
- *  para los enlaces antiguos /es/#precios). Sin botón propio: el contacto va
- *  justo debajo. Clases de tarjeta: las de Experiencias (§ 18 de estilo-sereno). */
-function LoQueHayEs({ p }: { p: Pagina }) {
-  const e = p.experiencias
-  const r = p.precioRef
-  // Clases por idioma: es-* (marca-es.css) o en-* (marca-en.css).
-  const pre = p.lang === 'en' ? 'en' : 'es'
-  if (!e) return null
-  return (
-    <section id="experiencias" className={`v7-seccion ${pre}-loquehay`}>
-      <h2>{e.titulo}</h2>
-      <p className="v7-entradilla">{e.sub}</p>
-      <ul className="v7-exp-lista">
-        {e.lista.map((x) => (
-          <li key={x.ruta} data-aparece="">
-            <a className="v7-exp" href={x.ruta}>
-              <img {...foto(x.foto, '(max-width: 720px) 82vw, 33vw')} alt={x.alt} width={600} height={450} loading="lazy" decoding="async" />
-              <h3>{x.titulo}</h3>
-              <p>{x.texto}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
-      {r && (
-        <div id="precios" className={`${pre}-precio`} data-aparece="">
-          <p className={`${pre}-precio-cifra`}>{desdeHero(p.lang)}</p>
-          <p className={`${pre}-precio-texto`}>{r.texto}</p>
-          <a className="v9-enlace" href={r.ruta}>{r.enlace} →</a>
-        </div>
-      )}
-      {e.otras.map((o) => (
-        <p key={o.ruta} className="v7-exp-otras"><a href={o.ruta}>{o.texto} →</a></p>
-      ))}
-    </section>
-  )
-}
-
 /** Final de la portada española: todo lo que no es «reseñas y lo que hay»,
  *  plegado y en el HTML (los enlaces siguen ahí y el JSON-LD FAQPage sigue
  *  respaldado por el texto visible al abrir). */
 const TEMPORADA_KANSAI: Record<string, string> = { es: 'Esta temporada en Kansai', en: 'This season in Kansai' }
 function MasEs({ p }: { p: Pagina }) {
   const r = p.precioRef
-  const pre = p.lang === 'en' ? 'en' : 'es'
   const ficha = FICHA_RAPIDA[p.lang]
   // Tras montar (como TemporadaPortada): el HTML pregenerado no lleva fecha.
   const hayTemporada = useTemporadas().length > 0
   return (
-    <section className={`v7-seccion v7-faq-troncal ${pre}-mas`}>
+    <>
       {r && hayTemporada && (
         <details className="v7-plegado">
           <summary>{TEMPORADA_KANSAI[p.lang] ?? TEMPORADA_KANSAI.es}</summary>
@@ -1242,7 +1177,7 @@ function MasEs({ p }: { p: Pagina }) {
         </details>
       )}
       {p.guia === 'tony' && TXT_TEMPORADAS[p.lang as 'es' | 'en' | 'ar'] && (
-        <details className="v7-plegado v7-plegado-temporadas" open>
+        <details className="v7-plegado v7-plegado-temporadas">
           <summary>{TXT_TEMPORADAS[p.lang as 'es' | 'en' | 'ar'].titulo}</summary>
           <TablaTemporadas lang={p.lang} titulo={false} />
         </details>
@@ -1267,7 +1202,7 @@ function MasEs({ p }: { p: Pagina }) {
           ))}
         </div>
       </details>
-    </section>
+    </>
   )
 }
 
@@ -1371,7 +1306,6 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
       <section className={`v7-seccion${esEs ? ' rs-es' : enEn ? ' rs-en' : ''}`} id="resenas">
         <h2>{p.resenas.titulo}</h2>
         {simple && <ResumenResenas resenas={resenas} lang={p.lang} />}
-        {simple && <FotosViajeros lista={resenasVistas} lang={p.lang} />}
         {p.resenas.nota && <p className="v7-entradilla">{p.resenas.nota}</p>}
         {!simple && <p className="v7-opinar"><a href={p.resenas.fuente ? '/ru/otzyv/' : `/opinar.html?lang=${p.lang}`}>{p.resenas.opinar} {p.dir === 'rtl' ? '←' : '→'}</a></p>}
         {!troncal && resenas.length >= 20 && (() => {
@@ -1444,7 +1378,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
   )
 
   return (
-    <div className={`v7 v7-pagina lang-${p.lang}${troncal ? ' v7-troncal' : ''}${p.guia === 'larion' ? ' v7-larion' : ''}`} lang={p.lang} dir={p.dir}>
+    <div className={`v7 v7-pagina lang-${p.lang}${troncal ? ' v7-troncal v7-simple' : ''}${p.guia === 'larion' ? ' v7-larion' : ''}`} lang={p.lang} dir={p.dir}>
       <Helmet>
         <html lang={p.lang} dir={p.dir} />
         <title>{p.seo.titulo}</title>
@@ -1486,6 +1420,25 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         : <Cabecera p={p} troncal={troncal} />}
 
       <main ref={principal}>
+        {troncal ? (
+          <PortadaTony
+            p={p}
+            wa={enlaceGuia(p.guia, msgCorto)}
+            precio={preciosHoy(p.lang)}
+            temporada={temporadaTxt(p.lang)}
+            nota={resenas.length > 0 ? { media: mediaResenas(resenas, p.lang), texto: `${resenas.length} ${RESENAS_TXT[p.lang] ?? RESENAS_TXT.en}` } : undefined}
+            gratis={GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}
+            musulmanes={MUSULMANES[p.lang]}
+            visor={(
+              <VisorPortada lang={p.lang}>
+                <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="(min-width: 901px) 620px, 100vw" src={`${baseHero}.webp`} alt={p.hero.fotoAlt ?? p.hero.titulo} width={1800} height={1200} {...{ fetchpriority: 'high' }} />
+              </VisorPortada>
+            )}
+            resenas={seccionResenas}
+            contacto={<ContactoTroncal p={p} />}
+            plegados={<MasEs p={p} />}
+          />
+        ) : (<>
         {/* Portada de revista: texto sobre papel a un lado y la foto vertical al
             otro, a sangre. Sin efectos encima: la foto y el titular bastan.
             Troncal (Tony): titular, una frase, UN botón de WhatsApp y la nota
@@ -1495,7 +1448,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
           <div className="v9-portada-texto">
             {/* El único rojo de la página. 日本 y no 関西 en la de Tony: guías por todo Japón. */}
             {p.guia === 'larion' ? <Suspense fallback={<span className="larion-planeta" aria-hidden="true"><span className="larion-planeta-esfera" /></span>}><PlanetaLarion /></Suspense>
-              : !simple && <span className="v9-sello" lang="ja" aria-hidden="true">{troncal ? '日本' : '関西'}</span>}
+              : <span className="v9-sello" lang="ja" aria-hidden="true">関西</span>}
             <h1>{p.hero.titulo}</h1>
             <p>{p.hero.sub}</p>
             <div className="v7-acciones">
@@ -1504,8 +1457,6 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               {g.tg && <a className="v7-boton v7-boton-wa" href={waLarion(msgCorto)} target="_blank" rel="noopener noreferrer" aria-label={`${p.hero.cta} — WhatsApp`}><IconoCanal tg={false} /> WhatsApp</a>}
               {!troncal && <a className="v9-enlace" href="#contacto">{p.hero.cta2}</a>}
             </div>
-            {troncal && <p className="v7-hero-garantia"><a href="#precios">{/* desdeHero ya empieza por la temporada: sin prefijo, que salía dos veces. */}{desdeHero(p.lang)}</a> · {GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}</p>}
-            {troncal && MUSULMANES[p.lang] && <p className="v7-hero-musulmanes"><a href={MUSULMANES[p.lang].ruta}>☪ {MUSULMANES[p.lang].txt} {p.dir === 'rtl' ? '←' : '→'}</a></p>}
             {g.tg && <p className="v7-nota-tg">Telegram {TG_LARION_VISIBLE} · {notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
             {/* La nota sale de las reseñas reales; sin reseñas no se enseña nada. */}
             {resenas.length > 0 && (
@@ -1538,30 +1489,12 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             )}
           </div>
           <div className="v9-portada-foto">
-            {/* Troncal: el castillo de Himeji con cerezos (v7/fotos/portada*). Se veía
-                borrosa: el panel de escritorio es vertical (≈ 700 × 900) y recortaba una
-                foto apaisada de 900 px, y en el iPhone x3 «70vw» bajaba la de 900.
-                Ahora hay un recorte vertical propio para escritorio y en el móvil se
-                pide el ancho real (100vw), con un paso de 1200 px para pantallas x3.
-                La mancha de tinta (HeroTinta, WebGL) ya no se monta en ninguna
-                portada (decisión del 21-11, también /ru/ y /larion/). */}
-            {troncal ? (
-              <VisorPortada lang={p.lang}><picture>
-                <source media="(min-width: 901px)" srcSet={`${baseHero}-retrato-900.webp 720w, ${baseHero}-retrato.webp 1440w`} sizes={SIZES_PORTADA_ESCRITORIO} />
-                <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="100vw" src={`${baseHero}.webp`} alt={p.hero.fotoAlt ?? p.hero.titulo} width={1800} height={1200} {...{ fetchpriority: 'high' }} />
-              </picture></VisorPortada>
-            ) : (
               <img {...foto(p.hero.foto, SIZES_PORTADA)} alt={p.hero.fotoAlt ?? p.hero.titulo} width={1800} height={1200} {...{ fetchpriority: 'high' }} />
-            )}
           </div>
         </section>
 
         {/* Troncal: tres experiencias que enlazan a sus páginas (en vez del
             mosaico de 7 ciudades con precio y «Reservar» en cada una). */}
-        {simple && seccionResenas}
-
-        {simple ? <LoQueHayEs p={p} /> : troncal && <Experiencias p={p} msg={msgCorto} />}
-
         {/* Las ciudades, cada una con su página (v8). En la troncal están en la
             columna «Destinos» del pie (y el JSON-LD ItemList las sigue listando). */}
         {!troncal && <Mosaico lang={p.lang} guia={p.guia} prefijo={p.ruta.replace(/\/$/, '')} />}
@@ -1573,9 +1506,9 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             llega desde el móvil (Clarity, 23-10-2026), antes que las reseñas.
             Troncal: un solo precio de referencia; el resto, a dos clics. */}
         {/* Larion (/ru/ y /larion/): reseñas más arriba, justo tras los tours y antes del precio (Tony, 8-12-2026). */}
-        {!simple && p.guia === 'larion' && seccionResenas}
+        {p.guia === 'larion' && seccionResenas}
 
-        {simple ? null : troncal ? <PrecioReferencia p={p} /> : (
+        {(
           <section id="precios" className="v7-seccion">
             <h2>{p.precios.titulo}</h2>
             <Precios p={p} resenas={resenas} />
@@ -1590,7 +1523,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         )}
 
         {/* Portada española: las reseñas van arriba, tras la portada (ver seccionResenas). */}
-        {!simple && p.guia !== 'larion' && seccionResenas}
+        {p.guia !== 'larion' && seccionResenas}
 
 
         {/* Desde aquí hasta las preguntas, solo /ru/ y /larion/. En la troncal de
@@ -1721,22 +1654,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         {/* Preguntas. Troncal: todas dentro de un solo plegable (una línea en el
             móvil). Siguen en el DOM, así que el JSON-LD FAQPage sigue respaldado y
             textos-ia.mjs las copia en index.md. El h2 va dentro del <summary>. */}
-        {simple ? null : troncal ? (
-          <section className="v7-seccion v7-faq-troncal">
-            <details className="v7-faq-plegada">
-              <summary><h2>{PREGUNTAS_FRECUENTES[p.lang] ?? p.faq.titulo} <span className="v7-faq-cuantas">({p.faq.items.length})</span></h2></summary>
-              <div className="v7-faq">
-                {p.faq.items.map((f) => (
-                  <details key={f.q}>
-                    <summary>{visible(f.q)}</summary>
-                    <p>{visible(f.a)}</p>
-                    {f.enlace && <p><a href={f.enlace.href}>{f.enlace.texto}</a></p>}
-                  </details>
-                ))}
-              </div>
-            </details>
-          </section>
-        ) : (
+        {(
           <section className="v7-seccion v7-faq-seccion">
             <h2>{p.faq.titulo}</h2>
             <div className="v7-faq">
@@ -1761,15 +1679,14 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
         {!troncal && <PlanesVenta lang={p.lang} guia={p.guia} url={`${BASE}${p.ruta}`} />}
 
         {/* Contacto */}
-        {/* Español: tras el contacto, lo demás plegado (temporada, ficha, preguntas). */}
-        {simple && <><ContactoTroncal p={p} msg={msgCorto} /><MasEs p={p} /></>}
-        {simple ? null : troncal ? <ContactoTroncal p={p} msg={msgCorto} /> : (
+        {(
           <section id="contacto" className="v7-seccion">
             <h2>{p.contacto.titulo}</h2>
             <p className="v7-entradilla">{p.contacto.sub}</p>
             <Contacto p={p} />
           </section>
         )}
+        </>)}
       </main>
       <BarraMovil p={p} href={enlaceGuia(p.guia, msgCorto)} conResenas={!!p.resenas && resenas.length > 0} troncal={troncal} />
 

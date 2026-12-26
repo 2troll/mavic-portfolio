@@ -1,0 +1,117 @@
+/* Portada de Tony: medidas y piezas de la portada de viajarporasia-v2 (portada.css
+   y global.css), con la paleta Sakura de esta web: el rojo de allí es aquí el rosa
+   hondo (--sakura-tinta) y el botón, el verde de WhatsApp (--verde).
+   Todo cuelga de .v7 .pt con doble clase para ganar a las hojas generales sin !important. */
+html .v7.v7-troncal.v7-simple { --pt-rosa: var(--sakura-velo); --pt-radio: 16px; background: #fff; }
+html .v7.v7-troncal.v7-simple .pt { padding-top: 72px; color: var(--tinta); }
+.v7-simple .pt :is(ul) { list-style: none; margin: 0; padding: 0; }
+.v7-simple .pt :is(.pt-heroe, .pt-bloque) { width: min(100% - 32px, 1200px); margin-inline: auto; }
+.v7-simple .pt .pt-bloque { padding: 36px 0 0; scroll-margin-top: 72px; }
+html .v7.v7-simple .pt :is(.pt-bloque, #resenas, #contacto) h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem); line-height: 1.15; margin: 0 0 18px; max-width: none; animation: none; opacity: 1; transform: none;
+}
+
+/* Portada: texto a la izquierda, foto grande a la derecha con su índice 01–04. */
+.v7-simple .pt .pt-heroe { display: grid; gap: 20px; padding: 16px 0 8px; }
+html .v7.v7-simple .pt .pt-heroe h1 { font-size: clamp(2.2rem, 10.4vw, 3rem); line-height: 1.08; margin: 0 0 14px; max-width: 14ch; text-wrap: balance; }
+.v7-simple .pt .pt-lead { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.55; color: var(--tenue); max-width: 44ch; }
+.v7-simple .pt .pt-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.v7-simple .pt .pt-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 10px 26px;
+  border-radius: 999px; background: var(--verde); color: #fff; font-weight: 600; font-size: 1.0625rem; text-decoration: none;
+}
+.v7-simple .pt .pt-boton:hover { background: var(--verde-hondo); }
+.v7-simple .pt .pt-boton svg { width: 22px; height: 22px; flex: none; }
+.v7-simple .pt .pt-pildora {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3em; min-height: 44px; padding: 8px 18px; border-radius: 999px;
+  background: var(--pt-rosa); color: var(--sakura-tinta); font-weight: 600; font-size: 1rem; text-decoration: none;
+}
+.v7-simple .pt .pt-pildora:hover { background: var(--sakura-tinta); color: #fff; }
+.v7-simple .pt a:focus-visible { outline: 3px solid var(--sakura-tinta); outline-offset: 3px; }
+.v7-simple .pt .pt-nota { margin: 16px 0 0; }
+.v7-simple .pt .pt-nota a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4em; min-height: 44px; color: var(--tinta); text-decoration: none; }
+.v7-simple .pt .pt-nota span { color: var(--estrella); letter-spacing: 2px; }
+
+.v7-simple .pt .pt-visor { min-width: 0; }
+.v7-simple .pt .v7-visor { position: relative; }
+.v7-simple .pt .v7-visor::before { content: ""; display: block; padding-top: 88%; }
+.v7-simple .pt .v7-visor-f { overflow: hidden; border-radius: var(--pt-radio); background: var(--pt-rosa); }
+.v7-simple .pt .v7-visor-f img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 901px) {
+  .v7-simple .pt .pt-heroe { grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 32px 0 16px; }
+  html .v7.v7-simple .pt .pt-heroe h1 { font-size: clamp(3rem, 4.9vw, 4.4rem); margin-bottom: 20px; }
+  .v7-simple .pt .pt-lead { font-size: 1.125rem; margin-bottom: 28px; }
+  .v7-simple .pt .v7-visor { padding-bottom: 70px; counter-reset: foto; }
+  .v7-simple .pt .v7-visor::before { padding-top: 72%; }
+  .v7-simple .pt .v7-visor-f { bottom: 70px; }
+  .v7-simple .pt .v7-visor-i { top: auto; bottom: 0; left: 0; right: 0; }
+  .v7-simple .pt .v7-visor-i button { counter-increment: foto; min-height: 58px; padding: 8px 12px; text-align: start; background: #f6f6f6; color: var(--tenue); font-size: 1rem; }
+  .v7-simple .pt .v7-visor-i button::before { content: "0" counter(foto); display: block; font-size: .8125rem; letter-spacing: .08em; }
+  .v7-simple .pt .v7-visor-i button[aria-pressed='true'] { background: var(--pt-rosa); color: var(--sakura-tinta); }
+  .v7-simple .pt .v7-visor-i button:focus-visible { outline-color: var(--sakura-tinta); }
+}
+
+/* Destinos: tarjeta con foto, kanji y precio. Dos por fila en el móvil, cuatro en ordenador. */
+.v7-simple .pt .pt-tarjetas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.v7-simple .pt .pt-tarjeta {
+  display: block; height: 100%; overflow: hidden; border-radius: var(--pt-radio); background: #fff;
+  border: 1px solid var(--linea); color: var(--tinta); text-decoration: none; transition: box-shadow .25s;
+}
+.v7-simple .pt .pt-tarjeta:hover { box-shadow: var(--sombra-2); }
+.v7-simple .pt .pt-marco { position: relative; display: block; overflow: hidden; background: var(--pt-rosa); }
+.v7-simple .pt .pt-marco::before { content: ""; display: block; padding-top: 72%; }
+.v7-simple .pt .pt-marco img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.v7-simple .pt .pt-kanji { position: absolute; inset-inline-start: 8px; bottom: 8px; padding: 2px 9px; border-radius: 10px; background: var(--sakura-tinta); color: #fff; font-weight: 700; letter-spacing: .08em; }
+html .v7.v7-simple .pt .pt-tarjeta h3 { margin: 12px 14px 2px; font-size: 1.1875rem; line-height: 1.25; }
+.v7-simple .pt .pt-tarjeta p { margin: 0 14px 14px; font-size: 1rem; color: var(--tenue); }
+.v7-simple .pt .pt-tarjeta b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* Fila de datos en rosa: otras puertas y precios. */
+.v7-simple .pt :is(.pt-puertas, .pt-precios) { display: grid; gap: 10px; }
+.v7-simple .pt .pt-puertas { margin-top: 14px; }
+.v7-simple .pt .pt-puertas a { display: flex; align-items: center; height: 100%; min-height: 52px; padding: 10px 16px; border-radius: 12px; background: #f6f6f6; color: var(--tinta); font-weight: 600; font-size: 1rem; line-height: 1.35; text-decoration: none; }
+.v7-simple .pt .pt-puertas a:hover { background: var(--pt-rosa); }
+.v7-simple .pt .pt-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px; }
+html .v7.v7-simple .pt .pt-cab h2 { margin: 0; }
+.v7-simple .pt .pt-precios li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: var(--pt-radio); background: var(--pt-rosa); }
+.v7-simple .pt .pt-precios b { font-size: 1.5rem; color: var(--sakura-tinta); font-variant-numeric: tabular-nums; }
+.v7-simple .pt .pt-letra { margin: 12px 0 0; font-size: 1rem; color: var(--tenue); }
+@media (min-width: 760px) {
+  .v7-simple .pt .pt-tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .v7-simple .pt :is(.pt-puertas, .pt-precios) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .v7-simple .pt .pt-precios li { display: block; }
+  .v7-simple .pt .pt-precios b { display: block; font-size: 2.1rem; line-height: 1.2; }
+  .v7-simple .pt .pt-bloque { padding-top: 52px; }
+}
+
+/* Reseñas, contacto y plegados: las piezas de siempre, sin bandas ni huecos. */
+html .v7.v7-troncal.v7-simple .pt #resenas, html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto {
+  width: min(100% - 32px, 1200px); max-width: none; margin: 40px auto 0; padding: 0; background: none; box-shadow: none;
+}
+html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { background: var(--pt-rosa); border-radius: 20px; padding: 28px 20px; margin-top: 52px; }
+@media (min-width: 760px) { html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { padding: 40px; } html .v7.v7-troncal.v7-simple .pt #resenas { margin-top: 56px; } }
+.v7-simple .pt .pt-mas { padding-bottom: 48px; }
+.v7-simple .pt .pt-mas p { max-width: 70ch; }
+.v7-simple .pt .pt-mas p a { color: inherit; }
+
+/* Todo se lee desde el primer momento: sin apariciones ligadas al desplazamiento,
+   que dejaban huecos en blanco (v7.css, view()). */
+html .v7.v7-simple main .v7-entradilla, html .v7.v7-simple main .tarjeta,
+html .v7.v7-simple main .v7-plegado, html .v7.v7-simple main h2 { animation: none; opacity: 1; transform: none; }
+/* «Preguntas frecuentes» es un pliegue más, no un título de sección. */
+html .v7.v7-simple .pt .pt-mas:not(#x) summary h2 { font: inherit; font-size: 17px; line-height: 1.4; margin: 0; display: inline; letter-spacing: normal; }
+.v7-simple .pt .pt-todas { margin: 22px 0 0; }
+
+/* Formulario corto: tres datos en una fila en ordenador, uno debajo de otro en el móvil. */
+html .v7.v7-simple .pt .pt-form { background: none; border: 0; box-shadow: none; padding: 0; margin: 0 0 18px; }
+.v7-simple .pt .pt-form .v7-campos { grid-template-columns: 1fr; }
+.v7-simple .pt .pt-form :is(input, select) { min-height: 52px; font-size: 16px; width: 100%; }
+.v7-simple .pt .pt-form .v7-intereses button { min-height: 44px; }
+.v7-simple .pt .pt-form > .v7-boton { min-height: 56px; padding-inline: 28px; font-size: 17px; width: 100%; justify-content: center; }
+@media (min-width: 760px) {
+  .v7-simple .pt .pt-form .v7-campos { grid-template-columns: 1.4fr .8fr 1fr; }
+  .v7-simple .pt .pt-form > .v7-boton { width: auto; justify-self: start; }
+}
+/* El índice de la foto también se toca con el dedo. */
+@media (max-width: 900px) { .v7-simple .pt .pt-visor button { min-height: 40px; } }

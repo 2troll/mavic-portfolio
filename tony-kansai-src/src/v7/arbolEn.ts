@@ -53,6 +53,7 @@ export function arbolEn(): ArbolEn {
       { texto: 'Cherry blossom in Kyoto', ruta: '/en/kyoto-cherry-blossom/', app: true },
     ] },
     { id: 'viaje', titulo: 'Plan your trip', enlaces: [
+      { texto: 'Questions and answers', ruta: '/en/questions/', nuevo: true },
       ...(p.mercado.enlaces ?? []).map((e) => ({ texto: e.texto, ruta: e.ruta, app: true })),
       { texto: 'Travelling from the UK', ruta: '/en/from-uk/', app: true },
       { texto: 'Travelling from the US', ruta: '/en/from-usa/', app: true },
@@ -89,6 +90,8 @@ export function arbolEn(): ArbolEn {
       { texto: 'Spain · Gran Canaria guides, Las Palmas & whole island', ruta: '/canary-islands/', nuevo: true },
       { texto: 'Agencies · Hanma Travel Partners', ruta: '/partners/?lang=en' },
       { texto: 'Agencies · Request a guide quote', ruta: 'https://forms.fillout.com/t/shhKbMZeRtus', fuera: true },
+      { texto: 'Travellers from the United States', ruta: '/en/usa/' },
+      { texto: 'Work with us: tour guides', ruta: '/en/careers/tour-guide-japan/' },
       { texto: 'Tony Kansai Guide is a company of HBH Group', ruta: 'https://hbh.tonykansaiguide.com/', fuera: true },
     ] },
   ]

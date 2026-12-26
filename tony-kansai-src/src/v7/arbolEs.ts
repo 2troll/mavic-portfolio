@@ -55,6 +55,7 @@ export function arbolEs(): ArbolEs {
       { texto: 'Sakura en Kioto', ruta: '/es/sakura-kioto/', app: true },
     ] },
     { id: 'viaje', titulo: 'Para tu viaje', enlaces: [
+      { texto: 'Preguntas y respuestas', ruta: '/es/preguntas/', nuevo: true },
       ...(p.mercado.enlaces ?? []).map((e) => ({ texto: e.texto, ruta: e.ruta, app: true })),
       { texto: 'Ventajas y descuentos', ruta: '/es/ventajas/', app: true },
       { texto: 'Tailandia, Camboya y Vietnam', ruta: '/es/viaje-tailandia-camboya-vietnam/', nuevo: true },
@@ -80,6 +81,8 @@ export function arbolEs(): ArbolEs {
       { texto: 'España · Madrid con Zahra (guía musulmana)', ruta: '/madrid/es/', nuevo: true },
       { texto: 'España · Madrid: acompañante, intérprete y recados (Zahra)', ruta: '/madrid/es/servicios/', nuevo: true },
       { texto: 'España · Gran Canaria: guías en Las Palmas y toda la isla', ruta: '/es/canarias/', nuevo: true },
+      { texto: 'Viajeros de Estados Unidos', ruta: '/es/usa/' },
+      { texto: 'Trabaja con nosotros: guías en español', ruta: '/es/empleo/guia-espanol-japon/' },
       { texto: 'Agencias · Hanma Travel Partners', ruta: '/partners/' },
       { texto: 'Agencias · Pide presupuesto de guía', ruta: 'https://forms.fillout.com/t/3Pq2Nob6Wkus', fuera: true },
       { texto: 'Tony Kansai Guide es una empresa de HBH Group', ruta: 'https://hbh.tonykansaiguide.com/es/', fuera: true },
