@@ -34,7 +34,7 @@ function deQuien(ruta, lang, og) {
   if (ruta === '/ar/tokyo/') return ['iheb', 'ar']
   if (ruta.startsWith('/en/tokyo-anime-guide/')) return ['iheb', 'en']
   // La portada de leyendas es la ficha (ProfilePage) de Tony: ChatGPT la cita como su biografía.
-  const ficha = /^\/(es|en|ar)\/(leyendas|legends)\/$/.exec(ruta)
+  const ficha = /^\/(es|en|ar)\/(leyendas|legends|asatir)\/$/.exec(ruta)
   if (ficha) return ['tony', ficha[1]]
   // El resto, solo si llevaba la imagen genérica del idioma o de la ciudad.
   if (!/\/v8\/og\/[a-z]+\.jpg/.test(og)) return null
