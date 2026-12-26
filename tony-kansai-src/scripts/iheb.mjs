@@ -1743,6 +1743,11 @@ const CRED_T = {
   en: { h: 'Photo credits', p: 'Author, licence and source of every photo on these pages. Photos have been cropped and resized.', autor: 'Author', lic: 'Licence', src: 'See the original' },
   ar: { h: 'حقوق الصور', p: 'المصوّر والترخيص والمصدر لكل صورة في هذه الصفحات. جرى قصّ الصور وتغيير حجمها.', autor: 'المصوّر', lic: 'الترخيص', src: 'الصورة الأصلية' },
 }
+// Broma de los créditos (Luigi, 26-12-2026): parejas de rivales. Solo nombres en texto, sin logos,
+// y el «not sponsored» legible: nadie debe creer que colaboran. Solo en estas páginas noindex.
+const RIVALES = ['BBC', 'Fox News', 'Coca-Cola', 'Pepsi', 'Apple', 'Microsoft', 'Adidas', 'Puma', 'Nintendo', 'SEGA']
+const NO_PATROCINAN = { fr: 'Fièrement NON sponsorisé par', en: 'Proudly NOT sponsored by', ar: 'بكل فخر: لا ترعانا هذه الشركات' }
+const bromaHTML = (lang) => `<section class="rivales" data-nosnippet><style>.rivales{margin:72px 0 24px;text-align:center}.rivales p{font-size:15px;margin:0 0 20px}.rivales ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.rivales li{font-size:clamp(25px,6vw,56px);font-weight:900;line-height:1.15;color:var(--fg)}</style><p>${NO_PATROCINAN[lang]}</p><ul dir="ltr">${RIVALES.map((n) => `<li>${n}</li>`).join('')}</ul></section>`
 const licencia = (l) => {
   const m = l.match(/^CC (BY(?:-SA)?) ([\d.]+)$/)
   const url = m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : null
@@ -1756,7 +1761,7 @@ function paginasCreditos(rutasPropias) {
     const t = CRED_T[lang]
     const lis = usadas.map((k) => { const f = photo(k); return `<li><img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" alt="" loading="lazy" width="${f.w}" height="${f.h}"><p><a href="${esc(f.kaynak)}" rel="noopener" target="_blank"><bdi>${esc(decodeURIComponent(f.kaynak.split('/').pop()).replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' '))}</bdi></a><br>${t.autor}: <bdi>${esc(f.autor)}</bdi><br>${t.lic}: ${licencia(f.lisans)}</p></li>` }).join('\n')
     return ecrire(ruta.slice(1, -1), page({ lang, ruta, alterna: null, titre: `${t.h} | Iheb, Tokyo`, desc: t.p, image: `${BASE}/fr/foto/iheb-1080.webp`, jsonld: [], indexar: false,
-      corps: `<div class="kap"><h1>${t.h}</h1><p>${t.p}</p><ul class="creditos">${lis}</ul></div>` }))
+      corps: `<div class="kap"><h1>${t.h}</h1><p>${t.p}</p><ul class="creditos">${lis}</ul>${bromaHTML(lang)}</div>` }))
   })
 }
 
