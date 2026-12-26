@@ -224,6 +224,7 @@ a{color:#ffc278}
 .yorumlar>*,.tablo,.bilgi>div,.foto,.rehber img,.dahil{background:var(--blanco)!important;border:2px solid #ff9a3c!important;border-radius:12px!important;box-shadow:var(--relieve)!important;transform:translate(-3px,-3px)}
 .yorumlar>*,.bilgi>div,.dahil{padding:18px!important}
 .yorumlar{gap:28px!important}
+@media(max-width:760px){ul.yorumlar:not(.todas){display:flex!important;overflow-x:auto;gap:12px!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;align-items:stretch;padding:4px 4px 12px!important}ul.yorumlar:not(.todas)>li{flex:0 0 84%;max-width:84%;scroll-snap-align:start;box-sizing:border-box;opacity:1!important}}
 .tablo{padding:6px 10px}
 .tablo th,.tablo td{border-color:var(--linea)!important}
 .hoy{color:#ffd36b!important}.hoy::before{color:#ffd36b!important}
