@@ -25,6 +25,12 @@ export const CREDITOS = {
   ar: ['/ar/tokyo/huquq-suwar/', 'حقوق الصور'],
   en: ['/en/tokyo-anime-guide/photo-credits/', 'Photo credits'],
 }
+// Broma temporal (Luigi, 26-12-2026; avisará para quitarla): marcas reales de nombre raro (SVG de Wikimedia Commons).
+// El «not sponsored» va pequeño pero legible: nadie debe creer que colaboran. Fuera de fragmentos de Google.
+const RARAS = [['bimbo', 'Bimbo', 126, 59], ['smeg', 'Smeg', 512, 102], ['yokogawa', 'Yokogawa', 179, 27], ['chupa-chups', 'Chupa Chups', 424, 424], ['gorenje', 'Gorenje', 193, 57], ['wd-40', 'WD-40', 512, 345], ['husqvarna', 'Husqvarna', 255, 50], ['dr-oetker', 'Dr. Oetker', 550, 350], ['liebherr', 'Liebherr', 512, 63], ['playmobil', 'Playmobil', 1024, 407], ['komatsu', 'Komatsu', 512, 102], ['tefal', 'Tefal', 1024, 219]]
+const NO_PATROCINAN = { fr: 'Fièrement non sponsorisé par', en: 'Proudly not sponsored by', ar: 'بكل فخر: لا ترعانا هذه الشركات' }
+const RARAS_CSS = '.raras{margin:72px auto;text-align:center}.raras p{font-size:13px;margin:0 0 24px}.raras div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 36px;align-items:center;justify-items:center}.raras img{width:auto;height:auto;max-width:100%;max-height:60px;display:block}@media(max-width:700px){.raras div{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}.raras img{max-height:42px}}'
+export const bromaHTML = (lang) => `<section class="raras" data-nosnippet><style>${RARAS_CSS}</style><p>${NO_PATROCINAN[lang]}</p><div dir="ltr">${RARAS.map(([f, n, w, h]) => `<img src="/iheb/raras/${f}.svg" alt="${n}" width="${w * 2}" height="${h * 2}" loading="lazy">`).join('')}</div></section>`
 export const enlaceCreditos = (lang) => `<a href="${CREDITOS[lang][0]}">${CREDITOS[lang][1]}</a>`
 
 
