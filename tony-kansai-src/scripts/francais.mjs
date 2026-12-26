@@ -1227,7 +1227,7 @@ ${contact}
 </ul>
 <h2>Pourquoi un guide francophone ?</h2>
 <p>Au Japon, l’anglais n’est pas parlé partout, et entre les panneaux, les dizaines de lignes de train de Tokyo et les menus, on s’y perd vite la première fois. Avec un guide qui parle votre langue, vous écoutez l’histoire et la culture en français et vous posez toutes vos questions sans effort. Comme Iheb vit au Japon, il connaît les trains, les heures d’affluence et les bonnes adresses où manger.</p>
-${bromaHTML('fr')}
+${bromaHTML()}
 <h2>Tokyo et ses environs</h2>
 <ul class="izgara">
 ${VILLES.map((s) => carteLien(`/fr/${s.yol}/`, s.kapak, s.ad, s.ad, s.lieux.slice(0, 3).map((y, i) => (i && /^(Pont|Cascades?|Lac|Singes|Château) /.test(y[0]) ? y[0][0].toLowerCase() + y[0].slice(1) : y[0])).join(', '))).join('\n')}
@@ -1253,7 +1253,7 @@ ${FAQ.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></de
 <h2>Réserver</h2>
 <p>Indiquez vos dates et le nombre de personnes : Iheb vous répond en français.</p>
 ${contact}
-${bromaFinalHTML('fr')}
+${bromaFinalHTML()}
 </div>`
   const jsonld = {
     '@context': 'https://schema.org',

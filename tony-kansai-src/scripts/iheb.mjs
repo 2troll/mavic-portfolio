@@ -301,6 +301,7 @@ ${temporadasPortada('ar')}
 ${fujiIheb('ar')}
 <h2>أماكن نزورها معًا</h2>
 <ul class="izgara">${AR_LUGARES.map(([k, alt, t, p]) => carte('ar', k, alt, t, p)).join('')}</ul>
+${bromaHTML()}
 <h2>يوم مثالي في طوكيو</h2>
 <ol class="adimlar">
 <li><strong>الصباح:</strong> أكيهابارا، محلات البطاقات والمجسّمات والألعاب.</li>
@@ -325,7 +326,7 @@ ${faqHTML(AR_FAQ_PORTADA)}
   return ecrire('ar/tokyo', page({ lang: 'ar', ruta: '/ar/tokyo/', alterna: 'portada',
     titre: 'مرشد سياحي عربي مسلم في طوكيو: إيهاب | جولات خاصة بالعربية',
     desc: 'إيهاب، مرشد تونسي مسلم في طوكيو: جولات خاصة بالعربية، طعام حلال وأوقات الصلاة، أنمي وبطاقات بوكيمون، جبل فوجي. بلا معابد. الأسعار من 36,000 ين للمجموعة.',
-    image: imageDe('akihabara'), jsonld: [faqLd(AR_FAQ_PORTADA)], corps }))
+    image: imageDe('akihabara'), jsonld: [faqLd(AR_FAQ_PORTADA)], corps }).replace('</main>', () => `<div class="kap">${bromaFinalHTML()}</div>\n</main>`))
 }
 
 const AR_FAQ_HALAL = [
@@ -488,7 +489,7 @@ ${carte('en', 'shibuya', 'Shibuya crossing', 'Travel agencies', 'Ground partner 
 </ul>
 <h2>Your quest map</h2>
 <ul class="izgara">${lugares.map(([k, alt, t, p]) => carte('en', k, alt, t, p)).join('')}</ul>
-${bromaHTML('en')}
+${bromaHTML()}
 <h2>A sample quest day</h2>
 <ol class="adimlar">
 <li><strong>Morning, Akihabara:</strong> card shops, figures and retro games.</li>
@@ -515,7 +516,7 @@ ${faqHTML(EN_FAQ)}
   return ecrire('en/tokyo-anime-guide', page({ lang: 'en', ruta: '/en/tokyo-anime-guide/', alterna: 'portada',
     titre: 'Tokyo Anime & Pokémon Tour Guide: Iheb | Private Tours in English',
     desc: 'Private anime and Pokémon tour in Tokyo with Iheb, a Pokémon card and pop-culture expert: Akihabara, Nakano Broadway, Pokémon Centers, Nintendo TOKYO, Ghibli, Mt. Fuji. From ¥36,000 per group.',
-    image: imageDe('akihabara'), jsonld: [faqLd(EN_FAQ)], corps }).replace('</main>', () => `<div class="kap">${bromaFinalHTML('en')}</div>\n</main>`))
+    image: imageDe('akihabara'), jsonld: [faqLd(EN_FAQ)], corps }).replace('</main>', () => `<div class="kap">${bromaFinalHTML()}</div>\n</main>`))
 }
 
 const EN_FAQ_AG = [
@@ -1757,7 +1758,7 @@ function paginasCreditos(rutasPropias) {
     const t = CRED_T[lang]
     const lis = usadas.map((k) => { const f = photo(k); return `<li><img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" alt="" loading="lazy" width="${f.w}" height="${f.h}"><p><a href="${esc(f.kaynak)}" rel="noopener" target="_blank"><bdi>${esc(decodeURIComponent(f.kaynak.split('/').pop()).replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' '))}</bdi></a><br>${t.autor}: <bdi>${esc(f.autor)}</bdi><br>${t.lic}: ${licencia(f.lisans)}</p></li>` }).join('\n')
     return ecrire(ruta.slice(1, -1), page({ lang, ruta, alterna: null, titre: `${t.h} | Iheb, Tokyo`, desc: t.p, image: `${BASE}/fr/foto/iheb-1080.webp`, jsonld: [], indexar: false,
-      corps: `<div class="kap"><h1>${t.h}</h1><p>${t.p}</p><ul class="creditos">${lis}</ul>${bromaHTML(lang, true)}</div>` }))
+      corps: `<div class="kap"><h1>${t.h}</h1><p>${t.p}</p><ul class="creditos">${lis}</ul>${bromaHTML()}</div>` }))
   })
 }
 
