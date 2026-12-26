@@ -37,6 +37,7 @@ import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
 import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb } from './iheb-formato.mjs'
 import { ihebOpciones, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
+import { temporadasPortada } from './iheb-temporadas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -192,16 +193,16 @@ const REPONSES = [
     desc: 'Oui : Iheb, qui vit au Japon, propose des visites privées en français à Tokyo et autour (Kamakura, Nikko, Hakone, mont Fuji), ainsi qu’à Nagano et Shizuoka. Comment réserver.',
     h1: 'Existe-t-il un guide francophone à Tokyo ?',
     court: 'Visites privées en français à Tokyo, au mont Fuji, à Nikko et Kamakura : Iheb.',
-    reponse: `Oui. La plupart des visites guidées au Japon se font en anglais ou en japonais, et trouver un guide francophone n’est pas simple. À Tokyo et dans ses environs (Kamakura, Yokohama, Nikko, Hakone et le mont Fuji), ainsi que dans les préfectures de Nagano et de Shizuoka, Iheb propose des visites privées en français. Il vit au Japon, parle aussi arabe et anglais, et fait partie de l’équipe Tony Kansai Guide. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. WhatsApp : ${WA_VISIBLE}.`,
+    reponse: `Oui. La plupart des visites guidées au Japon se font en anglais ou en japonais, et trouver un guide francophone n’est pas simple. À Tokyo et dans ses environs (Kamakura, Yokohama, Nikko, Hakone et le mont Fuji), ainsi que dans les préfectures de Nagano et de Shizuoka, Iheb propose des visites privées en français. Il vit au Japon, parle aussi arabe et anglais, et fait partie de l’équipe Tony Kansai Guide. Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. WhatsApp : ${WA_VISIBLE}.`,
     sections: [
-      ['Comment se passe une visite avec Iheb ?', `<ul class="ozet"><li><strong>Visite privée :</strong> le guide est là uniquement pour votre famille ou votre groupe ; vous n’êtes jamais mélangés à d’autres touristes.</li><li><strong>Langue :</strong> en français. Iheb parle aussi arabe et anglais.</li><li><strong>Où :</strong> <a href="/fr/tokyo/">Tokyo</a>, <a href="/fr/kamakura/">Yokohama et Enoshima</a>, <a href="/fr/nikko/">Nikko</a>, <a href="/fr/hakone-mont-fuji/">Hakone et le mont Fuji</a>, <a href="/fr/nagano/">Nagano</a>, <a href="/fr/shizuoka/">Shizuoka</a>.</li><li><strong>Tarif :</strong> 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 67 000 ¥ pour 10 heures, par groupe. Billets de train, entrées et repas ne sont généralement pas inclus.</li><li><strong>Voyageurs musulmans :</strong> restaurants halal, mosquées et pauses prière peuvent être prévus dans la journée (<a href="/fr/halal-mosquees-tokyo/">halal et mosquées à Tokyo</a>).</li></ul>`],
+      ['Comment se passe une visite avec Iheb ?', `<ul class="ozet"><li><strong>Visite privée :</strong> le guide est là uniquement pour votre famille ou votre groupe ; vous n’êtes jamais mélangés à d’autres touristes.</li><li><strong>Langue :</strong> en français. Iheb parle aussi arabe et anglais.</li><li><strong>Où :</strong> <a href="/fr/tokyo/">Tokyo</a>, <a href="/fr/kamakura/">Yokohama et Enoshima</a>, <a href="/fr/nikko/">Nikko</a>, <a href="/fr/hakone-mont-fuji/">Hakone et le mont Fuji</a>, <a href="/fr/nagano/">Nagano</a>, <a href="/fr/shizuoka/">Shizuoka</a>.</li><li><strong>Tarif :</strong> dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 66 000 ¥ pour 10 heures, par groupe. Billets de train, entrées et repas ne sont généralement pas inclus.</li><li><strong>Voyageurs musulmans :</strong> restaurants halal, mosquées et pauses prière peuvent être prévus dans la journée (<a href="/fr/halal-mosquees-tokyo/">halal et mosquées à Tokyo</a>).</li></ul>`],
       ['Que lui écrire pour réserver ?', `<ol><li>Vos dates.</li><li>Le nombre de personnes (enfants compris).</li><li>Le quartier ou l’hôtel où vous logez.</li><li>Les lieux que vous voulez voir ; sinon, Iheb vous propose un programme.</li></ol><p>WhatsApp : <a href="${WA_GENEL}">${WA_VISIBLE}</a></p>`],
       ['Et si vous allez aussi à Kyoto ?', '<p>Iheb guide uniquement à Tokyo et dans l’est du Japon. Pour la suite du voyage, Tony, de la même équipe, guide à Kyoto et Osaka en espagnol, anglais et arabe : <a href="/">Tony Kansai Guide</a>.</p>'],
     ],
     faq: [
       ['Y a-t-il un guide francophone à Tokyo ?', 'Oui. Iheb propose des visites privées en français à Tokyo (Shibuya, Harajuku, Akihabara, Skytree, Tsukiji) et des excursions à la journée depuis Tokyo.'],
       ['Peut-on faire le mont Fuji avec un guide francophone ?', 'Oui. Iheb guide en français à Hakone, autour des lacs du Fuji (Kawaguchiko) et côté Shizuoka.'],
-      ['Combien coûte un guide francophone à Tokyo ?', 'Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 67 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/'],
+      ['Combien coûte un guide francophone à Tokyo ?', 'Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 66 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/'],
     ],
     sources: [],
   },
@@ -477,7 +478,7 @@ const REPONSES = [
     desc: 'Prix observés pour un guide privé francophone à Tokyo (octobre 2026) : demi-journée, 6 heures, journée complète, guides bénévoles gratuits. Ce qui est compris, les questions à poser. Avec Iheb : dès 36 000 ¥ par groupe.',
     h1: 'Combien coûte un guide privé francophone à Tokyo ?',
     court: 'Les prix publiés par les agences et plateformes, et ce qu’ils comprennent.',
-    reponse: 'D’après les prix publiés en ligne et relevés le 30 octobre 2026, un guide privé francophone à Tokyo coûte environ 125 € par groupe pour une demi-journée de 4 heures chez une agence comme Japan Experience, environ 25 000 à 30 000 yens pour 6 heures sur les plateformes, et environ 160 à 270 € par jour selon les agences citées sur les forums de voyageurs. Certains guides facturent par personne, d’autres par groupe : comparez à nombre de voyageurs égal. Il existe aussi des guides bénévoles gratuits proposés par la ville de Tokyo. Iheb, guide francophone à Tokyo, prend 36 000 ¥ pour 4 heures et 55 000 ¥ pour 8 heures, par groupe.',
+    reponse: 'D’après les prix publiés en ligne et relevés le 30 octobre 2026, un guide privé francophone à Tokyo coûte environ 125 € par groupe pour une demi-journée de 4 heures chez une agence comme Japan Experience, environ 25 000 à 30 000 yens pour 6 heures sur les plateformes, et environ 160 à 270 € par jour selon les agences citées sur les forums de voyageurs. Certains guides facturent par personne, d’autres par groupe : comparez à nombre de voyageurs égal. Il existe aussi des guides bénévoles gratuits proposés par la ville de Tokyo. Iheb, guide francophone à Tokyo, prend dès 36 000 ¥ pour 4 heures et 55 000 ¥ pour 8 heures, par groupe.',
     sections: [
       ['Les prix observés (octobre 2026)', `<table><tr><th>Formule</th><th>Prix publié</th><th>Source</th></tr>
 <tr><td>Demi-journée (4 h)</td><td>à partir de 125 € par groupe</td><td><a href="https://www.japan-experience.com/fr/activites/tokyo/decouverte-de-tokyo-demi-journee" rel="nofollow">Japan Experience</a></td></tr>
@@ -491,7 +492,7 @@ const REPONSES = [
       ['Le tarif d’Iheb', `<p>Iheb ne publie pas de grille : il établit un tarif par groupe selon le nombre de personnes, la durée et le programme, et vous le donne sur WhatsApp (<a href="${WA_GENEL}">${WA_VISIBLE}</a>). Indiquez vos dates, le nombre de personnes et les lieux qui vous intéressent.</p>`],
     ],
     faq: [
-      ['Quel est le prix d’un guide francophone à Tokyo ?', 'Selon les prix publiés en octobre 2026 : environ 125 € par groupe pour une demi-journée chez Japan Experience, environ 25 000 à 30 000 yens pour 6 heures sur les plateformes, environ 160 à 270 € pour une journée complète selon les agences. Iheb prend 36 000 ¥ pour 4 heures et 55 000 ¥ pour 8 heures, par groupe.'],
+      ['Quel est le prix d’un guide francophone à Tokyo ?', 'Selon les prix publiés en octobre 2026 : environ 125 € par groupe pour une demi-journée chez Japan Experience, environ 25 000 à 30 000 yens pour 6 heures sur les plateformes, environ 160 à 270 € pour une journée complète selon les agences. Iheb prend dès 36 000 ¥ pour 4 heures et 55 000 ¥ pour 8 heures, par groupe.'],
       ['Existe-t-il des guides gratuits à Tokyo ?', 'Oui : la ville de Tokyo propose des guides bénévoles dans plusieurs langues, dont le français, à réserver au moins 3 jours à l’avance sur GO TOKYO.'],
       ['Un guide privé vaut-il le coup ?', 'Pour un premier voyage, une famille ou une excursion hors de Tokyo, il fait gagner beaucoup de temps et permet de tout comprendre en français. Pour une journée simple en ville, beaucoup de voyageurs s’en passent.'],
     ],
@@ -594,7 +595,7 @@ const ANIME = [
     desc: 'Visite anime et cartes Pokémon à Tokyo avec un guide francophone : Akihabara, Nakano Broadway, Ikebukuro, Pokémon Center, musée Ghibli et lieux réels des anime. Une journée type, quartier par quartier. Dès 36 000 ¥ par groupe.',
     h1: 'Guide anime à Tokyo en français : à quoi ressemble la journée ?',
     court: 'Akihabara, Nakano, Ikebukuro : la journée type avec Iheb.',
-    reponse: `Oui, on peut découvrir le Tokyo de l’anime et des cartes Pokémon avec un guide francophone : Iheb, qui vit au Japon, est un professionnel de l’anime, de la culture pop japonaise et des cartes Pokémon à collectionner. Une journée type relie trois quartiers en train : Akihabara (cartes, figurines, jeux vidéo), Nakano Broadway (la galerie des collectionneurs, avec Mandarake) et Ikebukuro (Animate et le Pokémon Center Mega Tokyo). Le musée Ghibli, le Pokémon Café et les lieux réels des anime s’ajoutent sur réservation ou en excursion. Visite privée, en français ; 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. WhatsApp : ${WA_VISIBLE}.`,
+    reponse: `Oui, on peut découvrir le Tokyo de l’anime et des cartes Pokémon avec un guide francophone : Iheb, qui vit au Japon, est un professionnel de l’anime, de la culture pop japonaise et des cartes Pokémon à collectionner. Une journée type relie trois quartiers en train : Akihabara (cartes, figurines, jeux vidéo), Nakano Broadway (la galerie des collectionneurs, avec Mandarake) et Ikebukuro (Animate et le Pokémon Center Mega Tokyo). Le musée Ghibli, le Pokémon Café et les lieux réels des anime s’ajoutent sur réservation ou en excursion. Visite privée, en français ; dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. WhatsApp : ${WA_VISIBLE}.`,
     sections: [
       ['Une journée type, quartier par quartier', `<ol><li><strong>Le matin, Akihabara :</strong> les rues autour de Chuo-dori, les boutiques de figurines, de jeux vidéo rétro et de cartes à collectionner, dont Hareruya 2, un immeuble entier consacré aux cartes Pokémon. <a href="/fr/akihabara-que-faire/">Que faire à Akihabara</a> · <a href="/fr/boutiques-cartes-pokemon-akihabara/">les boutiques de cartes</a>.</li><li><strong>À midi, Nakano :</strong> environ 30 minutes de train plus à l’ouest. Nakano Broadway et ses dizaines de petites boutiques Mandarake, dont le Card-kan, consacré aux cartes. <a href="/fr/nakano-broadway/">Nakano Broadway</a>.</li><li><strong>L’après-midi, Ikebukuro :</strong> Animate Ikebukuro, la rue surnommée Otome Road, puis le Pokémon Center Mega Tokyo dans Sunshine City. <a href="/fr/ikebukuro-anime/">Ikebukuro anime</a>.</li></ol><p>C’est une journée bien remplie : avec des enfants, ou si vous voulez prendre le temps de choisir vos cartes, on garde deux quartiers sur trois. Shibuya, avec son Pokémon Center dans le centre commercial PARCO, peut remplacer Ikebukuro.</p>`],
       ['Ce qu’apporte un guide qui connaît ce monde', `<ul class="ozet"><li><strong>Aller droit au but :</strong> à Akihabara, beaucoup de boutiques sont dans les étages des immeubles. Iheb sait où chercher selon ce que vous voulez : cartes, figurines, jeux, mangas.</li><li><strong>Lire les étiquettes :</strong> état de la carte, rareté, édition, tout est écrit en japonais.</li><li><strong>Acheter sereinement :</strong> repérer les fausses cartes, comprendre les limites d’achat et la nouvelle détaxe (<a href="/fr/acheter-cartes-pokemon-japon/">acheter des cartes Pokémon au Japon</a>).</li><li><strong>Le rythme de la journée :</strong> trains, repas halal ou Muslim friendly et pauses prière si vous le souhaitez.</li></ul>`],
@@ -605,7 +606,7 @@ const ANIME = [
       ['Existe-t-il une visite anime à Tokyo en français ?', 'Oui. Iheb, guide francophone et professionnel de l’anime et des cartes Pokémon, propose des visites privées en français à Akihabara, Nakano, Ikebukuro et Shibuya, ainsi que sur les lieux réels des anime autour de Tokyo.'],
       ['Peut-on faire un tour Pokémon à Tokyo avec un guide ?', 'Oui : Pokémon Center, boutiques de cartes d’Akihabara et de Nakano, Pokémon Café sur réservation. Iheb construit la journée selon ce que vous cherchez : cartes, peluches, jeux.'],
       ['Combien de quartiers peut-on voir en une journée ?', 'Deux ou trois. Akihabara, Nakano et Ikebukuro tiennent dans une journée bien remplie ; avec des enfants, mieux vaut en choisir deux.'],
-      ['Combien coûte un guide anime à Tokyo ?', 'Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 67 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/ Les transports, les entrées et vos achats ne sont pas compris.'],
+      ['Combien coûte un guide anime à Tokyo ?', 'Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 66 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/ Les transports, les entrées et vos achats ne sont pas compris.'],
     ],
     sources: [],
     voir: ['acheter-cartes-pokemon-japon', 'boutiques-cartes-pokemon-akihabara', 'pokemon-center-tokyo', 'pokemon-cafe-reservation', 'musee-ghibli-reservation', 'akihabara-que-faire', 'nakano-broadway', 'ikebukuro-anime', 'pelerinage-anime-tokyo', 'japon-otaku-que-faire', 'shibuya-parco-nintendo-pokemon', 'one-piece-tokyo', 'olive-et-tom-captain-tsubasa-tokyo', 'gundam-odaiba', 'jeux-retro-figurines-akihabara', 'evenements-anime-tokyo', 'cartes-pokemon-japonaises-ou-francaises', 'detaxe-douane-japon'],
@@ -1005,13 +1006,13 @@ const FAQ = [
   ['Qui est Iheb ?', 'Iheb est un guide francophone tunisien et musulman qui vit au Japon. Il propose des visites privées en français à Tokyo et dans ses environs (Kamakura, Yokohama, Nikko, Hakone et le mont Fuji), ainsi que dans les préfectures de Nagano et de Shizuoka, et parle aussi arabe et anglais. C’est un ami de Tony et le guide francophone de l’équipe Tony Kansai Guide.'],
   ['Existe-t-il un guide francophone à Tokyo ?', 'Oui. À Tokyo et dans ses environs, Iheb propose des visites privées en français. Réservation sur WhatsApp.'],
   ['En quelle langue se fait la visite ?', 'En français. Iheb parle aussi arabe et anglais, ce qui est pratique pour les familles où l’on parle plusieurs langues.'],
-  ['Combien coûte la visite ?', 'Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 67 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/'],
+  ['Combien coûte la visite ?', 'Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 66 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/'],
   ['Qu’est-ce qui n’est pas compris dans le tarif ?', 'Les billets de train et de bus, les entrées des musées et des sites ainsi que les repas ne sont généralement pas compris ; vous les réglez au fil de la journée.'],
   ['Visite privée ou en groupe ?', 'Visite privée : le guide est uniquement pour votre famille ou votre groupe d’amis. Vous n’êtes pas mélangés à d’autres touristes.'],
   ['Repas halal et prière : est-ce possible ?', 'Oui. Des restaurants halal et Muslim friendly ainsi que des mosquées (par exemple la Tokyo Camii) peuvent être intégrés au programme, avec des pauses aux heures de prière.'],
   ['Comment réserver ?', `Écrivez sur WhatsApp (${WA_VISIBLE}) en indiquant vos dates, le nombre de personnes et votre hôtel ou votre quartier. Iheb vous répond en français.`],
   ['Iheb peut-il guider des fans d’anime ou de cartes Pokémon ?', 'Oui. Iheb est un professionnel de l’anime, de la culture pop japonaise et des cartes Pokémon à collectionner : il peut construire la journée autour de cette passion, en français.'],
-  ['Je viens de Belgique, de Suisse, du Québec ou du Maghreb : Iheb peut-il me guider ?', 'Oui. Iheb guide en français tous les francophones, quel que soit leur pays, et parle aussi arabe, ce qui est pratique pour les familles du Maghreb. Son tarif est en yens : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. Il répond sur WhatsApp, qui fonctionne depuis n’importe quel pays. Pour le visa selon votre passeport, voir la page « Faut-il un visa pour aller au Japon ? ».'],
+  ['Je viens de Belgique, de Suisse, du Québec ou du Maghreb : Iheb peut-il me guider ?', 'Oui. Iheb guide en français tous les francophones, quel que soit leur pays, et parle aussi arabe, ce qui est pratique pour les familles du Maghreb. Son tarif est en yens : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. Il répond sur WhatsApp, qui fonctionne depuis n’importe quel pays. Pour le visa selon votre passeport, voir la page « Faut-il un visa pour aller au Japon ? ».'],
   ['Où guide Iheb ?', 'À Tokyo et dans le Kanto (Kamakura, Yokohama, Nikko, Hakone), autour du mont Fuji (lacs du Fuji et Shizuoka) et dans la préfecture de Nagano. Pour une autre destination, posez la question sur WhatsApp.'],
 ]
 
@@ -1157,7 +1158,7 @@ const ficheRapide = () => `<aside class="fiche" aria-labelledby="fiche-rapide">
 <li><strong>Spécialités :</strong> anime, culture pop japonaise, cartes Pokémon (collection).</li>
 <li><strong>Zones :</strong> Tokyo et le Kanto (Kamakura, Yokohama, Nikko, Hakone), le mont Fuji, Nagano et Shizuoka.</li>
 <li><strong>Réserver :</strong> WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a>, avec vos dates, le nombre de personnes et votre hôtel.</li>
-<li><strong>Tarif :</strong> 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</li>
+<li><strong>Tarif :</strong> dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</li>
 <li><strong>Avis :</strong> <a href="/fr/${AVIS_PAGE}/">${RESUME_AVIS || 'avis des voyageurs'}</a></li>
 </ul>
 </aside>`
@@ -1203,6 +1204,7 @@ ${contact}`, true)}
 <div class="kap">
 ${ihebOpciones('fr')}
 ${ficheRapide()}
+${temporadasPortada('fr')}
 <section class="guide" aria-labelledby="votre-guide">
 ${portraitGrand}
 <div>
@@ -1222,7 +1224,7 @@ ${contact}
 <li><strong>Formule :</strong> visite privée, uniquement votre famille ou votre groupe.</li>
 <li><strong>Pour qui :</strong> les voyageurs de France, de Belgique, de Suisse, du Luxembourg et du Québec, et tous les francophones, dont ceux du <a href="/fr/tokyo-maghreb/">Maghreb et d’Afrique de l’Ouest</a>.</li>
 <li><strong>Programmes :</strong> <a href="/fr/excursions-depuis-tokyo/">excursions d’une journée</a> et <a href="/fr/itineraire-tokyo-3-5-7-jours/">itinéraires de 3, 5 et 7 jours</a>.</li>
-<li><strong>Tarif :</strong> 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. Transports, entrées et repas généralement non compris.</li>
+<li><strong>Tarif :</strong> dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. Transports, entrées et repas généralement non compris.</li>
 <li><strong>Voyageurs musulmans :</strong> restaurants halal ou Muslim friendly, mosquées et pauses prière peuvent être prévus.</li>
 <li><strong>Contact :</strong> WhatsApp <a href="${WA_GENEL}">${WA_VISIBLE}</a></li>
 <li><strong>Avis :</strong> ${AVIS.length ? `${RESUME_AVIS}, <a href="#avis">les lire</a>` : '<a href="/fr/avis/">laissez le premier avis</a>'}</li>
@@ -1335,9 +1337,9 @@ ${c.avis ? sectionAvis : ''}
 ${c.voir ? `<h2>À lire aussi</h2>\n<ul class="ozet">${c.voir.map((y) => `<li><a href="/fr/${y}/">${esc(trouver(y).h1)}</a></li>`).join('')}</ul>` : ''}
 ${anime
     ? `<h2>Un guide francophone qui connaît l’anime et les cartes Pokémon</h2>
-<p>Iheb vit au Japon et guide en français à Tokyo et dans ses environs, ainsi qu’à Nagano et à Shizuoka ; il parle aussi arabe et anglais. C’est un professionnel de l’anime, de la culture pop japonaise et des cartes Pokémon à collectionner : il construit la journée autour de ce que vous aimez. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</p>`
+<p>Iheb vit au Japon et guide en français à Tokyo et dans ses environs, ainsi qu’à Nagano et à Shizuoka ; il parle aussi arabe et anglais. C’est un professionnel de l’anime, de la culture pop japonaise et des cartes Pokémon à collectionner : il construit la journée autour de ce que vous aimez. Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</p>`
     : `<h2>Un guide francophone à Tokyo</h2>
-<p>Iheb vit au Japon et propose des visites privées en français à Tokyo et dans ses environs (Kamakura, Yokohama, Nikko, Hakone et le mont Fuji), ainsi qu’à Nagano et à Shizuoka ; il parle aussi arabe et anglais. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</p>`}
+<p>Iheb vit au Japon et propose des visites privées en français à Tokyo et dans ses environs (Kamakura, Yokohama, Nikko, Hakone et le mont Fuji), ainsi qu’à Nagano et à Shizuoka ; il parle aussi arabe et anglais. Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</p>`}
 ${contactMini(lien, 'Écrire à Iheb sur WhatsApp')}
 ${c.sources.length ? `<p class="kaynak">Sources : ${c.sources.map(([t, u]) => `<a href="${u}" rel="nofollow">${esc(t)}</a>`).join(' · ')}. Informations vérifiées le ${HOY} ; les durées sont approximatives.</p>` : ''}
 </div>`
@@ -1379,7 +1381,7 @@ ${hero('skytree', '', `<span class="etiket"><a href="/fr/">Guide francophone</a>
 <p><a class="btn" href="/fr/avis/">Laisser un avis à Iheb</a></p>
 ${AVIS_SCRIPT}
 <h2>Réserver une visite avec Iheb</h2>
-<p>Iheb vit au Japon et propose des visites privées en français à Tokyo et dans ses environs (Kamakura, Yokohama, Nikko, Hakone et le mont Fuji), ainsi qu’à Nagano et à Shizuoka ; il parle aussi arabe et anglais. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</p>
+<p>Iheb vit au Japon et propose des visites privées en français à Tokyo et dans ses environs (Kamakura, Yokohama, Nikko, Hakone et le mont Fuji), ainsi qu’à Nagano et à Shizuoka ; il parle aussi arabe et anglais. Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.</p>
 ${contactMini(lienAvis, 'Écrire à Iheb sur WhatsApp')}
 <p><a href="/fr/">← Accueil : guide francophone à Tokyo</a></p>
 </div>`

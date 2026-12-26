@@ -28,6 +28,7 @@ import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
 import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb } from './iheb-formato.mjs'
 import { ihebOpciones, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { ofertasTemporada, temporadasHTML, temporadasPortada, tituloTemporadas } from './iheb-temporadas.mjs'
 import { resenasIhebHTML, RESENAS_IHEB_CSS } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -278,7 +279,7 @@ const AR_FAQ_PORTADA = [
   ['هل يوجد مرشد سياحي عربي في طوكيو؟', `نعم. إيهاب مرشد تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية (وبالفرنسية والإنجليزية) في طوكيو وحولها. الحجز عبر واتساب: <span dir="ltr">${WA_VISIBLE}</span>.`],
   ['هل الجولة مناسبة للعائلات المسلمة؟', 'نعم. الجولة خاصة بعائلتك فقط، والوجبات في مطاعم حلال أو مناسبة للمسلمين، ونتوقف لأوقات الصلاة، ولا ندخل معابد أو أماكن عبادة غير إسلامية.'],
   ['هل تشمل الجولة زيارة المعابد؟', 'لا. برنامج إيهاب يركّز على المدينة الحديثة، والأنمي والتسوّق، والطبيعة وجبل فوجي، والمساجد. لا معابد ولا تماثيل بوذا.'],
-  ['كم سعر الجولة؟', 'المرشد الخاص: 36,000 ين لـ4 ساعات، و55,000 ين لـ8 ساعات، و67,000 ين لـ10 ساعات، للمجموعة. والرحلة بسيارة ومرشد (فوجي، هاكوني، كاماكورا): 150,000 ين من 1 إلى 4 أشخاص. والاستقبال من المطار: من 20,000 ين. التفاصيل: <a href="/ar/tokyo/asaar/">الأسعار</a>.'],
+  ['كم سعر الجولة؟', 'المرشد الخاص: من 36,000 ين لـ4 ساعات، و55,000 ين لـ8 ساعات، و66,000 ين لـ10 ساعات، للمجموعة. والرحلة بسيارة ومرشد (فوجي، هاكوني، كاماكورا): 150,000 ين من 1 إلى 4 أشخاص. والاستقبال من المطار: من 20,000 ين. التفاصيل: <a href="/ar/tokyo/asaar/">الأسعار</a>.'],
   ['أين يرشد إيهاب؟', 'في طوكيو ومنطقة كانتو (يوكوهاما، إينوشيما، نيكّو، هاكوني)، وحول جبل فوجي (بحيرات فوجي وشيزوكا)، وفي محافظة ناغانو. كيوتو وأوساكا يرشد فيهما توني من الفريق نفسه.'],
   ['هل يتعامل إيهاب مع وكالات السفر؟', 'نعم. يرشد عملاء الوكالات، ويتعاقد معها، ويصلها بشركاء محليين للنقل وغيره. <a href="/ar/tokyo/wakalat/">التفاصيل للوكالات</a>.'],
 ]
@@ -290,7 +291,7 @@ function arPortada() {
 <p><a class="btn" href="${L.ar.waGenel}">اكتب لإيهاب على واتساب</a></p>`, true)}
 <div class="kap">
 <ul class="rozetler"><li>العربية</li><li>الفرنسية</li><li>الإنجليزية</li><li>طعام حلال</li><li>أوقات الصلاة</li><li>أنمي</li><li>بطاقات بوكيمون</li><li>عائلات</li><li>وكالات السفر</li></ul>
-<p class="cevap">إيهاب مرشد سياحي تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية والفرنسية والإنجليزية في طوكيو ومنطقة كانتو، وحول جبل فوجي، وفي شيزوكا وناغانو. يبني يومك حول ما تحبّه: الأنمي وبطاقات بوكيمون، والتسوّق، والطبيعة، مع وجبات حلال ووقفات للصلاة. المرشد الخاص: 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.</p>
+<p class="cevap">إيهاب مرشد سياحي تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية والفرنسية والإنجليزية في طوكيو ومنطقة كانتو، وحول جبل فوجي، وفي شيزوكا وناغانو. يبني يومك حول ما تحبّه: الأنمي وبطاقات بوكيمون، والتسوّق، والطبيعة، مع وجبات حلال ووقفات للصلاة. المرشد الخاص: من 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.</p>
 <section class="guide"><div>${cartaIheb('ar')}</div><div>
 <p class="cevap">للعائلات الخليجية من قطر والإمارات والسعودية والبحرين وعُمان والكويت: سيارة خاصة مع سائق، حلال، وخصوصية تامة. <a href="/ar/tokyo/fakhira/">رحلات خاصة لعائلات الخليج ←</a></p>
 <h2>لماذا إيهاب؟</h2>
@@ -301,6 +302,7 @@ function arPortada() {
 <li><strong>جولة خاصة:</strong> لك ولعائلتك فقط، على إيقاعكم.</li>
 </ul>
 <p><a class="btn" href="${L.ar.waGenel}">احجز على واتساب</a></p></div></section>
+${temporadasPortada('ar')}
 <h2>أماكن نزورها معًا</h2>
 <ul class="izgara">${AR_LUGARES.map(([k, alt, t, p]) => carte('ar', k, alt, t, p)).join('')}</ul>
 <h2>يوم مثالي في طوكيو</h2>
@@ -439,7 +441,7 @@ const EN_FAQ = [
   ['Can I use Japanese Pokémon cards in tournaments back home?', 'Usually not: Japanese-language cards are generally not allowed in official tournaments outside Japan. For collecting, they are hugely popular. Check the current rules before you buy for play.'],
   ['How do I get into the Pokémon Café?', 'Reservation only, on the official website. Slots open at 6 pm Japan time and sell out very fast.'],
   ['How do I get Ghibli Museum tickets?', 'They are not sold at the museum. Tickets for each month go on sale on the 10th of the previous month at 10 am Japan time on Lawson Ticket.'],
-  ['How much does the tour cost?', 'Private guide: ¥36,000 for 4 hours, ¥55,000 for 8 hours, ¥67,000 for 10 hours, per group. Day tour with vehicle and guide (Mt. Fuji, Hakone, Kamakura): ¥150,000 for 1 to 4 guests. Airport transfer: from ¥20,000. Details: <a href="/en/tokyo-anime-guide/prices/">prices</a>.'],
+  ['How much does the tour cost?', 'Private guide: from ¥36,000 for 4 hours, ¥55,000 for 8 hours, ¥66,000 for 10 hours, per group. Day tour with vehicle and guide (Mt. Fuji, Hakone, Kamakura): ¥150,000 for 1 to 4 guests. Airport transfer: from ¥20,000. Details: <a href="/en/tokyo-anime-guide/prices/">prices</a>.'],
   ['Is it family friendly?', 'Yes. It is a private tour just for your family, at your pace. Halal-friendly meals and prayer breaks can be added for Muslim travelers.'],
 ]
 
@@ -472,6 +474,7 @@ function enPortada() {
 <li><strong>Made for international fans:</strong> whether you fly in from the US, Canada, the UK or India, or from Switzerland or the Netherlands, the day is planned and explained in clear English.</li>
 </ul>
 <p><a class="btn" href="${L.en.waGenel}">Plan my day</a></p></div></section>
+${temporadasPortada('en')}
 <h2>Pick your path</h2>
 <ul class="izgara">
 ${carte('en', 'super-potato', 'Super Potato retro games', 'The otaku guide', 'Every district, shop rule and anime location explained.', '/en/tokyo-anime-guide/otaku-guide/')}
@@ -684,7 +687,7 @@ const FR_FAQ_QC = [
   ['Quel est le décalage horaire avec le Québec ?', 'Le Japon a 14 heures d’avance sur Montréal et Québec en hiver, et 13 heures en été.'],
   ['Laisse-t-on un pourboire au Japon ?', 'Non. Le pourboire ne fait pas partie de la culture, ni au restaurant, ni en taxi, ni à l’hôtel.'],
   ['Peut-on voyager en voiture privée ?', 'Oui. Pour plus de confort, Iheb peut organiser un véhicule privé avec chauffeur auprès de partenaires locaux licenciés. Prix sur demande.'],
-  ['Combien coûte la visite ?', 'Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 67 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/'],
+  ['Combien coûte la visite ?', 'Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, 66 000 ¥ pour 10 heures, par groupe. Excursion avec véhicule et guide (Fuji, Hakone, Kamakura) : 150 000 ¥ pour 1 à 4 personnes. Transfert aéroport : dès 20 000 ¥. Tous les tarifs : tonykansaiguide.com/fr/tarifs-transferts-excursions/'],
 ]
 
 function frQuebec() {
@@ -743,7 +746,7 @@ const AR_FAQ_FAKHIRA = [
   ['هل يوجد مرشد عربي مسلم في طوكيو للعائلات الخليجية؟', `نعم. إيهاب مرشد تونسي مسلم يعيش في اليابان ويتكلّم العربية والفرنسية والإنجليزية. يرافق عائلتكم وحدها في طوكيو وحول جبل فوجي وشيزوكا وناغانو. للتواصل عبر واتساب: <span dir="ltr">${WA_VISIBLE}</span>.`],
   ['هل يمكن التنقّل بسيارة خاصة مع سائق؟', 'نعم، عبر شركاء نقل مرخّصين في اليابان: سيارات خاصة، أو حافلات صغيرة للعائلات الكبيرة. السعر عند الطلب عبر واتساب.'],
   ['هل الطعام الحلال متوفّر في طوكيو؟', 'نعم، في طوكيو مطاعم حلال كثيرة، منها مطاعم لحم واغيو حلال. يختار إيهاب ما يناسب عائلتكم ويرتّب الحجز.'],
-  ['كم السعر؟', 'المرشد الخاص: 36,000 ين لـ4 ساعات، و55,000 ين لـ8 ساعات، و67,000 ين لـ10 ساعات، للمجموعة. والرحلة بسيارة ومرشد (فوجي، هاكوني، كاماكورا): 150,000 ين من 1 إلى 4 أشخاص. والاستقبال من المطار: من 20,000 ين. التفاصيل: <a href="/ar/tokyo/asaar/">الأسعار</a>.'],
+  ['كم السعر؟', 'المرشد الخاص: من 36,000 ين لـ4 ساعات، و55,000 ين لـ8 ساعات، و66,000 ين لـ10 ساعات، للمجموعة. والرحلة بسيارة ومرشد (فوجي، هاكوني، كاماكورا): 150,000 ين من 1 إلى 4 أشخاص. والاستقبال من المطار: من 20,000 ين. التفاصيل: <a href="/ar/tokyo/asaar/">الأسعار</a>.'],
   ['هل يرافقنا في كيوتو وأوساكا؟', 'في كيوتو وأوساكا يستقبلكم توني من الفريق نفسه، وهو يتكلّم العربية أيضًا، فتبقى الرحلة كلها مع فريق واحد.'],
 ]
 
@@ -857,7 +860,7 @@ const EN_FAQ_MUSLIM = [
   ['Is it easy to find halal food in Tokyo?', 'Yes, more and more: halal ramen, halal wagyu, Indian, Turkish and Malaysian restaurants, plus Muslim-friendly menus in some hotels. Iheb picks places that fit your group and books ahead.'],
   ['Where can we pray in Tokyo?', 'Tokyo Camii is the best-known mosque, and there are prayer rooms at Narita and Haneda airports and in some malls and stations. Iheb builds prayer times into the day.'],
   ['Is Tokyo good for Muslim families with children?', 'Yes. It is safe and clean, and the anime, Pokémon and Nintendo shops are a favorite with kids. A private tour lets you set the pace and the breaks.'],
-  ['How much does it cost?', 'A private guide costs ¥36,000 for 4 hours, ¥55,000 for 8 hours and ¥67,000 for 10 hours, per group. A day by car with a guide (Mt. Fuji, Hakone or Kamakura) costs ¥150,000 for 1 to 4 people. Airport pick-up starts at ¥20,000. Tickets, trains and meals are not included.'],
+  ['How much does it cost?', 'A private guide costs from ¥36,000 for 4 hours, ¥55,000 for 8 hours and ¥66,000 for 10 hours, per group. A day by car with a guide (Mt. Fuji, Hakone or Kamakura) costs ¥150,000 for 1 to 4 people. Airport pick-up starts at ¥20,000. Tickets, trains and meals are not included.'],
 ]
 
 function enMuslim() {
@@ -868,7 +871,7 @@ function enMuslim() {
 <div class="kap">
 <figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="Iheb, a Muslim tour guide, in a mosque in Tokyo" width="1200" height="1600" loading="lazy"><figcaption>Iheb, your Muslim guide in Tokyo, at the mosque.</figcaption></figure>
 <ul class="rozetler"><li>Halal food</li><li>Prayer times</li><li>Private</li><li>Families</li><li>Mt. Fuji</li><li>Anime &amp; Pokémon</li><li>English · العربية</li></ul>
-<p class="cevap">Yes, there is a Muslim tour guide in Tokyo: Iheb, from Tunisia, lives in Japan and guides private groups in English, Arabic and French. He plans every day around halal meals and prayer times, from Tokyo Camii and halal ramen to Mt. Fuji by private car (through licensed partners) and the anime and Pokémon shops kids love. A private guide costs ¥36,000 for 4 hours or ¥55,000 for 8 hours, per group, and a day by car with a guide (Mt. Fuji, Hakone or Kamakura) ¥150,000 for 1 to 4 people. WhatsApp: ${WA_VISIBLE}.</p>
+<p class="cevap">Yes, there is a Muslim tour guide in Tokyo: Iheb, from Tunisia, lives in Japan and guides private groups in English, Arabic and French. He plans every day around halal meals and prayer times, from Tokyo Camii and halal ramen to Mt. Fuji by private car (through licensed partners) and the anime and Pokémon shops kids love. A private guide costs from ¥36,000 for 4 hours or ¥55,000 for 8 hours, per group, and a day by car with a guide (Mt. Fuji, Hakone or Kamakura) ¥150,000 for 1 to 4 people. WhatsApp: ${WA_VISIBLE}.</p>
 <h2>What a Muslim-friendly day looks like</h2>
 <ol class="adimlar">
 <li><strong>Morning:</strong> Tokyo Camii, then the city’s highlights at your pace.</li>
@@ -1116,7 +1119,7 @@ function frMaghreb() {
     desc: 'Voyageurs de Tunisie, du Maroc, d’Algérie, du Sénégal et de Côte d’Ivoire : visite privée de Tokyo et du mont Fuji en français ou en arabe avec Iheb, repas halal et pauses prière. Visa, mosquées. Dès 36 000 ¥ par groupe.',
     h1: 'Tokyo depuis le Maghreb : un guide qui parle arabe et français',
     sub: 'Tokyo, le mont Fuji, l’anime et la mer, en visite privée, avec des repas halal et le temps de la prière.',
-    cevap: `Oui, on peut visiter Tokyo avec un guide qui parle à la fois arabe et français : Iheb, guide musulman qui vit au Japon, accompagne en visite privée les voyageurs de Tunisie, du Maroc et d’Algérie, et aussi du Sénégal et de Côte d’Ivoire, à Tokyo, dans le Kanto, autour du mont Fuji, à Shizuoka et à Nagano. La journée se construit avec des restaurants halal ou Muslim friendly et des pauses prière, sans lieux de culte non musulmans au programme. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. WhatsApp : ${WA_VISIBLE}.`,
+    cevap: `Oui, on peut visiter Tokyo avec un guide qui parle à la fois arabe et français : Iheb, guide musulman qui vit au Japon, accompagne en visite privée les voyageurs de Tunisie, du Maroc et d’Algérie, et aussi du Sénégal et de Côte d’Ivoire, à Tokyo, dans le Kanto, autour du mont Fuji, à Shizuoka et à Nagano. La journée se construit avec des restaurants halal ou Muslim friendly et des pauses prière, sans lieux de culte non musulmans au programme. Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe. WhatsApp : ${WA_VISIBLE}.`,
     secciones: [
       ['Pourquoi un guide qui parle arabe et français ?', `<ul class="ozet"><li><strong>Votre langue, au choix :</strong> en famille, les grands-parents écoutent en arabe, les enfants en français ; Iheb passe de l’un à l’autre.</li><li><strong>Musulman lui-même :</strong> il sait trouver un repas halal, une mosquée pour la prière du vendredi ou un endroit calme pour prier.</li><li><strong>Visite privée :</strong> uniquement votre famille ou votre groupe, à votre rythme.</li><li><strong>Japonais au quotidien :</strong> il vit au Japon et s’occupe des trains, des menus et des réservations.</li></ul>`],
       ['Visa : selon votre passeport', `<table><tr><th>Passeport</th><th>Séjour touristique</th></tr>
@@ -1151,7 +1154,7 @@ function arMaghreb() {
     desc: 'للمسافرين من تونس والمغرب والجزائر: جولات خاصة في طوكيو وجبل فوجي بالعربية أو بالفرنسية مع إيهاب، طعام حلال ووقت للصلاة. التأشيرة والمساجد، والأسعار من 36,000 ين للمجموعة.',
     h1: 'من المغرب العربي إلى طوكيو: مرشد يتكلم لغتك',
     sub: 'طوكيو وجبل فوجي والأنمي والبحر، في جولة خاصة بكم، مع طعام حلال ووقت للصلاة.',
-    cevap: `نعم، يمكنكم زيارة طوكيو مع مرشد يتكلم العربية والفرنسية معًا: إيهاب، مرشد تونسي مسلم يعيش في اليابان، يرافق المسافرين من تونس والمغرب والجزائر في جولات خاصة في طوكيو ومنطقة كانتو وحول جبل فوجي وفي شيزوكا وناغانو. يُبنى اليوم حول مطاعم حلال أو مناسبة للمسلمين ووقفات للصلاة، بلا أماكن عبادة غير إسلامية في البرنامج. المرشد الخاص: 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.`,
+    cevap: `نعم، يمكنكم زيارة طوكيو مع مرشد يتكلم العربية والفرنسية معًا: إيهاب، مرشد تونسي مسلم يعيش في اليابان، يرافق المسافرين من تونس والمغرب والجزائر في جولات خاصة في طوكيو ومنطقة كانتو وحول جبل فوجي وفي شيزوكا وناغانو. يُبنى اليوم حول مطاعم حلال أو مناسبة للمسلمين ووقفات للصلاة، بلا أماكن عبادة غير إسلامية في البرنامج. المرشد الخاص: من 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.`,
     secciones: [
       ['لماذا مرشد يتكلم العربية والفرنسية؟', `<ul class="ozet"><li><strong>بلغتكم:</strong> بالعربية أو بالفرنسية، أو بالاثنتين معًا داخل العائلة الواحدة.</li><li><strong>مسلم مثلكم:</strong> يعرف أين تجدون الطعام الحلال والمساجد وصلاة الجمعة.</li><li><strong>جولة خاصة:</strong> لعائلتكم أو مجموعتكم فقط، على إيقاعكم.</li><li><strong>يعيش في اليابان:</strong> يتولّى القطارات وقوائم الطعام والحجوزات.</li></ul>`],
       ['التأشيرة حسب جواز السفر', `<table><tr><th>الجواز</th><th>السياحة</th></tr>
@@ -1280,7 +1283,7 @@ function frItineraire() {
     faq: [
       ['Combien de jours faut-il pour Tokyo ?', 'Au moins 3 jours pour l’essentiel ; 5 jours pour ajouter l’est de la ville et la mer ; 7 jours pour le musée Ghibli et une journée nature.'],
       ['Peut-on faire le mont Fuji en une journée depuis Tokyo ?', 'Oui : environ 2 heures de Shinjuku jusqu’au lac Kawaguchi en Fuji Excursion, ou 1 h 20 jusqu’à Hakone en Romancecar. Choisissez l’un des deux.'],
-      ['Iheb peut-il guider seulement certains jours ?', 'Oui. Il guide les jours que vous choisissez, et vous conseille pour les autres. Guide privé : 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.'],
+      ['Iheb peut-il guider seulement certains jours ?', 'Oui. Il guide les jours que vous choisissez, et vous conseille pour les autres. Guide privé : dès 36 000 ¥ pour 4 heures, 55 000 ¥ pour 8 heures, par groupe.'],
     ],
     ver: [['Excursions depuis Tokyo', '/fr/excursions-depuis-tokyo/'], ['Guide anime à Tokyo', '/fr/guide-anime-tokyo/'], ['Que faire à Tokyo', '/fr/que-faire-a-tokyo/'], ['Tokyo depuis le Maghreb', '/fr/tokyo-maghreb/']],
     ld: [viajeLd('Itinéraire Tokyo en 3, 5 ou 7 jours', 'Voyageurs francophones', ETAPAS_IT)],
@@ -1328,7 +1331,7 @@ function arBarnamaj() {
     faq: [
       ['كم يومًا تحتاج طوكيو؟', '3 أيام على الأقل للأساسيات، و5 أيام لإضافة شرق المدينة والبحر، و7 أيام لمتحف جيبلي ويوم في الطبيعة.'],
       ['هل يمكن زيارة جبل فوجي في يوم واحد من طوكيو؟', 'نعم: نحو ساعتين من شينجوكو إلى بحيرة كاواغوتشي بقطار Fuji Excursion، أو ساعة و20 دقيقة إلى هاكوني بقطار Romancecar. اختاروا واحدة منهما.'],
-      ['هل يرافقنا إيهاب في بعض الأيام فقط؟', 'نعم. يرافقكم في الأيام التي تختارونها ويساعدكم في التخطيط لبقية الأيام. المرشد: 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة.'],
+      ['هل يرافقنا إيهاب في بعض الأيام فقط؟', 'نعم. يرافقكم في الأيام التي تختارونها ويساعدكم في التخطيط لبقية الأيام. المرشد: من 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة.'],
     ],
     ver: [['رحلات يومية من طوكيو', '/ar/tokyo/rihlat-min-tokyo/'], ['دليل الأنمي وبوكيمون', '/ar/tokyo/anime-pokemon/'], ['من المغرب العربي إلى طوكيو', '/ar/tokyo/maghreb/']],
     ld: [viajeLd('برنامج طوكيو 3 أو 5 أو 7 أيام', 'Arabic-speaking travelers', ETAPAS_IT)],
@@ -1613,8 +1616,9 @@ function arNieve() {
 
 // ——— 7-11-2026: precios de Iheb (los dio él por WhatsApp; Tony: «en yenes») ———
 // Cambio de referencia 150 ¥/$ (el mismo de su PDF: 1.000 $ = 150.000 ¥). Precio por VEHÍCULO o servicio.
-const P = { naritaIda: '30,000', naritaIV: '57,000', hanedaIda: '20,000', hanedaIV: '39,000', noche: '3,000', espera: '3,000', grandeN: '6,000', grandeH: '3,000', tour4: '150,000', tour8: '180,000', g4: '36,000', g8: '55,000', g10: '67,000' }
-const tablaPrecios = (t) => [
+const P = { naritaIda: '30,000', naritaIV: '57,000', hanedaIda: '20,000', hanedaIV: '39,000', noche: '3,000', espera: '3,000', grandeN: '6,000', grandeH: '3,000', tour4: '150,000', tour8: '180,000', g4: '36,000', g8: '55,000', g10: '66,000' }
+const tablaPrecios = (t, lang, enlace) => [
+  [tituloTemporadas(lang), temporadasHTML(lang, enlace)],
   [t.hAero, `<table><tr><th>${t.servicio}</th><th>Narita</th><th>Haneda</th></tr>
 <tr><td>${t.ida}</td><td>¥${P.naritaIda}</td><td>¥${P.hanedaIda}</td></tr>
 <tr><td>${t.vuelta}</td><td>¥${P.naritaIda}</td><td>¥${P.hanedaIda}</td></tr>
@@ -1625,16 +1629,13 @@ const tablaPrecios = (t) => [
 <tr><td>${t.g14}</td><td>¥${P.tour4}</td></tr>
 <tr><td>${t.g58}</td><td>¥${P.tour8}</td></tr></table>
 <ul class="ozet">${t.condTour.map((x) => `<li>${x}</li>`).join('')}</ul>`],
-  [t.hGuia, `<table><tr><th>${t.duracion}</th><th>${t.precio}</th></tr>
-<tr><td>${t.h4}</td><td>¥${P.g4}</td></tr><tr><td>${t.h8}</td><td>¥${P.g8}</td></tr><tr><td>${t.h10}</td><td>¥${P.g10}</td></tr></table>
-<p>${t.notaGuia}</p>`],
   [t.hReserva, `<ol class="adimlar">${t.pasos.map((x) => `<li>${x}</li>`).join('')}</ol>`],
 ]
 const ETAPAS_PRECIOS = ['Narita Airport', 'Haneda Airport', 'Mount Fuji', 'Hakone', 'Kamakura', 'Enoshima', 'Yokohama']
 const ofertaLd = (lang, nombre) => ({ '@type': 'OfferCatalog', name: nombre, itemListElement: [
   ['Narita Airport transfer (one way, per vehicle)', 30000], ['Haneda Airport transfer (one way, per vehicle)', 20000],
   ['Private day tour with vehicle and guide, 1-4 guests', 150000], ['Private day tour with vehicle and guide, 5-8 guests', 180000],
-  ['Private guide, 4 hours', 36000], ['Private guide, 8 hours', 55000], ['Private guide, 10 hours', 67000],
+  ...ofertasTemporada(),
 ].map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'JPY', seller: { '@id': `${BASE}/fr/#iheb` } })) })
 
 const PRECIOS_T = {
@@ -1657,9 +1658,9 @@ const PRECIOS_T = {
     hGuia: 'مرشد خاص فقط (بالقطار أو مشيًا)', duracion: 'المدة', precio: 'السعر', h4: '4 ساعات', h8: '8 ساعات', h10: '10 ساعات', notaGuia: 'السعر للمجموعة. لا يشمل تذاكر القطار والدخول والوجبات.',
     hReserva: 'كيف تحجزون؟', pasos: ['اكتبوا لإيهاب على واتساب: التواريخ ورقم الرحلة وعدد الأشخاص والفندق.', 'يؤكد لكم التوفر ونوع السيارة والسعر النهائي.', 'تُؤكَّد طريقة الدفع وشروط الإلغاء كتابيًا عند الحجز.'] },
 }
-const paginaPrecios = ({ lang, ruta, etiqueta, alt, wa, titre, desc, h1, sub, cevap, faq, ver }) => generica({
-  lang, ruta, alterna: 'precios', kapak: 'kawaguchiko-fuji', alt, etiqueta, wa, titre, desc, h1, sub, cevap,
-  secciones: tablaPrecios(PRECIOS_T[lang]), faq, ver, ld: [ofertaLd(lang, titre)],
+const paginaPrecios = ({ lang, ruta, etiqueta, alt, wa: texto, titre, desc, h1, sub, cevap, faq, ver }) => generica({
+  lang, ruta, alterna: 'precios', kapak: 'kawaguchiko-fuji', alt, etiqueta, wa: texto, titre, desc, h1, sub, cevap,
+  secciones: tablaPrecios(PRECIOS_T[lang], lang, wa(texto)), faq, ver, ld: [ofertaLd(lang, titre)],
 })
 function enPrecios() {
   return paginaPrecios({ lang: 'en', ruta: '/en/tokyo-anime-guide/prices/', etiqueta: 'Prices', alt: 'Mount Fuji and Lake Kawaguchi',
@@ -1668,7 +1669,7 @@ function enPrecios() {
     desc: 'Clear prices in yen: Narita and Haneda airport transfers to your Tokyo hotel, private day tours to Mt. Fuji, Hakone or Kamakura with vehicle and guide, and a private guide by the hour.',
     h1: 'Prices: airport transfers, private tours and guide',
     sub: 'Per vehicle or per group, in yen, with everything that is and is not included.',
-    cevap: `A private airport transfer to a hotel in central Tokyo costs ¥${P.naritaIda} from Narita and ¥${P.hanedaIda} from Haneda, per vehicle for 1 to 4 guests. A private day tour to Mount Fuji, Hakone or the Kamakura coast with vehicle, driver and Iheb as guide costs ¥${P.tour4} for 1 to 4 guests and ¥${P.tour8} for 5 to 8. A private guide alone costs ¥${P.g4} for 4 hours, ¥${P.g8} for 8 hours and ¥${P.g10} for 10 hours.`,
+    cevap: `A private airport transfer to a hotel in central Tokyo costs ¥${P.naritaIda} from Narita and ¥${P.hanedaIda} from Haneda, per vehicle for 1 to 4 guests. A private day tour to Mount Fuji, Hakone or the Kamakura coast with vehicle, driver and Iheb as guide costs ¥${P.tour4} for 1 to 4 guests and ¥${P.tour8} for 5 to 8. A private guide alone costs from ¥${P.g4} for 4 hours, ¥${P.g8} for 8 hours and ¥${P.g10} for 10 hours, depending on the season, for a group of 1 to 4.`,
     faq: [
       ['How much is a private transfer from Narita to Tokyo?', `¥${P.naritaIda} one way per vehicle for 1 to 4 guests to a hotel in central Tokyo, ¥${P.naritaIV} round trip. At night (22:00 to 06:00) add ¥${P.noche} per trip.`],
       ['How much is a private transfer from Haneda?', `¥${P.hanedaIda} one way per vehicle for 1 to 4 guests, ¥${P.hanedaIV} round trip.`],
@@ -1683,7 +1684,7 @@ function frPrecios() {
     desc: 'Tarifs clairs en yens : transferts privés Narita et Haneda vers votre hôtel à Tokyo, excursions au mont Fuji, à Hakone ou à Kamakura avec véhicule et guide francophone, et guide privé à l’heure.',
     h1: 'Tarifs : transferts aéroport, excursions privées et guide',
     sub: 'Par véhicule ou par groupe, en yens, avec ce qui est compris et ce qui ne l’est pas.',
-    cevap: `Un transfert privé de l’aéroport vers un hôtel du centre de Tokyo coûte ${P.naritaIda} ¥ depuis Narita et ${P.hanedaIda} ¥ depuis Haneda, par véhicule pour 1 à 4 voyageurs. Une excursion privée au mont Fuji, à Hakone ou sur la côte de Kamakura avec véhicule, chauffeur et Iheb comme guide coûte ${P.tour4} ¥ pour 1 à 4 voyageurs et ${P.tour8} ¥ pour 5 à 8. Le guide seul coûte ${P.g4} ¥ pour 4 heures, ${P.g8} ¥ pour 8 heures et ${P.g10} ¥ pour 10 heures.`,
+    cevap: `Un transfert privé de l’aéroport vers un hôtel du centre de Tokyo coûte ${P.naritaIda} ¥ depuis Narita et ${P.hanedaIda} ¥ depuis Haneda, par véhicule pour 1 à 4 voyageurs. Une excursion privée au mont Fuji, à Hakone ou sur la côte de Kamakura avec véhicule, chauffeur et Iheb comme guide coûte ${P.tour4} ¥ pour 1 à 4 voyageurs et ${P.tour8} ¥ pour 5 à 8. Le guide seul coûte dès ${P.g4} ¥ pour 4 heures, ${P.g8} ¥ pour 8 heures et ${P.g10} ¥ pour 10 heures, selon la saison, pour un groupe de 1 à 4.`,
     faq: [
       ['Combien coûte un transfert privé de Narita à Tokyo ?', `${P.naritaIda} ¥ l’aller par véhicule pour 1 à 4 voyageurs vers un hôtel du centre de Tokyo, ${P.naritaIV} ¥ l’aller-retour. La nuit (22 h à 6 h), + ${P.noche} ¥ par trajet.`],
       ['Et depuis Haneda ?', `${P.hanedaIda} ¥ l’aller par véhicule pour 1 à 4 voyageurs, ${P.hanedaIV} ¥ l’aller-retour.`],
@@ -1698,7 +1699,7 @@ function arPrecios() {
     desc: 'أسعار واضحة بالين: الاستقبال الخاص من مطار ناريتا وهانيدا إلى فندقكم في طوكيو، ورحلات يومية إلى جبل فوجي وهاكوني وكاماكورا بسيارة ومرشد عربي، ومرشد خاص بالساعة.',
     h1: 'الأسعار: الاستقبال من المطار والرحلات الخاصة والمرشد',
     sub: 'السعر للسيارة أو للمجموعة، بالين، مع ما يشمله وما لا يشمله.',
-    cevap: `التوصيل الخاص من المطار إلى فندق في وسط طوكيو سعره ${P.naritaIda} ين من ناريتا و${P.hanedaIda} ين من هانيدا، للسيارة من 1 إلى 4 أشخاص. والرحلة اليومية الخاصة إلى جبل فوجي أو هاكوني أو ساحل كاماكورا بسيارة وسائق وإيهاب مرشدًا سعرها ${P.tour4} ين من 1 إلى 4 أشخاص و${P.tour8} ين من 5 إلى 8. والمرشد وحده ${P.g4} ين لـ4 ساعات و${P.g8} ين لـ8 ساعات و${P.g10} ين لـ10 ساعات.`,
+    cevap: `التوصيل الخاص من المطار إلى فندق في وسط طوكيو سعره ${P.naritaIda} ين من ناريتا و${P.hanedaIda} ين من هانيدا، للسيارة من 1 إلى 4 أشخاص. والرحلة اليومية الخاصة إلى جبل فوجي أو هاكوني أو ساحل كاماكورا بسيارة وسائق وإيهاب مرشدًا سعرها ${P.tour4} ين من 1 إلى 4 أشخاص و${P.tour8} ين من 5 إلى 8. والمرشد وحده من ${P.g4} ين لـ4 ساعات و${P.g8} ين لـ8 ساعات و${P.g10} ين لـ10 ساعات حسب الموسم، للمجموعة من 1 إلى 4 أشخاص.`,
     faq: [
       ['كم سعر التوصيل الخاص من مطار ناريتا إلى طوكيو؟', `${P.naritaIda} ين للاتجاه الواحد للسيارة من 1 إلى 4 أشخاص إلى فندق في وسط طوكيو، و${P.naritaIV} ين ذهابًا وعودة. وفي الليل (من 10 مساءً إلى 6 صباحًا) + ${P.noche} ين لكل اتجاه.`],
       ['وكم من مطار هانيدا؟', `${P.hanedaIda} ين للاتجاه الواحد للسيارة من 1 إلى 4 أشخاص، و${P.hanedaIV} ين ذهابًا وعودة.`],
