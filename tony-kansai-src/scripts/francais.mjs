@@ -35,7 +35,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
-import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos } from './iheb-formato.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, bromaHTML } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
 import { fujiIheb, organizadorIheb, recorridoIheb } from './iheb-extras.mjs'
@@ -1227,6 +1227,7 @@ ${contact}
 </ul>
 <h2>Pourquoi un guide francophone ?</h2>
 <p>Au Japon, l’anglais n’est pas parlé partout, et entre les panneaux, les dizaines de lignes de train de Tokyo et les menus, on s’y perd vite la première fois. Avec un guide qui parle votre langue, vous écoutez l’histoire et la culture en français et vous posez toutes vos questions sans effort. Comme Iheb vit au Japon, il connaît les trains, les heures d’affluence et les bonnes adresses où manger.</p>
+${bromaHTML('fr')}
 <h2>Tokyo et ses environs</h2>
 <ul class="izgara">
 ${VILLES.map((s) => carteLien(`/fr/${s.yol}/`, s.kapak, s.ad, s.ad, s.lieux.slice(0, 3).map((y, i) => (i && /^(Pont|Cascades?|Lac|Singes|Château) /.test(y[0]) ? y[0][0].toLowerCase() + y[0].slice(1) : y[0])).join(', '))).join('\n')}
