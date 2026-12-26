@@ -1172,7 +1172,7 @@ h1 .pal-mask,h2 .pal-mask{padding-top:.16em;margin-top:-.16em}
 .gancho{font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#ffd29d}
 .lead,p{letter-spacing:.012em}
 .ceja,.ceja-o{display:inline-flex;gap:10px;padding:6px 12px;border:2px solid currentColor;border-radius:2px;font-family:'Big Shoulders Stencil Display',sans-serif!important;font-weight:800;letter-spacing:.2em;color:#ff7a59}
-.hero .ceja{background:rgba(20,18,16,.78);color:#ffb08f}.ceja::before,.ceja-o::before{content:"▮▮";width:auto;height:auto;background:none;letter-spacing:-.1em;font-size:.9em}
+.hero .ceja{background:rgba(20,18,16,.78);color:#ffb08f;-webkit-text-fill-color:currentColor!important}.ceja::before,.ceja-o::before{content:"▮▮";width:auto;height:auto;background:none;letter-spacing:-.1em;font-size:.9em}
 .seccion{position:relative}
 .seccion.alt{background:radial-gradient(90% 70% at 85% 0%,rgba(255,122,89,.16),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(179,38,47,.14),transparent 60%),var(--bg2)}
 .seccion+.seccion::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(-45deg,#ff7a59 0 14px,#141210 14px 28px);opacity:.55}
