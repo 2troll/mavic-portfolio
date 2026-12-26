@@ -260,8 +260,8 @@ export function musulmanCevaplar({ WA_GENEL, WA_VISIBLE }) {
         ['Konaklama ve şehirler arası ulaşım', `<ul class="ozet">
 <li><strong>Otel:</strong> Osaka'da orta sınıf bir "business hotel" iki kişilik oda gecelik yaklaşık 12.000-25.000 ¥; Kyoto'da sonbahar ve kiraz döneminde bu rakam iki katına çıkabilir. Ryokan geceleri akşam yemeği dahil kişi başı çok daha yüksektir.</li>
 <li><strong>Konaklama vergisi:</strong> Kyoto, 1 Mart 2026'dan beri oda fiyatına göre kişi başı gecelik 200-10.000 ¥ arasında konaklama vergisi alır; Osaka da kendi vergisini uygular.</li>
-<li><strong>Osaka-Kyoto treni:</strong> Hankyu veya Keihan ile yaklaşık 400-450 ¥ (<a href="/tr/osakadan-kyotoya-ulasim/">ayrıntılar</a>).</li>
-<li><strong>JR Pass:</strong> 7 günlük normal JR Pass 50.000 ¥'dir. Sadece Kansai'de kalacaksanız genellikle gerekmez; tek tek bilet veya IC kart daha ucuza gelir.</li>
+<li><strong>Osaka-Kyoto treni:</strong> Hankyu ile yaklaşık 410 ¥, Keihan ile yaklaşık 490 ¥, JR ile yaklaşık 580 ¥ (<a href="/tr/osakadan-kyotoya-ulasim/">ayrıntılar</a>).</li>
+<li><strong>JR Pass:</strong> 7 günlük normal JR Pass resmi sitede 50.000 ¥, yurt dışındaki acentelerde 53.000 ¥'dir. Sadece Kansai'de kalacaksanız genellikle gerekmez; tek tek bilet veya IC kart daha ucuza gelir.</li>
 <li><strong>Çıkış vergisi:</strong> 1 Temmuz 2026'dan beri uluslararası turist vergisi 3.000 ¥'dir ve genellikle uçak biletine dahildir.</li>
 </ul>`],
         ['Örnek: iki kişi, 5 gece Kansai', `<p>İki kişilik bir çiftin orta seviyede 5 gece Kansai gezisi için kabaca hesap (uçak bileti hariç):</p>
@@ -284,7 +284,7 @@ export function musulmanCevaplar({ WA_GENEL, WA_VISIBLE }) {
         ["Japonya'da günlük ne kadar para harcanır?", "Kansai'de konaklama hariç kişi başı orta seviyede günlük yaklaşık 6.000-10.000 ¥. Helal wagyu gibi özel yemekler bunu artırır."],
         ["Japonya'ya ne kadar nakit götürmeliyim?", "Kart yaygın, ama günlük 10.000-20.000 ¥ nakit bulundurun. 7-Eleven ATM'lerinden yabancı kartla yen çekilebilir."],
         ["Japonya pahalı mı?", "Otel ve şehirler arası tren pahalı; günlük yemek ve şehir içi ulaşım Avrupa'ya göre makul. En büyük kalem genellikle uçak ve otel."],
-        ["JR Pass almaya değer mi?", "Sadece Kansai'de kalacaksanız çoğu zaman hayır. Tokyo-Kyoto gidiş dönüş ve uzun yolculuklar varsa hesaplayın; 7 günlük pas 50.000 ¥."],
+        ["JR Pass almaya değer mi?", "Sadece Kansai'de kalacaksanız çoğu zaman hayır. Tokyo-Kyoto gidiş dönüş ve uzun yolculuklar varsa hesaplayın; 7 günlük pas resmi sitede 50.000 ¥, yurt dışındaki acentelerde 53.000 ¥."],
         ["Ferhat'ın tur fiyatı ne kadar?", "Grup başına sabit fiyat, sezona göre: yarım gün 38.000-43.000 ¥, tam gün 58.000-65.000 ¥, 6 kişiye kadar."],
       ],
       kaynaklar: [['Kyoto konaklama vergisi', 'https://kyoto.travel/en/news/tax-change/'], ['Japonya çıkış vergisi 3.000 ¥', 'https://www.japan.travel/en/ca/news/japans-international-tourist-tax-is-increasing/'], ['Himeji Kalesi ücreti (Japan Times)', 'https://www.japantimes.co.jp/news/2025/02/16/japan/himeji-castle-fee-rise'], ['Tax-free iade sistemi', 'https://www.japan-guide.com/news/tax-free-shopping.html'], ['JR Pass resmi sitesi', 'https://japanrailpass.net/en/']],

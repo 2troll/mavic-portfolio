@@ -397,7 +397,7 @@ export const PAGINAS_EXTRA = [
         lista: [
           'Alojamiento: el precio depende muchísimo de la temporada. En Kioto, en sakura y en otoño, puede doblarse. Para 6 a 10 personas suele salir mejor un apartamento completo o un ryokan con habitaciones grandes que varias habitaciones de hotel (ver <a href="/familias/habitaciones-familia-japon/">habitaciones para familias</a>).',
           'Shinkansen Tokio-Kioto: en torno a 14.000 ¥ por adulto con asiento reservado (unos 90 USD), la mitad para niños.',
-          'Japan Rail Pass de 7 días: 50.000 ¥ por adulto (unos 320 USD). Solo compensa si se hacen varios trayectos largos.',
+          'Japan Rail Pass de 7 días: 50.000 ¥ por adulto en la web oficial (unos 320 USD) y 53.000 ¥ si se compra en una agencia fuera de Japón. Solo compensa si se hacen varios trayectos largos.',
           'Parques: Universal Studios Japan y Tokyo Disney Resort tienen precio variable según el día; consulta su web oficial.',
           'Noche en ryokan con cena y desayuno: es de lo más caro del viaje, pero para muchas familias es el recuerdo principal.',
         ],
@@ -443,18 +443,31 @@ export const PAGINAS_EXTRA = [
     titulo: 'Vuelos de Latinoamérica a Japón: mejores escalas y rutas con niños',
     descripcion: 'Cómo volar a Japón desde Latinoamérica con la familia: rutas con escala, visas de tránsito, Tokio o Osaka, maletas y cómo llegar descansados.',
     h1: 'Vuelos de Latinoamérica a Japón: escalas, aeropuertos y consejos',
-    entradilla: 'Desde Latinoamérica, el único vuelo directo habitual a Japón sale de Ciudad de México hacia Tokio; desde Bogotá, Lima, Santiago o Buenos Aires se vuela con una o dos escalas en Estados Unidos, México, Europa o el Golfo. Lo que más cuenta para una familia es elegir una escala para la que todos tengan los documentos, y un aeropuerto de llegada que encaje con el itinerario: Tokio (Narita o Haneda) o Osaka (Kansai). Antonio, coordinador de viajes en Japón, organiza el viaje del grupo desde que aterrizan; los vuelos los reservas tú.',
+    entradilla: 'Desde Latinoamérica, los vuelos directos a Japón salen de México: de Ciudad de México a Tokio y, según fechas, de Monterrey a Tokio; desde Bogotá, Lima, Santiago o Buenos Aires se vuela con una o dos escalas en Estados Unidos, México, Europa o el Golfo. Lo que más cuenta para una familia es elegir una escala para la que todos tengan los documentos, y un aeropuerto de llegada que encaje con el itinerario: Tokio (Narita o Haneda) o Osaka (Kansai). Antonio, coordinador de viajes en Japón, organiza el viaje del grupo desde que aterrizan; los vuelos los reservas tú.',
     secciones: [
       {
         h2: 'Rutas habituales',
         lista: [
           'Vía Estados Unidos: la más corta desde muchos países, pero exige visa estadounidense o, para chilenos, ESTA.',
-          'Vía Ciudad de México: vuelo directo a Tokio. Revisa los requisitos de tránsito de México para tu nacionalidad.',
+          'Vía Ciudad de México: vuelo directo a Tokio Narita con ANA. El de Aeroméxico hace una escala técnica a la ida y vuelve directo. Revisa los requisitos de tránsito de México para tu nacionalidad.',
           'Vía Europa (Madrid, París, Fráncfort, Ámsterdam y otras): más larga, útil para quien tiene pasaporte europeo o no necesita visa en el país de escala.',
           'Vía el Golfo (Doha o Dubái): conexiones a Tokio y Osaka; viaje largo con escalas cómodas.',
         ],
         parrafos: [
           'Las rutas y frecuencias cambian cada temporada. Compara en buscadores de vuelos y, si viajan en grupo, intenta tener a todos en la misma reserva: si un vuelo se retrasa, la aerolínea reubica al grupo junto.',
+        ],
+      },
+      {
+        h2: 'De Monterrey a Japón sin visa de Estados Unidos',
+        parrafos: [
+          'Sí se puede: vuela con Aeroméxico de Monterrey a Tokio Narita, sin pisar Estados Unidos. Ese vuelo directo estuvo suspendido del 31 de agosto al 30 de diciembre de 2026, porque la escala técnica pasó a Puerto Vallarta, y vuelve a estar a la venta para fechas de enero y marzo de 2027: sale a la 1:35 y llega a las 6:30 del día siguiente, unas 13 h 55 min (consultado el 26 de diciembre de 2026).',
+        ],
+        lista: [
+          'Si tu fecha no tiene directo: vuela de Monterrey a Ciudad de México y sigue a Tokio Narita, mejor todo en el mismo boleto.',
+          'La vuelta no es directa a Monterrey: Aeroméxico vuela de Narita a Ciudad de México y allí tomas un vuelo nacional.',
+          'Descarta las opciones con escala en Dallas, Houston, San Francisco u otra ciudad de Estados Unidos: piden visa estadounidense aunque solo cambies de avión.',
+          'Por Canadá, revisa antes su autorización de viaje: no todos los mexicanos pueden obtenerla.',
+          'Para entrar a Japón, los mexicanos no necesitan visa de turismo hasta 90 días.',
         ],
       },
       {
@@ -489,7 +502,8 @@ export const PAGINAS_EXTRA = [
       },
     ],
     faq: [
-      { p: '¿Hay vuelos directos de Latinoamérica a Japón?', r: 'Desde Ciudad de México hay vuelo directo a Tokio. Desde Sudamérica y Colombia se vuela con escala.' },
+      { p: '¿Hay vuelos directos de Latinoamérica a Japón?', r: 'Sí, desde México: de Ciudad de México a Tokio con ANA y, según fechas, de Monterrey a Tokio con Aeroméxico. Desde Sudamérica y Colombia se vuela con escala.' },
+      { p: '¿Cómo ir de Monterrey a Japón sin visa de Estados Unidos?', r: 'Con el vuelo directo de Aeroméxico de Monterrey a Tokio Narita, a la venta de nuevo para enero y marzo de 2027, o por Ciudad de México. Ninguna de las dos rutas pasa por Estados Unidos.' },
       { p: '¿Necesito visa para hacer escala en Estados Unidos?', r: 'Sí, salvo que tu país esté en el programa de exención de visas de Estados Unidos (como Chile), en cuyo caso basta la ESTA.' },
       { p: '¿Es mejor llegar a Tokio o a Osaka?', r: 'Depende del itinerario. Para Kioto, Osaka y Nara, Kansai; para recorrer los dos, entrar por uno y salir por el otro.' },
       { p: '¿Antonio reserva los vuelos?', r: 'No. Los vuelos y el traslado del aeropuerto los organizas tú; Antonio se ocupa del viaje dentro de Japón.' },
@@ -501,6 +515,8 @@ export const PAGINAS_EXTRA = [
 ]
 
 export const FUENTES_EXTRA = [
+  { dato: 'Aeroméxico: del 31-8 al 30-12-2026 la escala técnica de MEX-NRT pasa de Monterrey a Puerto Vallarta (AeroRoutes). MTY-NRT directo a la venta el 20-1 y el 10-3-2027, 1:35-6:30+1 (Google Flights)', url: 'https://www.aeroroutes.com/eng/260624-amsep26pvrnrt', comprobado: '2026-12-26' },
+  { dato: 'JR Pass 7 días: 50.000 ¥ en la web oficial, 53.000 ¥ en agencias del extranjero', url: 'https://japanrailpass.net/en/purchase/price/', comprobado: '2026-12-26' },
   { dato: 'Lista de exención de visado del MOFA (copia del 27-10-2026): Argentina, Chile y EE. UU. exentos; Perú desde el 1-7-2025 solo con pasaporte electrónico; a Colombia se le aconseja visa', url: 'https://web.archive.org/web/20261027160512/https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html', comprobado: '2026-11-03' },
   { dato: 'Exención de visa para peruanos desde el 1-7-2025 (Embajada de Japón en Lima, vía prensa)', url: 'https://www.americatv.com.pe/noticias/actualidad/japon-eximira-visa-peruanos-desde-julio-2025-n507179', comprobado: '2026-11-03' },
   { dato: 'Castillo de Himeji: 2.500 ¥ para no residentes desde el 1-3-2026', url: 'https://www.japantimes.co.jp/news/2025/02/16/japan/himeji-castle-fee-rise', comprobado: '2026-11-03' },
