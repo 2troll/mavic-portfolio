@@ -936,7 +936,7 @@ export const DETALLE_SOCIOS: Record<string, Record<LangDet, Detalle>> = {
         'Calcula el día entero: de 4 a 10 horas de forja más el viaje a Seki.',
         'Para sacar el cuchillo de Japón, mételo en la maleta facturada, nunca en la de mano.',
       ],
-      precio: 'Desde 60.000 ¥ por persona, según la duración y la pieza.',
+      precio: 'Curso Estándar, 60.000 ¥ por persona: un cuchillo petty japonés con acero damasco comercial, apto para principiantes. Curso Premium, desde 100.000 ¥ por persona: con acero que prepara y forja el propio maestro, a tu medida, incluso hojas de más de 20 cm. El precio y la duración dependen del acero, el tamaño y el diseño.',
     },
     en: {
       intro: 'In Seki (Gifu), Japan’s sword town, master swordsmith Kanemasa teaches you to forge your own knife. The experience lasts 4 to 10 hours, depending on what you want to make.',
@@ -954,7 +954,7 @@ export const DETALLE_SOCIOS: Record<string, Record<LangDet, Detalle>> = {
         'Plan the whole day: 4 to 10 hours of forging plus the trip to Seki.',
         'To take the knife out of Japan, pack it in checked luggage, never in your carry-on.',
       ],
-      precio: 'From ¥60,000 per person, depending on duration and the piece.',
+      precio: 'Standard course, ¥60,000 per person: a Japanese petty knife made with commercial Damascus steel, suitable for beginners. Premium course, from ¥100,000 per person: with steel the master prepares and forges himself, made to your design, including blades over 20 cm. Price and duration depend on the steel, size and design.',
     },
     ar: {
       intro: 'في سيكي (غيفو)، مدينة السيوف اليابانية، يعلّمك الحدّاد المعلّم كانيماسا كيف تطرق سكينك بنفسك. تستغرق التجربة من 4 إلى 10 ساعات حسب ما تريد صنعه.',
@@ -972,7 +972,7 @@ export const DETALLE_SOCIOS: Record<string, Record<LangDet, Detalle>> = {
         'خصّص اليوم كله: من 4 إلى 10 ساعات من الطرق إضافة إلى الطريق إلى سيكي.',
         'لإخراج السكين من اليابان ضعها في الحقيبة المشحونة، لا في حقيبة اليد.',
       ],
-      precio: 'من 60,000 ين للشخص، حسب المدة والقطعة.',
+      precio: 'الدورة العادية، 60,000 ين للشخص: سكين «بيتي» ياباني من فولاذ دمشقي تجاري، مناسبة للمبتدئين. الدورة المميزة، ابتداءً من 100,000 ين للشخص: بفولاذ يحضّره المعلّم ويطرقه بنفسه، حسب تصميمك، حتى للنصال الأطول من 20 سم. يعتمد السعر والمدة على الفولاذ والحجم والتصميم.',
     },
     ru: {
       intro: 'В Сэки (Гифу), японском городе мечей, мастер-кузнец Канэмаса научит вас выковать собственный нож. Длительность — от 4 до 10 часов, в зависимости от изделия.',
@@ -990,7 +990,7 @@ export const DETALLE_SOCIOS: Record<string, Record<LangDet, Detalle>> = {
         'Закладывайте весь день: 4–10 часов ковки плюс дорога до Сэки.',
         'Нож вывозите только в сдаваемом багаже, не в ручной клади.',
       ],
-      precio: 'От 60 000 иен с человека, в зависимости от длительности и изделия.',
+      precio: 'Стандартный курс, 60 000 ¥ с человека: японский нож петти из готовой дамасской стали, подходит новичкам. Премиум-курс, от 100 000 ¥ с человека: из стали, которую мастер готовит и куёт сам, по вашему дизайну, в том числе клинки длиннее 20 см. Цена и длительность зависят от стали, размера и дизайна.',
     },
   },
 

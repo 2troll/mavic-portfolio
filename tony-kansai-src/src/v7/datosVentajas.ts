@@ -701,10 +701,10 @@ const LISTA: App[] = [
     marca: { fondo: '#2b2b2b', tinta: '#e9e4d8', boton: '#b8932e', botonTinta: '#141414', palabra: '刀' },
     vistazo: { duracion: [240, 600], desde: { yen: 60000, por: 'persona' }, antelacion: 7 },
     t: {
-      es: { que: 'Forja tu propio cuchillo con el maestro Kanemasa en Seki (Gifu), la ciudad de las espadas. De 4 a 10 horas, desde 60.000 ¥ por persona.', ventaja: 'Se reserva con 1 o 2 semanas de antelación. Si vienes conmigo, traduzco al español o al árabe y no pago entrada.' },
-      en: { que: 'Forge your own knife with Master Kanemasa in Seki (Gifu), Japan’s sword town. 4 to 10 hours, from ¥60,000 per person.', ventaja: 'Book 1 to 2 weeks ahead. Coming with me? I translate into Spanish or Arabic at no extra cost.' },
-      ar: { que: 'اصنع سكينك بنفسك مع المعلّم كانيماسا في سيكي (غيفو)، مدينة السيوف في اليابان. من 4 إلى 10 ساعات، ابتداءً من 60,000 ين للشخص.', ventaja: 'الحجز قبل أسبوع أو أسبوعين. إن جئت معي أترجم إلى العربية أو الإسبانية دون تكلفة إضافية.' },
-      ru: { que: 'Выкуйте свой нож с мастером Канэмасой в Сэки (Гифу). 4–10 часов, от 60 000 ¥ с человека.', ventaja: 'Бронь за 1–2 недели.' },
+      es: { que: 'Forja tu propio cuchillo con el maestro Kanemasa en Seki (Gifu), la ciudad de las espadas. Curso Estándar: 60.000 ¥ por persona. Curso Premium, con acero forjado por él: desde 100.000 ¥. De 4 a 10 horas.', ventaja: 'Solo con cita: reserva con 1 o 2 semanas de antelación. Si vienes conmigo, traduzco al español o al árabe y no pago entrada.' },
+      en: { que: 'Forge your own knife with Master Kanemasa in Seki (Gifu), Japan’s sword town. Standard course: ¥60,000 per person. Premium course, with steel he forges himself: from ¥100,000. 4 to 10 hours.', ventaja: 'By appointment only: book 1 to 2 weeks ahead. Coming with me? I translate into Spanish or Arabic at no extra cost.' },
+      ar: { que: 'اصنع سكينك بنفسك مع المعلّم كانيماسا في سيكي (غيفو)، مدينة السيوف في اليابان. الدورة العادية: 60,000 ين للشخص. الدورة المميزة بفولاذ يطرقه بنفسه: ابتداءً من 100,000 ين. من 4 إلى 10 ساعات.', ventaja: 'بموعد مسبق فقط: الحجز قبل أسبوع أو أسبوعين. إن جئت معي أترجم إلى العربية أو الإسبانية دون تكلفة إضافية.' },
+      ru: { que: 'Выкуйте свой нож с мастером Канэмасой в Сэки (Гифу). Стандартный курс: 60 000 ¥ с человека; премиум, из стали его собственной ковки: от 100 000 ¥. 4–10 часов.', ventaja: 'Только по записи: бронь за 1–2 недели.' },
     },
   },
   {
