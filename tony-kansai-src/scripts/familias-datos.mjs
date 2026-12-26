@@ -278,11 +278,12 @@ export const PAGINAS = [
     entradilla: 'Los mexicanos no necesitan visa para viajar a Japón como turistas hasta 90 días, con pasaporte vigente. Antes de salir, registra a cada viajero en Visit Japan Web, contrata un seguro con cobertura médica y cuenta con la tasa de salida de 3.000 ¥ incluida normalmente en el boleto.',
     secciones: [
       { h2: 'Documentación', parrafos: ['México está en la lista de países exentos de visa de Japón para estancias cortas sin actividad remunerada, hasta 90 días. Lleva el pasaporte vigente para toda la estancia.'] },
-      { h2: 'Vuelos', parrafos: ['Hay vuelos directos entre Ciudad de México y Tokio; desde otras ciudades suele hacerse escala. Si tu viaje empieza en Kioto u Osaka, compara llegar a Kansai (KIX) o entrar por Tokio y bajar en shinkansen.'] },
+      { h2: 'Vuelos', parrafos: ['Hay vuelos directos de Ciudad de México a Tokio con ANA y, según fechas, de Monterrey a Tokio con Aeroméxico: se suspendió del 31 de agosto al 30 de diciembre de 2026 y vuelve a estar a la venta para enero y marzo de 2027. Ninguno pasa por Estados Unidos; tienes el detalle en <a href="/familias/vuelos-latinoamerica-japon-escalas/">vuelos de Latinoamérica a Japón</a>. Si tu viaje empieza en Kioto u Osaka, compara llegar a Kansai (KIX) o entrar por Tokio y bajar en shinkansen.'] },
       { h2: 'Qué hace Antonio', parrafos: ['Guías en español, itinerario, hoteles, transporte privado para grupos de más de 8 y una ICOCA con 5.000 ¥ por viajero. Vuelos, seguro y traslado del aeropuerto los resuelves tú.'] },
     ],
     faq: [
       { p: '¿Los mexicanos necesitan visa para Japón?', r: 'No para turismo hasta 90 días.' },
+      { p: '¿Hace falta visa de Estados Unidos para volar de México a Japón?', r: 'Solo si tu vuelo hace escala en Estados Unidos. Los vuelos de Ciudad de México o Monterrey a Tokio con ANA y Aeroméxico no pasan por allí.' },
       { p: '¿Qué moneda llevo?', r: 'Yenes. Se paga mucho con tarjeta, pero en templos pequeños y algunos puestos se necesita efectivo.' },
     ],
     foto: 'tokio',
