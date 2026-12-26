@@ -260,6 +260,17 @@ const portada = `
         #portada-texto .cab .wa-peq{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border-radius:10px;background:var(--v);color:#fff}
         #portada-texto .cab .wa-peq svg{width:20px;height:20px}
         #portada-texto .foto{display:block;width:100%;height:min(34svh,60vw);object-fit:cover;border-radius:20px;background:var(--c)}
+        /* Visor: el mismo de /es/, /en/ y /ar/ (src/v7/VisorPortada.tsx), aquí sin React */
+        #portada-texto .visor{position:relative;border-radius:20px;overflow:hidden}
+        #portada-texto .ft{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+        #portada-texto .ft+.ft{position:absolute;top:0;right:0;bottom:0;left:0}
+        #portada-texto .ft.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+        #portada-texto .ind{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center}
+        #portada-texto .ind button{display:flex;align-items:center;justify-content:center;width:32px;min-height:32px;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--t);cursor:pointer}
+        #portada-texto .ind span{width:9px;height:9px;border-radius:9px;overflow:hidden;text-indent:24px;white-space:nowrap;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+        #portada-texto .ind [aria-pressed=true] span{width:22px;background:#fff}
+        @media (min-width:901px){#portada-texto .ind{left:16px;right:16px;bottom:16px;gap:8px}#portada-texto .ind button{flex:1;min-height:44px;border-radius:12px;background:rgba(255,255,255,.86)}#portada-texto .ind button[aria-pressed=true]{background:var(--t);color:#fff}#portada-texto .ind span,#portada-texto .ind [aria-pressed=true] span{width:auto;height:auto;border-radius:0;text-indent:0;background:none;box-shadow:none}}
+        @media (prefers-reduced-motion:reduce){#portada-texto .ft,#portada-texto .ft.on{transition:none}}
         #portada-texto h1{font:500 clamp(2rem,7.4vw,3.2rem)/1.12 ${MINCHO};letter-spacing:.005em;margin:1.3rem 0 .5rem;max-width:20ch;text-wrap:balance}
         #portada-texto h2{font:500 1.4rem/1.25 ${MINCHO};margin:2.6rem 0 1rem}
         #portada-texto p{color:var(--s);max-width:62ch;margin:.4rem 0}
@@ -289,7 +300,7 @@ const portada = `
         <nav class="idi-cab" aria-label="Language"><a href="/es/" lang="es" hreflang="es">ES</a><a href="/en/" hreflang="en">EN</a><a href="/ar/" lang="ar" hreflang="ar">AR</a></nav>
         <a class="wa-peq" href="${WA_RAIZ}" aria-label="WhatsApp">${ICONO_WA}</a>
       </header>
-      <img class="foto" src="/v7/fotos/portada.webp" srcset="/v7/fotos/portada-600.webp 600w, /v7/fotos/portada-900.webp 900w, /v7/fotos/portada-1200.webp 1200w, /v7/fotos/portada.webp 1800w" sizes="(max-width: 1100px) 100vw, 1088px" alt="The white castle of Himeji among cherry blossoms, under a blue sky" width="1800" height="1200" fetchpriority="high" />
+      <div class="visor" data-n="0"><div class="ft on"><img class="foto" src="/v7/fotos/portada.webp" srcset="/v7/fotos/portada-600.webp 600w, /v7/fotos/portada-900.webp 900w, /v7/fotos/portada-1200.webp 1200w, /v7/fotos/portada.webp 1800w" sizes="(max-width: 1100px) 100vw, 1088px" alt="The white castle of Himeji among cherry blossoms, under a blue sky" width="1800" height="1200" fetchpriority="high" /></div><div class="ind" role="group" aria-label="Choose a photo"><button type="button" aria-pressed="true" aria-label="Himeji"><span>Himeji</span></button><button type="button" aria-pressed="false" aria-label="Kyoto" data-f="kioto" data-alt="Paths of red gates at Fushimi Inari, Kyoto"><span>Kyoto</span></button><button type="button" aria-pressed="false" aria-label="Nara" data-f="nara" data-alt="Deer by the water among red maples in Nara"><span>Nara</span></button><button type="button" aria-pressed="false" aria-label="Miyajima" data-f="miyajima" data-alt="The great red gate of Miyajima standing in the sea"><span>Miyajima</span></button></div></div>
       <h1>Private guides across Japan</h1>
       <a class="wa" href="${WA_RAIZ}">${ICONO_WA}Message us on WhatsApp</a>
       <p>Tony Kansai Guide: private tours for your group only, in Spanish, English, Arabic, Russian, French and Turkish. We meet you at your hotel and the day goes at your pace, in Kyoto, Osaka, Tokyo, Mount Fuji or wherever you want to go. The price is per group, not per person, and depends on the season of your date: from ${yen(P.medio)} (1 May – 14 October).</p>
@@ -318,7 +329,15 @@ const portada = `
 
       <p class="pie">Useful: <a href="/en/prices/">Prices</a> · <a href="/en/kyoto/">Private guide in Kyoto</a> · <a href="/en/osaka-to-kyoto/">Osaka to Kyoto by train</a> · <a href="/en/kansai-airport/">Kansai Airport</a> · <a href="/en/tools/">Free travel tools</a> · <a href="/en/perks/">Partner perks</a> · <a href="/resenas.html">Reviews</a> · <a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>
     </main>
-    <script>try{if(localStorage.getItem('v7-pagina')||/[?&]lang=/.test(location.search))document.getElementById('portada-texto').remove()}catch(e){}</script>`
+    <script>try{if(localStorage.getItem('v7-pagina')||/[?&]lang=/.test(location.search))document.getElementById('portada-texto').remove()}catch(e){}</script>
+    <script>(function(){var v=document.querySelector('#portada-texto .visor');if(!v)return;var b=[].slice.call(v.querySelectorAll('.ind button')),f=[v.querySelector('.ft')],a=0,t=0,ok=false,ver=true,enc=false,fija=false;
+    function pon(n){if(!f[n]){var d=document.createElement('div'),i=new Image(),r='/v7/fotos/'+b[n].getAttribute('data-f');d.className='ft';i.className='foto';i.alt=b[n].getAttribute('data-alt');i.sizes='(max-width: 1100px) 100vw, 1088px';i.srcset=r+'-600.webp 600w, '+r+'-900.webp 900w, '+r+'.webp 1800w';i.src=r+'.webp';d.appendChild(i);v.insertBefore(d,v.lastElementChild);f[n]=d;d.offsetWidth}
+    a=n;f.forEach(function(x,k){x.classList.toggle('on',k===n);if(k===n)x.removeAttribute('aria-hidden');else x.setAttribute('aria-hidden','true')});b.forEach(function(x,k){x.setAttribute('aria-pressed',String(k===n))});arma()}
+    function arma(){clearTimeout(t);if(ok&&ver&&!enc&&!fija)t=setTimeout(function(){pon((a+1)%b.length)},6500)}
+    b.forEach(function(x,k){x.addEventListener('click',function(){fija=true;pon(k)})});
+    v.addEventListener('mouseenter',function(){enc=true;arma()});v.addEventListener('mouseleave',function(){enc=false;arma()});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){ver=e[0].isIntersecting;arma()}).observe(v);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))addEventListener('load',function(){setTimeout(function(){ok=true;arma()},1200)})})()</script>`
 const indice = readFileSync(join(dest, 'index.html'), 'utf8')
 if (!indice.includes('id="portada-texto"')) {
   if (!indice.includes('<div id="root"></div>')) throw new Error('index.html sin <div id="root"></div>: no se puede poner el texto de la portada')

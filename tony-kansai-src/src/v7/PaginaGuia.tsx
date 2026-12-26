@@ -29,6 +29,7 @@ import { PagoEnEfectivo } from './Pagos'
 import type { PaginaId, Pagina, DatosContacto } from './contenido'
 import { useLanguage } from '../contexts/LanguageContext'
 import { foto } from './foto'
+import { VisorPortada } from './VisorPortada'
 import { CREDITOS_SONIDO } from './sonido'
 import { Logo } from './Logo'
 import { CabeceraEs } from './CabeceraEs'
@@ -1545,10 +1546,10 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
                 La mancha de tinta (HeroTinta, WebGL) ya no se monta en ninguna
                 portada (decisión del 21-11, también /ru/ y /larion/). */}
             {troncal ? (
-              <picture>
+              <VisorPortada lang={p.lang}><picture>
                 <source media="(min-width: 901px)" srcSet={`${baseHero}-retrato-900.webp 720w, ${baseHero}-retrato.webp 1440w`} sizes={SIZES_PORTADA_ESCRITORIO} />
                 <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="100vw" src={`${baseHero}.webp`} alt={p.hero.fotoAlt ?? p.hero.titulo} width={1800} height={1200} {...{ fetchpriority: 'high' }} />
-              </picture>
+              </picture></VisorPortada>
             ) : (
               <img {...foto(p.hero.foto, SIZES_PORTADA)} alt={p.hero.fotoAlt ?? p.hero.titulo} width={1800} height={1200} {...{ fetchpriority: 'high' }} />
             )}

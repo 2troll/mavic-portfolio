@@ -1,0 +1,24 @@
+/* Visor de fotos de la portada (VisorPortada.tsx). El índice va sobre la foto:
+   en ordenador, los lugares; en el móvil, solo puntos, para no quitar sitio al
+   titular ni al botón de WhatsApp. */
+.v7-visor { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.v7-visor-f { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s 0.7s; }
+.v7-visor-f.activa { opacity: 1; visibility: visible; transition: opacity 0.7s ease; }
+.v7-visor-i { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+.v7-visor-i button {
+  flex: 1; min-width: 0; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 12px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.86); color: #1d2433; font: inherit; font-size: 15px; font-weight: 600;
+  transition: background 0.25s, color 0.25s;
+}
+.v7-visor-i button[aria-pressed='true'] { background: #1d2433; color: #fff; }
+.v7-visor-i button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .v7-visor-i { left: 0; right: 0; bottom: 0; gap: 0; justify-content: center; }
+  .v7-visor-i button, .v7-visor-i button[aria-pressed='true'] { flex: none; width: 32px; min-height: 32px; padding: 0; background: none; display: flex; align-items: center; justify-content: center; }
+  .v7-visor-i span { width: 9px; height: 9px; border-radius: 9px; overflow: hidden; text-indent: 20px; white-space: nowrap; background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); transition: width 0.25s; }
+  .v7-visor-i button[aria-pressed='true'] span { width: 22px; background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .v7-visor-f, .v7-visor-f.activa, .v7-visor-i button, .v7-visor-i span { transition: none; } }
+/* En ordenador la portada puede ser más alta que la ventana: el índice se queda
+   dentro de la primera pantalla (la foto empieza a 88 px, y a 149 en es y en). */
+@media (min-width: 901px) { .v7-visor-i { bottom: auto; top: min(calc(100% - 60px), calc(100vh - 225px)); } }
