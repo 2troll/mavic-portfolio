@@ -54,7 +54,7 @@ for (const f of readdirSync(raiz, { recursive: true }).filter((x) => x.endsWith(
   const html = readFileSync(join(raiz, f), 'utf8')
   if (html.includes('data-toque=') || !/<\/head>/i.test(html)) continue
   const marca = html.match(/<html[^>]*data-estatica="([^"]+)"/)?.[1]
-  if (SIN_TOQUE.has(marca)) continue
+  if (SIN_TOQUE.has(marca) || f.startsWith('familias/')) continue
   const fam = FAMILIAS[marca] ? marca : POR_RUTA.find(([r]) => r.test('/' + f))?.[1] ?? 'tony'
   const p = { f, html, fam, url: '/' + f.replace(/index\.html$/, ''), lang: html.match(/<html[^>]*\blang="([^"]+)"/)?.[1] ?? 'es' }
   const c = REEL[fam]
