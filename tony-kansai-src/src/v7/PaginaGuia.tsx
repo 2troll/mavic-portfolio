@@ -887,6 +887,7 @@ function ContactoTroncal({ p }: { p: Pagina }) {
         </fieldset>
         <button type="submit" className="v7-boton"><IconoCanal tg={false} /> {p.contacto.wa}</button>
       </form>
+      <p className="v7-contacto-otros">{p.contacto.aviso}</p>
       <p className="v7-contacto-otros">
         {p.lang === 'ar' ? 'واتساب' : 'WhatsApp'} <bdi dir="ltr">{telefono(g.wa ?? '')}</bdi> · {c.correo}{' '}
         <a href={`mailto:${CORREO}?subject=${encodeURIComponent(p.contacto.asuntoMail)}&body=${encodeURIComponent(msg)}`} onClick={() => avisaAnalytics('email')}>{CORREO}</a>
