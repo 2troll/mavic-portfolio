@@ -565,6 +565,7 @@ html body .tk-mv .controls__prev{transform:none}html body .tk-mv .controls__next
 html body .tk-pill{width:100%;margin:0;padding:8px 6px;line-height:1.15;touch-action:manipulation}
 .__intro .tk-mv:not(.tk-sub),.__final .tk-sub{visibility:hidden}
 .__menu-opened .tk-bar{visibility:hidden}
+html body .info__close{bottom:calc(80px + env(safe-area-inset-bottom));width:48px;height:48px;background:#0e1424;border-radius:50%}
 html body .controls .controls__button,html body .intro-mob__nav,html body .intro-mob__control{display:none}
 html body .controls{top:calc(78px + env(safe-area-inset-top));right:16px;bottom:auto;display:block}
 html body .intro-mob__screen--bottom{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
@@ -577,7 +578,7 @@ html body .tk-pista{display:flex;flex-direction:column;align-items:center;gap:8p
 @keyframes tkp{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(9px)}}
 }@media (prefers-reduced-motion:reduce){.tk-pista span{animation:none}}</style>"""
 MOVIL_JS = """<script>(function(){var a=document.querySelector(".tk-av"),q=0;function f(){q=0;var h=document.documentElement.scrollHeight-innerHeight*1.35;a.style.transform="scaleX("+Math.max(0,Math.min(1,h>0?scrollY/h:0))+")"}
-addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(f)},{passive:true})})()</script>"""
+addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(f)},{passive:true});addEventListener("station-change",function(){document.documentElement.classList.remove("__info-opened")})})()</script>"""
 
 def _v(n):
     import hashlib
