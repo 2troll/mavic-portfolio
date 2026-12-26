@@ -72,7 +72,7 @@ export const FORMATO_JS = '<script src="/iheb/formato.js?v=2" defer></script>'
 /** «Iheb · Guide francophone à Tokyo» → nombre grande y lema debajo. */
 export const marcaIheb = (texto) => {
   const [n, ...r] = texto.split(' · ')
-  return `<b>${n}</b> <small><i> · </i>${r.join(' · ')}</small>`
+  return `<img class="logo-iheb" src="/iheb/logo-iheb.webp" alt="" width="142" height="144"><b>${n}</b> <small><i> · </i>${r.join(' · ')}</small>`
 }
 
 export const FORMATO_CSS = `
@@ -119,6 +119,9 @@ html.menu-abierto{overflow:hidden}
 .mn-js .mn-panel{max-height:none;padding:6px 0 6px}
 }
 @media (max-width:380px){header .kap>a:first-child small{font-size:.72rem}header .kap{gap:6px;padding-inline:12px}header .idiomas a,header .idiomas span{min-width:34px;padding:0 5px}}
+/* Logo a un lado; en móvil encoge y el lema puede partirse para no empujar el menú fuera */
+header .kap>a:first-child{position:relative;padding-inline-start:56px}.logo-iheb{position:absolute;inset-inline-start:0;top:50%;width:48px;height:auto;transform:translateY(-50%)}
+@media (max-width:480px){header .kap>a:first-child{padding-inline-start:44px;flex:0 1 auto;min-width:0}header .kap>:not(a:first-child){flex-shrink:0}.logo-iheb{width:38px}header .kap>a:first-child small{white-space:normal;font-size:.68rem;line-height:1.15}}
 /* Portada: texto y visor */
 .kahraman{display:block;min-height:0;overflow:visible;background:#fff;color:var(--fg)}
 .kahraman .kap{display:grid;gap:18px;padding-block:0 8px}

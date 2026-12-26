@@ -128,6 +128,9 @@ html.menu-abierto{overflow:hidden}
 .mn-js .mn-panel{max-height:none;padding:6px 0 6px}
 }
 @media (max-width:380px){header .kap>a:first-child small{font-size:.72rem}header .kap{gap:6px;padding-inline:12px}header .idiomas a,header .idiomas span{min-width:34px;padding:0 5px}}
+/* Logo a un lado; en móvil encoge y el lema puede partirse para no empujar el menú fuera */
+header .kap>a:first-child{position:relative;padding-inline-start:56px}.logo-iheb{position:absolute;inset-inline-start:0;top:50%;width:48px;height:auto;transform:translateY(-50%)}
+@media (max-width:480px){header .kap>a:first-child{padding-inline-start:44px;flex:0 1 auto;min-width:0}header .kap>:not(a:first-child){flex-shrink:0}.logo-iheb{width:38px}header .kap>a:first-child small{white-space:normal;font-size:.68rem;line-height:1.15}}
 /* Portada: texto y visor */
 .kahraman{display:block;min-height:0;overflow:visible;background:#fff;color:var(--fg)}
 .kahraman .kap{display:grid;gap:18px;padding-block:0 8px}
@@ -361,7 +364,7 @@ html[lang=ar] .firma b{font-family:Lalezar,Tajawal,system-ui,sans-serif}
 </style>
 </head>
 <body class="con-botones">
-<header><div class="kap"><a href="/en/tokyo-anime-guide/"><b>Iheb</b> <small><i> · </i>Tokyo Anime Guide</small></a>
+<header><div class="kap"><a href="/en/tokyo-anime-guide/"><img class="logo-iheb" src="/iheb/logo-iheb.webp" alt="" width="142" height="144"><b>Iheb</b> <small><i> · </i>Tokyo Anime Guide</small></a>
 <nav class="idiomas" aria-label="Language"><a data-c="FR" lang="fr" hreflang="fr" href="/fr/tokyo-quebec-canada/">Français</a><a data-c="عربي" lang="ar" dir="rtl" hreflang="ar" href="/ar/tokyo/">العربية</a><span data-c="EN" lang="en" aria-current="page">English</span></nav>
 <nav class="mn-nav mn--fr" aria-label="Main menu"><button type="button" class="mn-hamb" aria-expanded="false" aria-label="Open menu"><span></span></button><div class="mn-grupos"><details class="mn-g"><summary>Iheb</summary><ul class="mn-panel"><li><a href="/en/tokyo-anime-guide/">Home</a></li><li><a href="/en/tokyo-anime-guide/prices/">Prices and airport transfers</a></li><li><a href="/en/tokyo-anime-guide/from-india/">From India</a></li><li><a href="/en/tokyo-anime-guide/hakone/">Hakone and private onsen</a></li><li><a href="/en/tokyo-anime-guide/snow-trips/">Snow trips</a></li><li><a href="/en/tokyo-anime-guide/experiences/">Experiences</a></li><li><a href="/en/tokyo-anime-guide/otaku-guide/">The otaku guide</a></li><li><a href="/en/tokyo-anime-guide/akihabara/">Akihabara</a></li><li><a href="/en/tokyo-anime-guide/nakano-broadway/">Nakano Broadway</a></li><li><a href="/en/tokyo-anime-guide/ikebukuro/">Ikebukuro</a></li><li><a href="/en/tokyo-anime-guide/day-trips/">Day trips from Tokyo</a></li><li><a href="/en/tokyo-anime-guide/tokyo-itinerary/">Itineraries: 3, 5, 7 days</a></li><li><a href="/en/tokyo-anime-guide/first-time-japan/">First time in Japan</a></li><li><a href="/en/arabic-speaking-guide-tokyo/">Gulf / GCC agencies</a></li><li><a href="/en/muslim-guide-tokyo/">Muslim-friendly Tokyo</a></li><li><a href="/en/tokyo-anime-guide/travel-agencies/">For travel agencies</a></li><li><a href="/en/tokyo-anime-guide/review/">Leave a review</a></li></ul></details><details class="mn-g"><summary>Other languages</summary><ul class="mn-panel mn-panel-fin"><li><a href="/fr/tokyo-quebec-canada/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ar/tokyo/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/en/">Tony Kansai Guide</a></li></ul></details></div><a class="mn-cta" href="https://wa.me/818080155322?text=Hi%20Iheb%2C%20I%E2%80%99m%20looking%20for%20an%20anime%20%2F%20Pok%C3%A9mon%20guide%20in%20Tokyo.%20Dates%3A%20" aria-label="WhatsApp: Iheb">WhatsApp</a></nav></div></header>
 <main>
