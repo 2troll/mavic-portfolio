@@ -199,3 +199,28 @@ html[lang="ar"]:has(.v7-simple):has(.v7-cookies) section.eq.eq-react:not(#x) { p
 }
 /* También en árabe, donde quedaba sin fondo. */
 .v7-simple .pt .pt-marco .pt-kanji:not(#x) { background: var(--sakura-tinta); color: #fff; }
+
+/* 26-12-2026: las reseñas, a mitad de portada, como golpe de efecto: franja a todo lo
+   ancho con foto real (Yoshino en flor, acreditada en contenido.ts), nota gigante y las
+   tarjetas encima. La foto se ancla abajo: solo cerezos y bosque, sin el templo (árabe). */
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) {
+  width: 100%; margin: 36px 0 0; padding: 44px max(16px, calc((100% - 1200px) / 2)) 28px; color: #fff;
+  background: #2b1420 url('/v8/zonas/nara-yoshino-900.webp') 50% 100% / cover no-repeat;
+  background-image: linear-gradient(180deg, rgba(64, 18, 42, .74), rgba(64, 18, 42, .34) 50%, rgba(64, 18, 42, .80)), url('/v8/zonas/nara-yoshino-900.webp');
+}
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) > :is(h2, .v7-entradilla, .v7-opinar, .rs-opinar, .rs-resumen, .rs-mandos),
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) :is(.rs-cifras, .rs-cifras b, .rs-nota strong, .rs-pista, .rs-opinar a, .v7-opinar a) { color: #fff; }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-resumen p { margin: 0; }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-nota { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-nota strong { font-size: clamp(6.5rem, 34vw, 13rem); line-height: 1; margin-block: -.08em .04em; letter-spacing: -.05em; }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) figure { color: var(--tinta); }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-nota .v7-estrellas { font-size: clamp(1.9rem, 8vw, 3rem); color: #ffc93c; }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-cifras { font-size: 1.125rem; }
+html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-mandos button { background: #fff; color: var(--tinta); border-color: #fff; }
+@media (min-width: 760px) {
+  html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) {
+    margin-top: 64px; padding-block: 72px 48px;
+    background-image: linear-gradient(180deg, rgba(64, 18, 42, .70), rgba(64, 18, 42, .28) 50%, rgba(64, 18, 42, .78)), url('/v8/zonas/nara-yoshino.webp');
+  }
+}

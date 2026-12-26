@@ -313,11 +313,12 @@ function atributosFotoEs(photo: string) {
 /** /es/: fila de fotos de clientes (miniaturas de 160 px, ~7 KB) que lleva a su
  *  reseña dentro de la fila deslizable. Solo las que tienen miniatura local. */
 /** Textos de la portada simple (/es/ y /en/) alrededor de las reseñas. */
-const TXT_RS: Record<'es' | 'en', { fotos: string; verDe: string; media: (m: string, n: number) => string; clientes: string; conFotos: string; desliza: (n: number) => string; ant: string; sig: string }> = {
+const TXT_RS: Record<'es' | 'en' | 'ar', { fotos: string; verDe: string; media: (m: string, n: number) => string; clientes: string; conFotos: string; desliza: (n: number) => string; ant: string; sig: string }> = {
   es: { fotos: 'Fotos de nuestros viajeros', verDe: 'Ver la reseña de', media: (m, n) => `Nota media ${m} de 5 en ${n} reseñas`, clientes: 'reseñas de clientes', conFotos: 'con fotos de su viaje', desliza: (n) => `Desliza para leer las ${n}`, ant: 'Reseña anterior', sig: 'Reseña siguiente' },
   en: { fotos: 'Photos from our guests', verDe: 'Read the review by', media: (m, n) => `Average rating ${m} out of 5 from ${n} reviews`, clientes: 'guest reviews', conFotos: 'with photos of their trip', desliza: (n) => `Swipe to read all ${n}`, ant: 'Previous review', sig: 'Next review' },
+  ar: { fotos: 'صور من ضيوفنا', verDe: 'اقرأ مراجعة', media: (m, n) => `متوسط التقييم ${m} من 5 من ${n} مراجعة`, clientes: 'مراجعة من الضيوف', conFotos: 'مع صور من رحلتهم', desliza: (n) => `اسحب لقراءة المراجعات (${n})`, ant: 'المراجعة السابقة', sig: 'المراجعة التالية' },
 }
-const txtRs = (lang: string) => TXT_RS[lang === 'en' ? 'en' : 'es']
+const txtRs = (lang: string) => TXT_RS[lang === 'en' || lang === 'ar' ? lang : 'es']
 
 /** Portada española: nota media y número real de reseñas, calculados de la
  *  lista que se pinta (reviews.json + las aprobadas en el Worker), nunca a mano. */
@@ -1308,7 +1309,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
     {p.resenas && resenas.length > 0 && (
       <section className={`v7-seccion${esEs ? ' rs-es' : enEn ? ' rs-en' : ''}`} id="resenas">
         <h2>{p.resenas.titulo}</h2>
-        {simple && <ResumenResenas resenas={resenas} lang={p.lang} />}
+        {(simple || (p.guia === 'tony' && p.lang === 'ar')) && <ResumenResenas resenas={resenas} lang={p.lang} />}
         {p.resenas.nota && <p className="v7-entradilla">{p.resenas.nota}</p>}
         {!simple && <p className="v7-opinar"><a href={p.resenas.fuente ? '/ru/otzyv/' : `/opinar.html?lang=${p.lang}`}>{p.resenas.opinar} {p.dir === 'rtl' ? '←' : '→'}</a></p>}
         {!troncal && resenas.length >= 20 && (() => {
