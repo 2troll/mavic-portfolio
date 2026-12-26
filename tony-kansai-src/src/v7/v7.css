@@ -1581,3 +1581,11 @@ html[lang="es"] .v7-legal .prose-custom li.flex.gap-2 > span:first-child { margi
 .v7[dir='rtl'] .v7-seguir a::after, .v7.lang-ar .v7-seguir a::after { content: '←'; }
 .v7 .v7-seguir a:hover { border-color: var(--acento, #2d684c); transform: translateY(-1px); }
 @media (prefers-reduced-motion: reduce) { .v7 .v7-seguir a { transition: none; } .v7 .v7-seguir a:hover { transform: none; } }
+
+/* 26-12-2026 (Tony: «hay muchas reseñas en todos lados»): en el móvil las reseñas de las
+   portadas de guía van en una fila que se desliza, no apiladas. Siguen todas en la página. */
+@media (max-width: 760px) {
+  .v7 .v7-resenas.v7-resenas-clasico { display: block; }
+  .v7 .v7-resenas.v7-resenas-clasico .v7-resenas-col { flex-direction: row; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 4px 0 14px; }
+  .v7 .v7-resenas.v7-resenas-clasico .v7-resenas-col figure { flex: 0 0 86%; min-width: 0; margin: 0; box-sizing: border-box; scroll-snap-align: start; }
+}
