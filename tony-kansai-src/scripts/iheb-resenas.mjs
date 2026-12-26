@@ -91,7 +91,7 @@ export function tarjetaIheb(y, lang = 'en') {
 
 export const RESENAS_ORIG_CSS = `.rs-orig button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}`
 // Mismo aspecto que en /fr/ (ul.yorumlar); el borde «anime» lo pone iheb-estilo.mjs.
-export const RESENAS_IHEB_CSS = `ul.yorumlar{list-style:none;padding:0;display:grid;gap:12px;max-width:760px}ul.yorumlar li{background:var(--kart);border-radius:12px;padding:14px 16px}ul.yorumlar p{margin:4px 0}.yildizlar{color:#e3a400;letter-spacing:2px}${RESENAS_ORIG_CSS}`
+export const RESENAS_IHEB_CSS = `ul.yorumlar{list-style:none;padding:0;display:grid;gap:12px;max-width:760px}ul.yorumlar li{background:var(--kart);border-radius:12px;padding:14px 16px}ul.yorumlar p{margin:4px 0}@media(max-width:760px){ul.yorumlar:not(.todas){display:flex!important;overflow-x:auto;gap:12px!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;align-items:stretch;padding:4px 4px 12px!important}ul.yorumlar:not(.todas)>li{flex:0 0 84%;max-width:84%;scroll-snap-align:start;box-sizing:border-box;opacity:1!important}}.yildizlar{color:#e3a400;letter-spacing:2px}${RESENAS_ORIG_CSS}`
 
 export function resenasIhebHTML(lang = 'en') {
   const t = T[lang] ?? T.en

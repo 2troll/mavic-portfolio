@@ -1049,7 +1049,7 @@ body{padding-bottom:76px}.wa-sabit{position:fixed;right:16px;bottom:16px;z-index
 .cevap{background:var(--kart);border-left:4px solid var(--kirmizi);padding:14px 16px;border-radius:8px;font-size:18px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--cizgi);padding:8px 6px;text-align:left;vertical-align:top}
 .kaynak{font-size:14px;color:var(--soluk)}
-ul.yorumlar{list-style:none;padding:0;display:grid;gap:12px}ul.yorumlar li{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px 16px}ul.yorumlar p{margin:4px 0}.yildizlar{color:#e3a400;letter-spacing:2px}
+ul.yorumlar{list-style:none;padding:0;display:grid;gap:12px}ul.yorumlar li{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px 16px}ul.yorumlar p{margin:4px 0}@media(max-width:760px){ul.yorumlar:not(.todas){display:flex!important;overflow-x:auto;gap:12px!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;align-items:stretch;padding:4px 4px 12px!important}ul.yorumlar:not(.todas)>li{flex:0 0 84%;max-width:84%;scroll-snap-align:start;box-sizing:border-box;opacity:1!important}}.yildizlar{color:#e3a400;letter-spacing:2px}
 .guide{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:32px;align-items:center;margin-top:48px}
 .guide .portrait{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:24px;box-shadow:0 18px 48px -24px rgba(0,0,0,.5)}
 .guide h2{margin-top:0!important}
@@ -1373,7 +1373,7 @@ ${hero('skytree', '', `<span class="etiket"><a href="/fr/">Guide francophone</a>
 <div class="kap">
 <p class="cevap">${RESUME_AVIS ? `Iheb, guide privé francophone à Tokyo et dans ses environs, a reçu ${RESUME_AVIS.replace('avis de voyageurs, moyenne', 'avis de voyageurs, avec une moyenne de')}. Chaque avis ci-dessous a été laissé par un voyageur via le formulaire de la page /fr/avis/ et publié tel quel, sans retouche.` : 'Aucun avis n’est encore publié sur cette page. Les avis sont laissés par les voyageurs eux-mêmes via le formulaire de la page /fr/avis/ et publiés tels quels ; ils apparaîtront ici.'}</p>
 <h2 id="avis">Tous les avis</h2>
-<ul class="yorumlar" id="avisListe">${AVIS.map(carteAvis).join('')}</ul>
+<ul class="yorumlar todas" id="avisListe">${AVIS.map(carteAvis).join('')}</ul>
 <script src="/resena-foto.js" data-guia="iheb" data-lista="avisListe" defer></script>
 <p id="avisVide" ${AVIS.length ? 'hidden' : ''}>Pas encore d’avis publiés. Vous avez fait une visite avec Iheb ? Soyez le premier à laisser le vôtre.</p>
 <p><a class="btn" href="/fr/avis/">Laisser un avis à Iheb</a></p>

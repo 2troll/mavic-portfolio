@@ -26,7 +26,8 @@ function deQuien(ruta, lang, og) {
   const propia = ruta.split('/').filter(Boolean).length === 1 || GUIA_EN_RUTA.test(ruta.split('/').filter(Boolean).slice(1).join('/'))
   if (ruta.startsWith('/ru/filipp/')) return ['filipp', 'ru']
   if (ruta.startsWith('/ru/maks/')) return ['maks', 'ru']
-  if (ruta.startsWith('/private/')) return propia ? ['mario', 'en'] : null
+  // Su perfil y los tours de anime también presentan a Mario, aunque la ruta no diga «guide».
+  if (ruta.startsWith('/private/')) return propia || /about-mario|anime-tour/.test(ruta) ? ['mario', 'en'] : null
   if (ruta.startsWith('/tr/')) return propia ? ['ferhat', 'tr'] : null
   if (ruta.startsWith('/fr/')) return propia ? ['iheb', 'fr'] : null
   if (ruta.startsWith('/familias/')) return propia ? ['antonio', 'es'] : null
