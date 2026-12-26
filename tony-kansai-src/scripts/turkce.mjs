@@ -12,6 +12,7 @@
 // por Tony): turco, guía, solo habla turco, 4 años en Japón, las mismas zonas
 // que Tony, y el precio lo da por WhatsApp según el grupo. Sin reseñas todavía:
 // no inventar ninguna, ni apellido, ni licencias.
+import { pedirResenas } from './resenas-respaldo.mjs'
 import { portadaFerhat } from './turkce-portada.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -41,7 +42,7 @@ const WA_GENEL = wa('Merhaba Ferhat, Japonya için Türkçe rehber arıyorum. Ta
 const API_YORUM = 'https://tonykansaiguide.com/api/resenas/publicas?guia=ferhat'
 let YORUMLAR = []
 try {
-  const r = await fetch(API_YORUM, { signal: AbortSignal.timeout(15000) })
+  const r = await pedirResenas('ferhat', API_YORUM)
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
   YORUMLAR = ((await r.json()).reviews ?? []).filter((y) => y?.id && y.text && y.stars)
 } catch (e) {

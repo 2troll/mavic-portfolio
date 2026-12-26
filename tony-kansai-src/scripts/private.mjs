@@ -24,6 +24,7 @@
 //
 // Fotos: reutiliza las de /tr/ y /fr/ (Wikimedia Commons con licencia libre,
 // autor y licencia en sus manifiestos) y las propias de /private/foto/.
+import { pedirResenas } from './resenas-respaldo.mjs'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -53,7 +54,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const API_RESENAS = 'https://tonykansaiguide.com/api/resenas/publicas?guia=mario'
 let delWorker = []
 try {
-  const r = await fetch(API_RESENAS, { signal: AbortSignal.timeout(15000) })
+  const r = await pedirResenas('mario', API_RESENAS)
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
   delWorker = (await r.json()).reviews ?? []
 } catch (e) {

@@ -29,6 +29,7 @@
 // Fotos: Wikimedia Commons con licencia libre (CC BY / CC BY-SA / CC0 / PD);
 // autor, licencia y página de origen en scripts/francais-photos.json, archivos en
 // /fr/foto/<clave>-<ancho>.webp. El retrato de Iheb vive en /fr/foto/iheb-<ancho>.webp.
+import { pedirResenas } from './resenas-respaldo.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -59,7 +60,7 @@ const WA_GENEL = wa('Bonjour Iheb, je cherche un guide francophone à Tokyo. Dat
 const API_AVIS = 'https://tonykansaiguide.com/api/resenas/publicas?guia=iheb'
 let AVIS = []
 try {
-  const r = await fetch(API_AVIS, { signal: AbortSignal.timeout(15000) })
+  const r = await pedirResenas('iheb', API_AVIS)
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
   AVIS = ((await r.json()).reviews ?? []).filter((y) => y?.id && y.text && y.stars)
 } catch (e) {

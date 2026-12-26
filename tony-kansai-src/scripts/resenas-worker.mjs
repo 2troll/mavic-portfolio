@@ -6,6 +6,7 @@
 // build se juntan con public/reviews.json (sin repetir id) para que salgan en
 // el HTML pregenerado, en el JSON-LD y en llms-full.txt.
 // Si el Worker no contesta, el build sigue con las que ya hay y lo dice.
+import { pedirResenas } from './resenas-respaldo.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const ARCHIVO = new URL('../public/reviews.json', import.meta.url)
@@ -14,7 +15,7 @@ const API = 'https://tonykansaiguide.com/api/resenas/publicas'
 const datos = JSON.parse(readFileSync(ARCHIVO, 'utf8'))
 let remotas = []
 try {
-  const r = await fetch(API, { signal: AbortSignal.timeout(15000) })
+  const r = await pedirResenas('tony', API)
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
   remotas = (await r.json()).reviews ?? []
 } catch (e) {

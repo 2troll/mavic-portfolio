@@ -32,6 +32,7 @@
 // Fotos: scripts/familias-fotos.json (autor, lisans, kaynak, w, h, anchos) y
 // archivos en public/familias/foto/<clave>-<ancho>.webp. Si falta una foto o su
 // archivo, la página no se rompe: sale un degradado.
+import { pedirResenas } from './resenas-respaldo.mjs'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -186,7 +187,7 @@ const SLUG_OPINIONES = 'opiniones-clientes'
 let OPINIONES = []
 if (process.env.FAMILIAS_SIN_RED !== '1') {
   try {
-    const res = await fetch('https://tonykansaiguide.com/api/resenas/publicas?guia=antonio', { signal: AbortSignal.timeout(15000) })
+    const res = await pedirResenas('antonio', 'https://tonykansaiguide.com/api/resenas/publicas?guia=antonio')
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     OPINIONES = ((await res.json()).reviews ?? []).filter((y) => y?.id && y.text && y.stars)
   } catch (e) { console.warn(`⚠ familias: sin reseñas del Worker (${e.message}); la página sale vacía`) }

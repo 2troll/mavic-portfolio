@@ -6,11 +6,12 @@
 // ningún sitio. Aquí se piden una vez al Worker durante el build (para que
 // Google y las IAs las lean en el HTML) y un script pide en el navegador las
 // que lleguen después del último despliegue.
+import { pedirResenas } from './resenas-respaldo.mjs'
 const API = 'https://tonykansaiguide.com/api/resenas/publicas?guia=iheb'
 
 export let RESENAS_IHEB = []
 try {
-  const r = await fetch(API, { signal: AbortSignal.timeout(15000) })
+  const r = await pedirResenas('iheb', API)
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
   RESENAS_IHEB = ((await r.json()).reviews ?? []).filter((y) => y?.id && y.text && y.stars)
 } catch (e) {
