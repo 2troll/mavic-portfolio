@@ -40,6 +40,8 @@
     '.mu-barra{position:sticky;z-index:60;display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding:10px clamp(12px,3vw,24px);box-sizing:border-box;' +
       'font-family:var(--m-letra,system-ui,sans-serif);color:var(--m-tinta,#111)}' +
     '.mu-fondo-barra{position:sticky;z-index:45;background:color-mix(in srgb,var(--m-fondo,#fff) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--m-linea,rgba(0,0,0,.12))}' +
+    // iOS 15 no entiende color-mix y dejaba la barra transparente
+    '@supports not (color:color-mix(in srgb,red,red)){.mu-fondo-barra{background:var(--m-fondo,#fff)}}' +
     '.mu-abrir{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font:600 16px/1 var(--m-letra,system-ui,sans-serif);background:var(--m-acento,#111);color:var(--m-acento-tinta,#fff)}' +
     '.mu-abrir:focus-visible,.mu-panel a:focus-visible,.mu-cerrar:focus-visible{outline:3px solid var(--m-acento,#111);outline-offset:3px}' +
     '.mu-ico{display:inline-grid;gap:3px}.mu-ico i{display:block;width:16px;height:2px;border-radius:2px;background:currentColor}' +

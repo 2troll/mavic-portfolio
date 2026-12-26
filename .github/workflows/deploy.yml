@@ -96,6 +96,19 @@ jobs:
         working-directory: tony-kansai-src
         run: node scripts/correo-visible.mjs ../deploy
 
+      # iPhone 6s/7 (iOS 15 como máximo) no entienden color-mix(), overflow:clip ni cqi:
+      # se añade un plan B a los estilos ya compilados. No toca textos ni cabeceras SEO.
+      # Se trabaja sobre una copia: si fallara, se publica la web tal cual, sin el plan B.
+      - name: Estilos para iPhone antiguos
+        run: |
+          cp -r deploy deploy-compat
+          if python3 tony-kansai-src/scripts/compat_moviles.py --dist deploy-compat; then
+            rm -rf deploy && mv deploy-compat deploy
+          else
+            rm -rf deploy-compat
+            echo "::warning::compat_moviles.py ha fallado: se publica sin plan B para iOS 15"
+          fi
+
       # ── Deploy to GitHub Pages ─────────────────────────────
       # Clarity reproduce cada grabación con el CSS que tenía la página ese día.
       # Cada publicación borraba los /assets/*.css anteriores y las grabaciones
