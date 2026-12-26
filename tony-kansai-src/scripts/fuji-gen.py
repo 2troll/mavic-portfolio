@@ -516,9 +516,9 @@ var u=m.dataset.wa+"?text="+encodeURIComponent(t);if(!window.open(u,"_blank","no
     ai = ''.join(f'<section lang="{l}"><h2>{H.escape(AI[l][0])}</h2>' + ''.join(f'<h3>{H.escape(q)}</h3><p>{H.escape(a)}</p>' for q, a in AI[l][1]) + '</section>' for l in ordl)
     ou = OUTRO[lang]
     PL={'es':('Precios y reservar','Cerrar','Rellenar solicitud de reserva'),'en':('Prices & booking','Close','Fill in the booking request'),'fr':('Tarifs et réservation','Fermer','Remplir la demande de réservation')}[lang]
-    pill=('<button type="button" class="tk-pill">%s</button><div class="tk-pr" hidden role="dialog" aria-modal="true"><button type="button" class="tk-x">%s</button><div class="tk-in"></div><button type="button" class="tk-go">%s</button></div>' % PL
-      + '<style>.tk-pill,.tk-pr{display:none}@media (aspect-ratio <= 1){html body .tk-pill{display:block;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;background:#0e1424;color:#f6f0e4;border:1px solid rgba(246,240,228,.6);border-radius:999px;padding:11px 18px;font:700 14px "DM Sans",sans-serif;min-height:44px}.__final .rsv-card{display:none!important}.__final .final__text{min-height:0!important}.__final .tk-pill{right:50%;transform:translateX(50%);bottom:calc(86px + env(safe-area-inset-bottom));padding:14px 26px;background:#ff8a6e;color:#0e1424;border-color:#ff8a6e;box-shadow:0 8px 28px rgba(0,0,0,.45)}html body .tk-pr:not([hidden]){display:block;position:fixed;inset:0;z-index:70;background:#0e1424;color:#f6f0e4;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));font:15px/1.45 "DM Sans",sans-serif}.tk-pr .tk-in .rsv-card{position:static!important;max-height:none!important;display:block!important;background:none!important;color:#f6f0e4!important;border:0!important;padding:0!important;margin:0!important;opacity:1!important;transform:none!important}.tk-pr .rsv-top,.tk-pr .rsv-bot,.tk-pr .rsv-nt,.tk-pr .rsv-sg,.tk-pr .rsv-grid{opacity:1!important;transform:none!important;visibility:visible!important;position:static!important}.tk-pr .tk-in .rsv-card .p{display:grid!important;grid-template-columns:1fr auto!important;align-items:center;gap:2px 14px;padding:14px 0!important;border-top:1px solid rgba(246,240,228,.18)!important}.tk-pr .rsv-card .p>div{min-width:0}.tk-pr .rsv-card .p .k{display:block!important;margin:0 0 3px!important;font-size:11px;letter-spacing:.14em;color:#ff8a6e!important}.tk-pr .rsv-card .p div b{display:block;font-size:16px!important;line-height:1.2}.tk-pr .rsv-card .p div small{display:block!important;margin:4px 0 0!important;font-size:12.5px;opacity:.7}.tk-pr .rsv-card .p>b{font-size:18px!important;white-space:nowrap;text-align:right}.tk-pr .rsv-card .tot{display:flex!important;flex-wrap:wrap!important;justify-content:space-between;gap:4px 12px;margin:6px 0 4px;padding:14px 0!important;border-top:2px solid #f6f0e4!important;font-size:16px!important}.tk-pr .rsv-card .nt{font-size:12.5px!important;line-height:1.45!important;opacity:.78!important;margin:0 0 8px!important}.tk-pr .rsv-card h2{font-size:26px!important;line-height:1.1!important;margin:6px 0 10px!important}.tk-pr .tk-x{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:4;min-height:40px;padding:6px 16px;background:#0e1424;margin:0}.tk-pr .rsv-card h2{padding-right:92px}.tk-pr .rsv-sg img.f{width:120px!important}.tk-pr .rsv-sg small{font-size:12px}.tk-pr .tk-go{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto!important;margin:0!important;z-index:3;box-shadow:0 -14px 18px 6px #0e1424}.tk-pr .tk-x,.tk-pr .tk-go{font:700 15px "DM Sans",sans-serif;border-radius:999px;min-height:44px;padding:10px 20px;border:1px solid #f6f0e4;background:none;color:#f6f0e4;margin:6px 0}.tk-pr .tk-go{background:#ff8a6e;color:#0e1424;border-color:#ff8a6e;display:block;width:100%;margin-top:14px}}</style>'
-      + '<script>(function(){var b=document.querySelector(".tk-pill"),o=document.querySelector(".tk-pr");if(!b||!o)return;var inn=o.querySelector(".tk-in");b.addEventListener("click",function(){if(!inn.firstChild){var c=document.querySelector(".rsv-card");if(c){var k=c.cloneNode(true);k.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id")});k.querySelectorAll("a.b").forEach(function(n){n.remove()});inn.appendChild(k)}}o.hidden=false;document.documentElement.style.overflow="hidden"});function cl(){o.hidden=true;document.documentElement.style.overflow=""}o.querySelector(".tk-x").addEventListener("click",cl);o.querySelector(".tk-go").addEventListener("click",function(){cl();var f=document.getElementById("rsvfm");if(f){f.classList.add("on");var i=f.querySelector("input");if(i)i.focus()}});addEventListener("keydown",function(e){if(e.key==="Escape"&&!o.hidden)cl()})})()</script>')
+    pill=(BARRA[lang] + '<div class="tk-pr" hidden role="dialog" aria-modal="true"><button type="button" class="tk-x">%s</button><div class="tk-in"></div><button type="button" class="tk-go">%s</button></div>' % PL[1:]
+      + '<style>.tk-pill,.tk-pr{display:none}@media (aspect-ratio <= 1){html body .tk-pill{display:block;background:#0e1424;color:#f6f0e4;border:1px solid rgba(246,240,228,.6);border-radius:999px;padding:11px 18px;font:700 14px "DM Sans",sans-serif;min-height:44px}.__final .rsv-card{display:none!important}.__final .final__text{min-height:0!important}.__final .tk-pill{background:#ff8a6e;color:#0e1424;border-color:#ff8a6e}html body .tk-pr:not([hidden]){display:block;position:fixed;inset:0;z-index:70;background:#0e1424;color:#f6f0e4;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));font:15px/1.45 "DM Sans",sans-serif}.tk-pr .tk-in .rsv-card{position:static!important;max-height:none!important;display:block!important;background:none!important;color:#f6f0e4!important;border:0!important;padding:0!important;margin:0!important;opacity:1!important;transform:none!important}.tk-pr .rsv-top,.tk-pr .rsv-bot,.tk-pr .rsv-nt,.tk-pr .rsv-sg,.tk-pr .rsv-grid{opacity:1!important;transform:none!important;visibility:visible!important;position:static!important}.tk-pr .tk-in .rsv-card .p{display:grid!important;grid-template-columns:1fr auto!important;align-items:center;gap:2px 14px;padding:14px 0!important;border-top:1px solid rgba(246,240,228,.18)!important}.tk-pr .rsv-card .p>div{min-width:0}.tk-pr .rsv-card .p .k{display:block!important;margin:0 0 3px!important;font-size:11px;letter-spacing:.14em;color:#ff8a6e!important}.tk-pr .rsv-card .p div b{display:block;font-size:16px!important;line-height:1.2}.tk-pr .rsv-card .p div small{display:block!important;margin:4px 0 0!important;font-size:12.5px;opacity:.7}.tk-pr .rsv-card .p>b{font-size:18px!important;white-space:nowrap;text-align:right}.tk-pr .rsv-card .tot{display:flex!important;flex-wrap:wrap!important;justify-content:space-between;gap:4px 12px;margin:6px 0 4px;padding:14px 0!important;border-top:2px solid #f6f0e4!important;font-size:16px!important}.tk-pr .rsv-card .nt{font-size:12.5px!important;line-height:1.45!important;opacity:.78!important;margin:0 0 8px!important}.tk-pr .rsv-card h2{font-size:26px!important;line-height:1.1!important;margin:6px 0 10px!important}.tk-pr .tk-x{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:4;min-height:40px;padding:6px 16px;background:#0e1424;margin:0}.tk-pr .rsv-card h2{padding-right:92px}.tk-pr .rsv-sg img.f{width:120px!important}.tk-pr .rsv-sg small{font-size:12px}.tk-pr .tk-go{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto!important;margin:0!important;z-index:3;box-shadow:0 -14px 18px 6px #0e1424}.tk-pr .tk-x,.tk-pr .tk-go{font:700 15px "DM Sans",sans-serif;border-radius:999px;min-height:44px;padding:10px 20px;border:1px solid #f6f0e4;background:none;color:#f6f0e4;margin:6px 0}.tk-pr .tk-go{background:#ff8a6e;color:#0e1424;border-color:#ff8a6e;display:block;width:100%;margin-top:14px}}</style>'
+      + '<script>(function(){var b=document.querySelector(".tk-pill"),o=document.querySelector(".tk-pr");if(!b||!o)return;var inn=o.querySelector(".tk-in");b.addEventListener("click",function(){if(!inn.firstChild){var c=document.querySelector(".rsv-card");if(c){var k=c.cloneNode(true);k.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id")});k.querySelectorAll("a.b").forEach(function(n){n.remove()});inn.appendChild(k)}}o.hidden=false;document.documentElement.style.overflow="hidden"});function cl(){o.hidden=true;document.documentElement.style.overflow=""}o.querySelector(".tk-x").addEventListener("click",cl);o.querySelector(".tk-go").addEventListener("click",function(){cl();var f=document.getElementById("rsvfm");if(f){if(f.parentNode!==document.body)document.body.appendChild(f);f.classList.add("on");var i=f.querySelector("input");if(i)i.focus()}});addEventListener("keydown",function(e){if(e.key==="Escape"&&!o.hidden)cl()})})()</script>')
     snow = '<script src="/v7/fuji-viaje/snowflakes.min.js" defer></script><script>addEventListener("load",function(){if(!window.Snowflakes||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var m=matchMedia("(aspect-ratio <= 1)").matches;var s=new Snowflakes({color:"#ffffff",count:m?22:46,minSize:6,maxSize:m?14:18,minOpacity:.35,maxOpacity:.85,speed:.7,rotation:false,wind:true,zIndex:4});var f=function(){document.querySelector(".outro.on")||document.querySelector(".__final")?s.hide&&s.hide():s.show&&s.show()};setInterval(f,1500)})</script>'
     ficha = ficha + pill + snow
     body = body.replace('</body>', f'<div class="ai-txt">{ai}</div><div class="outro" aria-hidden="true"><div class="sg"></div><div class="ct"><p>{H.escape(ou[0])}</p><div class="lb"><img src="/v7/fuji-viaje/hanma-labs.svg" alt="Hanma Labs"><b>Hanma Labs</b></div><small>{H.escape(ou[1])}</small></div><img class="sgn" src="/v7/fuji-viaje/firma-tony-hanma-azul.png" alt="Tony Hanma"></div>' + ficha + '''<script>(function(){var o=document.querySelector(".outro"),sg=o.querySelector(".sg"),a=0,y0=0,W=900,built=0,lock=0;
@@ -529,8 +529,6 @@ function bot(){var h=document.documentElement.scrollHeight;return h>innerHeight*
 function set(v){a=Math.max(0,Math.min(W,v));if(a>W*.2){build();o.classList.add("frz")}else if(!lock)o.classList.remove("frz");if(a>W*.62)o.classList.add("on");else if(!lock)o.classList.remove("on");if(a>=W*.62)lock=1}
 function reset(){lock=0;a=0;o.classList.remove("on");o.classList.remove("frz")}
 addEventListener("wheel",function(e){if(lock){if(e.deltaY<-120)reset();return}if(bot()||a>0)set(a+e.deltaY)},{passive:true});
-addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
-addEventListener("touchmove",function(e){var d=y0-e.touches[0].clientY;y0=e.touches[0].clientY;if(lock){return}if(bot()||a>0)set(a+d*.9)},{passive:true});
 addEventListener("keydown",function(e){if(lock){if(e.key==="ArrowUp"||e.key==="PageUp"||e.key==="Home")reset();return}if((e.key==="ArrowDown"||e.key==="PageDown"||e.key==="End")&&bot())set(a+300)});
 addEventListener("scroll",function(){if(!lock&&a>0&&scrollY<document.documentElement.scrollHeight-innerHeight-160)reset()},{passive:true});o.addEventListener("click",reset)})()</script></body>''', 1)
     ORD = {'es': {'5th Station': '5.ª estación', '7th Tomoe Kan': 'Tomoe Kan (7.ª)', '8th Tomoe Kan': 'Tomoe Kan (8.ª)'}, 'en': {}, 'fr': {'5th Station': '5e station', '7th Tomoe Kan': 'Tomoe Kan (7e)', '8th Tomoe Kan': 'Tomoe Kan (8e)'}}[lang]
@@ -538,8 +536,61 @@ addEventListener("scroll",function(){if(!lock&&a>0&&scrollY<document.documentEle
     body = body.replace('<!doctype', '<!doctype')
     return head + body
 
+# El formulario se saca al body al abrirlo: dentro de .final heredaba visibility:hidden y no se veía.
+# ── Teléfono: una sola barra abajo (bajar · precios · subir) y una pista para el primer gesto.
+# Piezas: flecha arrow.svg, botón blanco redondeado y data-slide del creador (½8 Journal); tk-pill ya existía.
+import importlib.util
+_e = importlib.util.spec_from_file_location('fuji_movil', RAIZ / 'scripts' / 'fuji-movil.py')
+MOVIL = importlib.util.module_from_spec(_e); _e.loader.exec_module(MOVIL)
+
+def barra(bajar, precios, subir, pista):
+    return (f'<p class="tk-pista" aria-hidden="true"><span class="intro-mob__arrow intro-mob__arrow--top"></span>{pista}</p>'
+            f'<div class="tk-bar"><i class="tk-av"></i><button type="button" class="tk-mv" data-slide="prev"><span class="controls__next"></span>{bajar}</button>'
+            f'<button type="button" class="tk-pill">{precios}</button>'
+            f'<button type="button" class="tk-mv tk-sub" data-slide="next"><span class="controls__prev"></span>{subir}</button></div>')
+
+BARRA = {'es': barra('Bajar', 'Precios y reservar', 'Subir', 'Desliza el dedo hacia arriba<br>para subir la montaña'),
+         'en': barra('Down', 'Prices &amp; booking', 'Climb', 'Swipe up<br>to climb the mountain'),
+         'fr': barra('Descendre', 'Tarifs et réservation', 'Monter', 'Glissez le doigt vers le haut<br>pour gravir la montagne')}
+
+MOVIL_CSS = """<style>.tk-bar,.tk-pista{display:none}@media (aspect-ratio <= 1){
+html body #scene-container{height:100vh}
+html body .tk-bar{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#0e1424;color:#f6f0e4;transition:transform .4s}
+.__preloader .tk-bar{transform:translateY(110%)}
+.tk-av{position:absolute;left:0;right:0;top:0;height:3px;background:#ff8a6e;transform:scaleX(0);transform-origin:0 50%}
+html body .tk-mv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;margin:0;padding:0;background:none;border:0;border-radius:12px;color:inherit;font:600 12px/1.1 "DM Sans",sans-serif;touch-action:manipulation;-webkit-appearance:none}
+html body .tk-mv span{width:23px;height:23px;background:url(/v7/fuji-viaje/arrow-sm.svg) no-repeat center;filter:brightness(0) invert(1)}
+html body .tk-mv .controls__prev{transform:none}html body .tk-mv .controls__next{transform:rotate(180deg)}
+.tk-mv:active{background:rgba(255,255,255,.14)}
+html body .tk-pill{width:100%;margin:0;padding:8px 6px;line-height:1.15;touch-action:manipulation}
+.__intro .tk-mv:not(.tk-sub),.__final .tk-sub{visibility:hidden}
+.__menu-opened .tk-bar{visibility:hidden}
+html body .controls .controls__button,html body .intro-mob__nav,html body .intro-mob__control{display:none}
+html body .controls{top:calc(78px + env(safe-area-inset-top));right:16px;bottom:auto;display:block}
+html body .intro-mob__screen--bottom{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+html body .intro-mob__screen--second{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+html body .final{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+html body .final__nav{grid-column:1/-1;padding-right:0;justify-content:center;gap:18px}html body .final__start-over-mob{white-space:nowrap}
+html body .tk-pista{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:49;margin:0;color:#fff;text-align:center;font:600 15px/1.25 "DM Sans",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6);opacity:0;transition:opacity .4s;pointer-events:none}
+.__intro .tk-pista{opacity:1}
+.tk-pista span{animation:tkp 1.6s ease-in-out infinite}
+@keyframes tkp{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(9px)}}
+}@media (prefers-reduced-motion:reduce){.tk-pista span{animation:none}}</style>"""
+MOVIL_JS = """<script>(function(){var a=document.querySelector(".tk-av"),q=0;function f(){q=0;var h=document.documentElement.scrollHeight-innerHeight*1.35;a.style.transform="scaleX("+Math.max(0,Math.min(1,h>0?scrollY/h:0))+")"}
+addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(f)},{passive:true})})()</script>"""
+
+def _v(n):
+    import hashlib
+    return n + '?v=' + hashlib.md5((MOVIL.A / n).read_bytes()).hexdigest()[:8]
+
+def movil(h):
+    for v, n in (('index.njk-AKgIp9hH.js', _v('index-movil.js')), ('index-jTsPUP7Y.css', _v('index-movil.css')), ('</body>', MOVIL_CSS + MOVIL_JS + '</body>')):
+        if h.count(v) != 1: raise SystemExit(f'esperaba 1 y hay {h.count(v)}: {v}')
+        h = h.replace(v, n)
+    return h
+
 for lang in T:
     d = RAIZ / 'public' / lang / 'fuji'
     d.mkdir(parents=True, exist_ok=True)
-    (d / 'index.html').write_text(re.sub(r'(?:✅|⚠️?)\s?', '', journal(lang)), encoding='utf-8')
+    (d / 'index.html').write_text(MOVIL.compatible(movil(re.sub(r'(?:✅|⚠️?)\s?', '', journal(lang)))), encoding='utf-8')
     print('ok', d / 'index.html', 'indexable' if PUBLICAR else 'noindex')
