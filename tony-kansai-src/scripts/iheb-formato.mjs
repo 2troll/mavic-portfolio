@@ -33,8 +33,10 @@ const MAS_RARAS = [['swietelsky', 'Swietelsky', 957, 768], ['jungheinrich', 'Jun
 const NO_PATROCINAN = { fr: 'Fièrement non sponsorisé par', en: 'Proudly not sponsored by', ar: 'بكل فخر: لا ترعانا هذه الشركات' }
 const RARAS_CSS = '.raras{margin:72px auto;text-align:center}.raras p{font-size:13px;margin:0 0 24px}.raras div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 36px;align-items:center;justify-items:center}.raras img{width:auto;height:auto;max-width:100%;max-height:60px;display:block}@media(max-width:700px){.raras div{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}.raras img{max-height:42px}}'
 const logosRaros = (lista) => `<div dir="ltr">${lista.map(([f, n, w, h]) => `<img src="/iheb/raras/${f}.svg" alt="${n.replace('&', '&amp;')}" width="${w * 2}" height="${h * 2}" loading="lazy">`).join('')}</div>`
-export const bromaHTML = (lang) => `<section class="raras" data-nosnippet><style>${RARAS_CSS}</style><p>${NO_PATROCINAN[lang]}</p>${logosRaros(RARAS)}</section>`
-export const bromaFinalHTML = (lang) => `<section class="raras" data-nosnippet>${logosRaros(MAS_RARAS)}<p style="margin:24px 0 0">${NO_PATROCINAN[lang].replace(/ (par|by)$/, '')}</p></section>`
+const fraseDebajo = (lang) => `<p style="margin:24px 0 0">${NO_PATROCINAN[lang].replace(/ (par|by)$/, '')}</p>`
+// A mitad de portada van solo los logos (la frase de encima la pondrá Luigi); la aclaración queda en la fila final
+export const bromaHTML = (lang, frase = false) => `<section class="raras" data-nosnippet><style>${RARAS_CSS}</style>${logosRaros(RARAS)}${frase ? fraseDebajo(lang) : ''}</section>`
+export const bromaFinalHTML = (lang) => `<section class="raras" data-nosnippet>${logosRaros(MAS_RARAS)}${fraseDebajo(lang)}</section>`
 export const enlaceCreditos = (lang) => `<a href="${CREDITOS[lang][0]}">${CREDITOS[lang][1]}</a>`
 
 

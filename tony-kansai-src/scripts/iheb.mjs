@@ -1757,7 +1757,7 @@ function paginasCreditos(rutasPropias) {
     const t = CRED_T[lang]
     const lis = usadas.map((k) => { const f = photo(k); return `<li><img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" alt="" loading="lazy" width="${f.w}" height="${f.h}"><p><a href="${esc(f.kaynak)}" rel="noopener" target="_blank"><bdi>${esc(decodeURIComponent(f.kaynak.split('/').pop()).replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' '))}</bdi></a><br>${t.autor}: <bdi>${esc(f.autor)}</bdi><br>${t.lic}: ${licencia(f.lisans)}</p></li>` }).join('\n')
     return ecrire(ruta.slice(1, -1), page({ lang, ruta, alterna: null, titre: `${t.h} | Iheb, Tokyo`, desc: t.p, image: `${BASE}/fr/foto/iheb-1080.webp`, jsonld: [], indexar: false,
-      corps: `<div class="kap"><h1>${t.h}</h1><p>${t.p}</p><ul class="creditos">${lis}</ul>${bromaHTML(lang)}</div>` }))
+      corps: `<div class="kap"><h1>${t.h}</h1><p>${t.p}</p><ul class="creditos">${lis}</ul>${bromaHTML(lang, true)}</div>` }))
   })
 }
 
