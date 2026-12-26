@@ -1743,11 +1743,12 @@ const CRED_T = {
   en: { h: 'Photo credits', p: 'Author, licence and source of every photo on these pages. Photos have been cropped and resized.', autor: 'Author', lic: 'Licence', src: 'See the original' },
   ar: { h: 'حقوق الصور', p: 'المصوّر والترخيص والمصدر لكل صورة في هذه الصفحات. جرى قصّ الصور وتغيير حجمها.', autor: 'المصوّر', lic: 'الترخيص', src: 'الصورة الأصلية' },
 }
-// Broma de los créditos (Luigi, 26-12-2026): parejas de rivales. Solo nombres en texto, sin logos,
-// y el «not sponsored» legible: nadie debe creer que colaboran. Solo en estas páginas noindex.
-const RIVALES = ['BBC', 'Fox News', 'Coca-Cola', 'Pepsi', 'Apple', 'Microsoft', 'Adidas', 'Puma', 'Nintendo', 'SEGA']
-const NO_PATROCINAN = { fr: 'Fièrement NON sponsorisé par', en: 'Proudly NOT sponsored by', ar: 'بكل فخر: لا ترعانا هذه الشركات' }
-const bromaHTML = (lang) => `<section class="rivales" data-nosnippet><style>.rivales{margin:72px 0 24px;text-align:center}.rivales p{font-size:15px;margin:0 0 20px}.rivales ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.rivales li{font-size:clamp(25px,6vw,56px);font-weight:900;line-height:1.15;color:var(--fg)}</style><p>${NO_PATROCINAN[lang]}</p><ul dir="ltr">${RIVALES.map((n) => `<li>${n}</li>`).join('')}</ul></section>`
+// Broma de los créditos (Luigi, 26-12-2026): logos de rivales en una fila (SVG de Wikimedia Commons).
+// El «not sponsored» va pequeño pero legible: nadie debe creer que colaboran. Solo en estas páginas noindex.
+const RIVALES = [['bbc', 'BBC', 560, 160, 21], ['coca-cola', 'Coca-Cola', 512, 161, 23], ['pepsi', 'Pepsi', 800, 800, 11], ['adidas', 'Adidas', 725, 500, 13], ['puma', 'Puma', 512, 159, 19]]
+const NO_PATROCINAN = { fr: 'Fièrement non sponsorisé par', en: 'Proudly not sponsored by', ar: 'بكل فخر: لا ترعانا هذه الشركات' }
+const RIVALES_CSS = '.rivales{max-width:900px;margin:72px auto 24px;text-align:center}.rivales p{font-size:13px;margin:0 0 22px}.rivales div{display:flex;align-items:center;justify-content:space-between}.rivales img{height:auto;display:block}'
+const bromaHTML = (lang) => `<section class="rivales" data-nosnippet><style>${RIVALES_CSS}</style><p>${NO_PATROCINAN[lang]}</p><div dir="ltr">${RIVALES.map(([f, n, w, h, pct]) => `<img src="/iheb/rivales/${f}.svg" alt="${n}" width="${w}" height="${h}" style="width:${pct}%" loading="lazy">`).join('')}</div></section>`
 const licencia = (l) => {
   const m = l.match(/^CC (BY(?:-SA)?) ([\d.]+)$/)
   const url = m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : null
