@@ -171,7 +171,7 @@ export function portadaFerhat({ BASE, url, baslik, aciklama, jsonld, WA_GENEL, W
   const enlaces = (lista) => lista.map(([t, h, lang]) => `<a href="${h}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ''}>${t}</a>`).join(' · ')
   const yen = (n) => `${n.toLocaleString('tr-TR')}\u00a0¥`
   const ORDEN = ['otono', 'invierno', 'sakura', 'normal']
-  const SEZON = { otono: ['Sonbahar', '20 Eki – 12 Ara'], invierno: ['Kış', '13 Ara – 28 Şub'], sakura: ['Sakura', '1 Mar – 25 Nis'], normal: ['Yılın geri kalanı', 'Nis sonu – Eki ortası'] }
+  const SEZON = { otono: ['Sonbahar', '15 Eki – 12 Ara'], invierno: ['Kış', '13 Ara – 28 Şub'], sakura: ['Sakura', '1 Mar – 30 Nis'], normal: ['Yılın geri kalanı', '1 May – 14 Eki'] }
   const sezon = (id) => PRECIOS.seasons.find((x) => x.id === id) ?? (() => { throw new Error(`turkce-portada: falta la temporada ${id} en prices.json`) })()
   const fiyat = (id, k) => sezon(id).prices_jpy[k] ?? PRECIOS.base_prices_jpy[k]
   const enAz = (k) => Math.min(...ORDEN.map((id) => fiyat(id, k)))
