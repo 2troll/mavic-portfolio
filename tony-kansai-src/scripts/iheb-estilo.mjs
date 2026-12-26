@@ -1,14 +1,16 @@
 // Piezas comunes de las páginas de Iheb (/fr/, /ar/tokyo/, /en/tokyo-anime-guide/): letra,
 // movimiento, idiomas, hreflang y opciones. El aspecto está en iheb-formato.mjs.
 // Sin logos, Poké Ball ni personajes de Nintendo/The Pokémon Company (marca registrada).
+import { readFileSync } from 'node:fs'
 import { icono } from './iheb-formato.mjs'
 
-export const ANIME_FUENTES = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&family=Lalezar&family=Tajawal:wght@500;800&display=swap">'
+// Servidas desde aquí (antes, dos hojas de Google que bloqueaban la primera pintura).
+const FUENTES = readFileSync(new URL('./iheb-fuentes.css', import.meta.url), 'utf8')
+export const fuentesIheb = (lang) => `${(lang === 'ar' ? ['lalezar-400-arabic', 'tajawal-500-arabic'] : ['dela-400-latin', 'mplus-500-latin']).map((f) => `<link rel="preload" href="/iheb/fuentes/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
+<style>${FUENTES}</style>`
 
-// Scripts de movimiento (mismas versiones que /tr/); van justo antes de </body>.
-export const ANIME_JS = `<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="/iheb/movimiento.js" defer></script>`
+// Movimiento de las tarjetas, sin librerías.
+export const ANIME_JS = '<script src="/iheb/movimiento.js" defer></script>'
 
 
 // ——— Idiomas de Iheb: selector visible + hreflang con países (6-11-2026) ———
@@ -54,6 +56,7 @@ export const IHEB_EQUIVALENTES = [
   { fr: '/fr/activites-ateliers-tokyo/', ar: '/ar/tokyo/anshita/', en: '/en/tokyo-anime-guide/experiences/' },
   { fr: '/fr/neige-depuis-tokyo/', ar: '/ar/tokyo/thalj/', en: '/en/tokyo-anime-guide/snow-trips/' },
   { fr: '/fr/tarifs-transferts-excursions/', ar: '/ar/tokyo/asaar/', en: '/en/tokyo-anime-guide/prices/' },
+  { fr: '/fr/credits-photos/', ar: '/ar/tokyo/huquq-suwar/', en: '/en/tokyo-anime-guide/photo-credits/' },
 ]
 const rutasDe = (g) => IHEB_IDIOMAS.map((l) => g[l]).filter(Boolean)
 {
@@ -123,6 +126,6 @@ export const ihebOpciones = (lang) => {
   const o = OPC[lang]
   return `<h2>${o.h}</h2>
 <p>${o.p}</p>
-<ul class="opciones">${o.items.map(([i, t, h]) => `<li><a href="${h}"><span class="oi" aria-hidden="true">${icono(i)}</span><b>${t}</b></a></li>`).join('')}</ul>`
+<ul class="opciones">${o.items.map(([i, t, h]) => `<li><a href="${h}">${icono(i)}<b>${t}</b></a></li>`).join('')}</ul>`
 }
 

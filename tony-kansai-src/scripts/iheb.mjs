@@ -21,19 +21,19 @@
 // (contradicen su fe). Nada de alcohol. Transporte y hoteles: se dice que CONECTA
 // con proveedores con licencia, no que los vende él (en Japón, organizar servicios
 // para agencias exige registro de 旅行サービス手配業).
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
-import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb } from './iheb-formato.mjs'
-import { ihebOpciones, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, datosHero, CREDITOS } from './iheb-formato.mjs'
+import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { ofertasTemporada, temporadasHTML, temporadasPortada, tituloTemporadas } from './iheb-temporadas.mjs'
 import { resenasIhebHTML, RESENAS_IHEB_CSS } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const HOY = '2026-11-06'
+const HOY = '2026-12-26'
 const WA_NUMERO = '818080155322'
 const WA_VISIBLE = '+81 80 8015 5322'
 const wa = (texto) => `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(texto)}`
@@ -42,7 +42,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const PHOTOS = JSON.parse(readFileSync(join(root, 'scripts/francais-photos.json'), 'utf8'))
 const photo = (k) => { if (!PHOTOS[k]) throw new Error(`iheb: falta la foto ${k} en francais-photos.json`); return PHOTOS[k] }
 const grande = (k) => photo(k).anchos.find((w) => w <= 1920) ?? photo(k).anchos.at(-1)
-const srcset = (k) => photo(k).anchos.map((w) => `/fr/foto/${k}-${w}.webp ${Math.min(w, photo(k).w)}w`).join(', ')
+const srcset = (k) => anchosFoto(k).map((w) => `/fr/foto/${k}-${w}.webp ${Math.min(w, photo(k).w)}w`).join(', ')
 const imageDe = (k) => `${BASE}/fr/foto/${k}-${grande(k)}.webp`
 
 // Textos que cambian con el idioma. Lo demás (estructura, estilo) es común.
@@ -50,8 +50,7 @@ const L = {
   ar: {
     dir: 'rtl', locale: 'ar_AR', base: '/ar/tokyo/',
     marca: 'إيهاب · مرشد عربي في طوكيو',
-    foto: 'صورة', credito: (k) => `صورة: <a href="${photo(k).kaynak}" rel="nofollow">${esc(photo(k).autor)}</a> · ${esc(photo(k).lisans)}`,
-    waGenel: wa('السلام عليكم إيهاب، أبحث عن مرشد في طوكيو. التواريخ: '),
+        waGenel: wa('السلام عليكم إيهاب، أبحث عن مرشد في طوكيو. التواريخ: '),
     waAgence: wa('السلام عليكم إيهاب، نحن وكالة سفر ونود التعاون معك في اليابان. '),
     waBoton: 'واتساب: إيهاب', menu: 'القائمة الرئيسية', abrir: 'فتح القائمة', mas: 'عرض الكل',
     alt: 'إيهاب، مرشد سياحي عربي في طوكيو',
@@ -59,8 +58,7 @@ const L = {
   en: {
     dir: 'ltr', locale: 'en_US', base: '/en/tokyo-anime-guide/',
     marca: 'Iheb · Tokyo Anime Guide',
-    foto: 'Photo', credito: (k) => `Photo: <a href="${photo(k).kaynak}" rel="nofollow">${esc(photo(k).autor)}</a> · ${esc(photo(k).lisans)}`,
-    waGenel: wa('Hi Iheb, I’m looking for an anime / Pokémon guide in Tokyo. Dates: '),
+        waGenel: wa('Hi Iheb, I’m looking for an anime / Pokémon guide in Tokyo. Dates: '),
     waAgence: wa('Hi Iheb, we are a travel agency and would like to work with you in Japan. '),
     waBoton: 'WhatsApp: Iheb', menu: 'Main menu', abrir: 'Open menu', mas: 'See all',
     alt: 'Iheb, anime and Pokémon tour guide in Tokyo',
@@ -68,8 +66,7 @@ const L = {
   fr: {
     dir: 'ltr', locale: 'fr_CA', base: '/fr/',
     marca: 'Iheb · Guide francophone à Tokyo',
-    foto: 'Photo', credito: (k) => `Photo : <a href="${photo(k).kaynak}" rel="nofollow">${esc(photo(k).autor)}</a> · ${esc(photo(k).lisans)}`,
-    waGenel: wa('Bonjour Iheb, nous venons du Canada et cherchons un guide francophone à Tokyo. Dates : '),
+        waGenel: wa('Bonjour Iheb, nous venons du Canada et cherchons un guide francophone à Tokyo. Dates : '),
     waAgence: wa('Bonjour Iheb, nous sommes une agence de voyages et aimerions travailler avec vous au Japon. '),
     waBoton: 'WhatsApp : Iheb', menu: 'Menu principal', abrir: 'Ouvrir le menu', mas: 'Tout voir',
     alt: 'Iheb, guide francophone privé à Tokyo',
@@ -77,19 +74,19 @@ const L = {
 }
 
 const carte = (lang, k, alt, titre, texte, href = null) => {
-  const img = `<figure class="kf"><img src="/fr/foto/${k}-${photo(k).anchos.at(-1)}.webp" srcset="${srcset(k)}" sizes="(max-width:700px) 100vw, 380px" alt="${esc(alt)}" loading="lazy" width="${photo(k).w}" height="${photo(k).h}"></figure>`
+  const img = `<figure class="kf"><img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" srcset="${srcset(k)}" sizes="${SIZES_CARTE}" alt="${esc(alt)}" loading="lazy" width="${photo(k).w}" height="${photo(k).h}"></figure>`
   const ki = `<div class="ki"><h3>${esc(titre)}</h3><p>${esc(texte)}</p></div>`
-  return `<li>${href ? `<a href="${href}">${img}${ki}</a>` : `${img}${ki}`}<small class="kf-kredi">${L[lang].credito(k)}</small></li>`
+  return `<li>${href ? `<a href="${href}">${img}${ki}</a>` : `${img}${ki}`}</li>`
 }
 // La portada de cada idioma lleva cuatro fotos (la primera, la suya de siempre); las demás páginas, una.
 const VISOR = {
   ar: { elegir: 'اختر الصورة', fotos: [['akihabara', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['kawaguchiko-fuji', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/'], ['kamakura-kokomae', 'البحر', '/ar/tokyo/enoshima/'], ['shibuya', 'شيبويا', '/ar/tokyo/barnamaj-tokyo/']] },
   en: { elegir: 'Choose a photo', fotos: [['akihabara', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['kawaguchiko-fuji', 'Mount Fuji', '/en/tokyo-anime-guide/day-trips/'], ['kamakura-kokomae', 'The coast', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['shibuya', 'Shibuya', '/en/tokyo-anime-guide/tokyo-itinerary/']] },
 }
-const datoFoto = (lang) => (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h, credito: L[lang].credito(k) })
+const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h })
 const hero = (lang, k, alt, contenu, portada = false) => heroIheb({
   fotos: portada ? VISOR[lang].fotos.map(([f, lugar, href], n) => ({ k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
-  dato: datoFoto(lang), contenu, elegir: portada ? VISOR[lang].elegir : '',
+  dato: datoFoto, contenu: portada ? contenu + datosHero(lang) : contenu, elegir: portada ? VISOR[lang].elegir : '',
 })
 
 // La carta coleccionable de Iheb (diseño propio, ver iheb-estilo.mjs).
@@ -149,10 +146,10 @@ function ldComun({ lang, ruta, titre, alterna }) {
   ]
 }
 
-function page({ lang, ruta, alterna, titre, desc, image, jsonld, corps }) {
+function page({ lang, ruta, alterna, titre, desc, image, jsonld, corps, indexar = true }) {
   const l = L[lang]
   const url = `${BASE}${ruta}`
-  const alts = ihebHreflang(ruta, lang, BASE)
+  const alts = indexar ? ihebHreflang(ruta, lang, BASE) : ''
   const otras = ihebVersiones(ruta, lang)
   const grupos = lang === 'ar'
     ? [
@@ -180,7 +177,7 @@ function page({ lang, ruta, alterna, titre, desc, image, jsonld, corps }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${indexar ? 'index, follow, max-image-preview:large' : 'noindex, follow'}">
 <link rel="canonical" href="${url}">
 ${alts}
 <meta property="og:type" content="website">
@@ -193,11 +190,9 @@ ${alts}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': url, url, name: titre, description: desc, inLanguage: lang, dateModified: HOY, about: { '@id': `${BASE}/fr/#iheb` }, ...audiencia(alterna, lang) }, PERSON_LD, ...ldComun({ lang, ruta, titre, alterna }), ...jsonld] })}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-${ANIME_FUENTES}
+${fuentesIheb(lang)}
 ${equipoFuente}
 <style>${CSS_BASE}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${RESENAS_IHEB_CSS}${FORMATO_CSS}</style>
-<link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#ff4f7b;--rb-acento2:#3ec5ff}</style>
 </head>
 <body class="con-botones">
 <header><div class="kap"><a href="${l.base}">${marcaIheb(esc(l.marca))}</a>
@@ -205,17 +200,16 @@ ${ihebIdiomas(ruta, lang)}
 ${navHTML({ etiqueta: l.menu, abrir: l.abrir, variante: 'fr', grupos, cta: { t: 'WhatsApp', h: l.waGenel, aria: l.waBoton } })}</div></header>
 <main>
 ${corps}
-${/id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhebHTML(lang)}
+${!indexar || /id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhebHTML(lang)}
 </main>
 <footer>${pieHTML({ variante: 'fr', mas: l.mas, intro, columnas: grupos.map((g) => ({ t: g.t, enlaces: g.enlaces })).concat([{ t: lang === 'ar' ? 'تواصل' : 'Contact', fija: true, html: `<p>WhatsApp: <a href="${l.waGenel}" dir="ltr">${WA_VISIBLE}</a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` }]),
   equipo: equipoHTML({ lang, actual: 'iheb', variante: 'fr' }),
-  fin: `<span>© Tony Kansai Guide</span><span>${{ ar: 'آخر تحديث', fr: 'Mise à jour' }[lang] ?? 'Last updated'}: ${HOY}</span>`,
+  fin: `<span>© Tony Kansai Guide</span>${enlaceCreditos(lang)}<span>${{ ar: 'آخر تحديث', fr: 'Mise à jour' }[lang] ?? 'Last updated'}: ${HOY}</span>`,
 })}</footer>
 <a class="wa-sabit" href="${l.waGenel}">${esc(l.waBoton)}</a>
 ${barraIheb(lang, ruta, l.waGenel)}
 ${ANIME_JS}
 ${FORMATO_JS}
-<script src="/rb/rb.js" defer></script>
 </body>
 </html>
 `
@@ -235,7 +229,6 @@ header a{color:var(--fg);text-decoration:none;font-weight:800}
 .kahraman .ortu{position:relative;width:100%;padding:120px 0 64px}
 .kahraman h1{color:#fff;font-size:clamp(32px,6vw,62px);line-height:1.15;margin:14px 0}
 .kahraman .alt{color:rgba(255,255,255,.92);font-size:clamp(18px,2.4vw,22px);max-width:34em}
-.kredi{position:absolute;inset-inline-end:10px;top:8px;font-size:11px;color:rgba(255,255,255,.7)}.kredi a{color:inherit}
 .kf{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}.kf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .ki{padding:14px 16px 18px}
 .btn{display:inline-block;text-decoration:none;padding:13px 22px;border-radius:999px;margin:8px 0}
@@ -244,7 +237,6 @@ ul.ozet{padding-inline-start:20px}ul.ozet li{margin:6px 0}
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding:0;list-style:none}
 .izgara li{position:relative;background:var(--kart);overflow:hidden}.izgara li:hover .kf img{transform:scale(1.05)}
 .izgara a{color:var(--fg);text-decoration:none}.izgara p{margin:0;color:var(--soluk);font-size:15px}
-.kf-kredi{position:absolute;left:0;right:0;top:0;padding:4px 8px 14px;font-size:10px;color:rgba(255,255,255,.85);background:linear-gradient(rgba(0,0,0,.5),transparent);pointer-events:none}.kf-kredi a{color:inherit;pointer-events:auto}
 details{background:var(--kart);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer}details p{margin:8px 0 0}
 .cevap{background:var(--kart);padding:16px 18px;font-size:18px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--cizgi);padding:8px 6px;text-align:start;vertical-align:top}
@@ -344,7 +336,7 @@ function arHalal() {
 <h1>طعام حلال ومساجد في طوكيو</h1>
 <p class="alt">أين تصلّي، وأين تأكل حلال، وكيف نبني اليوم حول أوقات الصلاة.</p>`)}
 <div class="kap">
-<figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="إيهاب في مسجد في طوكيو" width="1200" height="1600" loading="lazy"><figcaption>إيهاب، مرشدكم المسلم في طوكيو، في المسجد.</figcaption></figure>
+<figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="إيهاب في مسجد في طوكيو" width="1200" height="1600" loading="lazy"></figure>
 <p class="cevap">أشهر مسجد في طوكيو هو جامع طوكيو (Tokyo Camii) على الطراز العثماني، على بعد خمس دقائق مشيًا تقريبًا من محطة يويوغي-أويهارا (خطّا أوداكيو وتشيودا). ومسجد أوتسوكا، مقرّ Japan Islamic Trust، على بعد خمس دقائق تقريبًا من محطة أوتسوكا على خط JR ياماناتي. وفي مطاري ناريتا وهانيدا غرف للصلاة، وفي طوكيو مطاعم حلال كثيرة.</p>
 <h2>المساجد</h2>
 <table><tr><th>المسجد</th><th>الوصول</th><th>معلومة</th></tr>
@@ -869,7 +861,7 @@ function enMuslim() {
 <p class="alt">For families and friends from Malaysia, Singapore, Brunei, Indonesia, the UK and beyond: halal food, prayer times and Mt. Fuji, planned by a Muslim guide who lives in Japan.</p>
 <p><a class="btn" href="${WA_MUSULMAN}">Message Iheb on WhatsApp</a></p>`)}
 <div class="kap">
-<figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="Iheb, a Muslim tour guide, in a mosque in Tokyo" width="1200" height="1600" loading="lazy"><figcaption>Iheb, your Muslim guide in Tokyo, at the mosque.</figcaption></figure>
+<figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="Iheb, a Muslim tour guide, in a mosque in Tokyo" width="1200" height="1600" loading="lazy"></figure>
 <ul class="rozetler"><li>Halal food</li><li>Prayer times</li><li>Private</li><li>Families</li><li>Mt. Fuji</li><li>Anime &amp; Pokémon</li><li>English · العربية</li></ul>
 <p class="cevap">Yes, there is a Muslim tour guide in Tokyo: Iheb, from Tunisia, lives in Japan and guides private groups in English, Arabic and French. He plans every day around halal meals and prayer times, from Tokyo Camii and halal ramen to Mt. Fuji by private car (through licensed partners) and the anime and Pokémon shops kids love. A private guide costs from ¥36,000 for 4 hours or ¥55,000 for 8 hours, per group, and a day by car with a guide (Mt. Fuji, Hakone or Kamakura) ¥150,000 for 1 to 4 people. WhatsApp: ${WA_VISIBLE}.</p>
 <h2>What a Muslim-friendly day looks like</h2>
@@ -1644,19 +1636,19 @@ const PRECIOS_T = {
     hTour: 'Private day tours: vehicle with driver + guide', destinos: 'Mount Fuji, Hakone, or Kamakura and Enoshima with Yokohama. Pick-up at your Tokyo hotel.', grupo: 'Group size', cocheGuia: 'Vehicle + guide', g14: '1 to 4 guests', g58: '5 to 8 guests',
     condTour: ['About 10 hours. Includes the vehicle and driver, fuel, tolls, parking and Iheb as your guide.', 'Not included: entry tickets and meals.', 'Prayer breaks and halal or Muslim-friendly meals are planned into the day.'],
     hGuia: 'Private guide only (by train or on foot)', duracion: 'Duration', precio: 'Price', h4: '4 hours', h8: '8 hours', h10: '10 hours', notaGuia: 'Price per group. Train tickets, entry tickets and meals are not included.',
-    hReserva: 'How to book', pasos: ['Message Iheb on WhatsApp: dates, flight, number of guests and hotel.', 'He confirms availability, the vehicle and the final price.', 'Payment and cancellation terms are confirmed in writing when you book.'] },
+    hReserva: 'How to book', pasos: ['Message Iheb on WhatsApp: dates, flight, number of guests and hotel.', 'He confirms availability, the vehicle and the final price.', 'Cancellation terms are confirmed in writing when you book.'] },
   fr: { hAero: 'Transferts aéroport ↔ hôtel à Tokyo', servicio: 'Service (par véhicule)', ida: 'Aller : aéroport → hôtel (arrivée)', vuelta: 'Aller : hôtel → aéroport (départ)', iv: 'Aller-retour',
     condAero: ['Prix par véhicule, pas par personne : 1 à 4 voyageurs avec des bagages normaux.', 'Nuit (22 h à 6 h) : + 3 000 ¥ par trajet.', 'Attente à l’aéroport : les 90 premières minutes sont gratuites, puis 3 000 ¥ par demi-heure.', '5 à 8 voyageurs ou beaucoup de bagages : véhicule plus grand, + 6 000 ¥ (Narita) ou + 3 000 ¥ (Haneda) par trajet.', 'Hôtels du centre de Tokyo ; autres adresses sur demande.'],
     hTour: 'Excursions privées à la journée : véhicule avec chauffeur + guide', destinos: 'Mont Fuji, Hakone, ou Kamakura et Enoshima avec Yokohama. Départ de votre hôtel à Tokyo.', grupo: 'Groupe', cocheGuia: 'Véhicule + guide', g14: '1 à 4 voyageurs', g58: '5 à 8 voyageurs',
     condTour: ['Environ 10 heures. Comprend le véhicule et le chauffeur, l’essence, les péages, le parking et Iheb comme guide.', 'Non compris : les entrées et les repas.', 'Pauses prière et repas halal ou adaptés prévus dans la journée.'],
     hGuia: 'Guide privé seul (en train ou à pied)', duracion: 'Durée', precio: 'Prix', h4: '4 heures', h8: '8 heures', h10: '10 heures', notaGuia: 'Prix par groupe. Billets de train, entrées et repas non compris.',
-    hReserva: 'Réserver', pasos: ['Écrivez à Iheb sur WhatsApp : dates, vol, nombre de voyageurs et hôtel.', 'Il confirme la disponibilité, le véhicule et le prix final.', 'Le paiement et les conditions d’annulation sont confirmés par écrit à la réservation.'] },
+    hReserva: 'Réserver', pasos: ['Écrivez à Iheb sur WhatsApp : dates, vol, nombre de voyageurs et hôtel.', 'Il confirme la disponibilité, le véhicule et le prix final.', 'Les conditions d’annulation sont confirmées par écrit à la réservation.'] },
   ar: { hAero: 'الاستقبال من المطار والتوصيل إلى فندقكم في طوكيو', servicio: 'الخدمة (السعر للسيارة)', ida: 'اتجاه واحد: المطار ← الفندق (الوصول)', vuelta: 'اتجاه واحد: الفندق ← المطار (المغادرة)', iv: 'ذهاب وعودة',
     condAero: ['السعر للسيارة وليس للشخص: من 1 إلى 4 أشخاص مع حقائب عادية.', 'في الليل (من 10 مساءً إلى 6 صباحًا): + 3,000 ين لكل اتجاه.', 'الانتظار في المطار: أول 90 دقيقة مجانًا، ثم 3,000 ين لكل نصف ساعة.', 'من 5 إلى 8 أشخاص أو حقائب كثيرة: سيارة أكبر، + 6,000 ين (ناريتا) أو + 3,000 ين (هانيدا) لكل اتجاه.', 'فنادق وسط طوكيو، والعناوين الأخرى عند الطلب.'],
     hTour: 'رحلات يومية خاصة: سيارة مع سائق + مرشد', destinos: 'جبل فوجي أو هاكوني أو كاماكورا وإينوشيما مع يوكوهاما. الانطلاق من فندقكم في طوكيو.', grupo: 'عدد الأشخاص', cocheGuia: 'السيارة + المرشد', g14: 'من 1 إلى 4', g58: 'من 5 إلى 8',
     condTour: ['نحو 10 ساعات. يشمل السيارة والسائق والوقود ورسوم الطرق والمواقف وإيهاب مرشدًا لكم.', 'لا يشمل: تذاكر الدخول والوجبات.', 'وقفات الصلاة والطعام الحلال ضمن برنامج اليوم.'],
     hGuia: 'مرشد خاص فقط (بالقطار أو مشيًا)', duracion: 'المدة', precio: 'السعر', h4: '4 ساعات', h8: '8 ساعات', h10: '10 ساعات', notaGuia: 'السعر للمجموعة. لا يشمل تذاكر القطار والدخول والوجبات.',
-    hReserva: 'كيف تحجزون؟', pasos: ['اكتبوا لإيهاب على واتساب: التواريخ ورقم الرحلة وعدد الأشخاص والفندق.', 'يؤكد لكم التوفر ونوع السيارة والسعر النهائي.', 'تُؤكَّد طريقة الدفع وشروط الإلغاء كتابيًا عند الحجز.'] },
+    hReserva: 'كيف تحجزون؟', pasos: ['اكتبوا لإيهاب على واتساب: التواريخ ورقم الرحلة وعدد الأشخاص والفندق.', 'يؤكد لكم التوفر ونوع السيارة والسعر النهائي.', 'تُؤكَّد شروط الإلغاء كتابيًا عند الحجز.'] },
 }
 const paginaPrecios = ({ lang, ruta, etiqueta, alt, wa: texto, titre, desc, h1, sub, cevap, faq, ver }) => generica({
   lang, ruta, alterna: 'precios', kapak: 'kawaguchiko-fuji', alt, etiqueta, wa: texto, titre, desc, h1, sub, cevap,
@@ -1734,5 +1726,31 @@ function enIndia() {
   })
 }
 
+// ——— Créditos de las fotos (26-12-2026, Tony: «dejarlo abajo en los créditos, así como un link») ———
+// Solo las fotos que salen de verdad en las páginas de Iheb: se leen del HTML recién generado
+// (francais.mjs corre antes). noindex y fuera del sitemap: son para cumplir las licencias.
+const CRED_T = {
+  fr: { h: 'Crédits photos', p: 'Auteur, licence et source de chaque photo de ces pages. Les photos ont été recadrées et redimensionnées.', autor: 'Auteur', lic: 'Licence', src: 'Voir l’original' },
+  en: { h: 'Photo credits', p: 'Author, licence and source of every photo on these pages. Photos have been cropped and resized.', autor: 'Author', lic: 'Licence', src: 'See the original' },
+  ar: { h: 'حقوق الصور', p: 'المصوّر والترخيص والمصدر لكل صورة في هذه الصفحات. جرى قصّ الصور وتغيير حجمها.', autor: 'المصوّر', lic: 'الترخيص', src: 'الصورة الأصلية' },
+}
+const licencia = (l) => {
+  const m = l.match(/^CC (BY(?:-SA)?) ([\d.]+)$/)
+  const url = m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : null
+  return url ? `<a href="${url}" rel="license noopener" target="_blank"><bdi>${l}</bdi></a>` : esc(l)
+}
+const htmlDe = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? htmlDe(join(dir, e.name)) : e.name === 'index.html' ? [readFileSync(join(dir, e.name), 'utf8')] : [])
+function paginasCreditos(rutasPropias) {
+  const htmls = [...htmlDe(join(root, 'public/fr')), ...rutasPropias.map((r) => readFileSync(join(root, 'public', r, 'index.html'), 'utf8'))].filter((h) => h.includes('/iheb/movimiento.js'))
+  const usadas = [...new Set(htmls.flatMap((h) => [...h.matchAll(/\/fr\/foto\/([a-z0-9-]+?)-\d+\.webp/g)].map((m) => m[1])))].filter((k) => PHOTOS[k]?.kaynak).sort()
+  return Object.entries(CREDITOS).map(([lang, [ruta]]) => {
+    const t = CRED_T[lang]
+    const lis = usadas.map((k) => { const f = photo(k); return `<li><img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" alt="" loading="lazy" width="${f.w}" height="${f.h}"><p><a href="${esc(f.kaynak)}" rel="noopener" target="_blank"><bdi>${esc(decodeURIComponent(f.kaynak.split('/').pop()).replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' '))}</bdi></a><br>${t.autor}: <bdi>${esc(f.autor)}</bdi><br>${t.lic}: ${licencia(f.lisans)}</p></li>` }).join('\n')
+    return ecrire(ruta.slice(1, -1), page({ lang, ruta, alterna: null, titre: `${t.h} | Iheb, Tokyo`, desc: t.p, image: `${BASE}/fr/foto/iheb-1080.webp`, jsonld: [], indexar: false,
+      corps: `<div class="kap"><h1>${t.h}</h1><p>${t.p}</p><ul class="creditos">${lis}</ul></div>` }))
+  })
+}
+
 const hechas = [enIndia(), enPrecios(), frPrecios(), arPrecios(), frHakone(), enHakone(), arHakone(), enCosta(), arCosta(), frActivites(), enActividades(), arActividades(), frNeige(), enNieve(), arNieve(), frMaghreb(), arMaghreb(), frExcursions(), enExcursions(), arExcursions(), frItineraire(), enItinerary(), arBarnamaj(), enAkihabara(), enNakano(), enIkebukuro(), enMuslim(), arFakhira(), enGcc(), arPortada(), arHalal(), arAnime(), arWakalat(), enPortada(), enAgencias(), enOtaku(), enPrimera(), frQuebec()]
 console.log(`iheb: ${hechas.length} páginas → ${hechas.map((r) => `/${r}/`).join(' ')}`)
+console.log(`iheb: créditos → ${paginasCreditos(hechas).join(' ')}`)

@@ -34,14 +34,14 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
-import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb } from './iheb-formato.mjs'
-import { ihebOpciones, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, datosHero } from './iheb-formato.mjs'
+import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
 import { temporadasPortada } from './iheb-temporadas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
-const HOY = '2026-11-01'
+const HOY = '2026-12-26'
 const HOY_FR = '1er novembre 2026'
 
 // WhatsApp de Iheb (lo dio Tony el 30-10-2026). Las reservas le llegan a él.
@@ -71,21 +71,18 @@ const PHOTOS = JSON.parse(readFileSync(join(root, 'scripts/francais-photos.json'
 const photo = (k) => { if (!PHOTOS[k]) throw new Error(`francais: falta la foto ${k}`); return PHOTOS[k] }
 // El ancho «grande» es el mayor ≤ 1920; el 3840 solo entra por srcset.
 const grande = (k) => photo(k).anchos.find((w) => w <= 1920) ?? photo(k).anchos.at(-1)
-const srcset = (k) => photo(k).anchos.map((w) => `/fr/foto/${k}-${w}.webp ${Math.min(w, photo(k).w)}w`).join(', ')
-const credit = (k) => `Photo : <a href="${photo(k).kaynak}" rel="nofollow">${esc(photo(k).autor)}</a> · ${esc(photo(k).lisans)}`
+const srcset = (k) => anchosFoto(k).map((w) => `/fr/foto/${k}-${w}.webp ${Math.min(w, photo(k).w)}w`).join(', ')
 // La portada lleva cuatro fotos con índice; las demás páginas, una.
 const VISOR = [['kawaguchiko-fuji', 'Mont Fuji', '/fr/hakone-mont-fuji/'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['akihabara', 'Akihabara', '/fr/akihabara-que-faire/'], ['kamakura-kokomae', 'Côté mer', '/fr/kamakura/']]
-const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h, credito: credit(k) })
+const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h })
 const hero = (k, alt, contenu, portada = false) => heroIheb({
   fotos: portada ? VISOR.map(([f, lugar, href], n) => ({ k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
-  dato: datoFoto, contenu, elegir: portada ? 'Choisir la photo' : '',
+  dato: datoFoto, contenu: portada ? contenu + datosHero('fr') : contenu, elegir: portada ? 'Choisir la photo' : '',
 })
-const imgCarte = (k, alt) => `<img src="/fr/foto/${k}-${photo(k).anchos.at(-1)}.webp" srcset="${srcset(k)}" sizes="(max-width:700px) 100vw, 380px" alt="${esc(alt)}" loading="lazy" width="${photo(k).w}" height="${photo(k).h}">`
-const cartePhoto = (k, alt) => `<figure class="kf">${imgCarte(k, alt)}<figcaption>${credit(k)}</figcaption></figure>`
-// Tarjeta entera clicable: el crédito (que lleva su propio enlace a Commons) va
-// FUERA del <a> de la tarjeta, porque un <a> dentro de otro es HTML inválido
-// (auditoría del 30-10-2026). Se superpone a la foto con position:absolute.
-const carteLien = (href, k, alt, titre, texte) => `<li><a href="${href}"><figure class="kf">${imgCarte(k, alt)}</figure><div class="ki"><h3>${esc(titre)}</h3><p>${esc(texte)}</p></div></a><small class="kf-kredi">${credit(k)}</small></li>`
+const imgCarte = (k, alt) => `<img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" srcset="${srcset(k)}" sizes="${SIZES_CARTE}" alt="${esc(alt)}" loading="lazy" width="${photo(k).w}" height="${photo(k).h}">`
+const cartePhoto = (k, alt) => `<figure class="kf">${imgCarte(k, alt)}</figure>`
+// Tarjeta entera clicable. Autor y licencia de cada foto: en la página de créditos (pie).
+const carteLien = (href, k, alt, titre, texte) => `<li><a href="${href}"><figure class="kf">${imgCarte(k, alt)}</figure><div class="ki"><h3>${esc(titre)}</h3><p>${esc(texte)}</p></div></a></li>`
 
 // Retrato de Iheb (1080×1080, foto que mandó por WhatsApp el 1-11-2026, Dotonbori);
 // iheb-cara-* es el recorte de la cara para la miniatura.
@@ -342,7 +339,7 @@ const REPONSES = [
     court: 'Tokyo Camii, mosquée d’Otsuka, salles de prière et restaurants halal.',
     reponse: 'La mosquée la plus connue de Tokyo est la Tokyo Camii, de style ottoman, à environ 5 minutes à pied de la gare de Yoyogi-Uehara (lignes Odakyu et Chiyoda) ; elle accueille aussi les visiteurs non musulmans en dehors des heures de prière. La mosquée d’Otsuka, siège du Japan Islamic Trust, est à environ 5 minutes à pied de la gare d’Otsuka (ligne JR Yamanote). Les aéroports de Narita et de Haneda disposent de salles de prière, et Tokyo compte de nombreux restaurants halal ou Muslim friendly.',
     sections: [
-      ['Les mosquées', `<figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="Iheb, guide musulman, dans une mosquée de Tokyo" width="1200" height="1600" loading="lazy"><figcaption>Iheb, votre guide musulman à Tokyo, à la mosquée.</figcaption></figure><table><tr><th>Mosquée</th><th>Accès</th><th>À savoir</th></tr>
+      ['Les mosquées', `<figure class="iheb-masjid"><img src="/fr/foto/iheb-masjid-1200.webp" srcset="/fr/foto/iheb-masjid-600.webp 600w, /fr/foto/iheb-masjid-1200.webp 1200w" sizes="(max-width:700px) 100vw, 520px" alt="Iheb, guide musulman, dans une mosquée de Tokyo" width="1200" height="1600" loading="lazy"></figure><table><tr><th>Mosquée</th><th>Accès</th><th>À savoir</th></tr>
 <tr><td>Tokyo Camii et centre culturel turc</td><td>1-19 Oyama-cho, Shibuya-ku ; environ 5 min à pied de Yoyogi-Uehara</td><td>Mosquée de style ottoman. Visiteurs bienvenus en dehors des prières ; horaires des prières sur le site officiel.</td></tr>
 <tr><td>Mosquée d’Otsuka (Japan Islamic Trust)</td><td>Minami-Otsuka, Toshima-ku ; environ 5 min à pied de la gare d’Otsuka</td><td>Siège du Japan Islamic Trust ; prière du vendredi.</td></tr></table>`],
       ['Comment trouver à manger halal ?', '<p>Cherchez les mentions « Halal » (certifié) ou « Muslim friendly » (sans porc ni alcool, sans certification), et demandez en cas de doute. Les restaurants halal sont nombreux autour des grandes gares et des quartiers touristiques comme Asakusa.</p><p>Iheb, qui parle aussi arabe, peut organiser la journée autour des heures de prière et prévoir les repas dans des restaurants halal ou Muslim friendly.</p>'],
@@ -1032,9 +1029,7 @@ header a{color:var(--fg);text-decoration:none;font-weight:600}header nav{display
 .kahraman h1{color:#fff;font-size:clamp(34px,6.4vw,66px);line-height:1.08;margin:10px 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.4)}
 .kahraman .alt{color:rgba(255,255,255,.9);font-size:clamp(18px,2.4vw,22px);max-width:34em}
 .kahraman .etiket{color:#ffd166;margin:0}.kahraman .etiket a{color:#ffd166}
-.kredi{position:absolute;right:10px;top:8px;font-size:11px;color:rgba(255,255,255,.7)}.kredi a{color:inherit}
 .kf{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}.kf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.kf figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 4px;font-size:10px;color:rgba(255,255,255,.75);background:linear-gradient(transparent,rgba(0,0,0,.55))}.kf figcaption a{color:inherit}
 .ki{padding:14px 16px 18px}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:28px 0 8px}h2{font-size:24px;margin:40px 0 10px}h3{font-size:18px;margin:0 0 4px}
 .alt{font-size:19px;color:var(--soluk);margin:0 0 20px}
@@ -1058,7 +1053,7 @@ ul.yorumlar{list-style:none;padding:0;display:grid;gap:12px}ul.yorumlar li{backg
 .guide h2{margin-top:0!important}
 @media (max-width:700px){.guide{grid-template-columns:1fr;gap:18px}.guide .portrait{max-width:320px}}
 .iheb-mini{display:flex;gap:16px;align-items:center;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;margin:28px 0;max-width:760px}
-.izgara li{position:relative}.kf-kredi{position:absolute;left:0;right:0;top:0;padding:4px 8px 14px;font-size:10px;color:rgba(255,255,255,.8);background:linear-gradient(rgba(0,0,0,.5),transparent);pointer-events:none}.kf-kredi a{color:inherit;pointer-events:auto}
+.izgara li{position:relative}
 .fiche{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:6px 18px 10px;margin:28px 0;max-width:760px}.fiche h2{font-size:22px!important;margin:12px 0 4px!important}.fiche ul{padding-left:20px;margin:6px 0}.fiche li{margin:3px 0}
 .maj{font-size:14px;color:rgba(255,255,255,.85);margin:0}
 .iheb-mini img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}.iheb-mini p{margin:0}.iheb-mini .btn{margin:8px 0 0}`
@@ -1086,12 +1081,9 @@ ${ihebHreflang(ruta, lang, BASE)}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap">
 ${equipoFuente}
-${ANIME_FUENTES}
+${fuentesIheb(lang)}
 <style>${CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${RESENAS_ORIG_CSS}${FORMATO_CSS}</style>
-<link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#ff4f7b;--rb-acento2:#3ec5ff}</style>
 </head>
 <body class="con-botones">
 <header><div class="kap"><a href="/fr/">${marcaIheb('Iheb · Guide francophone à Tokyo')}</a>
@@ -1114,13 +1106,12 @@ ${yol === 'avis' || /id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhe
     { t: 'Contact', fija: true, html: `<p>WhatsApp : <a href="${WA_GENEL}">${WA_VISIBLE}</a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p><p>Autres langues : <a href="/es/" hreflang="es">Español</a> · <a href="${ihebVersiones(ruta, lang).en}" hreflang="en">English</a> · <a href="${ihebVersiones(ruta, lang).ar}" hreflang="ar">العربية</a> · <a href="/tr/" hreflang="tr">Türkçe</a> · <a href="/ru/" hreflang="ru">Русский</a></p>` },
   ],
   equipo: equipoHTML({ lang, actual: 'iheb', variante: 'fr' }),
-  fin: `<span>© Tony Kansai Guide</span><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a><span>Dernière mise à jour : ${HOY_FR}</span>`,
+  fin: `<span>© Tony Kansai Guide</span>${enlaceCreditos(lang)}<a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a><span>Dernière mise à jour : ${HOY_FR}</span>`,
 })}</footer>
 <a class="wa-sabit" href="${WA_GENEL}">WhatsApp : Iheb</a>
 ${barraIheb(lang, ruta, WA_GENEL)}
 ${ANIME_JS}
 ${FORMATO_JS}
-<script src="/rb/rb.js" defer></script>
 </body>
 </html>
 `
