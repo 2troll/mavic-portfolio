@@ -12,6 +12,9 @@ import { REEL, ZONAS } from './estilos-familias.mjs'
 import { pinta, CSS_REEL } from './estilos-reel.mjs'
 
 const raiz = process.argv[2] ?? 'dist'
+// Se quedan como salen de su generador, sin portada del reel ni efectos: Luigi pidió devolver la
+// sección de Antonio (/familias/) a como era antes, porque la veía saturada (26-12-2026).
+const SIN_TOQUE = new Set(['familias'])
 const aqui = (f) => new URL(f, import.meta.url)
 const CRED = JSON.parse(readFileSync(aqui('../src/v8/creditosZonas.json'), 'utf8'))
 const EXTRA = JSON.parse(readFileSync(aqui('./reel-fotos.json'), 'utf8'))
@@ -51,6 +54,7 @@ for (const f of readdirSync(raiz, { recursive: true }).filter((x) => x.endsWith(
   const html = readFileSync(join(raiz, f), 'utf8')
   if (html.includes('data-toque=') || !/<\/head>/i.test(html)) continue
   const marca = html.match(/<html[^>]*data-estatica="([^"]+)"/)?.[1]
+  if (SIN_TOQUE.has(marca) || f.startsWith('familias/')) continue
   const fam = FAMILIAS[marca] ? marca : POR_RUTA.find(([r]) => r.test('/' + f))?.[1] ?? 'tony'
   const p = { f, html, fam, url: '/' + f.replace(/index\.html$/, ''), lang: html.match(/<html[^>]*\blang="([^"]+)"/)?.[1] ?? 'es' }
   const c = REEL[fam]
