@@ -28,6 +28,7 @@ import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
 import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, CREDITOS } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { fujiIheb, organizadorIheb, recorridoIheb } from './iheb-extras.mjs'
 import { ofertasTemporada, temporadasHTML, temporadasPortada, tituloTemporadas } from './iheb-temporadas.mjs'
 import { resenasIhebHTML, RESENAS_IHEB_CSS } from './iheb-resenas.mjs'
 
@@ -80,12 +81,12 @@ const carte = (lang, k, alt, titre, texte, href = null) => {
 }
 // La portada de cada idioma lleva cuatro fotos (la primera, la suya de siempre); las demás páginas, una.
 const VISOR = {
-  ar: { elegir: 'اختر الصورة', fotos: [['akihabara', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['kawaguchiko-fuji', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/'], ['kamakura-kokomae', 'البحر', '/ar/tokyo/enoshima/'], ['shibuya', 'شيبويا', '/ar/tokyo/barnamaj-tokyo/']] },
-  en: { elegir: 'Choose a photo', fotos: [['akihabara', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['kawaguchiko-fuji', 'Mount Fuji', '/en/tokyo-anime-guide/day-trips/'], ['kamakura-kokomae', 'The coast', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['shibuya', 'Shibuya', '/en/tokyo-anime-guide/tokyo-itinerary/']] },
+  ar: { elegir: 'اختر الصورة', fotos: [['iheb-fuji-portada-ar', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/', 'iheb-fuji-movil'], ['akihabara', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['kamakura-kokomae', 'البحر', '/ar/tokyo/enoshima/'], ['shibuya', 'شيبويا', '/ar/tokyo/barnamaj-tokyo/']] },
+  en: { elegir: 'Choose a photo', fotos: [['akihabara', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['iheb-fuji-lago-h', 'Mount Fuji', '/en/tokyo-anime-guide/day-trips/'], ['kamakura-kokomae', 'The coast', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['shibuya', 'Shibuya', '/en/tokyo-anime-guide/tokyo-itinerary/']] },
 }
 const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h })
 const hero = (lang, k, alt, contenu, portada = false) => heroIheb({
-  fotos: portada ? VISOR[lang].fotos.map(([f, lugar, href], n) => ({ k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
+  fotos: portada ? VISOR[lang].fotos.map(([f, lugar, href, movil], n) => ({ movil, k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
   dato: datoFoto, contenu, lang, elegir: portada ? VISOR[lang].elegir : '',
 })
 
@@ -277,13 +278,14 @@ const AR_FAQ_PORTADA = [
 ]
 
 function arPortada() {
-  const corps = `${hero('ar', 'akihabara', 'أكيهابارا في طوكيو', `<p class="etiket">طوكيو · بالعربية · حلال</p>
+  const corps = `${hero('ar', 'akihabara', 'إيهاب أمام جبل فوجي', `<p class="etiket">طوكيو · بالعربية · حلال</p>
 <h1>إيهاب، مرشدك العربي المسلم في طوكيو</h1>
 <p class="alt">جولات خاصة بالعربية لك ولعائلتك: أنمي وبوكيمون، تسوّق، جبل فوجي والطبيعة، طعام حلال ووقت للصلاة. بلا معابد.</p>
 <p><a class="btn" href="${L.ar.waGenel}">اكتب لإيهاب على واتساب</a></p>`, true)}
 <div class="kap">
 <ul class="rozetler"><li>العربية</li><li>الفرنسية</li><li>الإنجليزية</li><li>طعام حلال</li><li>أوقات الصلاة</li><li>أنمي</li><li>بطاقات بوكيمون</li><li>عائلات</li><li>وكالات السفر</li></ul>
 <p class="cevap">إيهاب مرشد سياحي تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية والفرنسية والإنجليزية في طوكيو ومنطقة كانتو، وحول جبل فوجي، وفي شيزوكا وناغانو. يبني يومك حول ما تحبّه: الأنمي وبطاقات بوكيمون، والتسوّق، والطبيعة، مع وجبات حلال ووقفات للصلاة. المرشد الخاص: من 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.</p>
+${organizadorIheb('ar')}
 <section class="guide" id="iheb"><div>${cartaIheb('ar')}</div><div>
 <p class="cevap">للعائلات الخليجية من قطر والإمارات والسعودية والبحرين وعُمان والكويت: سيارة خاصة مع سائق، حلال، وخصوصية تامة. <a href="/ar/tokyo/fakhira/">رحلات خاصة لعائلات الخليج ←</a></p>
 <h2>لماذا إيهاب؟</h2>
@@ -295,6 +297,8 @@ function arPortada() {
 </ul>
 <p><a class="btn" href="${L.ar.waGenel}">احجز على واتساب</a></p></div></section>
 ${temporadasPortada('ar')}
+</div>${recorridoIheb('ar')}<div class="kap">
+${fujiIheb('ar')}
 <h2>أماكن نزورها معًا</h2>
 <ul class="izgara">${AR_LUGARES.map(([k, alt, t, p]) => carte('ar', k, alt, t, p)).join('')}</ul>
 <h2>يوم مثالي في طوكيو</h2>
@@ -456,6 +460,7 @@ function enPortada() {
 <div class="serit" aria-hidden="true"><div><span><i>★</i>Akihabara</span><span><i>★</i>Pokémon cards</span><span><i>★</i>Nakano Broadway</span><span><i>★</i>Retro games</span><span><i>★</i>Ikebukuro</span><span><i>★</i>Nintendo TOKYO</span><span><i>★</i>Gundam</span><span><i>★</i>Mt. Fuji</span><span><i>★</i>Akihabara</span><span><i>★</i>Pokémon cards</span><span><i>★</i>Nakano Broadway</span><span><i>★</i>Retro games</span><span><i>★</i>Ikebukuro</span><span><i>★</i>Nintendo TOKYO</span><span><i>★</i>Gundam</span><span><i>★</i>Mt. Fuji</span></div></div>
 <ul class="rozetler"><li>English</li><li>Français</li><li>العربية</li><li>Pokémon cards</li><li>Anime</li><li>Retro games</li><li>Families</li><li>Halal-friendly</li></ul>
 <p class="cevap">Yes, you can explore Tokyo’s anime and Pokémon world with a specialist guide: Iheb, who lives in Japan, is a professional in anime, Japanese pop culture and Pokémon card collecting. A typical day links three neighborhoods by train: Akihabara (cards, figures, video games), Nakano Broadway (the collectors’ mall, with Mandarake) and Ikebukuro (Animate and Pokémon Center Mega Tokyo). Ghibli Museum, the Pokémon Café and real anime locations can be added with reservations or as a day trip. Private tour from ¥36,000 for 4 hours per group (<a href="/en/tokyo-anime-guide/prices/">all prices</a>).</p>
+${organizadorIheb('en')}
 <section class="guide" id="iheb"><div>${cartaIheb('en')}</div><div>
 <h2>Why go with Iheb?</h2>
 <ul class="ozet">
@@ -467,6 +472,8 @@ function enPortada() {
 </ul>
 <p><a class="btn" href="${L.en.waGenel}">Plan my day</a></p></div></section>
 ${temporadasPortada('en')}
+</div>${recorridoIheb('en')}<div class="kap">
+${fujiIheb('en')}
 <h2>Pick your path</h2>
 <ul class="izgara">
 ${carte('en', 'super-potato', 'Super Potato retro games', 'The otaku guide', 'Every district, shop rule and anime location explained.', '/en/tokyo-anime-guide/otaku-guide/')}
@@ -1202,7 +1209,7 @@ function frExcursions() {
 }
 function enExcursions() {
   return generica({
-    lang: 'en', ruta: '/en/tokyo-anime-guide/day-trips/', alterna: 'excursiones', kapak: 'kawaguchiko-fuji', alt: 'Mount Fuji and Lake Kawaguchi', etiqueta: 'Day trips',
+    lang: 'en', ruta: '/en/tokyo-anime-guide/day-trips/', alterna: 'excursiones', kapak: 'iheb-fuji-campo', alt: 'Iheb looking at Mt. Fuji', etiqueta: 'Day trips',
     wa: 'Hi Iheb, we would like a private day trip from Tokyo (Mt. Fuji, Hakone or the coast). Dates and group size: ',
     titre: 'Day Trips from Tokyo with a Private Guide: Mt. Fuji, Hakone, Enoshima | Iheb',
     desc: 'Three easy day trips from Tokyo with a private English-speaking guide: Mt. Fuji and Lake Kawaguchi, Hakone (Lake Ashi, ropeway, Owakudani, hot springs) and the Yokohama–Enoshima coast. Trains, times and tips.',
@@ -1210,7 +1217,8 @@ function enExcursions() {
     sub: 'Three classic days out, lakes, a volcano valley and the seaside, with the trains, the times and what to know.',
     cevap: 'Three day trips from Tokyo are easy: the Fuji Five Lakes around Kawaguchiko, about 2 hours from Shinjuku on the direct Fuji Excursion train; Hakone, with Lake Ashi, the ropeway and the volcanic Owakudani valley, about 1 h 20 from Shinjuku on the Romancecar; and the Yokohama, Kamakura and Enoshima coast, about an hour from Tokyo Station on the JR Yokosuka Line. Pick one area per day: getting from the Fuji lakes to Hakone takes about 2 hours by bus. Iheb, a private guide who lives in Japan, plans the day for your group in English.',
     secciones: [
-      ['1. Mt. Fuji and Lake Kawaguchi', `<ul class="ozet"><li><strong>Getting there:</strong> the direct Fuji Excursion train from Shinjuku, about 2 hours (or an express bus).</li><li><strong>Lake Kawaguchi:</strong> the easiest of the five lakes, with Fuji reflected in the water on calm days.</li><li><strong>Oshino Hakkai:</strong> a village of ponds fed by Fuji’s spring water.</li><li><strong>Fuji-Q Highland:</strong> the theme park for roller-coaster fans.</li></ul>`],
+      ['1. Mt. Fuji and Lake Kawaguchi', `<ul class="ozet"><li><strong>Getting there:</strong> the direct Fuji Excursion train from Shinjuku, about 2 hours (or an express bus).</li><li><strong>Lake Kawaguchi:</strong> the easiest of the five lakes, with Fuji reflected in the water on calm days.</li><li><strong>Oshino Hakkai:</strong> a village of ponds fed by Fuji’s spring water.</li><li><strong>Fuji-Q Highland:</strong> the theme park for roller-coaster fans.</li></ul>
+${fujiIheb('en', false)}`],
       ['2. Hakone: lake, ropeway and hot springs', `<ul class="ozet"><li><strong>Getting there:</strong> the Odakyu Romancecar from Shinjuku, about 1 h 20 to Hakone-Yumoto.</li><li><strong>The loop:</strong> a boat across Lake Ashi and the ropeway over Owakudani, the steaming volcanic valley (access is sometimes restricted depending on volcanic activity).</li><li><strong>Hakone Open-Air Museum:</strong> an outdoor sculpture museum.</li><li><strong>Onsen:</strong> Hakone is a hot-spring area, a good way to end the day.</li></ul>`],
       ['3. The coast: Yokohama, Kamakura-Kokomae and Enoshima', `<ul class="ozet"><li><strong>Getting there:</strong> the JR Yokosuka Line from Tokyo Station, about an hour to Kamakura with no change, passing near Yokohama.</li><li><strong>Yokohama:</strong> the port, the Minato Mirai waterfront, the Cup Noodles Museum and Chinatown.</li><li><strong>The Enoden line:</strong> a small coastal train past Yuigahama beach and the Kamakura-Kokomae railway crossing made famous by the anime Slam Dunk.</li><li><strong>Enoshima:</strong> a small island linked to the shore by a bridge, with sea views and, on clear days, Mt. Fuji.</li></ul>`],
       ['Which one?', `<table><tr><th></th><th>Fuji lakes</th><th>Hakone</th><th>Coast (Enoshima)</th></tr>
@@ -1229,7 +1237,7 @@ function enExcursions() {
 }
 function arExcursions() {
   return generica({
-    lang: 'ar', ruta: '/ar/tokyo/rihlat-min-tokyo/', alterna: 'excursiones', kapak: 'kawaguchiko-fuji', alt: 'جبل فوجي وبحيرة كاواغوتشي', etiqueta: 'رحلات يومية',
+    lang: 'ar', ruta: '/ar/tokyo/rihlat-min-tokyo/', alterna: 'excursiones', kapak: 'iheb-fuji-campo', alt: 'إيهاب ينظر إلى جبل فوجي', etiqueta: 'رحلات يومية',
     wa: 'السلام عليكم إيهاب، نريد رحلة يومية خاصة من طوكيو (فوجي أو هاكوني أو البحر). التواريخ وعدد الأشخاص: ',
     titre: 'رحلات يومية من طوكيو مع مرشد عربي: جبل فوجي وهاكوني وإينوشيما | إيهاب',
     desc: 'ثلاث رحلات يومية من طوكيو مع مرشد عربي مسلم: جبل فوجي وبحيرة كاواغوتشي، هاكوني (بحيرة آشي والتلفريك وأواكوداني والينابيع الحارة)، وساحل يوكوهاما وإينوشيما. القطارات والمدة والنصائح.',
@@ -1237,7 +1245,8 @@ function arExcursions() {
     sub: 'ثلاثة أيام كلاسيكية بين البحيرات والوادي البركاني والبحر، مع القطارات والمدة وما يجب معرفته.',
     cevap: 'من طوكيو ثلاث رحلات يومية سهلة: بحيرات فوجي حول كاواغوتشيكو، على بعد نحو ساعتين من شينجوكو بقطار Fuji Excursion المباشر؛ وهاكوني، مع بحيرة آشي والتلفريك ووادي أواكوداني البركاني، على بعد نحو ساعة و20 دقيقة من شينجوكو بقطار Romancecar؛ وساحل يوكوهاما وكاماكورا وإينوشيما، على بعد نحو ساعة من محطة طوكيو بخط JR Yokosuka. اختاروا منطقة واحدة في اليوم: الانتقال من بحيرات فوجي إلى هاكوني يأخذ نحو ساعتين بالحافلة. يرتّب إيهاب اليوم لمجموعتكم بالعربية، مع طعام حلال ووقت للصلاة.',
     secciones: [
-      ['1. جبل فوجي وبحيرة كاواغوتشي', `<ul class="ozet"><li><strong>الوصول:</strong> قطار Fuji Excursion المباشر من شينجوكو، نحو ساعتين (أو حافلة سريعة).</li><li><strong>بحيرة كاواغوتشي:</strong> أسهل البحيرات الخمس، ويظهر فيها انعكاس فوجي حين يهدأ الماء.</li><li><strong>أوشينو هاكّاي:</strong> قرية من البرك تغذّيها مياه ينابيع فوجي.</li><li><strong>Fuji-Q Highland:</strong> مدينة ألعاب لمحبي الأفعوانيات.</li></ul>`],
+      ['1. جبل فوجي وبحيرة كاواغوتشي', `<ul class="ozet"><li><strong>الوصول:</strong> قطار Fuji Excursion المباشر من شينجوكو، نحو ساعتين (أو حافلة سريعة).</li><li><strong>بحيرة كاواغوتشي:</strong> أسهل البحيرات الخمس، ويظهر فيها انعكاس فوجي حين يهدأ الماء.</li><li><strong>أوشينو هاكّاي:</strong> قرية من البرك تغذّيها مياه ينابيع فوجي.</li><li><strong>Fuji-Q Highland:</strong> مدينة ألعاب لمحبي الأفعوانيات.</li></ul>
+${fujiIheb('ar', false)}`],
       ['2. هاكوني: بحيرة وتلفريك وينابيع حارة', `<ul class="ozet"><li><strong>الوصول:</strong> قطار Romancecar من شينجوكو، نحو ساعة و20 دقيقة إلى هاكوني-يوموتو.</li><li><strong>الجولة:</strong> عبور بحيرة آشي بالقارب، ثم التلفريك فوق أواكوداني، الوادي البركاني الذي يتصاعد منه البخار (قد يُقيَّد الدخول حسب النشاط البركاني).</li><li><strong>متحف هاكوني في الهواء الطلق:</strong> متحف منحوتات مفتوح.</li><li><strong>الينابيع الحارة (أونسن):</strong> هاكوني منطقة ينابيع حارة، ختام جميل لليوم.</li></ul>`],
       ['3. البحر: يوكوهاما وكاماكورا-كوكوماي وإينوشيما', `<ul class="ozet"><li><strong>الوصول:</strong> خط JR Yokosuka من محطة طوكيو، نحو ساعة إلى كاماكورا بلا تبديل، مرورًا بقرب يوكوهاما.</li><li><strong>يوكوهاما:</strong> الميناء وواجهة ميناتو ميراي البحرية ومتحف Cup Noodles والحي الصيني.</li><li><strong>قطار إينودن الصغير:</strong> يسير على الساحل مرورًا بشاطئ يويغاهاما وتقاطع كاماكورا-كوكوماي الشهير من أنمي Slam Dunk.</li><li><strong>إينوشيما:</strong> جزيرة صغيرة يصلها جسر بالساحل، بإطلالة على البحر وعلى فوجي في الأيام الصافية.</li></ul>`],
       ['أيّها تختارون؟', `<table><tr><th></th><th>بحيرات فوجي</th><th>هاكوني</th><th>الساحل</th></tr>

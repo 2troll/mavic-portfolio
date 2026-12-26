@@ -538,5 +538,124 @@
    1920,
    1080
   ]
+ },
+ "iheb-fuji-sonrisa": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1536,
+  "h": 2048,
+  "anchos": [
+   1536,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-campo": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1536,
+  "h": 2048,
+  "anchos": [
+   1536,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-lago": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1536,
+  "h": 2048,
+  "anchos": [
+   1536,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-mirador": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1536,
+  "h": 2048,
+  "anchos": [
+   1536,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-agua": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1536,
+  "h": 2048,
+  "anchos": [
+   1536,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-cumbre": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1536,
+  "h": 2048,
+  "anchos": [
+   1536,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-portada": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1300,
+  "h": 630,
+  "anchos": [
+   1300,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-portada-ar": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1300,
+  "h": 630,
+  "anchos": [
+   1300,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-movil": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1040,
+  "h": 1588,
+  "anchos": [
+   1040,
+   640
+  ]
+ },
+ "iheb-fuji-lago-h": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1536,
+  "h": 800,
+  "anchos": [
+   1536,
+   1080,
+   640
+  ]
+ },
+ "iheb-fuji-lago-movil": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1000,
+  "h": 1526,
+  "anchos": [
+   1000,
+   640
+  ]
  }
 }

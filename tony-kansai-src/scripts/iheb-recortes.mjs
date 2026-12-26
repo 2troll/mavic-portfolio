@@ -16,21 +16,21 @@ const T = {
     avis: 'Avis', avisH: '#avis', historias: 'Où aller avec Iheb', ver: 'Voir',
     accesos: [['/fr/tarifs-transferts-excursions/', 'japanese-yen', 'Tarifs'], ['/fr/guide-anime-tokyo/', 'gamepad-2', 'Anime'], ['/fr/halal-mosquees-tokyo/', 'moon-star', 'Halal']],
     panel: ['Le lac Kawaguchi et la montagne, en une journée depuis Tokyo.', 'Shibuya, Harajuku, Odaiba : la ville à votre rythme.', 'Figurines, jeux rétro et cartes, étage par étage.', 'Yokohama, le train Enoden et l’île d’Enoshima.'],
-    h: [['iheb-cara', 'Iheb', '#votre-guide'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['kawaguchiko-fuji', 'Mont Fuji', '/fr/hakone-mont-fuji/'], ['akihabara-rue', 'Akihabara', '/fr/akihabara-que-faire/'], ['kegon', 'Nikko', '/fr/nikko/'], ['enoshima', 'Enoshima', '/fr/kamakura/'], ['owakudani', 'Hakone', '/fr/hakone-onsen-prive/'], ['super-potato', 'Jeux rétro', '/fr/jeux-retro-figurines-akihabara/'], ['tokyo-camii', 'Halal', '/fr/halal-mosquees-tokyo/'], ['narita', 'Aéroport', '/fr/aeroport-narita-haneda-tokyo/']],
+    h: [['iheb-cara', 'Iheb', '#votre-guide'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['iheb-fuji-lago', 'Mont Fuji', '/fr/hakone-mont-fuji/'], ['akihabara-rue', 'Akihabara', '/fr/akihabara-que-faire/'], ['kegon', 'Nikko', '/fr/nikko/'], ['enoshima', 'Enoshima', '/fr/kamakura/'], ['owakudani', 'Hakone', '/fr/hakone-onsen-prive/'], ['super-potato', 'Jeux rétro', '/fr/jeux-retro-figurines-akihabara/'], ['tokyo-camii', 'Halal', '/fr/halal-mosquees-tokyo/'], ['narita', 'Aéroport', '/fr/aeroport-narita-haneda-tokyo/']],
   },
   en: {
     datos: [['From ¥36,000', 'per group'], ['3', 'languages'], ['1 to 4', 'guests']],
     avis: 'Reviews', avisH: '#opiniones', historias: 'Where to go with Iheb', ver: 'See more',
     accesos: [['/en/tokyo-anime-guide/prices/', 'japanese-yen', 'Prices'], ['/en/tokyo-anime-guide/otaku-guide/', 'gamepad-2', 'Anime'], ['/en/muslim-guide-tokyo/', 'moon-star', 'Halal']],
     panel: ['Card towers, figures and retro games, floor by floor.', 'Lake Kawaguchi and the mountain, one day from Tokyo.', 'Yokohama, the Enoden train and Enoshima island.', 'Tokyo in 3, 5 or 7 days, at your pace.'],
-    h: [['iheb-cara', 'Iheb', '#iheb'], ['akihabara-rue', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['nakano-broadway', 'Nakano', '/en/tokyo-anime-guide/nakano-broadway/'], ['sunshine-city', 'Ikebukuro', '/en/tokyo-anime-guide/ikebukuro/'], ['kawaguchiko-fuji', 'Mt. Fuji', '/en/tokyo-anime-guide/day-trips/'], ['enoshima', 'Enoshima', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['owakudani', 'Hakone', '/en/tokyo-anime-guide/hakone/'], ['shibuya', 'Itineraries', '/en/tokyo-anime-guide/tokyo-itinerary/'], ['tokyo-camii', 'Halal', '/en/muslim-guide-tokyo/'], ['narita', 'Airport', '/en/tokyo-anime-guide/prices/']],
+    h: [['iheb-cara', 'Iheb', '#iheb'], ['akihabara-rue', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['nakano-broadway', 'Nakano', '/en/tokyo-anime-guide/nakano-broadway/'], ['sunshine-city', 'Ikebukuro', '/en/tokyo-anime-guide/ikebukuro/'], ['iheb-fuji-lago', 'Mt. Fuji', '/en/tokyo-anime-guide/day-trips/'], ['enoshima', 'Enoshima', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['owakudani', 'Hakone', '/en/tokyo-anime-guide/hakone/'], ['shibuya', 'Itineraries', '/en/tokyo-anime-guide/tokyo-itinerary/'], ['tokyo-camii', 'Halal', '/en/muslim-guide-tokyo/'], ['narita', 'Airport', '/en/tokyo-anime-guide/prices/']],
   },
   ar: {
     datos: [['من 36,000 ين', 'للمجموعة'], ['3', 'لغات'], ['1 إلى 4', 'أشخاص']],
     avis: 'الآراء', avisH: '#opiniones', historias: 'أين تذهب مع إيهاب', ver: 'المزيد',
     accesos: [['/ar/tokyo/asaar/', 'japanese-yen', 'الأسعار'], ['/ar/tokyo/anime-pokemon/', 'gamepad-2', 'أنمي'], ['/ar/tokyo/halal-masajid/', 'moon-star', 'حلال']],
-    panel: ['مجسّمات وألعاب قديمة وبطاقات، طابقًا بعد طابق.', 'بحيرة كاواغوتشي والجبل، في يوم واحد من طوكيو.', 'يوكوهاما وقطار إينودن وجزيرة إينوشيما.', 'طوكيو في 3 أو 5 أو 7 أيام، على إيقاعكم.'],
-    h: [['iheb-cara', 'إيهاب', '#iheb'], ['akihabara-rue', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['kawaguchiko-fuji', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/'], ['enoshima', 'إينوشيما', '/ar/tokyo/enoshima/'], ['owakudani', 'هاكوني', '/ar/tokyo/hakone/'], ['shibuya', 'البرنامج', '/ar/tokyo/barnamaj-tokyo/'], ['tokyo-camii', 'حلال', '/ar/tokyo/halal-masajid/'], ['yokohama', 'العائلات', '/ar/tokyo/anshita/'], ['narita', 'المطار', '/ar/tokyo/asaar/']],
+    panel: ['بحيرة كاواغوتشي والجبل، في يوم واحد من طوكيو.', 'مجسّمات وألعاب قديمة وبطاقات، طابقًا بعد طابق.', 'يوكوهاما وقطار إينودن وجزيرة إينوشيما.', 'طوكيو في 3 أو 5 أو 7 أيام، على إيقاعكم.'],
+    h: [['iheb-cara', 'إيهاب', '#iheb'], ['akihabara-rue', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['iheb-fuji-lago', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/'], ['enoshima', 'إينوشيما', '/ar/tokyo/enoshima/'], ['owakudani', 'هاكوني', '/ar/tokyo/hakone/'], ['shibuya', 'البرنامج', '/ar/tokyo/barnamaj-tokyo/'], ['tokyo-camii', 'حلال', '/ar/tokyo/halal-masajid/'], ['yokohama', 'العائلات', '/ar/tokyo/anshita/'], ['narita', 'المطار', '/ar/tokyo/asaar/']],
   },
 }
 
@@ -45,7 +45,7 @@ export function escenaIheb({ lang, fotos, dato, contenu, elegir, icono }) {
     const img = n === 0
       ? `src="${d.src}" srcset="${d.srcset}" alt="${f.alt}" fetchpriority="high"`
       : `data-src="${d.src}" data-srcset="${d.srcset}" alt="${f.alt}" decoding="async"`
-    return `<figure class="visor-f f-${f.k}" data-activa="${n === 0}"${n ? ' aria-hidden="true"' : ''}><img ${img} sizes="100vw" width="${d.w}" height="${d.h}"></figure>`
+    return `<figure class="visor-f f-${f.k}" data-activa="${n === 0}"${n ? ' aria-hidden="true"' : ''}>${f.movil ? `<picture><source media="(max-width:900px) and (orientation:portrait)" srcset="${dato(f.movil).srcset}" sizes="100vw">` : ''}<img ${img} sizes="100vw" width="${d.w}" height="${d.h}">${f.movil ? '</picture>' : ''}</figure>`
   }).join('')
   const paneles = fotos.map((f, n) => `<div class="esc-p" data-activa="${n === 0}"><b>${f.lugar}</b><p>${t.panel[n]}</p><a href="${f.href}" aria-label="${t.ver} : ${f.lugar}">${t.ver}${FLECHA}</a></div>`).join('')
   return `<section class="kahraman escena"><div class="escena-m" data-visor>
@@ -75,6 +75,7 @@ export const RECORTES_CSS = `
 .escena .visor-m{position:absolute;inset:0;aspect-ratio:auto;border-radius:28px;z-index:-1;background:#16132a}
 .escena .visor-m::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,28,.82),rgba(13,11,28,.58) 38%,rgba(13,11,28,.08) 72%),linear-gradient(0deg,rgba(13,11,28,.5),rgba(13,11,28,0) 45%)}
 [dir=rtl] .escena .visor-m::after{background:linear-gradient(270deg,rgba(13,11,28,.82),rgba(13,11,28,.58) 38%,rgba(13,11,28,.08) 72%),linear-gradient(0deg,rgba(13,11,28,.5),rgba(13,11,28,0) 45%)}
+.escena .visor-f picture{display:contents}
 .escena .visor-f[data-activa=true] img{animation:acerca 9s ease-out both}
 @keyframes acerca{from{transform:scale(1.07)}to{transform:none}}
 .escena .ortu{position:absolute;inset-inline-start:clamp(20px,4vw,60px);top:0;bottom:84px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(43rem,62%)}

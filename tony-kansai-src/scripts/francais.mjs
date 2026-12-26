@@ -37,6 +37,7 @@ import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
 import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
+import { fujiIheb, organizadorIheb, recorridoIheb } from './iheb-extras.mjs'
 import { temporadasPortada } from './iheb-temporadas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -73,10 +74,10 @@ const photo = (k) => { if (!PHOTOS[k]) throw new Error(`francais: falta la foto 
 const grande = (k) => photo(k).anchos.find((w) => w <= 1920) ?? photo(k).anchos.at(-1)
 const srcset = (k) => anchosFoto(k).map((w) => `/fr/foto/${k}-${w}.webp ${Math.min(w, photo(k).w)}w`).join(', ')
 // La portada lleva cuatro fotos con índice; las demás páginas, una.
-const VISOR = [['kawaguchiko-fuji', 'Mont Fuji', '/fr/hakone-mont-fuji/'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['akihabara', 'Akihabara', '/fr/akihabara-que-faire/'], ['kamakura-kokomae', 'Côté mer', '/fr/kamakura/']]
+const VISOR = [['iheb-fuji-portada', 'Mont Fuji', '/fr/hakone-mont-fuji/', 'iheb-fuji-lago-movil'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['akihabara', 'Akihabara', '/fr/akihabara-que-faire/'], ['kamakura-kokomae', 'Côté mer', '/fr/kamakura/']]
 const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h })
 const hero = (k, alt, contenu, portada = false) => heroIheb({
-  fotos: portada ? VISOR.map(([f, lugar, href], n) => ({ k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
+  fotos: portada ? VISOR.map(([f, lugar, href, movil], n) => ({ movil, k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
   dato: datoFoto, contenu, lang: 'fr', elegir: portada ? 'Choisir la photo' : '',
 })
 const imgCarte = (k, alt) => `<img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" srcset="${srcset(k)}" sizes="${SIZES_CARTE}" alt="${esc(alt)}" loading="lazy" width="${photo(k).w}" height="${photo(k).h}">`
@@ -137,7 +138,7 @@ const VILLES = [
     voir: ['nikko-ou-hakone', 'quand-partir-japon'],
   },
   {
-    yol: 'hakone-mont-fuji', ad: 'Hakone et mont Fuji', nav: 'Hakone & Fuji', a: 'à Hakone et au mont Fuji', kapak: 'kawaguchiko-fuji',
+    yol: 'hakone-mont-fuji', ad: 'Hakone et mont Fuji', nav: 'Hakone & Fuji', a: 'à Hakone et au mont Fuji', kapak: 'iheb-fuji-campo',
     titre: 'Guide francophone à Hakone et au mont Fuji : Iheb | Excursion depuis Tokyo',
     desc: 'Excursion privée en français depuis Tokyo : Hakone (lac Ashi en bateau, téléphérique, Owakudani, Hakone Open-Air Museum) ou les lacs du Fuji (Kawaguchiko, Oshino Hakkai, Fuji-Q Highland). Dès 36 000 ¥ par groupe.',
     intro: 'Pour voir le mont Fuji depuis Tokyo, deux régions s’offrent à vous. Hakone, dans la préfecture de Kanagawa : lac Ashi, téléphérique et vallée volcanique. Les cinq lacs du Fuji, autour de Kawaguchiko, sont dans la préfecture voisine de Yamanashi, mais restent une excursion classique d’une journée depuis Tokyo. Les deux ensemble dans la même journée, c’est trop : il faut choisir.',
@@ -1188,14 +1189,17 @@ const imageDe = (k) => `${BASE}/fr/foto/${k}-${grande(k)}.webp`
 // Accueil
 {
   const corps = `
-${hero('kawaguchiko-fuji', 'Le mont Fuji au-dessus du lac Kawaguchi', `<span class="etiket">Japon · Tokyo et Kanto · En français</span>
+${hero('iheb-fuji-portada', 'Iheb devant le mont Fuji', `<span class="etiket">Japon · Tokyo et Kanto · En français</span>
 <h1>Guide francophone à Tokyo, visites privées avec Iheb</h1>
 <p class="alt">Tokyo, Kamakura, Yokohama, Nikko, Hakone et le mont Fuji, Nagano et Shizuoka, racontés en français. Et pour les fans d’anime, de culture pop japonaise et de cartes Pokémon, un guide qui connaît le sujet. Le guide est là uniquement pour votre groupe.</p>
 ${contact}`, true)}
 <div class="kap">
+${organizadorIheb('fr')}
 ${ihebOpciones('fr')}
 ${ficheRapide()}
 ${temporadasPortada('fr')}
+</div>${recorridoIheb('fr')}<div class="kap">
+${fujiIheb('fr')}
 <section class="guide" aria-labelledby="votre-guide">
 ${portraitGrand}
 <div>
@@ -1276,6 +1280,7 @@ ${hero(s.kapak, s.ad, `<span class="etiket"><a href="/fr/">Guide francophone</a>
 <ul class="izgara">
 ${s.lieux.map(([nom, texte, k]) => `<li>${cartePhoto(k, nom)}<div class="ki"><h3>${esc(nom)}</h3><p>${esc(texte)}</p></div></li>`).join('\n')}
 </ul>
+${s.yol === 'hakone-mont-fuji' ? fujiIheb('fr', false) : ''}
 <h2>Bon à savoir</h2>
 <p>${esc(s.astuce)}</p>
 ${s.voir ? tarjetasHTML({ t: 'À lire aussi', variante: 'fr', mas: 'Tout voir', enlaces: s.voir.map((y) => { const c = REPONSES.find((r) => r.yol === y); if (!c) throw new Error(`francais: ${s.yol} enlaza a ${y}, que no existe`); return [esc(c.h1), `/fr/${y}/`] }) }) : ''}
