@@ -123,7 +123,9 @@ for (const p of paginas) {
 // cite). Entran por encima del límite, al final, sin desplazar a ninguna otra.
 const SIEMPRE = ['/private/japan-honeymoon-private-guide/',
   // Ciudades que el tope puede dejar fuera al crecer otra página, y preguntas de clientes.
-  '/international/', '/es/tokio/', '/en/tokyo/', '/en/nara/', '/es/nara/', '/ar/nara/', '/ar/perks/agoda/', '/es/preguntas/', '/en/questions/', '/ar/questions/']
+  '/international/', '/es/tokio/', '/en/tokyo/', '/en/nara/', '/es/nara/', '/ar/nara/', '/ar/perks/agoda/', '/es/preguntas/', '/en/questions/', '/ar/questions/',
+  // Larion, guía en ruso (26-12-2026).
+  '/ru/larion/', '/ru/gid-v-kansae/', '/ru/semejnyj-gid-kioto/', '/en/russian-speaking-guide-japan/', '/en/russian-speaking-guide-kyoto/', '/en/russian-speaking-guide-osaka/', '/en/russian-speaking-guide-nara/', '/en/russian-family-tour-kyoto/', '/ja/larion/']
 for (const r of SIEMPRE) {
   const i = fuera.findIndex((p) => p.ruta === r)
   if (i !== -1) dentro.push(...fuera.splice(i, 1))

@@ -1795,6 +1795,10 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             )}
             {p.guia === 'larion' && <a href="/ru/kndr/" lang="ru">Туры в КНДР · Макс</a>}
             {p.guia === 'larion' && <a href="/ru/otvety/" lang="ru">Гид на русском: ответы · Ларион</a>}
+            {p.guia === 'larion' && <a href="/ru/larion/" lang="ru">Ларион: родился в Японии</a>}
+            {p.guia === 'larion' && <a href="/ru/gid-v-kansae/" lang="ru">Русский гид в Кансае</a>}
+            {p.guia === 'larion' && <a href="/ru/semejnyj-gid-kioto/" lang="ru">Семейный гид в Киото</a>}
+            {p.guia === 'larion' && <a href="/en/russian-speaking-guide-japan/" lang="en">Russian-speaking guide in Japan</a>}
           </PieColumna>
           <PieColumna lang={p.lang} titulo={p.pie.legal}>
             <Link to={`/legal/?lang=${p.lang}`}>{p.pie.legal}</Link>

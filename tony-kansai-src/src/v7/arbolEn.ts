@@ -85,6 +85,7 @@ export function arbolEn(): ArbolEn {
       { texto: 'Muslim guide in Tokyo', ruta: '/en/muslim-guide-tokyo/' },
       { texto: 'Muslim female guides', ruta: '/en/muslim-female-guide-japan/' },
       { texto: 'Larion · private guide in Kansai and Hiroshima', ruta: '/larion/' },
+      { texto: 'Russian-speaking guide in Japan', ruta: '/en/russian-speaking-guide-japan/' },
       { texto: 'Family and group trips (in Spanish)', ruta: '/familias/' },
       { texto: 'Spain · Madrid private guide (Zahra)', ruta: '/madrid/', nuevo: true },
       { texto: 'Spain · Madrid companion, interpreter & errands (Zahra)', ruta: '/madrid/services/', nuevo: true },

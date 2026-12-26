@@ -235,7 +235,7 @@ ${equipoFuente}
 ${navHTML({ etiqueta: 'Разделы', abrir: 'Открыть меню', variante: 'kndr', grupos: [
   { t: 'Города', enlaces: OTVETY.filter((x) => x.grupo === 'ciudad').map((x) => [esc(x.corto), ruta(x)]) },
   { t: 'Поездка', enlaces: OTVETY.filter((x) => x.grupo !== 'ciudad').map((x) => [esc(x.corto), ruta(x)]) },
-  { t: 'Ларион', enlaces: [['Все ответы', PREF], ['Ларион: экскурсии и цены', '/ru/'], ['Отзывы гостей', '/ru/otzyv/'], { t: 'Larion (English)', h: '/larion/', lang: 'en', hreflang: 'en' }] },
+  { t: 'Ларион', enlaces: [['Все ответы', PREF], ['Ларион: экскурсии и цены', '/ru/'], ['Кто такой Ларион', '/ru/larion/'], ['Русский гид в Кансае', '/ru/gid-v-kansae/'], ['Семейный гид в Киото', '/ru/semejnyj-gid-kioto/'], ['Отзывы гостей', '/ru/otzyv/'], { t: 'Larion (English)', h: '/larion/', lang: 'en', hreflang: 'en' }] },
 ], cta: { t: `${TG_ICONO} Telegram`, h: TG_URL, aria: `Telegram ${TG_VISIBLE}: ${TG_NOTA}` } })}</div></header>
 <main>
 ${cuerpo}
@@ -301,7 +301,7 @@ ${resenasBloque(o.resenas)}
 // --- Validación: si algo falla, no se escribe nada ---
 const PAGINAS = new Map(TODAS.map((o) => [ruta(o), construir(o)]))
 // Rutas internas fuera de /ru/otvety/ que se pueden enlazar (todas existen en la web).
-const PERMITIDAS = new Set(['/ru/', '/ru/kyoto/', '/ru/osaka/', '/ru/nara/', '/ru/hiroshima/', '/ru/himeji/', '/ru/kyoto-autumn/', '/ru/kyoto-sakura/', '/ru/routes/', '/ru/from-russia/', '/ru/hiking/', '/ru/perks/', '/ru/kndr/', '/ru/otzyv/', '/larion/'])
+const PERMITIDAS = new Set(['/ru/', '/ru/kyoto/', '/ru/osaka/', '/ru/nara/', '/ru/hiroshima/', '/ru/himeji/', '/ru/kyoto-autumn/', '/ru/kyoto-sakura/', '/ru/routes/', '/ru/from-russia/', '/ru/hiking/', '/ru/perks/', '/ru/kndr/', '/ru/otzyv/', '/larion/', '/ru/larion/', '/ru/gid-v-kansae/', '/ru/semejnyj-gid-kioto/'])
 for (const m of equipoHTML({ lang: 'ru', actual: 'larion', variante: 'kndr' }).matchAll(/href="(\/[^"#?]*)/g)) PERMITIDAS.add(m[1])
 const errores = []
 const texto = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ')
@@ -340,3 +340,6 @@ for (const [r, html] of PAGINAS) {
   writeFileSync(join(dir, 'index.html'), html)
 }
 console.log(`russkij: ${PAGINAS.size} páginas en public/ru/otvety/`)
+
+// Piezas de la plantilla que reutiliza larion-extra.mjs (páginas nuevas de Larion, 26-12-2026).
+export { CSS, FOTOS, TG_URL, TG_VISIBLE, TG_ICONO, LARION_FOTO, esc, foto, grande, srcset }
