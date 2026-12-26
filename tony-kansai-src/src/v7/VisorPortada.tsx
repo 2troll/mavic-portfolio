@@ -11,20 +11,20 @@ import './visor-portada.css'
 type Lugar = { nombre: string; foto?: string; alt?: string }
 const LUGARES: Record<string, { elegir: string; fotos: Lugar[] }> = {
   es: { elegir: 'Elegir foto', fotos: [
-    { nombre: 'Himeji' },
+    { nombre: 'Monte Fuji' },
+    { nombre: 'Tokio', foto: 'tokio-noche', alt: 'La torre de Tokio iluminada de noche entre rascacielos' },
     { nombre: 'Kioto', foto: 'kioto', alt: 'Camino de puertas rojas de Fushimi Inari, en Kioto' },
-    { nombre: 'Nara', foto: 'nara', alt: 'Ciervos junto al agua entre arces rojos, en Nara' },
     { nombre: 'Miyajima', foto: 'miyajima', alt: 'La gran puerta roja de Miyajima en el mar' },
   ] },
   en: { elegir: 'Choose a photo', fotos: [
-    { nombre: 'Himeji' },
+    { nombre: 'Mount Fuji' },
+    { nombre: 'Tokyo', foto: 'tokio-noche', alt: 'Tokyo Tower lit up at night among skyscrapers' },
     { nombre: 'Kyoto', foto: 'kioto', alt: 'Paths of red gates at Fushimi Inari, Kyoto' },
-    { nombre: 'Nara', foto: 'nara', alt: 'Deer by the water among red maples in Nara' },
     { nombre: 'Miyajima', foto: 'miyajima', alt: 'The great red gate of Miyajima standing in the sea' },
   ] },
   ar: { elegir: 'اختر صورة', fotos: [
-    { nombre: 'هيميجي' },
-    { nombre: 'نارا', foto: 'nara', alt: 'غزلان قرب الماء بين أشجار القيقب الحمراء في نارا' },
+    { nombre: 'جبل فوجي' },
+    { nombre: 'طوكيو', foto: 'tokio-noche', alt: 'برج طوكيو مضاءً ليلًا بين ناطحات السحاب' },
     { nombre: 'كوبي', foto: 'kobe', alt: 'ميناء كوبي وبرجه الأحمر ليلًا' },
   ] },
 }

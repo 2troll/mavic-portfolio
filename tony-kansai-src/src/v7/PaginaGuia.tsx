@@ -1163,7 +1163,7 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
 /** Final de la portada española: todo lo que no es «reseñas y lo que hay»,
  *  plegado y en el HTML (los enlaces siguen ahí y el JSON-LD FAQPage sigue
  *  respaldado por el texto visible al abrir). */
-const TEMPORADA_KANSAI: Record<string, string> = { es: 'Esta temporada en Kansai', en: 'This season in Kansai' }
+const TEMPORADA_KANSAI: Record<string, string> = { es: 'Esta temporada en Kansai', en: 'This season in Kansai', ar: 'هذا الموسم في كانساي' }
 function MasEs({ p }: { p: Pagina }) {
   const r = p.precioRef
   const ficha = FICHA_RAPIDA[p.lang]
@@ -1229,7 +1229,9 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
   const simple = esEs || enEn
   const filaResenas = useRef<HTMLDivElement>(null)
   // Foto de portada sin «.jpg»: base de sus variantes webp (-600, -900, -1200, -retrato…).
-  const baseHero = p.hero.foto.replace(/\.jpg$/, '')
+  // El Fuji con cerezos (26-12-2026, Tony: «una foto más interesante» que el castillo).
+  const baseHero = '/v7/fotos/fuji-sakura'
+  const altHero = p.lang === 'es' ? 'El monte Fuji nevado y cerezos en flor junto al lago Kawaguchi' : p.lang === 'ar' ? 'جبل فوجي المكسو بالثلج وأزهار الكرز على بحيرة كاواغوتشي' : 'Snow-capped Mount Fuji and cherry blossoms by Lake Kawaguchi'
   const principal = useRef<HTMLElement>(null)
   // Larion (Tony, 7-12-2026): menú único (☰) con las partes de la página y los enlaces del pie,
   // y el pie presentado como créditos de película. Nada se esconde: Google y las IA leen igual.
@@ -1432,7 +1434,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             musulmanes={MUSULMANES[p.lang]}
             visor={(
               <VisorPortada lang={p.lang}>
-                <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="(min-width: 901px) 620px, 100vw" src={`${baseHero}.webp`} alt={p.hero.fotoAlt ?? p.hero.titulo} width={1800} height={1200} {...{ fetchpriority: 'high' }} />
+                <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="(min-width: 901px) 620px, 100vw" src={`${baseHero}.webp`} alt={altHero} width={1800} height={1206} {...{ fetchpriority: 'high' }} />
               </VisorPortada>
             )}
             resenas={seccionResenas}

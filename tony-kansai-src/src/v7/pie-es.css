@@ -141,3 +141,37 @@ html[lang="es"]:has(.pie-es) section.eq.eq-react .eq-guias > summary { font-size
 .pie-es .pie-es-creditos > summary { font-size: 13.5px; font-weight: 400; color: var(--pe-tenue); }
 .pie-es .pie-es-creditos > summary::after { color: inherit; font: inherit; position: static; transform: none; border: 0; width: auto; height: auto; background: none; }
 .pie-es .pie-es-col > summary::after { position: static; background: none; color: inherit; }
+
+/* ── 26-12-2026: pie compacto (Tony: «mucho menos scroll») ── mismos enlaces, menos
+   alto: marca y foto en una línea, ramas de dos en dos y línea final junta. */
+.pie-es.pie-es { padding: 20px 0 6px; }
+.pie-es .pie-es-cabeza { padding-bottom: 8px; gap: 2px 20px; }
+.pie-es .pie-es-foto img { width: 44px; height: 44px; }
+.pie-es .pie-es-primeros { padding: 0; }
+.pie-es .pie-es-primeros a { min-height: 44px; font-size: 16px; }
+.pie-es .pie-es-base { margin-top: 6px; padding-top: 2px; gap: 0 20px; font-size: 13px; }
+@media (min-width: 721px) {
+  .pie-es .pie-es-cols { gap: 18px 32px; padding: 18px 0 0; }
+  .pie-es .pie-es-col > summary { margin-bottom: 4px; }
+  .pie-es .pie-es-col a, .pie-es .pie-es-mas > summary { min-height: 30px; }
+}
+@media (max-width: 720px) {
+  .pie-es .pie-es-cabeza { justify-content: space-between; }
+  .pie-es .pie-es-foto { font-size: 14px; }
+  .pie-es .pie-es-lema { order: 3; flex-basis: 100%; font-size: 14px; line-height: 1.4; }
+  .pie-es .pie-es-contacto { order: 4; }
+  .pie-es .pie-es-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .pie-es .pie-es-col > summary { min-height: 46px; font-size: 15px; line-height: 1.25; }
+  .pie-es .pie-es-col[open] { grid-column: 1 / -1; }
+  .pie-es .pie-es-copy { padding: 0 0 4px; }
+}
+html[lang="es"]:has(.pie-es) section.eq.eq-react:not(#x) { padding-top: 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+@media (max-width: 860px) { html[lang="es"]:has(.pie-es):has(.v7-cookies) section.eq.eq-react:not(#x) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
+@media (max-width: 720px) {
+  .pie-es .pie-es-base { gap: 0 18px; justify-content: space-between; }
+  .pie-es .pie-es-base > :is(nav, details):not([open]) { flex: 0 0 auto; }
+  .pie-es .pie-es-idiomas { order: 1; }
+  .pie-es .pie-es-creditos { order: 2; }
+  .pie-es .pie-es-base > nav:not(.pie-es-idiomas) { order: 3; flex-basis: 100%; justify-content: space-between; }
+  .pie-es .pie-es-copy { order: 10; }
+}

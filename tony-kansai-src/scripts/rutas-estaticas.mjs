@@ -36,7 +36,7 @@ try {
 // llevan el castillo de Himeji con cerezos (v7/fotos/portada*), con un recorte
 // vertical propio en escritorio: se precargan las dos con su media (ver abajo).
 // /ar/ y el castillo de Himeji en /en/ (fuera los torii rojos de Fushimi).
-const PRECARGA = { es: '/v7/fotos/portada', en: '/v7/fotos/portada', ar: '/v7/fotos/portada', ru: '/v7/fotos/miyajima', larion: '/v7/fotos/miyajima' }
+const PRECARGA = { es: '/v7/fotos/fuji-sakura', en: '/v7/fotos/fuji-sakura', ar: '/v7/fotos/fuji-sakura', ru: '/v7/fotos/miyajima', larion: '/v7/fotos/miyajima' }
 // Portada troncal: <picture> con recorte vertical en escritorio (= PaginaGuia.tsx).
 const TRONCAL = new Set(['es', 'en', 'ar'])
 // = campo «portada» de src/v8/ciudades.ts (o su zonas[0]): la foto que pinta la portada de la ciudad.
@@ -159,7 +159,8 @@ for (const ruta of rutas) {
   // imagesizes igual que el sizes del <img>: si no, en escritorio se precarga la
   // de 1800 px y luego se pinta la de 900 (dos descargas).
   if (foto && TRONCAL.has(ruta)) {
-    html = html.replace('</head>', `  <link rel="preload" as="image" media="(max-width: 900px)" href="${foto}.webp" imagesrcset="${foto}-600.webp 600w, ${foto}-900.webp 900w, ${foto}-1200.webp 1200w, ${foto}.webp 1800w" imagesizes="100vw" fetchpriority="high" />\n  <link rel="preload" as="image" media="(min-width: 901px)" href="${foto}-retrato.webp" imagesrcset="${foto}-retrato-900.webp 720w, ${foto}-retrato.webp 1440w" imagesizes="50vw" fetchpriority="high" />\n  </head>`)
+    // Mismo srcset y sizes que el <img> del visor en móvil y en ordenador: una sola descarga.
+    html = html.replace('</head>', `  <link rel="preload" as="image" href="${foto}.webp" imagesrcset="${foto}-600.webp 600w, ${foto}-900.webp 900w, ${foto}-1200.webp 1200w, ${foto}.webp 1800w" imagesizes="(min-width: 901px) 620px, 100vw" fetchpriority="high" />\n  </head>`)
   } else if (foto) {
     html = html.replace('</head>', `  <link rel="preload" as="image" href="${foto}.webp" imagesrcset="${foto}-600.webp 600w, ${foto}-900.webp 900w, ${foto}.webp 1800w" imagesizes="${PRECARGA[ruta] ? '(max-width: 900px) 70vw, 50vw' : '100vw'}" fetchpriority="high" />\n  </head>`)
   }

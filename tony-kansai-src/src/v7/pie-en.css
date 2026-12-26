@@ -141,3 +141,37 @@ html[lang="en"]:has(.pie-en) section.eq.eq-react .eq-guias > summary { font-size
 /* The column titles keep their spaced capitals over the reset above. */
 .pie-en.pie-en .pie-en-col > summary { letter-spacing: .16em; text-transform: uppercase; font-size: 13px; color: var(--pn-vino); }
 .pie-en .pie-en-primeros a { font-weight: 500; }
+
+/* ── 26-12-2026: pie compacto (Tony: «mucho menos scroll») ── mismos enlaces, menos
+   alto: marca y foto en una línea, ramas de dos en dos y línea final junta. */
+.pie-en.pie-en { padding: 20px 0 6px; }
+.pie-en .pie-en-cabeza { padding-bottom: 8px; gap: 2px 20px; }
+.pie-en .pie-en-foto img { width: 44px; height: 44px; }
+.pie-en .pie-en-primeros { padding: 0; }
+.pie-en .pie-en-primeros a { min-height: 44px; font-size: 16px; }
+.pie-en .pie-en-base { margin-top: 6px; padding-top: 2px; gap: 0 20px; font-size: 13px; }
+@media (min-width: 721px) {
+  .pie-en .pie-en-cols { gap: 18px 32px; padding: 18px 0 0; }
+  .pie-en .pie-en-col > summary { margin-bottom: 4px; }
+  .pie-en .pie-en-col a, .pie-en .pie-en-mas > summary { min-height: 30px; }
+}
+@media (max-width: 720px) {
+  .pie-en .pie-en-cabeza { justify-content: space-between; }
+  .pie-en .pie-en-foto { font-size: 14px; }
+  .pie-en .pie-en-lema { order: 3; flex-basis: 100%; font-size: 14px; line-height: 1.4; }
+  .pie-en .pie-en-contacto { order: 4; }
+  .pie-en .pie-en-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .pie-en .pie-en-col > summary { min-height: 46px; font-size: 15px; line-height: 1.25; }
+  .pie-en .pie-en-col[open] { grid-column: 1 / -1; }
+  .pie-en .pie-en-copy { padding: 0 0 4px; }
+}
+html[lang="en"]:has(.pie-en) section.eq.eq-react:not(#x) { padding-top: 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+@media (max-width: 860px) { html[lang="en"]:has(.pie-en):has(.v7-cookies) section.eq.eq-react:not(#x) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
+@media (max-width: 720px) {
+  .pie-en .pie-en-base { gap: 0 18px; justify-content: space-between; }
+  .pie-en .pie-en-base > :is(nav, details):not([open]) { flex: 0 0 auto; }
+  .pie-en .pie-en-idiomas { order: 1; }
+  .pie-en .pie-en-creditos { order: 2; }
+  .pie-en .pie-en-base > nav:not(.pie-en-idiomas) { order: 3; flex-basis: 100%; justify-content: space-between; }
+  .pie-en .pie-en-copy { order: 10; }
+}

@@ -27,7 +27,7 @@ const SITIOS: { kanji: string; nombre: Tres; foto: string; fotoAr?: string; ruta
   { kanji: '奈良', nombre: t('Nara', 'Nara', 'نارا'), foto: '/v8/zonas/nara-parque', ruta: enCiudad('nara'), tramo: 'medio' },
   { kanji: '姫路', nombre: t('Himeji', 'Himeji', 'هيميجي'), foto: '/v8/zonas/himeji-castillo', ruta: enCiudad('himeji'), tramo: 'completo' },
   { kanji: '広島', nombre: t('Hiroshima y Miyajima', 'Hiroshima and Miyajima', 'هيروشيما ومياجيما'), foto: '/v8/zonas/hiroshima-miyajima', fotoAr: '/v8/zonas/hiroshima-cupula', ruta: enCiudad('hiroshima'), tramo: 'lejos' },
-  { kanji: '東京', nombre: t('Tokio', 'Tokyo', 'طوكيو'), foto: '/v7/fotos/tokio', ruta: t('/es/rutas/', '/en/routes/', '/ar/tokyo/'), dato: t('Rutas hora a hora', 'Hour-by-hour routes', 'مرشد بالعربية') },
+  { kanji: '東京', nombre: t('Tokio', 'Tokyo', 'طوكيو'), foto: '/v7/fotos/tokio-noche', ruta: t('/es/tokio/', '/en/tokyo/', '/ar/tokyo/'), dato: t('Hakone y Kanazawa', 'Hakone, Kanazawa', 'مرشد بالعربية') },
   { kanji: '富士', nombre: t('Monte Fuji', 'Mount Fuji', 'جبل فوجي'), foto: '/v7/fotos/fuji', ruta: enCiudad('fuji'), dato: t('Subida con guía', 'Guided climb', 'صعود مع مرشد') },
   { kanji: '山', nombre: t('Montaña', 'Hiking', 'الجبال'), foto: '/v8/zonas/lejos-kumano', fotoAr: '/v8/zonas/nara-yoshino', ruta: t('/es/montana/', '/en/hiking/', '/ar/hiking/'), dato: t('18 rutas con guía', '18 guided routes', '18 مساراً مع مرشد') },
 ]

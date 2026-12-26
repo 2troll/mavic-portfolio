@@ -121,3 +121,81 @@ html .v7.v7-simple .pt .pt-form { background: none; border: 0; box-shadow: none;
 }
 /* El índice de la foto también se toca con el dedo. */
 @media (max-width: 900px) { .v7-simple .pt .pt-visor button { min-height: 40px; } }
+
+/* ── 26-12-2026: sakura pastel y menos desplazamiento (Tony: «mucho menos scroll») ──
+   Fondo rosa muy claro, piezas en rosa pastel y tarjetas blancas; el texto rosa
+   hondo (--sakura-tinta) sigue pasando de 4,5:1 sobre los dos. */
+html .v7.v7-troncal.v7-simple { --pt-rosa: #fbe3ea; background: #fff8fa; }
+.v7-simple .pt .pt-puertas a { background: #fff; border: 1px solid #f3cfda; }
+.v7-simple .pt .pt-tarjeta { border-color: #f3cfda; }
+.v7-simple .pt .v7-visor-i button { background: #fff; }
+.v7-simple .pt .pt-precios { gap: 0; padding: 4px 18px; border-radius: var(--pt-radio); background: var(--pt-rosa); }
+.v7-simple .pt .pt-precios li { padding: 11px 0; border-radius: 0; background: none; }
+.v7-simple .pt .pt-precios li + li { border-top: 1px solid #f0c4d1; }
+@media (min-width: 760px) {
+  .v7-simple .pt .pt-precios { padding: 18px 0; }
+  .v7-simple .pt .pt-precios li { padding: 0 24px; }
+  .v7-simple .pt .pt-precios li + li { border-top: 0; border-inline-start: 1px solid #f0c4d1; }
+  .v7-simple .pt .pt-bloque { padding-top: 40px; }
+}
+@media (max-width: 759px) {
+  html .v7.v7-troncal.v7-simple .pt { padding-top: 64px; }
+  .v7-simple .pt .pt-heroe { gap: 14px; padding: 10px 0 0; }
+  .v7-simple .pt .pt-quien { margin-bottom: 14px; gap: 14px; }
+  .v7-simple .pt .pt-foto, .v7-simple .pt .pt-foto img { width: 84px; }
+  .v7-simple .pt .pt-foto img { height: 84px; }
+  .v7-simple .pt .pt-nota { margin-top: 6px; }
+  .v7-simple .pt .v7-visor::before { padding-top: 72%; }
+  .v7-simple .pt .pt-bloque { padding-top: 26px; }
+  html .v7.v7-simple .pt :is(.pt-bloque, #resenas, #contacto) h2 { font-size: 1.6rem; margin-bottom: 12px; }
+  .v7-simple .pt .pt-cab { margin-bottom: 12px; }
+  .v7-simple .pt .pt-tarjetas { gap: 10px; }
+  .v7-simple .pt .pt-marco::before { padding-top: 56%; }
+  html .v7.v7-simple .pt .pt-tarjeta h3 { margin: 8px 12px 0; font-size: 1.0625rem; }
+  .v7-simple .pt .pt-tarjeta p { margin: 0 12px 9px; font-size: .9375rem; line-height: 1.35; }
+  .v7-simple .pt .pt-puertas { margin-top: 10px; gap: 8px; }
+  .v7-simple .pt .pt-puertas a { min-height: 46px; padding: 6px 14px; }
+  .v7-simple .pt .pt-letra { margin-top: 8px; font-size: .9375rem; }
+  html .v7.v7-troncal.v7-simple .pt #resenas { margin-top: 28px; }
+  html .v7.v7-troncal.v7-simple .pt #resenas :is(.v7-resena-foto, .v7-resena-sinfoto):not(#x) { height: 130px; max-height: 130px; aspect-ratio: auto; }
+  html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { margin-top: 28px; padding: 18px 16px; }
+  .v7-simple .pt .pt-form .v7-campos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .v7-simple .pt .pt-form .v7-campos > :first-child { grid-column: 1 / -1; }
+  .v7-simple .pt .pt-form :is(input, select) { min-height: 46px; min-width: 0; }
+  .v7-simple .pt .pt-form > .v7-boton { min-height: 50px; }
+  .v7-simple .pt .pt-mas { padding-bottom: 24px; }
+}
+html .v7.v7-simple .pt .pt-mas > :is(details, .v7-plegado):not(#x) { margin-block: 0; }
+.v7-simple .pt .pt-mas .pt-todas { margin: 12px 0; }
+@media (max-width: 759px) {
+  html .v7.v7-simple .pt .pt-heroe h1 { font-size: clamp(2rem, 9.4vw, 2.6rem); margin-bottom: 10px; }
+  .v7-simple .pt .pt-cab { flex-wrap: nowrap; }
+  .v7-simple .pt .pt-cab .pt-pildora { padding: 8px 14px; font-size: .9375rem; text-align: center; }
+  html .v7.v7-troncal.v7-simple .pt #resenas :is(.v7-resena-foto, .v7-resena-sinfoto):not(#x) { height: 110px; max-height: 110px; }
+  html .v7.v7-troncal.v7-simple .pt #resenas .v7-resena-recorte:not(.abierto):not(#x) blockquote { -webkit-line-clamp: 5; line-clamp: 5; }
+  html .v7.v7-troncal.v7-simple .pt #resenas .rs-resumen:not(#x) { margin-bottom: 12px; }
+  html .v7.v7-troncal.v7-simple .pt #contacto .v7-entradilla:not(#x) { font-size: 1rem; line-height: 1.45; margin: 0 0 12px; }
+}
+
+/* Pie árabe de la portada, igual de compacto. */
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie:not(#x) { margin-top: 12px; padding-top: 20px; padding-bottom: 14px; }
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-creditos:not(#x) { margin-top: 10px; }
+html[lang="ar"]:has(.v7-simple) section.eq.eq-react:not(#x) { padding-top: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+html[lang="ar"]:has(.v7-simple):has(.v7-cookies) section.eq.eq-react:not(#x) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+@media (max-width: 720px) {
+  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila:not(#x) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > :is(div:first-child, details[open]):not(#x) { grid-column: 1 / -1; }
+}
+
+/* Móvil: nombre y precio sobre la foto, con velo oscuro para que se lean. */
+@media (max-width: 759px) {
+  .v7-simple .pt .pt-tarjeta { position: relative; border: 0; background: #1e2a36; }
+  .v7-simple .pt .pt-marco::before { padding-top: 74%; }
+  .v7-simple .pt .pt-marco::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(to top, rgba(20, 14, 24, .88) 0%, rgba(20, 14, 24, .66) 42%, rgba(20, 14, 24, 0) 74%); }
+  .v7-simple .pt .pt-kanji { top: 8px; bottom: auto; z-index: 1; font-size: .8125rem; }
+  html .v7.v7-simple .pt .pt-tarjeta h3 { position: absolute; bottom: 28px; left: 0; right: 0; margin: 0 12px; color: #fff; }
+  .v7-simple .pt .pt-tarjeta p { position: absolute; bottom: 8px; left: 0; right: 0; margin: 0 12px; color: #fff; }
+  .v7-simple .pt .pt-tarjeta b { color: #fff; }
+}
+/* También en árabe, donde quedaba sin fondo. */
+.v7-simple .pt .pt-marco .pt-kanji:not(#x) { background: var(--sakura-tinta); color: #fff; }

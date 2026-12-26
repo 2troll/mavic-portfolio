@@ -151,6 +151,9 @@ const YEN = { medio: 38000, completo: 58000, lejos: 70000 }
  *  etiqueta para /en/, /ar/ y /ru/: un pie en español en la página rusa delata
  *  una traducción a medias. Quien pinta el pie elige `tr[lang] ?? foto`. */
 export const CREDITOS = [
+  // 26-12-2026: portada nueva de /es/, /en/ y /ar/ (VisorPortada) y tarjeta de Tokio.
+  { foto: 'Monte Fuji con cerezos, lago Kawaguchi', tr: { en: 'Mount Fuji with cherry blossoms, Lake Kawaguchi', ar: 'جبل فوجي وأزهار الكرز، بحيرة كاواغوتشي', ru: 'Гора Фудзи и сакура, озеро Кавагути' }, autor: 'Midori', licencia: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG' },
+  { foto: 'Tokio de noche: torre de Tokio', tr: { en: 'Tokyo at night: Tokyo Tower', ar: 'طوكيو ليلًا: برج طوكيو', ru: 'Ночной Токио: Токийская башня' }, autor: 'David Kernan', licencia: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg' },
   { foto: 'Kioto: Fushimi Inari', tr: { en: 'Kyoto: Fushimi Inari', ar: 'كيوتو: فوشيمي إيناري', ru: 'Киото: Фусими Инари' }, autor: 'Basile Morin', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg' },
   { foto: 'Osaka: castillo', tr: { en: 'Osaka: the castle', ar: 'أوساكا: القلعة', ru: 'Осака: замок' }, autor: 'Dick Thomas Johnson', licencia: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Osaka_Castle_2022-04-23.jpg' },
   { foto: 'Nara: ciervos', tr: { en: 'Nara: deer', ar: 'نارا: الغزلان', ru: 'Нара: олени' }, autor: 'Marek Ślusarczyk (Tupungato)', licencia: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:003_Nara_deer_in_Japan_-_deer_of_Nara_Park_under_autumn_leaves.jpg' },
@@ -344,7 +347,7 @@ const es: Pagina = {
     ],
     otras: [
       { texto: '¿Viajas en familia o en grupo? Organizamos el viaje entero por todo Japón', ruta: '/familias/' },
-      { texto: '¿Tokio, el monte Fuji o varios días? Mira las rutas', ruta: '/es/rutas/' },
+      { texto: 'Rutas por Japón, hora a hora', ruta: '/es/rutas/' },
     ],
     preguntar: '¿Dudas? Pregúntanos por WhatsApp',
   },
@@ -530,7 +533,7 @@ const en: Pagina = {
     ],
     otras: [
       { texto: 'Tokyo, anime and pop culture', ruta: '/en/tokyo-anime-guide/' },
-      { texto: 'Tokyo, Mount Fuji or several days: see the routes', ruta: '/en/routes/' },
+      { texto: 'Routes around Japan, hour by hour', ruta: '/en/routes/' },
     ],
     preguntar: 'Questions? Ask us on WhatsApp',
   },
