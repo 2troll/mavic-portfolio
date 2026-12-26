@@ -133,7 +133,8 @@ const marca = (a) => a.nombre.replace(/\s*\(.*\)\s*$/, '')
 const dto = (a) => (a.descuento && cuponDe(a) ? (a.descuento.startsWith('−') ? a.descuento : `−${a.descuento}`) : '')
 
 // Fotos de las rutas por ciudad (créditos de contenido.ts: CC BY / BY-SA obligan a citarlos).
-const FOTO_RUTA = { kioto: 0, osaka: 1, nara: 2, kobe: 3, himeji: 4 }
+// Por nombre y no por posición: al añadir un crédito a la lista se cruzaban los autores.
+const FOTO_RUTA = { kioto: 'Kioto: Fushimi Inari', osaka: 'Osaka: castillo', nara: 'Nara: ciervos', kobe: 'Kobe: puerto', himeji: 'Himeji: castillo' }
 
 const T = {
   es: {
@@ -377,7 +378,7 @@ function pagina(lang) {
   const ciudadesHTML = `<ul class="cd">${RUTAS_TONY.map((id) => {
     const tx = TEXTOS[lang][id]
     const meta = META[id]
-    const cr = CREDITOS[FOTO_RUTA[id]]
+    const cr = CREDITOS.find((c) => c.foto === FOTO_RUTA[id])
     if (!tx || !meta || !cr) throw new Error(`precios: faltan datos de la ruta «${id}» (${lang})`)
     const opciones = tx.opciones.map((o, i) => {
       const tramo = meta.tramos[i]
