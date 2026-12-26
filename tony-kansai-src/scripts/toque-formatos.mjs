@@ -19,9 +19,13 @@ const CORTES = {
   barras: [72, 32, 'M0 0H72V14H66V26H58V8H50V32H42V18H34V28H26V10H18V24H10V16H0Z'],
   bloques: [180, 26, 'M0 0H180V10H150V26H112V6H84V18H46V12H22V22H0Z'],
   iznik: [44, 26, 'M0 0H44C44 12 30 13 22 26 14 13 0 12 0 0Z'],
+  peldanos: [1, 1, '', 1],
   cinta: [28, 14, 'M0 0H28V14L14 4 0 14Z'],
 }
+// La portada de Tony: foto en escalera (el 2.º diseño del reel), una para el móvil y otra para el ordenador.
+const PELD = [svg(390, 234, 'M116 0H390V210Q390 234 366 234H24Q0 234 0 210V100Q0 82 18 82H34Q50 82 50 66V59Q50 41 68 41H82Q98 41 98 25V18Q98 0 116 0Z', 1), svg(600, 520, 'M196 0H576Q600 0 600 24V496Q600 520 576 520H24Q0 520 0 496V214Q0 190 24 190H62Q86 190 86 166V119Q86 95 110 95H148Q172 95 172 71V24Q172 0 196 0Z', 1)]
 export function cssCorte(sel, corte, plano) {
+  if (corte === 'peldanos') { const m = (u) => `${sel}{border-radius:0!important;-webkit-mask:${u} 0 0/100% 100% no-repeat;mask:${u} 0 0/100% 100% no-repeat}`; return `${m(PELD[0])}@media (min-width:900px){${m(PELD[1])}}` }
   const [w, h, d, estira] = CORTES[corte]
   const m = `${svg(w, h, d, estira)} bottom/${estira ? '100%' : `${w}px`} ${h}px ${estira ? 'no-repeat' : 'repeat-x'},linear-gradient(#000 0 0) top/100% calc(100% - ${h - 1}px) no-repeat`
   // plano: portadas sin foto ni color. Se les da un fondo suave del tono de su letra y sitio para el corte.
@@ -40,7 +44,7 @@ const BASE = 'a,button,[role=button],summary{-webkit-tap-highlight-color:transpa
 
 // familia: [efecto, paso, [selector, corte, plano?]…]
 export const FAMILIAS = {
-  tony: ['petalos', 'sube', ['.v7-visor,.v8-portada-foto', 'tejas']],
+  tony: ['petalos', 'sube', ['.v7-visor,.v8-portada-foto', 'peldanos']],
   iheb: ['confeti', 'zoom'], francais: ['confeti', 'zoom'],
   'guias-musulmanas': ['onda', 'sube', ['.heroe .foto', 'arco']],
   empleo: ['sello', 'telon', ['main>.heroe', 'cinta']],
@@ -79,9 +83,10 @@ export const FAMILIAS = {
   turkce: ['abanico', 'iris', ['.giris .foto img', 'iznik'], ['main>.kahraman', 'iznik', 'pad']],
   international: ['petalos', 'zoom'],
 }
+import { REEL } from './estilos-familias.mjs'
 export function cabezaToque(familia, src = '/toque/toque.js') {
-  const [efecto, paso, ...cortes] = FAMILIAS[familia]
-  // Los puntos del visor de Tony suben para no pisar el corte.
-  const css = (familia === 'tony' ? '.v7-visor-i{margin-bottom:18px}' : '') + BASE + cssPaso(paso) + cortes.map(([s, c, p]) => cssCorte(s, c, p === 'plano') + (p === 'pad' ? `${s}{border-bottom:${CORTES[c][1]}px solid transparent}` : '')).join('')
+  // Las que llevan un diseño del reel no necesitan el corte de abajo.
+  const [efecto, paso, ...todos] = FAMILIAS[familia], cortes = REEL[familia] ? [] : todos
+  const css = '' + BASE + cssPaso(paso) + cortes.map(([s, c, p]) => cssCorte(s, c, p === 'plano') + (p === 'pad' ? `${s}{border-bottom:${CORTES[c][1]}px solid transparent}` : '')).join('')
   return `<style data-toque="${familia}">${css}</style>\n<script src="${src}" data-e="${efecto}" defer></script>\n`
 }
