@@ -84,9 +84,11 @@ export const FAMILIAS = {
   international: ['petalos', 'zoom'],
 }
 import { REEL } from './estilos-familias.mjs'
+// Apertura de la portada (skill scroll-zoom): la foto nace recortada y se abre una sola vez.
+const ABRE = '@media (prefers-reduced-motion:no-preference){.rl-foto,.escena-m{animation:foto-abre 1.1s cubic-bezier(.2,.8,.1,1) backwards}}@keyframes foto-abre{from{clip-path:inset(16% 20% round 28px)}to{clip-path:inset(0 round 0px)}}'
 export function cabezaToque(familia, src = '/toque/toque.js') {
   // Las que llevan un diseño del reel no necesitan el corte de abajo.
   const [efecto, paso, ...todos] = FAMILIAS[familia], cortes = REEL[familia] ? [] : todos
-  const css = '' + BASE + cssPaso(paso) + cortes.map(([s, c, p]) => cssCorte(s, c, p === 'plano') + (p === 'pad' ? `${s}{border-bottom:${CORTES[c][1]}px solid transparent}` : '')).join('')
-  return `<style data-toque="${familia}">${css}</style>\n<script src="${src}" data-e="${efecto}" defer></script>\n`
+  const css = '' + BASE + ABRE + cssPaso(paso) + cortes.map(([s, c, p]) => cssCorte(s, c, p === 'plano') + (p === 'pad' ? `${s}{border-bottom:${CORTES[c][1]}px solid transparent}` : '')).join('')
+  return `<style data-toque="${familia}">${css}</style>\n<script src="${src}" data-e="${efecto}" defer></script>\n<script src="/toque/skills.js" defer></script>\n`
 }
