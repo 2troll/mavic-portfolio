@@ -77,7 +77,8 @@ cambia('const l={},u=[];Object.entries(e).forEach(([h,d])=>{l[h]=[],d.forEach(',
        'const l={},u=[],Q=[],K=["initial","intro","2305"];Object.entries(e).sort(([h],[d])=>(h==="final")-(d==="final")).forEach(([h,d])=>{l[h]=[];'
        'if(TACTIL&&!K.includes(h)){Q.push([h,d]);return}d.forEach(')
 cambia('await Promise.all(u),a(l)}catch(h){c(h)}',
-       'await Promise.all(u),a(l);for(const[h,d]of Q){const v=await Promise.all(d.map(p=>new Promise(x=>PS.load(p,g=>{g.name=h,x(g)},void 0,()=>x(null)))));'
+       # el resto espera a «Empezar»: con mala cobertura competía con el modelo y retrasaba el arranque
+       'await Promise.all(u),a(l);Q.length&&await new Promise(x=>{const n=Date.now(),t=setInterval(()=>{(document.querySelector(".preloader--no-background")||Date.now()-n>9e4)&&(clearInterval(t),x())},200)});for(const[h,d]of Q){const v=await Promise.all(d.map(p=>new Promise(x=>PS.load(p,g=>{g.name=h,x(g)},void 0,()=>x(null)))));'
        'if(v.every(Boolean)){l[h]=v;window.dispatchEvent(new CustomEvent("fondo-listo",{detail:{id:h}}))}}}catch(h){c(h)}')
 cambia('const b=X(m);b&&ae(b),Rt();', 'const b=X(m);window.__fondo=m,b&&b[0]&&ae(b),Rt();')
 cambia('y.generateMipmaps=!1,x.initTexture(y)});',

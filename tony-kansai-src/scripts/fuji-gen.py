@@ -589,8 +589,27 @@ def _v(n):
     import hashlib
     return n + '?v=' + hashlib.md5((MOVIL.A / n).read_bytes()).hexdigest()[:8]
 
+# Teléfono tumbado: heredaba el diseño de ordenador y en 340 px de alto los precios salían amontonados.
+# Se reutilizan la barra y el panel de vertical; solo lo de abajo es propio.
+def tumbado(h):
+    ini = '<style>.tk-pill,.tk-pr{display:none}@media (aspect-ratio <= 1){'
+    if h.count(ini) != 1: raise SystemExit('panel de precios')
+    panel = h.split(ini)[1].split('}</style>')[0]
+    lineas = MOVIL_CSS.split('\n')[1:]
+    barra_css = [l for l in lineas if '.tk-' in l or '.rsv-fm' in l or 'div[role=region]' in l or l.startswith('@keyframes')]
+    barra_css = [l for l in barra_css if not l.startswith('}')]
+    propio = """html body .tk-bar{padding:3px max(8px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));grid-template-columns:110px minmax(0,340px) 110px;justify-content:center}
+html body .tk-mv{flex-direction:row;gap:6px;min-height:44px}
+html body .tk-pista{bottom:calc(58px + env(safe-area-inset-bottom))}
+html body .info__kick{display:none}html body .tk-pr .rsv-top{max-width:none}
+html body .tk-ficha{display:none}
+html body .controls{bottom:calc(62px + env(safe-area-inset-bottom))}
+html body .final{padding-bottom:calc(60px + env(safe-area-inset-bottom))}"""
+    return ('<style>@media (min-aspect-ratio:1001/1000) and (max-height:500px) and (pointer:coarse){' + panel + '}\n'
+            + '@media (min-aspect-ratio:1001/1000) and (max-height:500px) and (pointer:coarse){' + '\n'.join(barra_css) + '\n' + propio + '}</style>')
+
 def movil(h):
-    for v, n in (('index.njk-AKgIp9hH.js', _v('index-movil.js')), ('index-jTsPUP7Y.css', _v('index-movil.css')), ('</body>', MOVIL_CSS + MOVIL_JS + '</body>')):
+    for v, n in (('index.njk-AKgIp9hH.js', _v('index-movil.js')), ('index-jTsPUP7Y.css', _v('index-movil.css')), ('</body>', MOVIL_CSS + tumbado(h) + MOVIL_JS + '</body>')):
         if h.count(v) != 1: raise SystemExit(f'esperaba 1 y hay {h.count(v)}: {v}')
         h = h.replace(v, n)
     return h
