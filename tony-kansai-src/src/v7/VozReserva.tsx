@@ -172,6 +172,15 @@ function elegirVoz(bcp: string): SpeechSynthesisVoice | undefined {
   return voces.find((v) => v.lang.replace('_', '-') === bcp) ?? voces.find((v) => v.lang.toLowerCase().startsWith(base))
 }
 
+// En el móvil la burbuja ocupa media pantalla: si hay un botón de WhatsApp a la vista,
+// lo taparía justo cuando alguien iba a escribir (visto en Clarity el 26-12-2026).
+const esMovil = () => window.innerWidth <= 900
+const taparia = () => esMovil() && Array.from(document.querySelectorAll('a[href*="wa.me"]')).some((a) => {
+  if (a.closest('.v7-barra-movil')) return false
+  const c = a.getBoundingClientRect()
+  return c.height > 0 && c.bottom > 0 && c.top < window.innerHeight
+})
+
 export default function VozReserva() {
   const { lang } = useLanguage()
   const { pathname } = useLocation()
@@ -212,7 +221,7 @@ export default function VozReserva() {
     const id = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return
       activo += 1000
-      if (activo < espera) return
+      if (activo < espera || taparia()) return
       window.clearInterval(id)
       try { sessionStorage.setItem(CLAVE_SESION, '1') } catch { /* nada */ }
       setMensaje(txRef.current.broma)
@@ -290,7 +299,7 @@ export default function VozReserva() {
       aria-live="polite"
       dir={rtl ? 'rtl' : 'ltr'}
       style={{
-        position: 'fixed', bottom: 20, [rtl ? 'right' : 'left']: 20, zIndex: 60,
+        position: 'fixed', bottom: esMovil() ? 'calc(88px + env(safe-area-inset-bottom, 0px))' : 20, [rtl ? 'right' : 'left']: 20, zIndex: 60,
         maxWidth: 'min(360px, calc(100vw - 100px))', background: '#fff', color: '#2b2118',
         border: '1px solid #e7dccb', borderRadius: 16, padding: '14px 16px 12px',
         boxShadow: '0 10px 30px rgba(0,0,0,.18)', fontSize: 16, lineHeight: 1.45,

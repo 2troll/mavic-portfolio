@@ -3,7 +3,8 @@
 // Animaciones con framer-motion (la librería ya compartida del sitio), nunca a mano.
 
 import { useEffect, useRef, useState } from 'react'
-import { LazyMotion, domMax, m as motion, AnimatePresence, animate, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { LazyMotion, domMax, m as motion, AnimatePresence, animate, useInView, useScroll, useTransform } from 'framer-motion'
+import { useQuieto } from './quieto'
 import { MONTES, KANJI, CIMA } from './datosMontana'
 import type { MonteId } from './datosMontana'
 import { MAPA, PERFIL, CREDITOS, CIUDADES, MESES, NIVEL, proyecta } from './datosExpedicion'
@@ -20,7 +21,7 @@ const foto = (id: MonteId | 'portada', ancho: 800 | 1600 = 1600) => `/v7/expedic
 export function Cuenta({ valor, lang }: { valor: number; lang: Lengua }) {
   const ref = useRef<HTMLSpanElement>(null)
   const visto = useInView(ref, { once: true })
-  const quieto = useReducedMotion()
+  const quieto = useQuieto()
   const fmt = (n: number) => Math.round(n).toLocaleString(lang === 'ar' ? 'ar-EG' : lang)
   useEffect(() => {
     if (!visto || !ref.current) return
@@ -28,7 +29,7 @@ export function Cuenta({ valor, lang }: { valor: number; lang: Lengua }) {
     const c = animate(0, valor, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { if (ref.current) ref.current.textContent = fmt(v) } })
     return () => c.stop()
   }, [visto, valor, quieto]) // eslint-disable-line react-hooks/exhaustive-deps
-  return <span ref={ref}>{fmt(quieto ? valor : 0)}</span>
+  return <span ref={ref}>{fmt(valor)}</span>
 }
 
 export function Credito({ id, t }: { id: MonteId | 'portada'; t: TextosExpedicion }) {
@@ -145,7 +146,7 @@ interface PropsAtlas {
 
 export function Atlas({ t, lang, nombre, sub, grado, precio, wa, onVer3d }: PropsAtlas) {
   const [sel, setSel] = useState<MonteId>('mt-kongo')
-  const quieto = useReducedMotion()
+  const quieto = useQuieto()
   const maxM = Math.max(...MONTES.map((m) => CIMA[m].m))
   const porAltura = [...MONTES].sort((a, b) => CIMA[b].m - CIMA[a].m)
   const i = MONTES.indexOf(sel)
