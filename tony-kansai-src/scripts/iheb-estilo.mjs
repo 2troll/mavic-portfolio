@@ -13,7 +13,6 @@ export const ANIME_FUENTES = '<link rel="stylesheet" href="https://fonts.googlea
 // Scripts de movimiento (mismas versiones que /tr/); van justo antes de </body>.
 export const ANIME_JS = `<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
 <script src="/iheb/movimiento.js" defer></script>`
 
 export const ANIME_CSS = `
@@ -80,7 +79,6 @@ html[lang=ar] .wa-sabit{right:auto;left:16px}
 html[lang=ar] ul.ozet{padding-left:0;padding-right:20px}
 html[lang=ar] td,html[lang=ar] th{text-align:right}
 /* ——— Movimiento (public/iheb/movimiento.js) ——— */
-html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 .hz .gir{opacity:0}
 .ilerleme{position:fixed;top:0;left:0;right:0;height:5px;z-index:50;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--sol),var(--kirmizi),var(--mor));pointer-events:none}
 [dir=rtl] .ilerleme{transform-origin:100% 50%}
@@ -182,6 +180,9 @@ export function ihebAlternas(ruta, lang) {
 }
 export const ihebHreflang = (ruta, lang, base = 'https://tonykansaiguide.com') =>
   ihebAlternas(ruta, lang).map(([hl, r]) => `<link rel="alternate" hreflang="${hl}" href="${base}${r}">`).join('\n')
+
+/** La misma página en cada idioma; si no existe, la portada de Iheb en ese idioma (pie de página). */
+export const ihebVersiones = (ruta, lang) => ({ ...IHEB_INICIO, ...grupoDe(ruta, lang) })
 
 /** Selector de idioma: el activo no es enlace (aria-current), los otros llevan a la equivalente. */
 export function ihebIdiomas(ruta, lang) {

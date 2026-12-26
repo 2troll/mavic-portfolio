@@ -26,7 +26,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
-import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas } from './iheb-estilo.mjs'
+import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { resenasIhebHTML, RESENAS_IHEB_CSS } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -145,19 +145,20 @@ function page({ lang, ruta, alterna, titre, desc, image, jsonld, corps }) {
   const l = L[lang]
   const url = `${BASE}${ruta}`
   const alts = ihebHreflang(ruta, lang, BASE)
+  const otras = ihebVersiones(ruta, lang)
   const grupos = lang === 'ar'
     ? [
         { t: 'إيهاب', enlaces: [['الرئيسية', '/ar/tokyo/'], ['الأسعار والاستقبال من المطار', '/ar/tokyo/asaar/'], ['هاكوني وأونسن خاص', '/ar/tokyo/hakone/'], ['الثلج قرب طوكيو', '/ar/tokyo/thalj/'], ['أنشطة للعائلات', '/ar/tokyo/anshita/'], ['عائلات الخليج', '/ar/tokyo/fakhira/'], ['حلال ومساجد', '/ar/tokyo/halal-masajid/'], ['أنمي وبوكيمون', '/ar/tokyo/anime-pokemon/'], ['رحلات يومية', '/ar/tokyo/rihlat-min-tokyo/'], ['برنامج 3 و5 و7 أيام', '/ar/tokyo/barnamaj-tokyo/'], ['من المغرب العربي', '/ar/tokyo/maghreb/'], ['للوكالات', '/ar/tokyo/wakalat/'], ['اكتب رأيك', '/ar/tokyo/taqyim/']] },
-        { t: 'لغات أخرى', enlaces: [{ t: 'Français', h: '/fr/', lang: 'fr', hreflang: 'fr' }, { t: 'English', h: '/en/tokyo-anime-guide/', lang: 'en', hreflang: 'en' }, ['Tony Kansai Guide', '/ar/']] },
+        { t: 'لغات أخرى', enlaces: [{ t: 'Français', h: otras.fr, lang: 'fr', hreflang: 'fr' }, { t: 'English', h: otras.en, lang: 'en', hreflang: 'en' }, ['Tony Kansai Guide', '/ar/']] },
       ]
     : lang === 'fr'
     ? [
         { t: 'Iheb', enlaces: [['Accueil', '/fr/'], ['Tarifs et transferts aéroport', '/fr/tarifs-transferts-excursions/'], ['Hakone et onsen privé', '/fr/hakone-onsen-prive/'], ['La neige depuis Tokyo', '/fr/neige-depuis-tokyo/'], ['Activités et ateliers', '/fr/activites-ateliers-tokyo/'], ['Québec et Canada', '/fr/tokyo-quebec-canada/'], ['Maghreb et Afrique', '/fr/tokyo-maghreb/'], ['Excursions depuis Tokyo', '/fr/excursions-depuis-tokyo/'], ['Itinéraires 3, 5, 7 jours', '/fr/itineraire-tokyo-3-5-7-jours/'], ['Guide anime', '/fr/guide-anime-tokyo/'], ['Pour les agences', '/fr/guide-francophone-agences-voyage/']] },
-        { t: 'Autres langues', enlaces: [{ t: 'English', h: '/en/tokyo-anime-guide/first-time-japan/', lang: 'en', hreflang: 'en' }, { t: 'العربية', h: '/ar/tokyo/', lang: 'ar', hreflang: 'ar' }, ['Tony Kansai Guide', '/']] },
+        { t: 'Autres langues', enlaces: [{ t: 'English', h: otras.en, lang: 'en', hreflang: 'en' }, { t: 'العربية', h: otras.ar, lang: 'ar', hreflang: 'ar' }, ['Tony Kansai Guide', '/']] },
       ]
     : [
         { t: 'Iheb', enlaces: [['Home', '/en/tokyo-anime-guide/'], ['Prices and airport transfers', '/en/tokyo-anime-guide/prices/'], ['From India', '/en/tokyo-anime-guide/from-india/'], ['Hakone and private onsen', '/en/tokyo-anime-guide/hakone/'], ['Snow trips', '/en/tokyo-anime-guide/snow-trips/'], ['Experiences', '/en/tokyo-anime-guide/experiences/'], ['The otaku guide', '/en/tokyo-anime-guide/otaku-guide/'], ['Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['Nakano Broadway', '/en/tokyo-anime-guide/nakano-broadway/'], ['Ikebukuro', '/en/tokyo-anime-guide/ikebukuro/'], ['Day trips from Tokyo', '/en/tokyo-anime-guide/day-trips/'], ['Itineraries: 3, 5, 7 days', '/en/tokyo-anime-guide/tokyo-itinerary/'], ['First time in Japan', '/en/tokyo-anime-guide/first-time-japan/'], ['Gulf / GCC agencies', '/en/arabic-speaking-guide-tokyo/'], ['Muslim-friendly Tokyo', '/en/muslim-guide-tokyo/'], ['For travel agencies', '/en/tokyo-anime-guide/travel-agencies/'], ['Leave a review', '/en/tokyo-anime-guide/review/']] },
-        { t: 'Other languages', enlaces: [{ t: 'Français', h: '/fr/', lang: 'fr', hreflang: 'fr' }, { t: 'العربية', h: '/ar/tokyo/', lang: 'ar', hreflang: 'ar' }, ['Tony Kansai Guide', '/en/']] },
+        { t: 'Other languages', enlaces: [{ t: 'Français', h: otras.fr, lang: 'fr', hreflang: 'fr' }, { t: 'العربية', h: otras.ar, lang: 'ar', hreflang: 'ar' }, ['Tony Kansai Guide', '/en/']] },
       ]
   const intro = lang === 'ar'
     ? '<p>إيهاب هو مرشد <a href="/ar/">Tony Kansai Guide</a> في طوكيو وشرق اليابان. أما كيوتو وأوساكا فيرشد فيهما توني من الفريق نفسه، بالعربية والإسبانية والإنجليزية.</p>'

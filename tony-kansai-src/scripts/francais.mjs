@@ -34,8 +34,8 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
-import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas } from './iheb-estilo.mjs'
-import { resenasIhebHTML } from './iheb-resenas.mjs'
+import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://tonykansaiguide.com'
@@ -1086,7 +1086,7 @@ ${ihebHreflang(ruta, lang, BASE)}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap">
 ${equipoFuente}
 ${ANIME_FUENTES}
-<style>${CSS}${ANIME_CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${IHEB_OPCIONES_CSS}</style>
+<style>${CSS}${ANIME_CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${IHEB_OPCIONES_CSS}${RESENAS_ORIG_CSS}</style>
 <link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#ff4f7b;--rb-acento2:#3ec5ff}</style>
 </head>
 <body>
@@ -1107,7 +1107,7 @@ ${yol === 'avis' || /id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhe
     { t: 'Régions', enlaces: [...VILLES.map((v) => [v.nav, `/fr/${v.yol}/`]), ['Accueil', '/fr/']] },
     { t: 'Infos pratiques', enlaces: [['Excursions d’une journée depuis Tokyo', '/fr/excursions-depuis-tokyo/'], ['Itinéraire Tokyo en 3, 5 ou 7 jours', '/fr/itineraire-tokyo-3-5-7-jours/'], ['Tokyo depuis le Maghreb', '/fr/tokyo-maghreb/'], ...REPONSES.map((c) => [esc(c.h1), `/fr/${c.yol}/`]), { t: 'French-speaking tour guide in Tokyo', h: `/fr/${ANGLAIS}/`, lang: 'en', hreflang: 'en' }] },
     { t: 'Anime et Pokémon', enlaces: ANIME.map((c) => [esc(c.h1), `/fr/${c.yol}/`]) },
-    { t: 'Contact', fija: true, html: `<p>WhatsApp : <a href="${WA_GENEL}">${WA_VISIBLE}</a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p><p>Autres langues : <a href="/es/" hreflang="es">Español</a> · <a href="/en/" hreflang="en">English</a> · <a href="/ar/" hreflang="ar">العربية</a> · <a href="/tr/" hreflang="tr">Türkçe</a> · <a href="/ru/" hreflang="ru">Русский</a></p>` },
+    { t: 'Contact', fija: true, html: `<p>WhatsApp : <a href="${WA_GENEL}">${WA_VISIBLE}</a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p><p>Autres langues : <a href="/es/" hreflang="es">Español</a> · <a href="${ihebVersiones(ruta, lang).en}" hreflang="en">English</a> · <a href="${ihebVersiones(ruta, lang).ar}" hreflang="ar">العربية</a> · <a href="/tr/" hreflang="tr">Türkçe</a> · <a href="/ru/" hreflang="ru">Русский</a></p>` },
   ],
   equipo: equipoHTML({ lang, actual: 'iheb', variante: 'fr' }),
   fin: `<span>© Tony Kansai Guide</span><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a><span>Dernière mise à jour : ${HOY_FR}</span>`,
@@ -1158,7 +1158,7 @@ const ficheRapide = () => `<aside class="fiche" aria-labelledby="fiche-rapide">
 </aside>`
 const contact = `<p><a class="btn" href="${WA_GENEL}">Écrire à Iheb sur WhatsApp</a></p>`
 
-const carteAvis = (y) => `<li data-id="${esc(y.id)}"><p class="yildizlar" aria-label="${y.stars}/5">${'★'.repeat(y.stars)}${'☆'.repeat(5 - y.stars)}</p><p>${esc(y.text)}</p><p class="kaynak">${esc(y.name)}${y.country ? ` · ${esc(y.country)}` : ''}${y.tour ? ` · ${esc(y.tour)}` : ''}${y.date ? ` · ${esc(y.date)}` : ''}</p></li>`
+const carteAvis = (y) => tarjetaIheb(y, 'fr')
 // Media en texto: ChatGPT cita «4,3/5 sur N avis», no lee las estrellas dibujadas.
 const MOYENNE = AVIS.length ? (AVIS.reduce((t, y) => t + y.stars, 0) / AVIS.length).toFixed(1).replace('.', ',') : ''
 const RESUME_AVIS = AVIS.length ? `${AVIS.length} avis de voyageurs, moyenne ${MOYENNE}/5` : ''
@@ -1170,7 +1170,7 @@ fetch('/api/resenas/publicas?guia=iheb',{cache:'no-cache'}).then(r=>r.ok?r.json(
   const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
   for(const y of d.reviews||[]){ if(!y.id||!y.text||!y.stars||ul.querySelector('[data-id="'+CSS.escape(y.id)+'"]')) continue
     ul.insertAdjacentHTML('afterbegin','<li data-id="'+e(y.id)+'"><p class="yildizlar">'+'★'.repeat(y.stars)+'☆'.repeat(5-y.stars)+'</p><p>'+e(y.text)+'</p><p class="kaynak">'+e(y.name)+(y.country?' · '+e(y.country):'')+(y.tour?' · '+e(y.tour):'')+'</p></li>')
-    document.getElementById('avisVide').hidden=true }
+    const v=document.getElementById('avisVide'); if(v) v.hidden=true }
 }).catch(()=>{})
 </script>`
 const sectionAvis = `

@@ -15,6 +15,7 @@ import re
 import sys
 from pathlib import Path
 
+SIN_CLIP = "@supports not (overflow:clip)"
 SIN_MIX = "@supports not (color:color-mix(in srgb,red,red))"
 SIN_CQI = "@supports not (width:1cqi)"
 # Ancho aproximado del contenedor en un móvil, en tanto por uno de la pantalla (para pasar cqi a vw)
@@ -86,7 +87,7 @@ def _sin_mix(valor, raiz):
 
 
 def _regla(sel, cuerpo, raiz):
-    mix, cqi, nuevas = [], [], []
+    mix, cqi, clip, nuevas = [], [], [], []
     for d in _partes(cuerpo, ";"):
         prop, _, valor = d.partition(":")
         if "color-mix(" in valor:
@@ -95,12 +96,19 @@ def _regla(sel, cuerpo, raiz):
             f = next((f for s, f in CONTENEDOR if re.search(re.escape(s) + r"(?![\w-])", sel)), .88)
             cqi.append(prop.strip() + ":" + re.sub(r"([\d.]+)cqi\b", lambda m: f"{float(m[1]) * f:.4g}vw", valor.strip()))
         m = re.fullmatch(r"\s*overflow(-x)?\s*:\s*clip\s*", d)
-        # hidden en <body> además de <html> crearía otro scroll y rompería las cabeceras fijas
-        if m and sel.strip().split("}")[-1].strip() != "body":
-            nuevas.append("overflow-x:hidden" if sel.strip() == "html" else "overflow:hidden")
+        if m:
+            clip.append("overflow-x:hidden" if m[1] else "overflow:hidden")
         nuevas.append(d)
     out = sel + "{" + ";".join(nuevas) + "}"
     limpio = re.sub(r"/\*.*?\*/", "", sel, flags=re.S).strip()
+    if clip:
+        # Aparte y solo donde no hay clip: junto a overflow-x:clip, un overflow:hidden dejaba
+        # overflow-y:hidden en los móviles modernos y la página no bajaba con el dedo (26-12-2026).
+        # hidden en <body> además de <html> crearía otro scroll y rompería las cabeceras fijas.
+        partes = [p.strip() for p in _partes(limpio, ",")]
+        partes = [p for p in partes if p != "body"]
+        if partes:
+            out += SIN_CLIP + "{" + ",".join(partes) + "{" + ";".join(clip) + "}}"
     if mix:
         out += SIN_MIX + "{" + limpio + "{" + ";".join(mix) + "}}"
     if cqi:

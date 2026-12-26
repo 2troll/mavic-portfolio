@@ -1,5 +1,6 @@
 // Movimiento «anime» de las páginas de Iheb (/fr/, /ar/tokyo/, /en/tokyo-anime-guide/).
-// GSAP + ScrollTrigger + Lenis desde CDN, como /tr/. Sin JS o con «reducir
+// GSAP + ScrollTrigger desde CDN. El scroll es el nativo: sin Lenis desde el
+// 26-12-2026 (los visitantes avisaron de que la página no bajaba). Sin JS o con «reducir
 // movimiento» todo se ve entero y quieto: .hz (que oculta para animar) solo se
 // pone cuando las librerías han cargado.
 (() => {
@@ -8,13 +9,6 @@
   g.registerPlugin(ST)
   const rtl = document.documentElement.dir === 'rtl'
   const raton = matchMedia('(hover: hover) and (pointer: fine)').matches
-
-  if (window.Lenis) {
-    const lenis = new window.Lenis({ lerp: 0.1 })
-    lenis.on('scroll', ST.update)
-    g.ticker.add((t) => lenis.raf(t * 1000))
-    g.ticker.lagSmoothing(0)
-  }
 
   // Barra de progreso de lectura arriba (color del acento).
   const barra = document.createElement('div')
