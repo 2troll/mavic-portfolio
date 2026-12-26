@@ -34,7 +34,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
-import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, datosHero } from './iheb-formato.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
 import { temporadasPortada } from './iheb-temporadas.mjs'
@@ -77,7 +77,7 @@ const VISOR = [['kawaguchiko-fuji', 'Mont Fuji', '/fr/hakone-mont-fuji/'], ['shi
 const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h })
 const hero = (k, alt, contenu, portada = false) => heroIheb({
   fotos: portada ? VISOR.map(([f, lugar, href], n) => ({ k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
-  dato: datoFoto, contenu: portada ? contenu + datosHero('fr') : contenu, elegir: portada ? 'Choisir la photo' : '',
+  dato: datoFoto, contenu, lang: 'fr', elegir: portada ? 'Choisir la photo' : '',
 })
 const imgCarte = (k, alt) => `<img src="/fr/foto/${k}-${anchosFoto(k).at(-1)}.webp" srcset="${srcset(k)}" sizes="${SIZES_CARTE}" alt="${esc(alt)}" loading="lazy" width="${photo(k).w}" height="${photo(k).h}">`
 const cartePhoto = (k, alt) => `<figure class="kf">${imgCarte(k, alt)}</figure>`
@@ -1189,7 +1189,7 @@ const imageDe = (k) => `${BASE}/fr/foto/${k}-${grande(k)}.webp`
 {
   const corps = `
 ${hero('kawaguchiko-fuji', 'Le mont Fuji au-dessus du lac Kawaguchi', `<span class="etiket">Japon · Tokyo et Kanto · En français</span>
-<h1>Guide francophone à Tokyo — visites privées avec Iheb</h1>
+<h1>Guide francophone à Tokyo, visites privées avec Iheb</h1>
 <p class="alt">Tokyo, Kamakura, Yokohama, Nikko, Hakone et le mont Fuji, Nagano et Shizuoka, racontés en français. Et pour les fans d’anime, de culture pop japonaise et de cartes Pokémon, un guide qui connaît le sujet. Le guide est là uniquement pour votre groupe.</p>
 ${contact}`, true)}
 <div class="kap">

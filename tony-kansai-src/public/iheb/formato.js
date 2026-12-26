@@ -28,10 +28,36 @@
     new IntersectionObserver((e) => document.body.classList.toggle('con-botones', e[0].isIntersecting)).observe(boton)
   } else document.body.classList.remove('con-botones')
 
+  // Galerías de la portada: flechas a los lados de cada tira de tarjetas.
+  const rtl = raiz.dir === 'rtl', suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  const txt = { fr: ['Précédent', 'Suivant'], ar: ['السابق', 'التالي'] }[raiz.lang] || ['Previous', 'Next']
+  const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  document.querySelectorAll('.escena ~ .kap .izgara').forEach((u) => {
+    const g = document.createElement('div')
+    g.className = 'gal'
+    u.before(g); g.append(u)
+    const [ant, sig] = ['ant', 'sig'].map((c, k) => {
+      const b = document.createElement('button')
+      b.type = 'button'; b.className = c; b.setAttribute('aria-label', txt[k]); b.innerHTML = chev
+      b.addEventListener('click', () => u.scrollBy({ left: (k ? 1 : -1) * (rtl ? -1 : 1) * u.clientWidth * 0.8, behavior: suave }))
+      g.append(b)
+      return b
+    })
+    const mira = () => {
+      const x = Math.abs(u.scrollLeft), foto = u.querySelector('.kf')
+      ant.disabled = x < 8; sig.disabled = x > u.scrollWidth - u.clientWidth - 8
+      if (foto) ant.style.top = sig.style.top = `${4 + foto.offsetHeight / 2 - 24}px`
+    }
+    let espera = false
+    u.addEventListener('scroll', () => { if (!espera) { espera = true; requestAnimationFrame(() => { espera = false; mira() }) } }, { passive: true })
+    if ('ResizeObserver' in window) new ResizeObserver(mira).observe(u)
+    mira()
+  })
+
   // Visor de fotos
   const v = document.querySelector('[data-visor]')
   if (!v) return
-  const fotos = [...v.querySelectorAll('.visor-f')], botones = [...v.querySelectorAll('.visor-i button')]
+  const fotos = [...v.querySelectorAll('.visor-f')], botones = [...v.querySelectorAll('.visor-i button')], paneles = [...v.querySelectorAll('.esc-p')]
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
   let actual = 0, reloj = 0, listo = false, visible = true, pausa = false
   const carga = (f) => {
@@ -48,10 +74,9 @@
     fotos.forEach((f, k) => {
       f.dataset.activa = String(k === n)
       if (k === n) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden', 'true')
-      const a = f.querySelector('.visor-pie')
-      if (a) a.tabIndex = k === n ? 0 : -1
     })
     botones.forEach((b, k) => b.setAttribute('aria-current', String(k === n)))
+    paneles.forEach((p, k) => { p.dataset.activa = String(k === n) })
     arma()
   }
   botones.forEach((b, k) => b.addEventListener('click', () => { pausa = true; pon(k) }))

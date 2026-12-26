@@ -2,6 +2,7 @@
    en ordenador, los lugares; en el móvil, solo puntos, para no quitar sitio al
    titular ni al botón de WhatsApp. */
 .v7-visor { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.v7-visor-f { touch-action: pan-y pinch-zoom; } .v7-visor-f img { cursor: pointer; -webkit-user-select: none; user-select: none; }
 .v7-visor-f { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s 0.7s; }
 .v7-visor-f.activa { opacity: 1; visibility: visible; transition: opacity 0.7s ease; }
 .v7-visor-i { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 8px; }

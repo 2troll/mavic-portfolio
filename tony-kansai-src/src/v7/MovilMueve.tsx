@@ -10,7 +10,8 @@
 // Con «reducir movimiento» del sistema se queda quieto e inclinado.
 import { useRef } from 'react'
 import type { ReactNode, PointerEvent } from 'react'
-import { LazyMotion, domMax, m as motion, animate, useMotionValue, useSpring, useTransform, useScroll, useReducedMotion, useMotionTemplate } from 'framer-motion'
+import { LazyMotion, domMax, m as motion, animate, useMotionValue, useSpring, useTransform, useScroll, useMotionTemplate } from 'framer-motion'
+import { useQuieto } from './quieto'
 
 const MUELLE = { stiffness: 140, damping: 18, mass: 0.6 }
 
@@ -27,7 +28,7 @@ const Cuerpo = () => (
 
 // `lado`: -1 inclina el móvil hacia el otro lado (la portada de ventajas lleva dos, enfrentados).
 export default function MovilMueve({ rtl, etiqueta, children, lado = 1, retraso = 0 }: { rtl: boolean; etiqueta: string; children: ReactNode; lado?: 1 | -1; retraso?: number }) {
-  const quieto = useReducedMotion()
+  const quieto = useQuieto()
   const zona = useRef<HTMLDivElement>(null)
   const signo = (rtl ? -1 : 1) * lado
 

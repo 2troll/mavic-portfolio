@@ -1,0 +1,192 @@
+{
+ "palacio-real": {
+  "l": {
+   "es": "Palacio Real",
+   "en": "Royal Palace",
+   "ar": "القصر الملكي"
+  },
+  "aut": "Carlos Delgado",
+  "lic": "CC BY-SA 3.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_-_13.jpg"
+ },
+ "plaza-mayor": {
+  "l": {
+   "es": "Plaza Mayor",
+   "en": "Plaza Mayor",
+   "ar": "بلازا مايور"
+  },
+  "aut": "Carlos Delgado",
+  "lic": "CC BY-SA 3.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Madrid_-_01.jpg"
+ },
+ "gran-via": {
+  "l": {
+   "es": "Gran Vía",
+   "en": "Gran Vía",
+   "ar": "غران فيا"
+  },
+  "aut": "Nan Palmero from San Antonio, TX, USA",
+  "lic": "CC BY 2.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Madrid_Gran_Via_Metropolis_(28895530633).jpg"
+ },
+ "retiro": {
+  "l": {
+   "es": "El Retiro",
+   "en": "Retiro Park",
+   "ar": "حديقة ريتيرو"
+  },
+  "aut": "Carlos Delgado",
+  "lic": "CC BY-SA 3.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Monumento_a_Alfonso_XII_de_Espa%C3%B1a_en_los_Jardines_del_Retiro_-_04.jpg"
+ },
+ "debod": {
+  "l": {
+   "es": "Templo de Debod",
+   "en": "Temple of Debod",
+   "ar": "معبد دبود"
+  },
+  "aut": "Victor Rivera from Fuenlabrada, España",
+  "lic": "CC BY 2.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Templo_de_Debod_(31549110824).jpg"
+ },
+ "cibeles": {
+  "l": {
+   "es": "Cibeles",
+   "en": "Cibeles",
+   "ar": "سيبيليس"
+  },
+  "aut": "Carlos Delgado",
+  "lic": "CC BY-SA 3.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Palacio_de_Comunicaciones_-_47.jpg"
+ },
+ "alcala": {
+  "l": {
+   "es": "Puerta de Alcalá",
+   "en": "Puerta de Alcalá",
+   "ar": "بوابة ألكالا"
+  },
+  "aut": "Selbymay",
+  "lic": "CC BY-SA 3.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Madrid_-_Puerta_Alcala_01.jpg"
+ },
+ "toledo": {
+  "l": {
+   "es": "Toledo",
+   "en": "Toledo",
+   "ar": "طليطلة"
+  },
+  "aut": "ajay_suresh",
+  "lic": "CC BY 2.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Toledo_Skyline_(52142158391).jpg"
+ },
+ "segovia": {
+  "l": {
+   "es": "Segovia",
+   "en": "Segovia",
+   "ar": "سيغوفيا"
+  },
+  "aut": "Bernard Gagnon",
+  "lic": "CC BY-SA 3.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_08.jpg"
+ },
+ "bernabeu": {
+  "l": {
+   "es": "Santiago Bernabéu",
+   "en": "Santiago Bernabéu",
+   "ar": "سانتياغو برنابيو"
+  },
+  "aut": "uggboy",
+  "lic": "CC BY 2.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:The_Santiago_Bernabeu_Stadium_-_U-g-g-B-o-y.jpg"
+ },
+ "san-miguel": {
+  "l": {
+   "es": "Mercado de San Miguel",
+   "en": "San Miguel Market",
+   "ar": "سوق سان ميغيل"
+  },
+  "aut": "Juan Antonio Flores Segal from Madrid (Spain)",
+  "lic": "CC BY 2.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Mercado_de_San_Miguel_(Madrid)_04.jpg"
+ },
+ "prado": {
+  "l": {
+   "es": "Museo del Prado",
+   "en": "Prado Museum",
+   "ar": "متحف برادو"
+  },
+  "aut": "Emilio J. Rodríguez Posada",
+  "lic": "CC BY-SA 2.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Museo_del_Prado_2016_(25185969599).jpg"
+ },
+ "maspalomas": {
+  "l": {
+   "es": "Maspalomas",
+   "en": "Maspalomas",
+   "ar": "ماسبالوماس"
+  },
+  "aut": "Marc Ryckaert (MJJR)",
+  "lic": "CC BY 3.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:GC_Dunas_de_Maspalomas_R08.jpg"
+ },
+ "canteras": {
+  "l": {
+   "es": "Las Canteras",
+   "en": "Las Canteras",
+   "ar": "لاس كانتيراس"
+  },
+  "aut": "Nicolas Vigier",
+  "lic": "CC0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Playa_de_las_Canteras,_Las_Palmas_de_Gran_Canaria_-_51605256627.jpg"
+ },
+ "mogan": {
+  "l": {
+   "es": "Puerto de Mogán",
+   "en": "Puerto de Mogán",
+   "ar": "بويرتو دي موغان"
+  },
+  "aut": "Martin Falbisoner",
+  "lic": "CC BY-SA 4.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Puerto_de_Mog%C3%A1n,_May_2018_-02.jpg"
+ },
+ "teror": {
+  "l": {
+   "es": "Teror",
+   "en": "Teror",
+   "ar": "تيرور"
+  },
+  "aut": "Gerda Arendt",
+  "lic": "CC BY-SA 4.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Teror,_Gran_Canaria,_house_near_the_Basilica,_with_wooden_balconies.jpg"
+ },
+ "mostar": {
+  "l": {
+   "es": "Mostar",
+   "en": "Mostar",
+   "ar": "موستار"
+  },
+  "aut": "Berthold Werner",
+  "lic": "CC BY-SA 4.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Mostar_Stari_Most_BW_2024-10-01_13-00-05.jpg"
+ },
+ "capadocia": {
+  "l": {
+   "es": "Capadocia",
+   "en": "Cappadocia",
+   "ar": "كابادوكيا"
+  },
+  "aut": "Benh LIEU SONG (Flickr)",
+  "lic": "CC BY-SA 4.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Cappadocia_Aerial_View_Landscape.jpg"
+ },
+ "srilanka": {
+  "l": {
+   "es": "Sri Lanka",
+   "en": "Sri Lanka",
+   "ar": "سريلانكا"
+  },
+  "aut": "CaCo789",
+  "lic": "CC BY-SA 4.0",
+  "pag": "https://commons.wikimedia.org/wiki/File:Sigiriya_Sri_Lanka_L%C3%B6wenfelsen.jpg"
+ }
+}

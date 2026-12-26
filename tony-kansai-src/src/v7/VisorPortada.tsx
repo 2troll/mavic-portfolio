@@ -59,9 +59,26 @@ export function VisorPortada({ lang, children }: { lang: string; children: React
     return () => clearTimeout(t)
   }, [lista, visible, encima, elegida, actual, total])
 
+  // Tocar la foto pasa a la siguiente y deslizar el dedo, a la que toque. En Clarity
+  // (26-12-2026) un visitante la tocó 13 veces seguidas esperando justo eso.
+  const inicio = useRef<{ x: number; y: number } | null>(null)
+  const mueve = (d: number) => { setElegida(true); pon((actual + d + total) % total) }
+  const suelta = (x: number, y: number) => {
+    const i = inicio.current
+    inicio.current = null
+    if (!i) return
+    const dx = x - i.x
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(y - i.y) * 1.5) return
+    mueve((dx < 0 ? 1 : -1) * (lang === 'ar' ? -1 : 1))
+  }
+
   if (!v) return <>{children}</>
   return (
-    <div className="v7-visor" ref={caja} onMouseEnter={() => setEncima(true)} onMouseLeave={() => setEncima(false)}>
+    <div className="v7-visor" ref={caja}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setEncima(true) }} onPointerLeave={() => setEncima(false)}
+      onTouchStart={(e) => { inicio.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }}
+      onTouchEnd={(e) => suelta(e.changedTouches[0].clientX, e.changedTouches[0].clientY)}
+      onClick={(e) => { if (e.target instanceof HTMLImageElement) mueve(1) }}>
       {v.fotos.map((f, n) => (n === 0 || vistas.includes(n)) && (
         <div key={f.nombre} className={`v7-visor-f${n === actual ? ' activa' : ''}`} aria-hidden={n !== actual || undefined}>
           {n === 0 ? children : <img {...foto(`/v7/fotos/${f.foto}.jpg`, '100vw')} alt={f.alt} decoding="async" />}

@@ -5,6 +5,7 @@
 // Iconos: Phosphor duotone (MIT); logos de pago: Simple Icons (CC0). Letra: las suyas,
 // servidas desde aquí (/iheb/fuentes, licencia OFL). Colores: los propios de Iheb.
 import { existsSync, readFileSync } from 'node:fs'
+import { escenaIheb, firmaIheb, RECORTES_CSS } from './iheb-recortes.mjs'
 
 const ICONOS = JSON.parse(readFileSync(new URL('./iheb-iconos.json', import.meta.url), 'utf8'))
 export const icono = (n) => {
@@ -26,20 +27,15 @@ export const CREDITOS = {
 }
 export const enlaceCreditos = (lang) => `<a href="${CREDITOS[lang][0]}">${CREDITOS[lang][1]}</a>`
 
-// Datos de un vistazo bajo el botón de la portada.
-const DATOS = {
-  fr: ['Dès 36\u00a0000\u00a0¥ par groupe', 'Français, arabe, anglais', 'Privé, 1 à 4 personnes'],
-  en: ['From ¥36,000 per group', 'English, French, Arabic', 'Private, 1 to 4 guests'],
-  ar: ['من 36,000 ين للمجموعة', 'العربية والفرنسية والإنجليزية', 'جولة خاصة، من 1 إلى 4 أشخاص'],
-}
-export const datosHero = (lang) => `<ul class="datos">${DATOS[lang].map((x, n) => `<li>${icono(['japanese-yen', 'idiomas', 'grupo'][n])}${x}</li>`).join('')}</ul>`
 
 /**
- * Portada: texto a un lado y foto limpia al otro. Con varias fotos lleva rayitas para cambiarlas.
+ * Portada (varias fotos): escenaIheb, en iheb-recortes.mjs. Demás páginas: texto a un lado y
+ * foto en escalera al otro.
  * fotos: [{ k, alt, lugar?, href? }] · dato(k) → { src, srcset, w, h }
  */
-export function heroIheb({ fotos, dato, contenu, elegir = '' }) {
+export function heroIheb({ fotos, dato, contenu, elegir = '', lang }) {
   const varias = fotos.length > 1
+  if (varias) return escenaIheb({ lang, fotos, dato, contenu, elegir, icono })
   const figuras = fotos.map((f, n) => {
     const d = dato(f.k)
     const img = n === 0
@@ -47,11 +43,8 @@ export function heroIheb({ fotos, dato, contenu, elegir = '' }) {
       : `data-src="${d.src}" data-srcset="${d.srcset}" alt="${f.alt}" decoding="async"`
     return `<figure class="visor-f" data-activa="${n === 0}"${n ? ' aria-hidden="true"' : ''}><img ${img} sizes="(min-width:62rem) 50vw, 100vw" width="${d.w}" height="${d.h}">${f.lugar ? `<a class="visor-pie" href="${f.href}" aria-label="${f.lugar}"${n ? ' tabindex="-1"' : ''}></a>` : ''}</figure>`
   }).join('')
-  const indice = varias
-    ? `<ol class="visor-i" aria-label="${elegir}">${fotos.map((f, n) => `<li><button type="button" aria-current="${n === 0}" aria-label="${f.lugar}"></button></li>`).join('')}</ol>`
-    : ''
   return `<section class="kahraman"><div class="kap"><div class="ortu">${contenu}</div>
-<div class="visor"${varias ? ' data-visor' : ''}><div class="visor-m">${figuras}</div>${indice}</div></div></section>`
+<div class="visor escalon"><div class="visor-m">${figuras}</div>${firmaIheb(lang)}</div></div></section>`
 }
 
 const BARRA = {
@@ -64,7 +57,7 @@ export function barraIheb(lang, ruta, wa) {
   const [nombre, enlaces] = BARRA[lang]
   return `<nav class="bajo" aria-label="${nombre}">${enlaces.map(([h, i, t]) => `<a href="${h}"${h === ruta ? ' aria-current="page"' : ''}>${icono(i)}${t}</a>`).join('')}<a class="bajo-wa" href="${wa}">${icono('message-circle')}${lang === 'ar' ? 'واتساب' : 'WhatsApp'}</a></nav>`
 }
-export const FORMATO_JS = '<script src="/iheb/formato.js" defer></script>'
+export const FORMATO_JS = '<script src="/iheb/formato.js?v=2" defer></script>'
 
 /** «Iheb · Guide francophone à Tokyo» → nombre grande y lema debajo. */
 export const marcaIheb = (texto) => {
@@ -240,4 +233,4 @@ html[lang=ar] td,html[lang=ar] th{text-align:right}
 /* Movimiento */
 .tcg{transition:transform .25s ease-out}
 @media (prefers-reduced-motion:reduce){.serit div{animation:none}header,.bajo,.visor-f{transition:none!important}}
-`
+${RECORTES_CSS}`

@@ -258,6 +258,111 @@ html[lang=ar] td,html[lang=ar] th{text-align:right}
 /* Movimiento */
 .tcg{transition:transform .25s ease-out}
 @media (prefers-reduced-motion:reduce){.serit div{animation:none}header,.bajo,.visor-f{transition:none!important}}
+
+/* Portada: visor con pestañas recortadas */
+.kahraman.escena{padding:10px 14px 0;max-width:1520px;margin-inline:auto}
+.escena-m{position:relative;height:calc(100vh - 13.5rem);height:calc(100svh - 13.5rem);min-height:540px;max-height:820px;isolation:isolate}
+.escena .visor-m{position:absolute;inset:0;aspect-ratio:auto;border-radius:28px;z-index:-1;background:#16132a}
+.escena .visor-m::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,28,.82),rgba(13,11,28,.58) 38%,rgba(13,11,28,.08) 72%),linear-gradient(0deg,rgba(13,11,28,.5),rgba(13,11,28,0) 45%)}
+[dir=rtl] .escena .visor-m::after{background:linear-gradient(270deg,rgba(13,11,28,.82),rgba(13,11,28,.58) 38%,rgba(13,11,28,.08) 72%),linear-gradient(0deg,rgba(13,11,28,.5),rgba(13,11,28,0) 45%)}
+.escena .visor-f[data-activa=true] img{animation:acerca 9s ease-out both}
+@keyframes acerca{from{transform:scale(1.07)}to{transform:none}}
+.escena .ortu{position:absolute;inset-inline-start:clamp(20px,4vw,60px);top:0;bottom:84px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(43rem,62%)}
+.escena h1{color:#fff;font-size:clamp(1.95rem,1rem + 3.3vw,3.7rem);line-height:1.12;margin:10px 0 22px}
+.escena .etiket,.escena .etiket.rb-shiny{color:var(--sol)}
+.escena .ortu p{margin:0}
+.esc-t{position:absolute;z-index:2;display:flex;align-items:center;height:64px;margin:0;list-style:none;background:#fff}
+.esc-t::before,.esc-t::after{content:"";position:absolute;pointer-events:none}
+.esc-t::before{width:26px;height:26px;background:radial-gradient(circle at 100% 0,rgba(255,255,255,0) 25.5px,#fff 26px)}
+.esc-t::after{top:0;width:60px;height:100%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h2c13%200%2019%208%2025%2020l11%2024c6%2013%2012%2020%2022%2020H0z%22%2F%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat}
+.esc-tb{bottom:-1px;inset-inline-start:-1px;gap:clamp(14px,2vw,30px);padding:8px 2px 0 10px}
+[dir=rtl] .esc-tb{padding:8px 10px 0 2px}
+.esc-tb::before{bottom:calc(100% - 1px);inset-inline-start:0}.esc-tb::after{inset-inline-start:calc(100% - 1px)}
+.esc-ta{top:-1px;inset-inline-end:-1px;gap:8px;padding:0 0 8px}
+.esc-ta::before{top:calc(100% - 1px);inset-inline-end:0;transform:rotate(180deg)}.esc-ta::after{inset-inline-end:calc(100% - 1px);transform:rotate(180deg)}
+[dir=rtl] .esc-tb::before,[dir=rtl] .esc-tb::after{transform:scaleX(-1)}
+[dir=rtl] .esc-ta::before,[dir=rtl] .esc-ta::after{transform:scaleY(-1)}
+.esc-tb li{display:grid;line-height:1.2}
+.esc-tb b{font:400 1.22rem/1.2 "Dela Gothic One",system-ui,sans-serif;white-space:nowrap}
+.esc-tb span{font-size:.86rem;font-weight:800;color:var(--soluk);white-space:nowrap}
+html[lang=ar] .esc-tb b,html[lang=ar] .esc-p b{font-family:Lalezar,Tajawal,system-ui,sans-serif}
+.esc-r{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--cizgi);border-radius:50%;color:var(--fg);transition:background .15s,border-color .15s}
+.esc-r:hover{background:var(--sol-claro);border-color:var(--sol)}
+.esc-av{display:flex;align-items:center;gap:12px;height:46px;padding-inline:20px 5px;border:1.5px solid var(--cizgi);border-radius:999px;color:var(--fg);font-weight:800;text-decoration:none}
+.esc-av i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fg);color:#fff}
+.esc-av:hover i{background:var(--kirmizi)}
+[dir=rtl] .esc-av svg,[dir=rtl] .esc-p svg{transform:scaleX(-1)}
+.escena .visor-i{position:absolute;z-index:1;inset-inline-end:16px;top:86px;flex-direction:column;gap:2px}
+.escena .visor-i button{width:44px;height:44px;color:#fff;font:800 .95rem/1 "M PLUS Rounded 1c",system-ui,sans-serif;border-radius:50%;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:background .2s,color .2s}
+.escena .visor-i button::before{display:none}
+.escena .visor-i button[aria-current=true]{background:var(--sol);color:var(--fg);text-shadow:none}
+.escena :focus-visible{outline-color:var(--sol)}.esc-t :focus-visible,.escena-b :focus-visible{outline-color:var(--kirmizi)}
+.esc-panel{position:absolute;z-index:1;inset-inline-end:20px;bottom:20px;width:290px;display:grid}
+.esc-p{grid-area:1/1;padding:18px;border-radius:20px;background:rgba(20,17,38,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);color:#fff;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+.esc-p[data-activa=true]{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.esc-p b{font:400 1.2rem/1.2 "Dela Gothic One",system-ui,sans-serif}.esc-p p{margin:6px 0 14px;font-size:.96rem;line-height:1.5}
+.esc-p a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-weight:800;text-decoration:none;transition:background .15s,color .15s}
+.esc-p a:hover{background:#fff;color:var(--fg)}
+.escena-b{max-width:1160px;margin:0 auto;padding-top:18px;display:flex;flex-direction:column}
+.escena-b .alt{order:1;max-width:46rem;margin:14px 0 0}
+.wa-sabit{transition:opacity .25s,visibility .25s}.con-botones .wa-sabit{opacity:0;visibility:hidden}
+/* Historias */
+.historias ul{display:flex;gap:16px;margin:0 -14px;padding:8px 14px 10px;list-style:none;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.historias ul::-webkit-scrollbar{display:none}
+.historias li{flex:1 0 78px;text-align:center}
+.historias a{display:grid;justify-items:center;gap:7px;color:var(--fg);font-size:.88rem;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap}
+.historias span{display:block;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,var(--sol),#ff9f1c,#e8325a,var(--sol));transition:transform .25s var(--ease)}
+.historias img{display:block;width:68px;height:68px;object-fit:cover;border:3px solid #fff;border-radius:50%}
+.historias a:hover span{transform:scale(1.07)}
+/* Galerías de la portada */
+.escena~.kap .izgara{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 0 8px;overscroll-behavior-x:contain}
+.escena~.kap .izgara::-webkit-scrollbar{display:none}
+.escena~.kap .izgara>li{flex:0 0 clamp(200px,23.2%,270px);scroll-snap-align:start}
+.escena~.kap .izgara>:last-child:nth-child(odd){grid-column:auto}
+.escena~.kap .izgara .kf,.escena~.kap .izgara>:last-child:nth-child(odd) .kf{aspect-ratio:4/5;border-radius:24px}
+.gal{position:relative}
+.gal>button{position:absolute;z-index:3;top:0;display:grid;place-items:center;width:64px;height:48px;padding:0;border:0;border-radius:999px;background:#fff;color:var(--fg);box-shadow:var(--golge);cursor:pointer;transition:background .15s,opacity .2s}
+.gal>button:hover{background:var(--sol)}
+.gal>button[disabled]{opacity:0;pointer-events:none}
+.gal .ant{inset-inline-start:-14px}.gal .sig{inset-inline-end:-14px}
+.gal svg{width:24px;height:24px}
+.gal .ant svg,[dir=rtl] .gal .sig svg{transform:scaleX(-1)}[dir=rtl] .gal .ant svg{transform:none}
+/* Páginas interiores: foto en escalera con la firma en la muesca */
+.visor.escalon{position:relative;margin-inline:0}
+.escalon .visor-m{border-radius:0;background:none;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M172%200H478A22%2022%200%200%201%20500%2022V314A22%2022%200%200%201%20478%20336H332A22%2022%200%200%200%20310%20358V378A22%2022%200%200%201%20288%20400H22A22%2022%200%200%201%200%20378V202A22%2022%200%200%201%2022%20180H53A22%2022%200%200%200%2075%20158V112A22%2022%200%200%201%2097%2090H128A22%2022%200%200%200%20150%2068V22A22%2022%200%200%201%20172%200Z%22%2F%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M172%200H478A22%2022%200%200%201%20500%2022V314A22%2022%200%200%201%20478%20336H332A22%2022%200%200%200%20310%20358V378A22%2022%200%200%201%20288%20400H22A22%2022%200%200%201%200%20378V202A22%2022%200%200%201%2022%20180H53A22%2022%200%200%200%2075%20158V112A22%2022%200%200%201%2097%2090H128A22%2022%200%200%200%20150%2068V22A22%2022%200%200%201%20172%200Z%22%2F%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat}
+[dir=rtl] .escalon .visor-m,[dir=rtl] .escalon .visor-m img{transform:scaleX(-1)}
+.firma{position:absolute;inset-inline-end:0;bottom:0;width:36%;height:14%;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--fg);text-decoration:none;line-height:1.15}
+.firma img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.firma b{display:block;font:400 1.1rem/1.2 "Dela Gothic One",system-ui,sans-serif}.firma small{font-size:.84rem;font-weight:800;color:var(--soluk);white-space:nowrap}
+html[lang=ar] .firma b{font-family:Lalezar,Tajawal,system-ui,sans-serif}
+.kahraman:not(.escena) .kap{padding-top:16px}
+/* Etiquetas finas, como las de la referencia */
+.rozetler li{background:none;border:1.5px solid var(--cizgi)}
+@media (min-width:62rem) and (max-width:75rem){.escena .ortu{width:56%}.esc-panel{width:250px}}
+@media (max-width:61.99rem){.esc-panel{display:none}.escena .ortu{width:calc(100% - 84px)}}
+@media (max-width:40rem){
+.kahraman.escena{padding:8px 10px 0}
+.escena-m{height:calc(100vh - 17.5rem);height:calc(100svh - 17.5rem);min-height:430px;max-height:640px}
+.escena .visor-m{border-radius:24px}
+.escena .visor-m::after,[dir=rtl] .escena .visor-m::after{background:linear-gradient(0deg,rgba(13,11,28,.88),rgba(13,11,28,.66) 48%,rgba(13,11,28,.2) 72%,rgba(13,11,28,.05))}
+.escena .ortu{inset-inline:18px;width:auto;justify-content:flex-end;bottom:86px;top:64px}
+.escena h1{font-size:clamp(1.65rem,1rem + 3.4vw,2.1rem);margin:6px 0 14px;padding-inline-end:40px}
+.escena .ortu p,.escena .ortu .btn{width:100%}
+.esc-r{display:none}.esc-ta{height:54px}.esc-av{height:44px}
+.escena .visor-i{top:64px;inset-inline-end:8px}
+.esc-tb{height:58px;gap:14px;padding:8px 0 0 4px}[dir=rtl] .esc-tb{padding:8px 4px 0 0}
+.esc-tb b{font-size:1rem}.esc-tb span{font-size:.76rem}
+.esc-tb::after{width:44px}
+.escena-b{padding-top:12px}.escena-b .alt{margin:10px 4px 0}
+.escena .f-kawaguchiko-fuji img{position:relative;top:-46%;height:147%;object-position:84% 50%}
+.historias ul{margin-inline:-10px;padding-inline:14px;gap:12px}.historias li{flex-basis:70px}
+.historias img{width:58px;height:58px}
+.escena~.kap .izgara>li{flex-basis:62%}
+.gal .ant{inset-inline-start:-8px}.gal .sig{inset-inline-end:-8px}
+.firma{gap:7px}.firma img{width:36px;height:36px}.firma b{font-size:.98rem}.firma small{font-size:.75rem}
+}
+@media (max-width:339px){.escena-m{min-height:500px}}
+@media (prefers-reduced-motion:reduce){.escena .visor-f img{animation:none!important}.esc-p{transition:none!important}}
 </style>
 </head>
 <body class="con-botones">
@@ -269,7 +374,7 @@ html[lang=ar] td,html[lang=ar] th{text-align:right}
 <h1>من المغرب العربي إلى طوكيو: مرشد يتكلم لغتك</h1>
 <p class="alt">طوكيو وجبل فوجي والأنمي والبحر، في جولة خاصة بكم، مع طعام حلال ووقت للصلاة.</p>
 <p><a class="btn" href="https://wa.me/818080155322?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A5%D9%8A%D9%87%D8%A7%D8%A8%D8%8C%20%D9%86%D8%AD%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D9%88%D9%86%D8%AE%D8%B7%D8%B7%20%D9%84%D8%B1%D8%AD%D9%84%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%B7%D9%88%D9%83%D9%8A%D9%88.%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%88%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%3A%20">اكتب لإيهاب على واتساب</a></p></div>
-<div class="visor"><div class="visor-m"><figure class="visor-f" data-activa="true"><img src="/fr/foto/tokyo-camii-1920.webp" srcset="/fr/foto/tokyo-camii-1920.webp 1920w, /fr/foto/tokyo-camii-1280.webp 1280w, /fr/foto/tokyo-camii-1080.webp 1080w, /fr/foto/tokyo-camii-640.webp 640w" alt="جامع طوكيو" fetchpriority="high" sizes="(min-width:62rem) 50vw, 100vw" width="3648" height="2736"></figure></div></div></div></section>
+<div class="visor escalon"><div class="visor-m"><figure class="visor-f" data-activa="true"><img src="/fr/foto/tokyo-camii-1920.webp" srcset="/fr/foto/tokyo-camii-1920.webp 1920w, /fr/foto/tokyo-camii-1280.webp 1280w, /fr/foto/tokyo-camii-1080.webp 1080w, /fr/foto/tokyo-camii-640.webp 640w" alt="جامع طوكيو" fetchpriority="high" sizes="(min-width:62rem) 50vw, 100vw" width="3648" height="2736"></figure></div><a class="firma" href="/ar/tokyo/"><img src="/fr/foto/iheb-cara-160.webp" alt="" width="44" height="44"><span><b>إيهاب</b><small dir="ltr">AR · FR · EN</small></span></a></div></div></section>
 <div class="kap">
 <p class="cevap">نعم، يمكنكم زيارة طوكيو مع مرشد يتكلم العربية والفرنسية معًا: إيهاب، مرشد تونسي مسلم يعيش في اليابان، يرافق المسافرين من تونس والمغرب والجزائر في جولات خاصة في طوكيو ومنطقة كانتو وحول جبل فوجي وفي شيزوكا وناغانو. يُبنى اليوم حول مطاعم حلال أو مناسبة للمسلمين ووقفات للصلاة، بلا أماكن عبادة غير إسلامية في البرنامج. المرشد الخاص: من 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">+81 80 8015 5322</span>.</p>
 <h2>لماذا مرشد يتكلم العربية والفرنسية؟</h2>
@@ -329,6 +434,6 @@ if(matchMedia('(max-width:719px)').matches)[].forEach.call(d.querySelectorAll('.
 <a class="wa-sabit" href="https://wa.me/818080155322?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A5%D9%8A%D9%87%D8%A7%D8%A8%D8%8C%20%D8%A3%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B1%D8%B4%D8%AF%20%D9%81%D9%8A%20%D8%B7%D9%88%D9%83%D9%8A%D9%88.%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%3A%20">واتساب: إيهاب</a>
 <nav class="bajo" aria-label="روابط سريعة"><a href="/ar/tokyo/rihlat-min-tokyo/"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M144,52a20,20,0,1,1,20,20A20,20,0,0,1,144,52Zm49.44,55.92a8,8,0,0,0-13.77,0l-33,55.75-21-35.67H50.35L8,200H248Z" class="d"/><path d="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l33,56Zm150.57,0-16.66-28.28L186.55,112,234,192Z"/></svg>رحلات</a><a href="/ar/tokyo/anime-pokemon/"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216.86,207.57a28,28,0,0,1-24.66-7.77L150.09,152H172a51.94,51.94,0,0,0,51.2-61h0l16.36,84.17A28,28,0,0,1,216.86,207.57Z" class="d"/><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"/></svg>أنمي</a><a href="/ar/tokyo/asaar/"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,48l-72,88L56,48Z" class="d"/><path d="M206.19,53.07,144.88,128H176a8,8,0,0,1,0,16H136v16h40a8,8,0,0,1,0,16H136v40a8,8,0,0,1-16,0V176H80a8,8,0,0,1,0-16h40V144H80a8,8,0,0,1,0-16h31.12L49.81,53.07A8,8,0,0,1,62.19,42.93L128,123.37l65.81-80.44a8,8,0,1,1,12.38,10.14Z"/></svg>الأسعار</a><a href="/ar/tokyo/halal-masajid/"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,128H48c0-64,80-72,80-104C128,56,208,64,208,128Z" class="d"/><path d="M224,128a23.84,23.84,0,0,0-8,1.38V128c0-41.78-31.07-62.46-53.76-77.56C148.16,41.06,136,33,136,24a8,8,0,0,0-16,0c0,9-12.16,17.06-26.24,26.44C71.07,65.54,40,86.22,40,128v1.38A24,24,0,0,0,8,152v56a8,8,0,0,0,8,8H80a8,8,0,0,0,8-8V176a8,8,0,0,1,16,0v32a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V176a8,8,0,0,1,16,0v32a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V152A24,24,0,0,0,224,128ZM40,200H24V152a8,8,0,0,1,16,0ZM102.63,63.76c9.67-6.44,19-12.68,25.37-20,6.34,7.35,15.7,13.59,25.37,20,20,13.32,42.48,28.29,46.11,56.24h-143C60.15,92.05,82.6,77.08,102.63,63.76ZM200,200H184V176a24,24,0,0,0-48,0v24H120V176a24,24,0,0,0-48,0v24H56V136H200Zm32,0H216V152a8,8,0,0,1,16,0Z"/></svg>حلال</a><a class="bajo-wa" href="https://wa.me/818080155322?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A5%D9%8A%D9%87%D8%A7%D8%A8%D8%8C%20%D8%A3%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B1%D8%B4%D8%AF%20%D9%81%D9%8A%20%D8%B7%D9%88%D9%83%D9%8A%D9%88.%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%3A%20"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,32A96,96,0,0,0,44.89,176.07L32.42,213.46a8,8,0,0,0,10.12,10.12l37.39-12.47A96,96,0,1,0,128,32Zm24,152a80,80,0,0,1-80-80,32,32,0,0,1,32-32l16,32-12.32,18.47a48.19,48.19,0,0,0,25.85,25.85L152,136l32,16A32,32,0,0,1,152,184Z" class="d"/><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.62-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>واتساب</a></nav>
 <script src="/iheb/movimiento.js" defer></script>
-<script src="/iheb/formato.js" defer></script>
+<script src="/iheb/formato.js?v=2" defer></script>
 </body>
 </html>
