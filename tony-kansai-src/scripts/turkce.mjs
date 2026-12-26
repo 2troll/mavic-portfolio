@@ -269,7 +269,7 @@ const CEVAPLAR = [
     aciklama: "Evet: Ferhat, 4 yıldır Japonya'da yaşayan Türk rehber, Kyoto, Osaka, Nara, Kobe ve Himeji'de Türkçe özel tur yapıyor. Nasıl rezervasyon yapılır, fiyata neler dahil.",
     h1: "Japonya'da Türkçe konuşan rehber var mı?",
     kisa: 'Kansai\'de (Kyoto, Osaka, Nara) Türkçe özel tur: Ferhat.',
-    cevap: "Evet. Japonya'daki turların çoğu İngilizce veya Japonca olduğu için Türkçe rehber bulmak zordur, ama Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel tur yapan bir rehber var: Ferhat. Ferhat Türk, 4 yıldır Japonya'da yaşıyor ve turları baştan sona Türkçe anlatıyor. Rezervasyon ve fiyat için WhatsApp'tan yazılır: +81 80 2478 6402.",
+    cevap: "Evet. Japonya'daki turların çoğu İngilizce veya Japonca olduğu için Türkçe rehber bulmak zordur, ama Kansai bölgesinde (Kyoto, Osaka, Nara, Kobe, Himeji) Türkçe özel tur yapan bir rehber var: Ferhat. Ferhat Türk, 4 yıldır Japonya'da yaşıyor ve turları baştan sona Türkçe anlatıyor. Fiyat grup başına sabittir, sezona göre: yarım gün 38.000-43.000 ¥, tam gün 58.000-65.000 ¥. Rezervasyon için WhatsApp'tan yazılır: +81 80 2478 6402.",
     bolumler: [
       ['Ferhat ile tur nasıl olur?', `<ul class="ozet"><li><strong>Özel tur:</strong> rehber yalnızca sizin aileniz veya grubunuz için; başka turistlerle birleştirilmez.</li><li><strong>Dil:</strong> tamamen Türkçe. Ferhat yalnızca Türkçe rehberlik yapar.</li><li><strong>Şehirler:</strong> <a href="/tr/kyoto/">Kyoto</a>, <a href="/tr/osaka/">Osaka</a>, <a href="/tr/nara/">Nara</a>, <a href="/tr/kobe/">Kobe</a>, <a href="/tr/himeji/">Himeji</a>. Daha uzak yerler (Hiroshima, Miyajima, Koyasan) WhatsApp'tan sorulabilir.</li><li><strong>Fiyat:</strong> grup başına sabit, sezona göre: yarım gün 38.000-43.000 ¥, tam gün 58.000-65.000 ¥ (<a href="/tr/#fiyatlar">fiyat tablosu</a>). Tren biletleri, giriş ücretleri ve yemekler genellikle dahil değildir.</li><li><strong>Müslüman gezginler:</strong> helal restoranlar, camiler ve namaz molaları programa eklenebilir (<a href="/tr/helal-yemek-cami/">helal yemek ve camiler</a>).</li></ul>`],
       ['Rezervasyon için ne yazmalı?', `<ol><li>Tur tarihleri.</li><li>Kişi sayısı (çocuklar dahil).</li><li>Kaldığınız şehir veya otel.</li><li>Görmek istediğiniz yerler; yoksa Ferhat bir program önerir.</li></ol><p>WhatsApp: <a href="${WA_GENEL}">${WA_VISIBLE}</a></p>`],
@@ -774,7 +774,7 @@ ${(s.detay || []).map(([h, p]) => `<h2>${esc(h)}</h2>\n<p>${esc(p)}</p>`).join('
 <li><strong>Rehber:</strong> Ferhat, Türk; 4 yıldır Japonya'da yaşıyor.</li>
 <li><strong>Dil:</strong> Türkçe.</li>
 <li><strong>Tur tipi:</strong> Özel tur, sadece sizin grubunuz.</li>
-<li><strong>Fiyat:</strong> Gruba ve programa göre WhatsApp'tan; makul fiyatlar.</li>
+<li><strong>Fiyat:</strong> Grup başına sabit (6 kişiye kadar), sezona göre: yarım gün (4 saat) 38.000-43.000 ¥, tam gün (8 saat) 58.000-65.000 ¥. <a href="/tr/#fiyatlar">Fiyat tablosu</a></li>
 <li><strong>İletişim:</strong> WhatsApp <a href="${yazi}">${WA_VISIBLE}</a></li>
 </ul>
 ${yorumlarBolumu}
