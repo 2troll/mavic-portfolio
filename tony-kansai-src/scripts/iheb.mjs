@@ -26,7 +26,8 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
-import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb } from './iheb-formato.mjs'
+import { ihebOpciones, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { resenasIhebHTML, RESENAS_IHEB_CSS } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -79,10 +80,16 @@ const carte = (lang, k, alt, titre, texte, href = null) => {
   const ki = `<div class="ki"><h3>${esc(titre)}</h3><p>${esc(texte)}</p></div>`
   return `<li>${href ? `<a href="${href}">${img}${ki}</a>` : `${img}${ki}`}<small class="kf-kredi">${L[lang].credito(k)}</small></li>`
 }
-const hero = (lang, k, alt, contenu) => `<section class="kahraman">
-<img src="/fr/foto/${k}-${grande(k)}.webp" srcset="${srcset(k)}" sizes="100vw" alt="${esc(alt)}" fetchpriority="high" width="${photo(k).w}" height="${photo(k).h}">
-<small class="kredi">${L[lang].credito(k)}</small>
-<div class="ortu"><div class="kap">${contenu}</div></div></section>`
+// La portada de cada idioma lleva cuatro fotos (la primera, la suya de siempre); las demás páginas, una.
+const VISOR = {
+  ar: { elegir: 'اختر الصورة', fotos: [['akihabara', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['kawaguchiko-fuji', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/'], ['kamakura-kokomae', 'البحر', '/ar/tokyo/enoshima/'], ['shibuya', 'شيبويا', '/ar/tokyo/barnamaj-tokyo/']] },
+  en: { elegir: 'Choose a photo', fotos: [['akihabara', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['kawaguchiko-fuji', 'Mount Fuji', '/en/tokyo-anime-guide/day-trips/'], ['kamakura-kokomae', 'The coast', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['shibuya', 'Shibuya', '/en/tokyo-anime-guide/tokyo-itinerary/']] },
+}
+const datoFoto = (lang) => (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h, credito: L[lang].credito(k) })
+const hero = (lang, k, alt, contenu, portada = false) => heroIheb({
+  fotos: portada ? VISOR[lang].fotos.map(([f, lugar, href], n) => ({ k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
+  dato: datoFoto(lang), contenu, elegir: portada ? VISOR[lang].elegir : '',
+})
 
 // La carta coleccionable de Iheb (diseño propio, ver iheb-estilo.mjs).
 const cartaIheb = (lang) => {
@@ -188,11 +195,11 @@ ${alts}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${ANIME_FUENTES}
 ${equipoFuente}
-<style>${CSS_BASE}${ANIME_CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${IHEB_OPCIONES_CSS}${RESENAS_IHEB_CSS}</style>
+<style>${CSS_BASE}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${RESENAS_IHEB_CSS}${FORMATO_CSS}</style>
 <link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#ff4f7b;--rb-acento2:#3ec5ff}</style>
 </head>
-<body>
-<header><div class="kap"><a href="${l.base}">${esc(l.marca)}</a>
+<body class="con-botones">
+<header><div class="kap"><a href="${l.base}">${marcaIheb(esc(l.marca))}</a>
 ${ihebIdiomas(ruta, lang)}
 ${navHTML({ etiqueta: l.menu, abrir: l.abrir, variante: 'fr', grupos, cta: { t: 'WhatsApp', h: l.waGenel, aria: l.waBoton } })}</div></header>
 <main>
@@ -204,14 +211,16 @@ ${/id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhebHTML(lang)}
   fin: `<span>© Tony Kansai Guide</span><span>${{ ar: 'آخر تحديث', fr: 'Mise à jour' }[lang] ?? 'Last updated'}: ${HOY}</span>`,
 })}</footer>
 <a class="wa-sabit" href="${l.waGenel}">${esc(l.waBoton)}</a>
+${barraIheb(lang, ruta, l.waGenel)}
 ${ANIME_JS}
+${FORMATO_JS}
 <script src="/rb/rb.js" defer></script>
 </body>
 </html>
 `
 }
 
-// Base mínima (la de /fr/ reducida): rejilla, héroe, tarjetas. El aspecto lo da ANIME_CSS.
+// Base mínima (la de /fr/ reducida): rejilla, héroe, tarjetas. El aspecto lo da FORMATO_CSS.
 const CSS_BASE = `
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--fg);font-size:17px;line-height:1.7;padding-bottom:76px}
@@ -278,7 +287,7 @@ function arPortada() {
   const corps = `${hero('ar', 'akihabara', 'أكيهابارا في طوكيو', `<p class="etiket">طوكيو · بالعربية · حلال</p>
 <h1>إيهاب، مرشدك العربي المسلم في طوكيو</h1>
 <p class="alt">جولات خاصة بالعربية لك ولعائلتك: أنمي وبوكيمون، تسوّق، جبل فوجي والطبيعة، طعام حلال ووقت للصلاة. بلا معابد.</p>
-<p><a class="btn" href="${L.ar.waGenel}">اكتب لإيهاب على واتساب</a></p>`)}
+<p><a class="btn" href="${L.ar.waGenel}">اكتب لإيهاب على واتساب</a></p>`, true)}
 <div class="kap">
 <ul class="rozetler"><li>العربية</li><li>الفرنسية</li><li>الإنجليزية</li><li>طعام حلال</li><li>أوقات الصلاة</li><li>أنمي</li><li>بطاقات بوكيمون</li><li>عائلات</li><li>وكالات السفر</li></ul>
 <p class="cevap">إيهاب مرشد سياحي تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية والفرنسية والإنجليزية في طوكيو ومنطقة كانتو، وحول جبل فوجي، وفي شيزوكا وناغانو. يبني يومك حول ما تحبّه: الأنمي وبطاقات بوكيمون، والتسوّق، والطبيعة، مع وجبات حلال ووقفات للصلاة. المرشد الخاص: 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.</p>
@@ -448,7 +457,7 @@ function enPortada() {
   const corps = `${hero('en', 'akihabara', 'Akihabara at night', `<p class="etiket">Tokyo · Anime · Pokémon</p>
 <h1>Your Tokyo anime &amp; Pokémon quest, with a real expert</h1>
 <p class="alt">Private tours in English with Iheb: card shops he actually knows, Pokémon Centers, Nintendo TOKYO, Ghibli and Mt. Fuji. Just your group, at your pace.</p>
-<p><a class="btn" href="${L.en.waGenel}">Message Iheb on WhatsApp</a></p>`)}
+<p><a class="btn" href="${L.en.waGenel}">Message Iheb on WhatsApp</a></p>`, true)}
 <div class="kap">
 <div class="serit" aria-hidden="true"><div><span><i>★</i>Akihabara</span><span><i>★</i>Pokémon cards</span><span><i>★</i>Nakano Broadway</span><span><i>★</i>Retro games</span><span><i>★</i>Ikebukuro</span><span><i>★</i>Nintendo TOKYO</span><span><i>★</i>Gundam</span><span><i>★</i>Mt. Fuji</span><span><i>★</i>Akihabara</span><span><i>★</i>Pokémon cards</span><span><i>★</i>Nakano Broadway</span><span><i>★</i>Retro games</span><span><i>★</i>Ikebukuro</span><span><i>★</i>Nintendo TOKYO</span><span><i>★</i>Gundam</span><span><i>★</i>Mt. Fuji</span></div></div>
 <ul class="rozetler"><li>English</li><li>Français</li><li>العربية</li><li>Pokémon cards</li><li>Anime</li><li>Retro games</li><li>Families</li><li>Halal-friendly</li></ul>

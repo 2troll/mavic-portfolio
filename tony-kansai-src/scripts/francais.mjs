@@ -34,7 +34,8 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
-import { IHEB_OPCIONES_CSS, ihebOpciones, ANIME_CSS, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb } from './iheb-formato.mjs'
+import { ihebOpciones, ANIME_FUENTES, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -71,11 +72,13 @@ const photo = (k) => { if (!PHOTOS[k]) throw new Error(`francais: falta la foto 
 const grande = (k) => photo(k).anchos.find((w) => w <= 1920) ?? photo(k).anchos.at(-1)
 const srcset = (k) => photo(k).anchos.map((w) => `/fr/foto/${k}-${w}.webp ${Math.min(w, photo(k).w)}w`).join(', ')
 const credit = (k) => `Photo : <a href="${photo(k).kaynak}" rel="nofollow">${esc(photo(k).autor)}</a> · ${esc(photo(k).lisans)}`
-const hero = (k, alt, contenu) => `<section class="kahraman">
-<img src="/fr/foto/${k}-${grande(k)}.webp" srcset="${srcset(k)}" sizes="100vw" alt="${esc(alt)}" width="${photo(k).w}" height="${photo(k).h}" fetchpriority="high">
-<div class="ortu"><div class="kap">${contenu}</div></div>
-<small class="kredi">${credit(k)}</small>
-</section>`
+// La portada lleva cuatro fotos con índice; las demás páginas, una.
+const VISOR = [['kawaguchiko-fuji', 'Mont Fuji', '/fr/hakone-mont-fuji/'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['akihabara', 'Akihabara', '/fr/akihabara-que-faire/'], ['kamakura-kokomae', 'Côté mer', '/fr/kamakura/']]
+const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h, credito: credit(k) })
+const hero = (k, alt, contenu, portada = false) => heroIheb({
+  fotos: portada ? VISOR.map(([f, lugar, href], n) => ({ k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
+  dato: datoFoto, contenu, elegir: portada ? 'Choisir la photo' : '',
+})
 const imgCarte = (k, alt) => `<img src="/fr/foto/${k}-${photo(k).anchos.at(-1)}.webp" srcset="${srcset(k)}" sizes="(max-width:700px) 100vw, 380px" alt="${esc(alt)}" loading="lazy" width="${photo(k).w}" height="${photo(k).h}">`
 const cartePhoto = (k, alt) => `<figure class="kf">${imgCarte(k, alt)}<figcaption>${credit(k)}</figcaption></figure>`
 // Tarjeta entera clicable: el crédito (que lleva su propio enlace a Commons) va
@@ -1086,11 +1089,11 @@ ${ihebHreflang(ruta, lang, BASE)}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap">
 ${equipoFuente}
 ${ANIME_FUENTES}
-<style>${CSS}${ANIME_CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${IHEB_OPCIONES_CSS}${RESENAS_ORIG_CSS}</style>
+<style>${CSS}${equipoCSS}${menuCSS}${IHEB_IDIOMAS_CSS}${RESENAS_ORIG_CSS}${FORMATO_CSS}</style>
 <link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#ff4f7b;--rb-acento2:#3ec5ff}</style>
 </head>
-<body>
-<header><div class="kap"><a href="/fr/">Iheb · Guide francophone à Tokyo</a>
+<body class="con-botones">
+<header><div class="kap"><a href="/fr/">${marcaIheb('Iheb · Guide francophone à Tokyo')}</a>
 ${ihebIdiomas(ruta, lang)}
 ${navHTML({ etiqueta: 'Menu principal', abrir: 'Ouvrir le menu', variante: 'fr', grupos: [
   { t: 'Régions', enlaces: [...VILLES.map((v) => [v.nav, `/fr/${v.yol}/`]), ['Accueil', '/fr/']] },
@@ -1113,7 +1116,9 @@ ${yol === 'avis' || /id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhe
   fin: `<span>© Tony Kansai Guide</span><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a><span>Dernière mise à jour : ${HOY_FR}</span>`,
 })}</footer>
 <a class="wa-sabit" href="${WA_GENEL}">WhatsApp : Iheb</a>
+${barraIheb(lang, ruta, WA_GENEL)}
 ${ANIME_JS}
+${FORMATO_JS}
 <script src="/rb/rb.js" defer></script>
 </body>
 </html>
@@ -1194,8 +1199,9 @@ const imageDe = (k) => `${BASE}/fr/foto/${k}-${grande(k)}.webp`
 ${hero('kawaguchiko-fuji', 'Le mont Fuji au-dessus du lac Kawaguchi', `<span class="etiket">Japon · Tokyo et Kanto · En français</span>
 <h1>Guide francophone à Tokyo — visites privées avec Iheb</h1>
 <p class="alt">Tokyo, Kamakura, Yokohama, Nikko, Hakone et le mont Fuji, Nagano et Shizuoka, racontés en français. Et pour les fans d’anime, de culture pop japonaise et de cartes Pokémon, un guide qui connaît le sujet. Le guide est là uniquement pour votre groupe.</p>
-${contact}`)}
+${contact}`, true)}
 <div class="kap">
+${ihebOpciones('fr')}
 ${ficheRapide()}
 <section class="guide" aria-labelledby="votre-guide">
 ${portraitGrand}
@@ -1243,7 +1249,6 @@ ${sectionAvis}
 <ul class="izgara">
 ${REPONSES.map((c) => carteLien(`/fr/${c.yol}/`, c.kapak, c.h1, c.h1, c.court)).join('\n')}
 </ul>
-${ihebOpciones('fr')}
 <h2>Questions fréquentes</h2>
 ${FAQ.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
 <h2>Réserver</h2>
