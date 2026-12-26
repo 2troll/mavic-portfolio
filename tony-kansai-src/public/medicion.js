@@ -71,4 +71,14 @@
     window.clarity('set', 'contacto', tipo)
     window.clarity('upgrade', tipo)
   }, { capture: true, passive: true })
+
+  // Visitas con permiso y correo por tipo de visitante (hbh-visitantes). Solo en las
+  // páginas de Tony: las de los demás guías son suyas y no se tocan.
+  if (PAGINA === 'tony' && !/^\/(shuhei|josef|iheb|ferhat|partners|libro)(\/|$)/.test(location.pathname)) {
+    var v = document.createElement('script')
+    v.async = true
+    v.src = '/visitas/v.js'
+    v.setAttribute('data-marca', 'tkg')
+    document.head.appendChild(v)
+  }
 })()

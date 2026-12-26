@@ -19,6 +19,16 @@ if (idioma === 'ar') cargaFuenteArabe()
 // sin cookies (consentv2 «denied»); el banner lo cambia si se acepta.
 cargarClarity()
 
+// Visitas con permiso y correo por tipo de visitante (proyecto hbh-visitantes).
+// Sin «Aceptar» no guarda ni manda nada.
+if (!location.pathname.startsWith('/admin')) {
+  const v = document.createElement('script')
+  v.async = true
+  v.src = '/visitas/v.js'
+  v.dataset.marca = 'tkg'
+  document.head.appendChild(v)
+}
+
 const raiz = document.getElementById('root')!
 const arbol = (
   <StrictMode>
