@@ -109,6 +109,17 @@ jobs:
             echo "::warning::compat_moviles.py ha fallado: se publica sin plan B para iOS 15"
           fi
 
+      # Un trozo de JS al final de cada página. Sobre una copia: si falla, se publica sin él.
+      - name: Protección de las páginas
+        run: |
+          cp -r deploy deploy-prot
+          if node tony-kansai-src/scripts/proteccion.mjs deploy-prot; then
+            rm -rf deploy && mv deploy-prot deploy
+          else
+            rm -rf deploy-prot
+            echo "::warning::proteccion.mjs ha fallado: se publica sin ese paso"
+          fi
+
       # ── Deploy to GitHub Pages ─────────────────────────────
       # Clarity reproduce cada grabación con el CSS que tenía la página ese día.
       # Cada publicación borraba los /assets/*.css anteriores y las grabaciones
