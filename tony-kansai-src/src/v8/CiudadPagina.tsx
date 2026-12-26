@@ -215,9 +215,9 @@ const PAGINA_DIA: Record<string, string> = { '/es': '/es/rutas/', '/en': '/en/ro
 const PAGINA_MONTE: Record<string, string> = { '/es': '/es/montana/', '/en': '/en/hiking/', '/ar': '/ar/hiking/', '/ru': '/ru/hiking/', '/larion': '/en/hiking/' }
 /** La página de respuesta de cada ciudad, enlazada desde el texto (25-11-2026): antes
  *  solo se llegaba a ellas por el menú. Clave: ruta de la ciudad. Solo páginas de Tony. */
-const RESPUESTA_HERMANA: Record<string, { antes: string; texto: string; ruta: string; coche?: { antes: string; texto: string; ruta: string } }> = {
-  '/en/kyoto/': { antes: 'Travelling with children or grandparents?', texto: 'Kyoto private guide for families', ruta: '/en/kyoto-private-guide-family/', coche: { antes: 'Prefer to go by car?', texto: 'Kyoto private tour with car, driver and guide', ruta: '/private/kyoto-private-tour-car-driver/' } },
-  '/en/osaka/': { antes: 'Staying in Osaka?', texto: 'Private guide with hotel pickup', ruta: '/en/osaka-private-guide-hotel-pickup/' },
+const RESPUESTA_HERMANA: Record<string, { antes: string; texto: string; ruta: string; coche?: { antes: string; texto: string; ruta: string }; anime?: { antes: string; texto: string; ruta: string } }> = {
+  '/en/kyoto/': { antes: 'Travelling with children or grandparents?', texto: 'Kyoto private guide for families', ruta: '/en/kyoto-private-guide-family/', coche: { antes: 'Prefer to go by car?', texto: 'Kyoto private tour with car, driver and guide', ruta: '/private/kyoto-private-tour-car-driver/' }, anime: { antes: 'Anime or manga fan?', texto: 'Private anime tour in Kyoto with Mario', ruta: '/private/anime-tour-kyoto/' } },
+  '/en/osaka/': { antes: 'Staying in Osaka?', texto: 'Private guide with hotel pickup', ruta: '/en/osaka-private-guide-hotel-pickup/', anime: { antes: 'Anime, Pokémon or games?', texto: 'Private anime tour in Osaka with Mario', ruta: '/private/anime-tour-osaka/' } },
   '/en/nara/': { antes: 'Coming from Osaka?', texto: 'Nara day trip from Osaka with a private guide', ruta: '/en/nara-day-trip-from-osaka/' },
   '/en/kobe/': { antes: 'Only one day?', texto: 'Kobe in one day with a private guide', ruta: '/en/kobe-private-guide-one-day/' },
   '/en/beyond/': { antes: 'Kōyasan in one day from Osaka?', texto: 'Kōyasan day trip with a private guide', ruta: '/en/koyasan-day-trip-private-guide/' },
@@ -398,6 +398,7 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
               {/* 25-12-2026: la página del coche (2.348 impresiones al mes en Google, puesto 31) no
                   tenía ni un enlace desde Kioto. <a> y no <Link>: es HTML suelto, fuera de la app. */}
               {h.coche && <p className="v7-entradilla">{h.coche.antes} <a href={h.coche.ruta}>{h.coche.texto} →</a></p>}
+              {h.anime && <p className="v7-entradilla">{h.anime.antes} <a href={h.anime.ruta}>{h.anime.texto} →</a></p>}
             </div>
           )
         })()}

@@ -70,7 +70,7 @@ const paginas = [
   ...['tokyo', 'kamakura', 'nikko', 'hakone-mont-fuji', 'nagano', 'shizuoka', 'guide-francophone-japon', 'que-faire-a-tokyo', 'excursion-mont-fuji-depuis-tokyo', 'aeroport-narita-haneda-tokyo', 'itineraire-japon-2-semaines', 'quand-partir-japon', 'visa-japon', 'halal-mosquees-tokyo', 'jr-pass-ou-suica', 'budget-tokyo', 'argent-liquide-carte-japon', 'nikko-ou-hakone', 'voir-le-mont-fuji', 'guide-prive-tokyo-prix', 'tokyo-en-famille', 'avis-clients', 'french-speaking-guide-japan', 'guide-anime-tokyo', 'acheter-cartes-pokemon-japon', 'boutiques-cartes-pokemon-akihabara', 'pokemon-center-tokyo', 'pokemon-cafe-reservation', 'musee-ghibli-reservation', 'akihabara-que-faire', 'nakano-broadway', 'ikebukuro-anime', 'pelerinage-anime-tokyo', 'japon-otaku-que-faire', 'shibuya-parco-nintendo-pokemon', 'one-piece-tokyo', 'olive-et-tom-captain-tsubasa-tokyo', 'gundam-odaiba', 'jeux-retro-figurines-akihabara', 'evenements-anime-tokyo', 'cartes-pokemon-japonaises-ou-francaises', 'detaxe-douane-japon', 'guide-francophone-agences-voyage', 'feuilles-automne-tokyo', 'cerisiers-tokyo-2027'].map((c) => ({ loc: `/fr/${c}`, priority: '0.85', changefreq: 'monthly', v7: 'francais' })),
   // Mario, guía privado premium en inglés (todo Japón): HTML estático de scripts/private.mjs.
   { loc: '/private', priority: '1.0', changefreq: 'weekly', v7: 'private' },
-  ...['kyoto', 'tokyo', 'osaka-nara', 'mount-fuji-hakone', 'nikko-kamakura', 'himeji-kobe', 'hiroshima-miyajima', 'luxury-private-tour-guide-japan', 'private-tour-guide-japan-cost', 'japan-itinerary-two-weeks', 'kyoto-private-tour-car-driver', 'japan-honeymoon-private-guide', 'japan-family-trip-private-guide', 'multi-day-private-guide-japan', 'best-time-to-visit-japan', 'first-time-japan-tips', 'reviews', 'about-mario', 'anime-tour-tokyo-akihabara', 'camera-shopping-japan-guide', 'electronics-retro-games-osaka-den-den-town', 'getting-around-japan-without-stress', 'japan-history-private-tour', 'japan-train-enthusiast-tour', 'japan-trip-for-seniors-private-guide', 'otaku-japan-private-guide', 'pokemon-cards-japan-where-to-buy', 'shopping-in-japan-with-a-guide'].map((c) => ({ loc: `/private/${c}`, priority: '0.85', changefreq: 'monthly', v7: 'private' })),
+  ...['kyoto', 'tokyo', 'osaka-nara', 'mount-fuji-hakone', 'nikko-kamakura', 'himeji-kobe', 'hiroshima-miyajima', 'luxury-private-tour-guide-japan', 'private-tour-guide-japan-cost', 'japan-itinerary-two-weeks', 'kyoto-private-tour-car-driver', 'japan-honeymoon-private-guide', 'japan-family-trip-private-guide', 'multi-day-private-guide-japan', 'best-time-to-visit-japan', 'first-time-japan-tips', 'reviews', 'about-mario', 'anime-tour-kyoto', 'anime-tour-osaka', 'family-anime-tour-japan', 'anime-tour-tokyo-akihabara', 'camera-shopping-japan-guide', 'electronics-retro-games-osaka-den-den-town', 'getting-around-japan-without-stress', 'japan-history-private-tour', 'japan-train-enthusiast-tour', 'japan-trip-for-seniors-private-guide', 'otaku-japan-private-guide', 'pokemon-cards-japan-where-to-buy', 'shopping-in-japan-with-a-guide'].map((c) => ({ loc: `/private/${c}`, priority: '0.85', changefreq: 'monthly', v7: 'private' })),
   // Calculadora «¿te compensa un guía privado?» (scripts/calculadora.mjs).
   { loc: '/es/calculadora-guia', priority: '0.85', changefreq: 'monthly', v7: 'calculadora' },
   { loc: '/es/leyendas', priority: '0.85', changefreq: 'monthly', v7: 'leyendas' },
@@ -140,6 +140,10 @@ const paginas = [
   // Larion, respuestas en ruso para las IAs y Yandex: HTML estático de scripts/russkij.mjs.
   { loc: '/ru/otvety', priority: '0.9', changefreq: 'weekly', v7: 'russkij' },
   ...['gid-v-kioto-na-russkom', 'gid-v-osake-na-russkom', 'nara-s-gidom-na-russkom', 'hirosima-i-miyadzima-s-gidom', 'viza-v-yaponiyu-dlya-rossiyan-2026', 'kak-platit-v-yaponii-rossiyaninu', 'kak-dobratsya-iz-rossii-v-yaponiyu', 'marshrut-po-yaponii-na-10-dnej', 'kogda-luchshe-ehat-v-yaponiyu', 'yaponiya-s-detmi-gid', 'eda-v-yaponii-chto-poprobovat', 'shopping-v-yaponii-tax-free', 'gid-po-yaponii-cena'].map((c) => ({ loc: `/ru/otvety/${c}`, priority: '0.85', changefreq: 'monthly', v7: 'russkij' })),
+  // Larion, páginas nuevas ru/en/ja (26-12-2026): HTML estático de scripts/larion-extra.mjs.
+  ...['/ru/larion', '/en/russian-speaking-guide-japan', '/ja/larion'].map((loc) => ({ loc, priority: '0.95', changefreq: 'monthly', v7: 'larionQuien' })),
+  ...['/ru/semejnyj-gid-kioto', '/en/russian-family-tour-kyoto'].map((loc) => ({ loc, priority: '0.9', changefreq: 'monthly', v7: 'larionFamilia' })),
+  ...['/ru/gid-v-kansae', '/en/russian-speaking-guide-kyoto', '/en/russian-speaking-guide-osaka', '/en/russian-speaking-guide-nara'].map((loc) => ({ loc, priority: '0.9', changefreq: 'monthly', v7: 'larionExtra' })),
   { loc: '/ru/kndr', priority: '0.9', changefreq: 'weekly', v7: 'kndr' },
   { loc: '/ru/maks', priority: '0.85', changefreq: 'monthly', v7: 'kndr' },
   // Filipp, hermano de Larion: guía en ruso con estilo rock (8-11-2026), scripts/filipp.mjs.
@@ -265,6 +269,8 @@ const paginas = [
 const V7 = {
   tony: [['es', '/es/'], ['en', '/en/'], ['ar', '/ar/']],
   larion: [['ru', '/ru/'], ['en', '/larion/']],
+  larionQuien: [['ru', '/ru/larion/'], ['en', '/en/russian-speaking-guide-japan/'], ['ja', '/ja/larion/']],
+  larionFamilia: [['ru', '/ru/semejnyj-gid-kioto/'], ['en', '/en/russian-family-tour-kyoto/']],
   portada: [['es', '/es/'], ['en', '/en/'], ['ar', '/ar/'], ['ru', '/ru/']],
   montana: [['es', '/es/montana/'], ['en', '/en/hiking/'], ['ar', '/ar/hiking/'], ['ru', '/ru/hiking/']],
   rutasTony: [['es', '/es/rutas/'], ['en', '/en/routes/'], ['ar', '/ar/routes/']],
@@ -330,6 +336,7 @@ const V7 = {
 // cambios sin commit o git no responde, vale la fecha de hoy. Lleva la hora del
 // commit (%cI): así indexnow.mjs distingue dos cambios del mismo día.
 const HOY = new Date().toISOString().slice(0, 10)
+const LARION_EXTRA = ['scripts/larion-extra.mjs', 'scripts/larion-extra-ru.mjs', 'scripts/larion-extra-en.mjs']
 const FUENTE = {
   portada: ['src/v7/contenido.ts', 'src/v7/PaginaGuia.tsx'], tony: ['src/v7/contenido.ts', 'src/v7/PaginaGuia.tsx'], larion: ['src/v7/contenido.ts', 'src/v7/PaginaGuia.tsx'],
   shuhei: ['scripts/shuhei.mjs', 'scripts/shuhei-contenido.mjs', 'scripts/shuhei-padres.mjs'],
@@ -345,6 +352,7 @@ const FUENTE = {
   iheb: ['scripts/iheb.mjs', 'scripts/iheb-estilo.mjs'],
   private: ['scripts/private.mjs'],
   kndr: ['scripts/kndr.mjs'],
+  larionQuien: LARION_EXTRA, larionFamilia: LARION_EXTRA, larionExtra: LARION_EXTRA,
   russkij: ['scripts/russkij.mjs', 'scripts/russkij-otvety.mjs', 'scripts/russkij-otvety-poezdka.mjs', 'scripts/russkij-otvety-poezdka-2.mjs'],
   familias: ['scripts/familias.mjs', 'scripts/familias-datos.mjs', 'scripts/familias-datos-destinos.mjs', 'scripts/familias-datos-ocasiones.mjs', 'scripts/familias-datos-latam.mjs', 'scripts/familias-fotos.json'],
   montana: ['src/v7/datosMontana.ts', 'src/v7/Montana.tsx', 'src/v7/datosCumbres.ts'],

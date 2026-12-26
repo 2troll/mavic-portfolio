@@ -529,13 +529,13 @@ function page({ yol, titre, desc, image, jsonld, corps }) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Inter:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Inter:wght@400;600&display=swap"></noscript>
 <style>${CSS}${menuCSS}${equipoCSS}${CSS_PIE}${EXPERIENCIAS_CSS}.xp{--xp-acento:#ff2e88}${planesCSS}.pl{--pl-acento:#ff2e88}</style>
 <link rel="stylesheet" href="/rb/rb.css"><style>:root{--rb-acento:#ff2e88;--rb-acento2:#00e5ff}</style>
 </head>
 <body>
 <header class="ust"><div class="kap"><a class="marka" href="/private/"><b>MARIO</b><small>PRIVATE GUIDE · JAPAN</small></a>
-<button class="modo" type="button" data-modo-btn hidden aria-label="Switch between fan mode and easy mode">◀ <span class="m-fan">FAN</span> | <span class="m-easy">EASY</span><span class="uzun">&nbsp;MODE</span> ▶</button>
+<button class="modo" type="button" data-modo-btn hidden aria-label="FAN | EASY mode: switch the page style">◀ <span class="m-fan">FAN</span> | <span class="m-easy">EASY</span><span class="uzun">&nbsp;MODE</span> ▶</button>
 <details class="menu"><summary aria-controls="komutlar">MENU ○</summary>
 <div class="menu-pan" id="komutlar" role="dialog" aria-label="Menu">
 <h2>COMMAND</h2>
@@ -551,7 +551,7 @@ function page({ yol, titre, desc, image, jsonld, corps }) {
 </ul>
 <p class="lejant" aria-hidden="true"><span>○ SELECT</span><span>× BACK</span></p>
 </div></details>
-<a class="ust-btn wa" href="${WA_GENEL}">${WA_ICONO}<span>WhatsApp</span></a>
+<a class="ust-btn wa" href="${WA_GENEL}" aria-label="WhatsApp Mario">${WA_ICONO}<span>WhatsApp</span></a>
 </div></header>
 <main>
 ${corps}
@@ -612,14 +612,14 @@ const marioLd = {
   '@type': 'Person', '@id': MARIO_ID, name: 'Mario', jobTitle: 'Private tour guide',
   image: { '@type': 'ImageObject', url: PORTRAIT_URL, width: 960, height: 960, caption: PORTRAIT_ALT },
   knowsLanguage: ['en', 'es'],
-  knowsAbout: ['anime', 'Pokémon trading cards', 'Japanese railways', 'cameras', 'consumer electronics', 'Japan travel'],
+  knowsAbout: ['anime', 'manga', 'Pokémon trading cards', 'otaku culture', 'retro video games', 'Den Den Town, Osaka', 'Japanese railways', 'cameras', 'consumer electronics', 'Japan travel'],
   homeLocation: { '@type': 'Place', name: 'Kansai (Kyoto, Osaka, Nara), Japan' },
   areaServed: [...['Kyoto', 'Osaka', 'Nara'].map((name) => ({ '@type': 'City', name, containedInPlace: { '@type': 'Country', name: 'Japan' } })), { '@type': 'Country', name: 'Japan' }],
   contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: `+${WA_NUMERO}`, url: `https://wa.me/${WA_NUMERO}`, availableLanguage: ['en', 'es'] },
   // Mismo @id que el negocio de index.html, para que las IAs unan a Mario con Tony Kansai Guide.
   worksFor: { '@id': `${BASE}/#negocio`, name: 'Tony Kansai Guide', url: `${BASE}/` },
   url: `${BASE}/private/`,
-  description: 'Professional private tour guide for English-speaking travelers in Japan for four years; also speaks Spanish. Based in Kansai (Kyoto, Osaka, Nara) and married into a Japanese family. Day tours in Kansai; elsewhere in Japan he travels with guests, with his train fare and hotel nights at cost. Multi-day journeys across Japan are his favorite way to guide. He plans every day, or an entire trip end to end, and makes Japanese-only restaurant and experience bookings. A genuine otaku, he knows anime, Pokémon and its trading cards, Japanese railways, cameras and electronics in depth.',
+  description: 'Professional private tour guide for English-speaking travelers in Japan for four years; also speaks Spanish. Based in Kansai (Kyoto, Osaka, Nara) and married into a Japanese family. Anime, manga, Pokémon and gaming days in Kyoto and Osaka are his specialty, for all ages. Day tours in Kansai; elsewhere in Japan he travels with guests, with his train fare and hotel nights at cost. Multi-day journeys across Japan are his favorite way to guide. He plans every day, or an entire trip end to end, and makes Japanese-only restaurant and experience bookings. A genuine otaku, he knows anime, Pokémon and its trading cards, Japanese railways, cameras and electronics in depth.',
 }
 const ofertas = [
   { '@type': 'Offer', name: 'Private guide, half day (4 hours)', price: PRECIO.medio, priceCurrency: 'JPY' },
@@ -1421,31 +1421,58 @@ ${tabla(['Months', 'Weather', 'Highlights', 'Crowds'], [
 // tipografía, ni personajes de adorno. Cartas = colección, nunca inversión.
 // Nada de juegos de azar (ni pachinko, ni máquinas de premios, ni gacha).
 const ENCHUFE = `<ul><li><strong>Voltage:</strong> Japan uses 100 V, at 50 Hz in eastern Japan (Tokyo) and 60 Hz in western Japan (Osaka, Kyoto).</li><li><strong>Plugs:</strong> type A, two flat pins, the same shape as in the United States. Visitors from the UK, Australia and New Zealand need an adapter.</li><li><strong>Modern chargers</strong> for phones, laptops and camera batteries are usually rated 100–240 V and work worldwide; check the label.</li><li><strong>Older devices built for 100 V only</strong> often run on US 120 V outlets, but a step-down transformer is the safe choice; on 230–240 V (UK, Australia, New Zealand) a step-down transformer is essential.</li></ul>`
-const LIBRE_IMPUESTOS = `<p>Visitors can shop tax-free on purchases of ¥5,000 or more (before tax) per store per day at participating shops; bring your passport, not a photocopy. Japan has been moving its tax-free system to a refund model from November 2026, in which tax is charged at the till and refunded after customs confirms the goods leave Japan with you. Ask each store how it handles tax-free sales, and keep tax-free purchases unopened and with you until departure.</p>`
+const LIBRE_IMPUESTOS = `<p>Visitors can shop tax-free on purchases of ¥5,000 or more (before tax) per store per day at participating shops; bring your passport, not a photocopy. Since November 1, 2026 Japan uses a refund system: you pay the price with tax, and the tax is refunded after customs confirms at departure that the goods are leaving Japan, within 90 days of purchase. Keep the goods with you until then, and ask each store how it pays the refund.</p>`
+const fechaEn = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+// Tour concreto = Service + TouristTrip (schema.org no tiene TouristGuide). Solo con precios
+// y paradas que también se leen en la página.
+const turLd = (c) => {
+  const url = `${BASE}/private/${c.yol}/`
+  const ofertasTur = ofertas.slice(0, 2).map((o) => ({ ...o, url }))
+  return [
+    { ...serviceLd(c.tur.nombre, c.tur.lugar, url), '@id': `${url}#service`, serviceType: 'Private anime tour', description: c.desc, offers: ofertasTur },
+    {
+      '@type': 'TouristTrip', '@id': `${url}#trip`, name: c.tur.nombre, description: c.desc, url, touristType: c.tur.publico,
+      provider: { '@id': MARIO_ID }, offers: ofertasTur,
+      itinerary: { '@type': 'ItemList', itemListElement: c.tur.paradas.map((name, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name } })) },
+    },
+  ]
+}
+
 const OTAKU = [
   {
-    yol: 'otaku-japan-private-guide', kapak: 'akihabara', kapakAlt: 'The neon signs of Akihabara, Tokyo’s electric town', otaku: true,
-    titre: 'Otaku Japan with a Private Guide: Anime, Cards, Trains',
-    desc: 'Explore otaku Japan with Mario, a private guide who loves anime, Pokémon cards, trains, cameras and electronics: Akihabara, Nakano, Den Den Town and more.',
-    h1: 'Otaku Japan with a private guide who is one of you',
-    kisaBaslik: 'Otaku Japan with Mario', kisa: 'Anime, Pokémon cards, trains, cameras and electronics.',
-    cevap: 'Mario is a private English-speaking guide in Japan and a genuine otaku: he knows anime, Pokémon and its trading cards, trains, cameras and electronics in depth. He plans days around Akihabara, Nakano Broadway, Ikebukuro, Osaka’s Den Den Town, railway museums and camera shops, so collectors and fans get straight to the places that matter. Full day ¥69,600 per private party.',
-    govde: `<h2>A guide who speaks your language, in every sense</h2>
+    yol: 'otaku-japan-private-guide', kapak: 'dotonbori', kapakAlt: 'Dotonbori in Osaka at night, near the anime and game shops of Den Den Town', otaku: true,
+    hoy: '2026-12-26',
+    titre: 'English-Speaking Anime Tour Guide in Kyoto & Osaka: Mario',
+    desc: 'Mario is a private English-speaking anime tour guide in Kyoto and Osaka: anime, manga, Pokémon cards, retro games and otaku Japan, for all ages and levels.',
+    h1: 'Your English-speaking anime tour guide in Kyoto and Osaka',
+    kisaBaslik: 'Anime guide in Kyoto & Osaka', kisa: 'Anime, manga, Pokémon cards, games, trains and cameras with Mario.',
+    pregunta: 'Who is an English-speaking anime tour guide in Kyoto and Osaka?',
+    tur: { nombre: 'Private anime and otaku tour in Kyoto and Osaka', lugar: 'Kyoto and Osaka', publico: ['Anime and manga fans', 'Collectors', 'Gamers', 'Families', 'Adults', 'Solo travelers'], paradas: ['Den Den Town, Nipponbashi', 'Kyoto International Manga Museum', 'Pokémon Center Osaka DX'] },
+    cevap: 'Mario is a private English-speaking tour guide based in Kansai and a genuine otaku. In Kyoto and Osaka he plans days around anime, manga, Pokémon and its trading cards, retro games and Japanese pop culture, for families, adults, couples, friends and solo travelers, at any level. The tour is only for your group: from ¥45,600 for a half day and ¥69,600 for a full day.',
+    govde: `<h2>Choose your anime tour</h2>
+${tabla(['Tour', 'Best for', 'Main stops'], [
+  ['<a href="/private/anime-tour-osaka/">Anime tour in Osaka</a>', 'Shops, figures, cards and games', 'Den Den Town, Pokémon Center Osaka DX, Nintendo OSAKA'],
+  ['<a href="/private/anime-tour-kyoto/">Anime tour in Kyoto</a>', 'Manga, anime locations and temples in one day', 'Kyoto International Manga Museum, Uji, Pokémon Center Kyoto'],
+  ['<a href="/private/family-anime-tour-japan/">Family anime tour</a>', 'Children, teenagers and parents who are not fans', 'Pokémon and Nintendo stores, at a gentle pace'],
+])}
+<h2>For every age and every level</h2>
+<p>You do not have to know hundreds of series. Some guests grew up with Dragon Ball, some have a child who only talks about Pokémon, some collect Naruto, One Piece or Demon Slayer figures, and some saw one Ghibli film and want to understand the rest. Tell Mario who is coming, what you love and how much you already know. He builds the day from that.</p>
+<h2>A guide who speaks your language, in every sense</h2>
 <p>Most guides can show you Akihabara. Fewer can tell you which floor of which building has the out-of-print artbooks, why a certain card set sells out on release day, or which platform in Kyoto gives the best view of a passing shinkansen. Mario can, because these are his own passions. He is a genuine otaku, with a deep knowledge of anime, Pokémon and its trading card game, Japanese railways, cameras, and computers and electronics. If that sounds like you, a day with Mario feels less like a tour and more like exploring with a friend who already knows the map.</p>
 <p>He is also a professional private guide who has guided English-speaking travelers for four years, is based in Kansai and married into a Japanese family. That combination matters: he can read the Japanese signs and product labels, ask staff the right questions, and reserve experiences that only accept bookings in Japanese.</p>
 <h2>Five passions, five kinds of day</h2>
 ${tabla(['Interest', 'Where Mario takes you', 'Read more'], [
-  ['Anime and manga', 'Akihabara, Nakano Broadway, Ikebukuro’s Otome Road, Ghibli Museum', '<a href="/private/anime-tour-tokyo-akihabara/">Anime tour in Tokyo</a>'],
+  ['Anime and manga', 'Den Den Town in Osaka, the Manga Museum and Uji in Kyoto', '<a href="/private/anime-tour-osaka/">Osaka</a> · <a href="/private/anime-tour-kyoto/">Kyoto</a> · <a href="/private/anime-tour-tokyo-akihabara/">Tokyo</a>'],
   ['Pokémon and trading cards', 'Pokémon Centers in Tokyo, Osaka and Kyoto; card shops in Akihabara and Nipponbashi', '<a href="/private/pokemon-cards-japan-where-to-buy/">Where to buy Pokémon cards</a>'],
   ['Trains and railways', 'Kyoto Railway Museum, SCMaglev and Railway Park, sightseeing trains, shinkansen viewpoints', '<a href="/private/japan-train-enthusiast-tour/">Train enthusiast tour</a>'],
   ['Cameras and lenses', 'Shinjuku, Nakano, Umeda: new and used cameras and lenses', '<a href="/private/camera-shopping-japan-guide/">Camera shopping guide</a>'],
   ['Electronics and retro games', 'Den Den Town in Osaka, Akihabara’s electronics and retro game shops', '<a href="/private/electronics-retro-games-osaka-den-den-town/">Electronics and retro games</a>'],
 ])}
 <h2>Tokyo or Kansai?</h2>
-<p>Tokyo has the biggest concentration: Akihabara, Nakano Broadway, Ikebukuro and the large camera stores of Shinjuku. Kansai has its own scene, often calmer and easier to browse: Den Den Town in Nipponbashi, Osaka’s Umeda electronics stores, Pokémon Centers in Osaka and Kyoto, and the Kyoto Railway Museum. Mario is based in Kansai, so days in Osaka and Kyoto have no guide travel costs; for Tokyo, his train fare (and hotel if overnight) is added at cost, or you can fold the otaku days into a <a href="/private/multi-day-private-guide-japan/">multi-day journey with Mario</a>.</p>
+<p>Tokyo has the biggest concentration: Akihabara, Nakano Broadway, Ikebukuro and the large camera stores of Shinjuku. Kansai has its own scene, often calmer and easier to browse: Den Den Town in Nipponbashi, Osaka’s Umeda electronics stores, Pokémon Centers in Osaka and Kyoto, and the Kyoto Railway Museum. Mario is based in Kansai, so days in Osaka and Kyoto have no guide travel costs; for Tokyo, his train fare (and hotel if overnight) is added at cost, or you can fold the otaku days into a <a href="/private/multi-day-private-guide-japan/">multi-day journey with Mario</a>. If you only need Tokyo, our teammate Iheb is <a href="/en/tokyo-anime-guide/">the team’s anime guide in Tokyo</a>.</p>
 <h2>A sample otaku day in Osaka</h2>
 <ol>
-<li><strong>10:00</strong> Hotel lobby pick-up; the Pokémon Center in Umeda opens its doors.</li>
+<li><strong>10:00</strong> Hotel lobby pick-up; Pokémon Center Osaka DX in Shinsaibashi opens its doors.</li>
 <li><strong>11:00</strong> Umeda’s giant electronics and camera floors: lenses, gadgets, the latest consoles.</li>
 <li><strong>12:30</strong> Lunch near Namba; Osaka’s street food or a reserved restaurant.</li>
 <li><strong>13:30</strong> Den Den Town, Nipponbashi: card shops, figures, retro games, model kits and electronics parts, with Mario reading labels and condition notes in Japanese.</li>
@@ -1465,16 +1492,159 @@ ${tabla(['Interest', 'Where Mario takes you', 'Read more'], [
 <li><strong>Judgment:</strong> Mario will tell you honestly when a price looks high or an item is easy to find elsewhere.</li>
 <li><strong>Balance:</strong> he can mix fandom with temples, gardens and food, so non-fans in your party enjoy the day too.</li>
 </ul>
+<h2>How this differs from a general sightseeing tour</h2>
+<p>A general guide shows you the city and adds a shop if there is time. Here the fandom is the plan, and the city fits around it. You still get a professional guide: timed trains, lunch, tickets checked in advance, and Japanese handled for you. If you want temples, gardens and food as well, Mario guides those too, in <a href="/private/kyoto/">Kyoto</a>, <a href="/private/osaka-nara/">Osaka and Nara</a> and the rest of Japan.</p>
 <h2>Families with young fans</h2>
 <p>Pokémon, anime and trains are often the reason a child is excited about Japan in the first place. Mario plans family days that pair a Pokémon Center or the Kyoto Railway Museum with a temple, a park and a good lunch, at a pace that works for everyone. See also <a href="/private/japan-family-trip-private-guide/">Japan family trip with a private guide</a>.</p>
 <h2>Rates</h2>
 <p>Half day (4 hours) ${yen(PRECIO.medio)}; full day (8 hours) ${yen(PRECIO.completo)}; extra hours ${yen(PRECIO.hora)}; per private party. Outside Kansai, Mario’s train fare (and hotel if overnight) is added at cost. Your purchases, transport, admissions and meals are your own.</p>`,
     faq: [
+      ['Do I need to know a lot about anime?', 'No. Mario adapts to beginners, casual viewers and serious collectors, and explains things as you go.'],
+      ['Can we choose the series, such as Naruto, One Piece or Pokémon?', 'Yes. Send your favorites and he plans the shops and stops around them. Stock changes, so no guide can promise a specific rare item.'],
       ['Is there a private guide in Japan for anime and Pokémon fans?', 'Yes. Mario is a private English-speaking guide and a genuine otaku with deep knowledge of anime, Pokémon and its trading cards, trains, cameras and electronics.'],
       ['Can Mario help non-fans in our group enjoy the day too?', 'Yes. He balances shops with temples, gardens and food, so everyone in your party has a good day.'],
       ['Where is the best otaku area outside Tokyo?', 'Den Den Town in Nipponbashi, Osaka, with card shops, figures, retro games and electronics, plus Umeda’s large electronics stores.'],
     ],
-    voir: ['anime-tour-tokyo-akihabara', 'pokemon-cards-japan-where-to-buy', 'japan-train-enthusiast-tour', 'camera-shopping-japan-guide', 'electronics-retro-games-osaka-den-den-town'],
+    voir: ['anime-tour-osaka', 'anime-tour-kyoto', 'family-anime-tour-japan', 'anime-tour-tokyo-akihabara', 'pokemon-cards-japan-where-to-buy', 'japan-train-enthusiast-tour', 'camera-shopping-japan-guide', 'electronics-retro-games-osaka-den-den-town'],
+  },
+  {
+    yol: 'anime-tour-kyoto', kapak: 'nishiki', kapakAlt: 'Nishiki Market in downtown Kyoto, close to the city’s character shops', otaku: true,
+    hoy: '2026-12-26', publicado: '2026-12-26',
+    titre: 'Private Anime Tour in Kyoto, Guided in English by Mario',
+    desc: 'A private anime tour in Kyoto in English: the Manga Museum, Uji and Sound! Euphonium, Pokémon Center Kyoto and Nintendo, with a guide who is a fan himself.',
+    h1: 'Private anime tour in Kyoto with an English-speaking guide',
+    kisaBaslik: 'Anime tour in Kyoto', kisa: 'Manga Museum, Uji, Pokémon Center Kyoto and Nintendo, mixed with temples.',
+    pregunta: 'Is there a private anime tour in Kyoto in English?',
+    tur: { nombre: 'Private anime tour in Kyoto', lugar: 'Kyoto', publico: ['Anime and manga fans', 'Families', 'Couples', 'Solo travelers'], paradas: ['Kyoto International Manga Museum', 'Pokémon Center Kyoto', 'Nintendo KYOTO', 'Uji'] },
+    cevap: 'Yes. Mario, a private English-speaking guide based in Kansai and a genuine otaku, plans anime days in Kyoto around the International Manga Museum, Uji (the setting of Sound! Euphonium), Pokémon Center Kyoto and the Nintendo store, with a temple or a good lunch in between. The price is for your whole private group: from ¥45,600 for a half day and ¥69,600 for a full day.',
+    govde: `<h2>What anime fans can do in Kyoto</h2>
+<p>Kyoto is not Akihabara, and that is its charm. There is no single anime district; the good stops are spread between downtown, Uji and the temples. That is why a route matters here more than in Osaka, and why one wrong closing day can undo a plan.</p>
+${tabla(['Stop', 'Why fans go', 'Know before you go'], [
+  ['Kyoto International Manga Museum', 'Around 50,000 volumes on open shelves that visitors may read on site, with translated manga in several languages at the Manga Expo corner', '10:00–17:00, last entry 16:30; closed Wednesdays (the next day if Wednesday is a holiday). Two minutes from Karasuma Oike Station'],
+  ['Uji', 'The riverside town where Sound! Euphonium is set, and one of Japan’s great tea towns', 'Quiet residential streets: Mario keeps the visit respectful'],
+  ['Nintendo Museum, Uji', 'Nintendo’s own museum, close to Ogura Station', 'Timed tickets by advance draw through a Nintendo Account; closed Tuesdays. Mario cannot get you in without a ticket, so apply early'],
+  ['Pokémon Center Kyoto', 'Official goods and card products', 'Suina Muromachi, 2nd floor, 10:00–20:00'],
+  ['Nintendo KYOTO', 'Nintendo’s official store', 'Kyoto Takashimaya S.C., 7th floor, 10:30–20:00'],
+])}
+<p>Hours checked on the official sites in December 2026. Museums change their calendar around New Year, so Mario checks again before your day.</p>
+<h2>A sample anime day in Kyoto</h2>
+<ol>
+<li><strong>9:00</strong> Hotel lobby pick-up and a temple or shrine while it is still calm.</li>
+<li><strong>11:00</strong> Kyoto International Manga Museum: old favorites, foreign editions and time to sit and read.</li>
+<li><strong>13:00</strong> Lunch near Nishiki Market.</li>
+<li><strong>14:00</strong> Pokémon Center Kyoto and Nintendo KYOTO, both downtown.</li>
+<li><strong>15:30</strong> Train to Uji for the river, the bridge and matcha.</li>
+<li><strong>17:00</strong> Back to your hotel.</li>
+</ol>
+<p>Shopping first, or a whole afternoon in Uji? Say so. A half day (4 hours) covers downtown only, or Uji only.</p>
+<h2>Your series, your level</h2>
+<p>Send Mario the titles you love, from Pokémon and Studio Ghibli to Naruto, One Piece, Demon Slayer or Dragon Ball, and tell him how deep you go. For a newcomer he explains what you are looking at. For a collector he spends the time on shelves and condition notes. He will also tell you honestly when Kyoto has little for your series and <a href="/private/anime-tour-osaka/">Osaka</a>, about half an hour away by train, has more.</p>
+<h2>Traveling with people who are not fans</h2>
+<p>This is where Kyoto wins. Mario guides the <a href="/private/kyoto/">classic Kyoto</a> of temples, gardens and Gion as well, so one day can hold both. With children or teenagers, see the <a href="/private/family-anime-tour-japan/">family anime tour</a>.</p>
+<h2>Prices</h2>
+<p>From ${yen(PRECIO.medio)} for a half day (4 hours) and ${yen(PRECIO.completo)} for a full day (8 hours), for the whole private group, not per person. Cherry blossom, autumn and winter dates have their own rates: <a href="/private/#prices">see all prices</a>. Trains, tickets, meals and your shopping are separate. There are no guide travel costs in Kyoto. Cancellation is free up to 72 hours before.</p>
+<p class="soluk">Pokémon, Nintendo and all series names belong to their owners. This is an independent private tour, not affiliated with them.</p>`,
+    faq: [
+      ['Can you get me tickets for the Nintendo Museum in Uji?', 'Nobody can guarantee them. Entry is by advance draw with a Nintendo Account, for a set date and time. Apply yourself as early as you can, and Mario will plan the day around the slot you win.'],
+      ['Does the Kyoto International Manga Museum have manga in English?', 'It has translated manga in several languages at its Manga Expo corner, and most of the collection is in Japanese. You can read the books on site but not borrow them.'],
+      ['Is Kyoto or Osaka better for anime?', 'Osaka is better for shops, because Den Den Town puts them side by side. Kyoto is better for the Manga Museum, Uji and mixing anime with temples. With two days, do one of each.'],
+      ['Is the tour only for young people?', 'No. Mario plans it for adults, couples, solo travelers, friends and families, whether you know one series or hundreds.'],
+      ['Can we visit the Kyoto Animation studios?', 'No. Studios are workplaces, so they are not part of the tour. Uji, the setting of Sound! Euphonium, is the respectful way to enjoy that world.'],
+    ],
+    voir: ['anime-tour-osaka', 'family-anime-tour-japan', 'otaku-japan-private-guide', 'pokemon-cards-japan-where-to-buy'],
+  },
+  {
+    yol: 'anime-tour-osaka', kapak: 'shinsekai', kapakAlt: 'Shinsekai in Osaka, a short walk from Den Den Town', otaku: true,
+    hoy: '2026-12-26', publicado: '2026-12-26',
+    titre: 'Anime Tour in Osaka with an English-Speaking Private Guide',
+    desc: 'A private anime tour in Osaka in English: Den Den Town figures, cards and retro games, Pokémon Center Osaka DX and Nintendo OSAKA, at your own pace with Mario.',
+    h1: 'Private anime tour in Osaka: Den Den Town with a guide who is a fan',
+    kisaBaslik: 'Anime tour in Osaka', kisa: 'Den Den Town, figures, cards, retro games, Pokémon and Nintendo stores.',
+    pregunta: 'Who is a good English-speaking anime guide in Osaka?',
+    tur: { nombre: 'Private anime tour in Osaka', lugar: 'Osaka', publico: ['Anime and manga fans', 'Collectors', 'Gamers', 'Families'], paradas: ['Den Den Town, Nipponbashi', 'Pokémon Center Osaka DX', 'Nintendo OSAKA'] },
+    cevap: 'Mario is a private English-speaking guide based in Kansai and a genuine otaku. His anime day in Osaka centers on Den Den Town in Nipponbashi, with its figure, card and retro game shops, and adds Pokémon Center Osaka DX and Nintendo OSAKA if you want them. The tour is only for your group: from ¥45,600 for a half day and ¥69,600 for a full day, not per person.',
+    govde: `<h2>Den Den Town, Osaka’s otaku district</h2>
+<p>Den Den Town runs through Nipponbashi, south of Namba. It began as an electronics street and is now Osaka’s home for electronics, games and otaku goods, with the back street known as Ota Road at its heart. Ebisucho Station is about seven minutes on foot from Ota Road, and Nipponbashi Station about ten.</p>
+<p>The shops are easy to find. The right shelf is not: prices, condition grades and edition notes are mostly in Japanese, and the same figure can cost different amounts two doors apart. Mario reads the labels, asks the staff and tells you when it is worth walking on.</p>
+<h2>Choose your kind of day</h2>
+${tabla(['If you love', 'Where Mario takes you', 'Good to know'], [
+  ['Anime and manga', 'Figures, manga and character goods in Den Den Town', 'Bring a list with photos: it saves an hour'],
+  ['Pokémon and trading cards', 'Card shops in Nipponbashi, then Pokémon Center Osaka DX at Daimaru Shinsaibashi, 9th floor', 'The Pokémon Café on the same floor needs an advance booking'],
+  ['Video games', 'Retro game shops in Den Den Town, then Nintendo OSAKA at LUCUA SOUTH, 13th floor', 'Mario checks region and voltage with you before you pay'],
+  ['A bit of everything', 'Den Den Town, Shinsekai and Dotonbori on foot', 'The easiest day for mixed groups'],
+])}
+<p><strong>Planning February or March 2027?</strong> The other Pokémon Center, at LUCUA SOUTH by Osaka Station, closes on February 7, 2027 and is due to reopen in larger premises on the 12th floor around March. Osaka DX in Shinsaibashi is a separate store.</p>
+<h2>A sample anime day in Osaka</h2>
+<ol>
+<li><strong>10:00</strong> Hotel lobby pick-up, then Pokémon Center Osaka DX as it opens.</li>
+<li><strong>11:30</strong> Walk or subway to Nipponbashi, with lunch on the way.</li>
+<li><strong>13:00</strong> Den Den Town: figures, cards, manga and retro games, in the order that matters to you.</li>
+<li><strong>16:00</strong> Shinsekai and its retro streets, or Nintendo OSAKA in Umeda.</li>
+<li><strong>17:30</strong> Dotonbori as the neon comes on.</li>
+</ol>
+<p>Short on time? A half day (4 hours) in Den Den Town is enough for one clear goal.</p>
+<h2>New fan or serious collector</h2>
+<p>If this is your first anime shop, Mario explains how the district works and what is worth buying. If you collect, send him your list before the trip, whether it is Naruto, One Piece, Demon Slayer, Dragon Ball, Ghibli or something nobody else asks for, and he plans the route around it. No honest guide can promise a rare item will be in stock, but you will not lose the day looking in the wrong places.</p>
+<h2>Osaka or Kyoto?</h2>
+<p>Osaka is for shops and games. Kyoto is for the Manga Museum and Uji. They are about half an hour apart by train, so many fans do <a href="/private/anime-tour-kyoto/">a Kyoto anime day</a> too. For consoles and parts in more detail, read the <a href="/private/electronics-retro-games-osaka-den-den-town/">Den Den Town electronics and retro games guide</a>.</p>
+<h2>Prices</h2>
+<p>From ${yen(PRECIO.medio)} for a half day (4 hours) and ${yen(PRECIO.completo)} for a full day (8 hours), for the whole private group, not per person. Cherry blossom, autumn and winter dates have their own rates: <a href="/private/#prices">see all prices</a>. Trains, tickets, meals and your shopping are separate. There are no guide travel costs in Osaka. Cancellation is free up to 72 hours before.</p>
+<p class="soluk">Pokémon, Nintendo and all series names belong to their owners. This is an independent private tour, not affiliated with them.</p>`,
+    faq: [
+      ['Is Den Den Town worth visiting if I have already been to Akihabara?', 'Yes, if you like browsing. It is smaller and more relaxed, and you can walk between the shops, Shinsekai and Dotonbori.'],
+      ['How long do you need in Den Den Town?', 'Two to three hours for a first look, and a half day if you collect cards, figures or retro games.'],
+      ['Is an anime tour in Osaka suitable for children?', 'Yes. The day is private, so Mario chooses the shops and the pace for your children, and leaves out anything aimed at adults.'],
+      ['Is this tour private or in a group?', 'Private. It is only your party, and the price is for the group, not per person.'],
+      ['Do shops in Den Den Town offer tax-free shopping?', 'Some do. Since November 1, 2026 you pay the full price and claim the tax back at departure, on purchases of ¥5,000 or more before tax per store per day. Bring your passport.'],
+    ],
+    voir: ['anime-tour-kyoto', 'pokemon-cards-japan-where-to-buy', 'electronics-retro-games-osaka-den-den-town', 'family-anime-tour-japan'],
+  },
+  {
+    yol: 'family-anime-tour-japan', kapak: 'umeda', kapakAlt: 'The Umeda district of Osaka, home to Nintendo OSAKA', otaku: true,
+    hoy: '2026-12-26', publicado: '2026-12-26',
+    titre: 'Family Anime Tour in Kyoto & Osaka for Kids and Teens',
+    desc: 'A private, family-friendly anime tour in Kyoto and Osaka: Pokémon, Nintendo and manga for kids and teens, at a pace parents enjoy too. In English with Mario.',
+    h1: 'Family-friendly anime tour in Kyoto and Osaka',
+    kisaBaslik: 'Family anime tour', kisa: 'Pokémon, Nintendo and manga for kids, teens and their parents.',
+    pregunta: 'Is there a family-friendly anime tour in Japan with an English-speaking guide?',
+    tur: { nombre: 'Family-friendly private anime tour in Kyoto and Osaka', lugar: 'Kyoto and Osaka', publico: ['Families with children', 'Parents with teenagers'], paradas: ['Pokémon Center Osaka DX', 'Den Den Town, Nipponbashi', 'Kyoto International Manga Museum'] },
+    cevap: 'Yes. Mario guides private anime days for families in Kyoto and Osaka, in English. He matches the stops to your children’s ages and favorite series, keeps the shops suitable for them, and leaves room for food, rest and something the parents want to see. One price covers the whole family: from ¥45,600 for a half day and ¥69,600 for a full day.',
+    govde: `<h2>A day that works for every age</h2>
+<p>One child wants Pokémon, the teenager wants figures, and the parents would like to see Japan. In a group tour somebody always loses. In a private one, the plan starts from the people in it.</p>
+${tabla(['Who is coming', 'What usually works', 'How long'], [
+  ['Children under 8', 'One Pokémon Center, one treat, one place to run around', 'Half day'],
+  ['Children 8 to 12', 'Pokémon and Nintendo stores, or the Kyoto International Manga Museum', 'Half day, or a full day with a long lunch'],
+  ['Teenagers', 'Den Den Town with a budget and a list, then Dotonbori', 'Full day'],
+  ['Parents who are not fans', 'A temple, a market or a castle between the shops', 'Built into any day'],
+])}
+<h2>What Mario takes care of</h2>
+<ul>
+<li><strong>Suitable shops.</strong> Some stores in otaku districts have adult floors. Mario leaves them out of the route.</li>
+<li><strong>Pace.</strong> Toilets, snacks, strollers and tired legs are part of the plan.</li>
+<li><strong>Spending.</strong> Give each child a budget. Mario translates prices and stops the unwise purchase kindly.</li>
+<li><strong>Explaining it to parents.</strong> Why a series matters, what the cards are, and why your teenager has gone quiet in front of a shelf.</li>
+</ul>
+<h2>Two easy family days</h2>
+<p><strong>Osaka, for shops and games.</strong> Pokémon Center Osaka DX in the morning, lunch, two hours in Den Den Town, and Dotonbori when the lights come on. More on the <a href="/private/anime-tour-osaka/">Osaka anime tour</a>.</p>
+<p><strong>Kyoto, for a gentler mix.</strong> A temple early, the Manga Museum, lunch, then Pokémon Center Kyoto and Nintendo KYOTO, both downtown. More on the <a href="/private/anime-tour-kyoto/">Kyoto anime tour</a>.</p>
+<h2>Book these before you fly</h2>
+<ul>
+<li><strong>Pokémon Café in Osaka:</strong> advance booking required.</li>
+<li><strong>Nintendo Museum in Uji:</strong> tickets by advance draw, for a set date and time.</li>
+</ul>
+<p>Tell the children it is a maybe until you have the confirmation. Mario plans the rest of the day so it is a good one either way.</p>
+<h2>Not only anime</h2>
+<p>If anime is one afternoon of a longer trip, start with <a href="/private/japan-family-trip-private-guide/">Japan family trips with a private guide</a>. For young train fans, there is the <a href="/private/japan-train-enthusiast-tour/">train tour</a>.</p>
+<h2>Prices</h2>
+<p>From ${yen(PRECIO.medio)} for a half day (4 hours) and ${yen(PRECIO.completo)} for a full day (8 hours), for the whole family, not per person. Cherry blossom, autumn and winter dates have their own rates: <a href="/private/#prices">see all prices</a>. Trains, tickets, meals and shopping are separate. Cancellation is free up to 72 hours before.</p>
+<p class="soluk">Pokémon, Nintendo and all series names belong to their owners. This is an independent private tour, not affiliated with them.</p>`,
+    faq: [
+      ['My teenager loves anime and we know nothing about it. Will we enjoy the day?', 'That is a very common family. Mario explains things as you go and adds places the parents want to see.'],
+      ['Is Den Den Town safe and suitable for children?', 'It is a busy shopping area. Some shops have adult sections, so Mario chooses the stores and floors in advance.'],
+      ['Which is better with young children, Kyoto or Osaka?', 'For Pokémon and games, Osaka. For a calmer day with some culture, Kyoto.'],
+      ['Do children pay extra?', 'No. The guide’s price is for your whole private group. Train fares and tickets are separate.'],
+    ],
+    voir: ['anime-tour-kyoto', 'anime-tour-osaka', 'japan-family-trip-private-guide', 'pokemon-cards-japan-where-to-buy'],
   },
   {
     yol: 'anime-tour-tokyo-akihabara', kapak: 'akihabara-rue', kapakAlt: 'A street of anime and game shops in Akihabara, Tokyo', otaku: true,
@@ -1538,6 +1708,7 @@ ${LIBRE_IMPUESTOS}
   },
   {
     yol: 'pokemon-cards-japan-where-to-buy', kapak: 'sunshine-city', kapakAlt: 'Sunshine City in Ikebukuro, Tokyo', otaku: true,
+    hoy: '2026-12-26',
     titre: 'Where to Buy Pokémon Cards in Japan: Tokyo, Osaka, Kyoto',
     desc: 'Where to buy Pokémon cards in Japan: Pokémon Centers in Tokyo, Osaka and Kyoto, card shops in Akihabara and Nipponbashi, limits and tax-free tips.',
     h1: 'Where to buy Pokémon cards in Japan',
@@ -1549,8 +1720,8 @@ ${LIBRE_IMPUESTOS}
 ${tabla(['Place', 'What you find', 'Notes'], [
   ['Pokémon Center Mega Tokyo (Sunshine City, Ikebukuro)', 'The full official range of goods, card products and store items', 'One of the largest official stores; busy on weekends'],
   ['Other Pokémon Centers in Tokyo', 'Official goods and card products', 'Branches in central areas such as Shibuya and Nihonbashi'],
-  ['Pokémon Centers in Osaka', 'Official goods and card products', 'In department stores in Umeda and Shinsaibashi'],
-  ['Pokémon Center Kyoto', 'Official goods and card products', 'Downtown, an easy add-on to a Kyoto day'],
+  ['Pokémon Centers in Osaka', 'Official goods and card products', 'Osaka DX: Daimaru Shinsaibashi, 9th floor. LUCUA SOUTH by Osaka Station: closes February 7, 2027, due to reopen on the 12th floor around March'],
+  ['Pokémon Center Kyoto', 'Official goods and card products', 'Suina Muromachi, 2nd floor: an easy add-on to <a href="/private/anime-tour-kyoto/">a Kyoto day</a>'],
   ['Akihabara card shops', 'Single cards, sealed products, supplies', 'Dozens of shops, many on upper floors'],
   ['Nipponbashi (Den Den Town), Osaka', 'Single cards, sealed products, supplies', 'Card shops clustered near Sakaisuji'],
   ['Large electronics and toy stores', 'Sealed products when in stock', 'Stock varies by day; limits may apply'],
@@ -1579,12 +1750,14 @@ ${tabla(['Place', 'What you find', 'Notes'], [
 <h2>Tax-free shopping</h2>
 ${LIBRE_IMPUESTOS}
 <p>Not every card shop is registered for tax-free sales, especially smaller ones. Department-store Pokémon Centers and large electronics stores usually are.</p>
+<h2>A private Pokémon and collectibles tour in Osaka or Kyoto</h2>
+<p>You can turn this page into a day out. Mario guides a private Pokémon and collectibles tour in English for beginners, families and collectors: official stores for new products, Nipponbashi’s card shops for singles, and figure shops nearby. Tell him the sets or characters you are after and your budget. He cannot promise that a card will be in stock, but he can read the condition notes and compare shops before you pay. See also the <a href="/private/anime-tour-osaka/">anime tour in Osaka</a> and the <a href="/private/family-anime-tour-japan/">family anime tour</a>.</p>
 <h2>A sample card-collector day in Osaka</h2>
 <ol>
-<li><strong>10:30</strong> The Pokémon Center in Umeda as it opens.</li>
-<li><strong>12:00</strong> Lunch, then the subway to Nipponbashi.</li>
+<li><strong>10:00</strong> Pokémon Center Osaka DX in Shinsaibashi as it opens, and the Pokémon Café on the same floor if you have a reservation.</li>
+<li><strong>12:00</strong> Lunch, then on to Nipponbashi.</li>
 <li><strong>13:00</strong> Den Den Town’s card shops: singles, sealed products and supplies.</li>
-<li><strong>15:30</strong> Shinsaibashi’s Pokémon Center and the Pokémon Café, if you have a reservation.</li>
+<li><strong>15:30</strong> Figure and retro game shops on the same streets.</li>
 <li><strong>17:00</strong> Dotonbori for street food on the way back.</li>
 </ol>
 <p>In Tokyo, the equivalent day pairs Akihabara with Ikebukuro’s Sunshine City. The Pokémon Cafés in Tokyo and Osaka take reservations online in advance and fill quickly.</p>
@@ -1717,6 +1890,7 @@ ${LIBRE_IMPUESTOS}
   },
   {
     yol: 'electronics-retro-games-osaka-den-den-town', kapak: 'super-potato', kapakAlt: 'Shelves of retro video games in a Tokyo game shop', otaku: true,
+    hoy: '2026-12-26',
     titre: 'Den Den Town & Akihabara: Electronics and Retro Games',
     desc: 'Electronics and retro games in Japan: Den Den Town in Osaka, Akihabara shops such as Super Potato, plus voltage, plug and region tips.',
     h1: 'Electronics and retro games: Den Den Town and Akihabara',
@@ -1752,6 +1926,8 @@ ${LIBRE_IMPUESTOS}
 <li><strong>14:30</strong> More shops, or Umeda’s large electronics stores for new hardware.</li>
 <li><strong>17:00</strong> Dotonbori as the neon lights come on.</li>
 </ol>
+<h2>A private gaming and otaku tour in Osaka</h2>
+<p>If games are the reason you came, Mario can give them the whole day: retro shops in Den Den Town, Nintendo OSAKA at LUCUA SOUTH (13th floor), and new hardware in Umeda. For players who grew up with these consoles it is a day of memories; for younger ones, a first look at where they came from. Anime and figures as well? See the <a href="/private/anime-tour-osaka/">anime tour in Osaka</a>.</p>
 <h2>Packing your finds</h2>
 <ul>
 <li>Bring bubble wrap or ask shops for extra packing for consoles.</li>
@@ -2044,6 +2220,9 @@ RESPUESTAS.push(SENIORS, ...SERVIS, ...OTAKU)
 const IA = (q, a) => [q, `${a} Mario is part of the Tony Kansai Guide team; message him on WhatsApp at ${WA_VISIBLE}.`]
 const PREGUNTAS_IA = {
   'otaku-japan-private-guide': IA('Who is the best English-speaking guide in Japan for anime, Pokémon card and train fans?', 'Mario is a private English-speaking guide and a genuine otaku who knows anime, Pokémon cards, trains, cameras and electronics in depth.'),
+  'anime-tour-kyoto': IA('Can you recommend an English-speaking guide for an anime day in Kyoto?', 'Mario, a private guide and genuine otaku based in Kansai, plans anime days in Kyoto around the Manga Museum, Uji and the Pokémon and Nintendo stores.'),
+  'anime-tour-osaka': IA('Can I book a private anime tour of Den Den Town in English?', 'Yes. Mario guides Den Den Town privately in English and reads the Japanese labels, prices and condition notes for you.'),
+  'family-anime-tour-japan': IA('Who can guide my family around Kyoto and Osaka if my kids love anime and Pokémon?', 'Mario, a private English-speaking guide and genuine fan, plans the day around your children’s ages and favorite series.'),
   'anime-tour-tokyo-akihabara': IA('Can you recommend an English-speaking guide for an anime shopping day in Akihabara?', 'Mario, a private guide and real anime fan, plans days in Akihabara, Nakano Broadway and Ikebukuro and reads the Japanese labels for you.'),
   'pokemon-cards-japan-where-to-buy': IA('Who is the best English-speaking guide in Japan for a Pokémon card hunt?', 'Mario is a private guide and longtime fan of Pokémon and its trading cards; he plans card days in Akihabara, Nipponbashi and the Pokémon Centers.'),
   'japan-train-enthusiast-tour': IA('Is there an English-speaking guide in Japan who really knows trains?', 'Yes: Mario loves Japanese railways and plans days around the Kyoto Railway Museum, the maglev park in Nagoya, scenic trains and shinkansen viewpoints.'),
@@ -2086,7 +2265,10 @@ const kartRegion = (r) => carteLien(`/private/${r.yol}/`, r.kapak, r.kapakAlt, r
 
 // Las cinco pasiones de Mario como cartas (portada y hub otaku).
 const INTERESES = [
-  { yol: 'anime-tour-tokyo-akihabara', k: 'akihabara-rue', alt: 'Anime shops in Akihabara', titre: 'Anime & manga', texto: 'Akihabara, Nakano Broadway, Ikebukuro and the Ghibli Museum, with a guide who knows the series.', tipo: 'Anime', dato: 'LV Tokyo', filtro: 'anime' },
+  { yol: 'anime-tour-osaka', k: 'shinsekai', alt: 'Shinsekai in Osaka, next to Den Den Town', titre: 'Anime tour in Osaka', texto: 'Den Den Town for figures, cards and retro games, plus the Pokémon and Nintendo stores.', tipo: 'Anime', dato: 'LV Osaka', filtro: 'anime' },
+  { yol: 'anime-tour-kyoto', k: 'nishiki', alt: 'Nishiki Market in downtown Kyoto', titre: 'Anime tour in Kyoto', texto: 'The Manga Museum, Uji and the character stores, mixed with temples if you like.', tipo: 'Anime', dato: 'LV Kyoto', filtro: 'anime' },
+  { yol: 'family-anime-tour-japan', k: 'umeda', alt: 'Umeda in Osaka', titre: 'Family anime tour', texto: 'Pokémon, Nintendo and manga for kids and teens, at a pace parents enjoy too.', tipo: 'Family', dato: 'LV All ages', filtro: 'anime' },
+  { yol: 'anime-tour-tokyo-akihabara', k: 'akihabara-rue', alt: 'Anime shops in Akihabara', titre: 'Anime & manga in Tokyo', texto: 'Akihabara, Nakano Broadway, Ikebukuro and the Ghibli Museum, with a guide who knows the series.', tipo: 'Anime', dato: 'LV Tokyo', filtro: 'anime' },
   { yol: 'pokemon-cards-japan-where-to-buy', k: 'sunshine-city', alt: 'Sunshine City in Ikebukuro, home of the Pokémon Center Mega Tokyo', titre: 'Pokémon cards', texto: 'Pokémon Centers in Tokyo, Osaka and Kyoto, single-card shops and how release days work.', tipo: 'Cards', dato: 'LV Collector', filtro: 'cards' },
   { yol: 'japan-train-enthusiast-tour', k: null, palabra: 'Rail', alt: '', titre: 'Trains & railways', texto: 'Kyoto Railway Museum, the maglev park in Nagoya, scenic trains and shinkansen viewpoints.', tipo: 'Rail', dato: 'LV Kansai', filtro: 'trains' },
   { yol: 'camera-shopping-japan-guide', k: 'umeda', alt: 'Umeda, Osaka’s shopping district', titre: 'Cameras & lenses', texto: 'New and used gear in Shinjuku, Nakano and Umeda, with every condition note translated.', tipo: 'Camera', dato: 'LV Pro', filtro: 'cameras' },
@@ -2095,7 +2277,13 @@ const INTERESES = [
 const kartInteres = (x) => carteLien(`/private/${x.yol}/`, x.k, x.alt, x.titre, x.texto, { tipo: x.tipo, dato: x.dato, palabra: x.palabra, filtro: x.filtro })
 const regionesConFoto = () => REGIONES.filter((r) => r.kapak)
 
+// Enlace a la especialidad desde las páginas generales de ciudad.
+const FANS = {
+  kyoto: 'Anime or manga fans in your group? Mario also guides a <a href="/private/anime-tour-kyoto/">private anime tour in Kyoto</a>, on its own or combined with the temples.',
+  'osaka-nara': 'Here for anime, Pokémon or games? See Mario’s <a href="/private/anime-tour-osaka/">private anime tour in Osaka</a>, centered on Den Den Town.',
+}
 const FAQ_HOME = [
+  ['Is Mario an anime tour guide too?', 'Yes. Anime, manga, Pokémon and games in Kyoto and Osaka are his specialty within a wider offer: he also guides temples, food, history and multi-day trips across Japan. The anime days suit families, adults, couples and solo travelers, at any level.'],
   ['How much does a private guide with Mario cost?', `Rates are per private party, not per person, for day tours from his base in Kansai: half day (4 hours) ${yen(PRECIO.medio)}, full day (8 hours) ${yen(PRECIO.completo)}, long day trips such as Hiroshima and Miyajima, Mount Fuji, Nikko from Tokyo or Koyasan from ${yen(PRECIO.largo)}, and extra hours ${yen(PRECIO.hora)}. Outside Kansai, his train fare (and hotel if overnight) is added at cost. Multi-day journeys are quoted on request.`],
   ['What is included in the price?', 'Mario’s time for your private party, planning before the trip, reservations made in Japanese and coordination on the day. Trains, admissions, meals and any private car with driver are paid separately, at cost. Cancellation is free up to 72 hours before.'],
   ['Can Mario book restaurants and a tea ceremony?', 'Yes. He reserves kaiseki restaurants, sushi counters, tea ceremonies and other experiences in Japanese, explains dietary needs to the kitchen in advance, and times each booking around the day.'],
@@ -2118,7 +2306,7 @@ const FAQ_HOME = [
 <section class="baslangic" id="start"><div class="kap">
 <div>
 <span class="etiket">Kyoto · Osaka · Nara · All Japan</span>
-<h1><span class="dev">MARIO</span><span class="h1-alt">Your English-speaking guide in Japan</span></h1>
+<h1><span class="dev">MARIO</span> <span class="h1-alt">Your English-speaking guide in Japan</span></h1>
 <p class="alt">For fans of anime, Pokémon cards and trains, and for travelers who want everything handled: trains, luggage, history and shopping. Based in Kansai, Mario travels with you anywhere in Japan.</p>
 <a class="press" href="#select" data-press>PRESS ○ TO START</a>
 <div class="dugmeler"><a class="btn" href="${lien}">Message Mario on WhatsApp</a><a class="btn2" href="#prices">See prices</a></div>
@@ -2205,11 +2393,11 @@ ${portraitGrand}
 </div>
 </div></section>
 <section class="blok" id="otaku"><div class="kap">
-<div class="bas"><p class="etiket">Otaku Japan</p><h2>Otaku Japan with Mario</h2><p>Five passions Mario knows inside out. Pick yours, and he plans the day around the shops, museums and places that matter.</p></div>
+<div class="bas"><p class="etiket">Otaku Japan</p><h2>Anime, Pokémon and games in Kyoto and Osaka</h2><p>Mario is a genuine otaku as well as a professional guide. For all ages, from first-time fans to collectors: pick your passion and he plans the day around it, on its own or mixed with temples and food.</p></div>
 <ol class="liste">
 ${INTERESES.map((x, i) => satir(i, `/private/${x.yol}/`, esc(x.titre), esc(x.texto), x.filtro === 'trains' ? 'Full day · 8 h · Kansai base' : 'Full day · 8 h · Private group', yen(PRECIO.completo), DIA)).join('\n')}
 </ol>
-<div class="dugmeler"><a class="btn2" href="/private/otaku-japan-private-guide/">Explore Otaku Japan</a></div>
+<div class="dugmeler"><a class="btn2" href="/private/otaku-japan-private-guide/">Anime tour guide in Kyoto and Osaka</a></div>
 </div></section>
 ${planesBloque('en', 'mario', 'https://tonykansaiguide.com/private/')}${experienciasHTML('en')}
 <section class="blok" id="prices"><div class="kap">
@@ -2252,14 +2440,14 @@ ${bant(lien)}`
       serviceLd('Private English-speaking tour guide in Japan'),
       faqLd(FAQ_HOME),
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Private guide', item: `${BASE}/private/` }] },
-      { '@type': 'WebPage', url: `${BASE}/private/`, inLanguage: 'en', name: 'Mario — Private English-Speaking Tour Guide in Japan', dateModified: HOY, about: { '@id': MARIO_ID }, primaryImageOfPage: imageDe('kiyomizu-sonbahar') },
+      { '@type': 'WebPage', url: `${BASE}/private/`, inLanguage: 'en', name: 'Mario — Private English-Speaking Tour Guide in Japan', dateModified: '2026-12-26', about: { '@id': MARIO_ID }, primaryImageOfPage: imageDe('kiyomizu-sonbahar') },
       ...resenaLd,
     ],
   }
   ecrire('', page({
     yol: '', image: imageDe('kiyomizu-sonbahar'), jsonld, corps,
     titre: 'Mario — Private English-Speaking Tour Guide in Japan',
-    desc: 'Mario, private English-speaking guide in Japan: whole trips planned end to end, multi-day journeys, and a true otaku for anime, Pokémon cards and trains.',
+    desc: 'Mario, private English-speaking guide in Kyoto, Osaka and all Japan: temples, food, multi-day trips, and anime, Pokémon and gaming days with a true otaku.',
   }))
 }
 
@@ -2295,7 +2483,7 @@ ${r.yerler.map(([n, t, k]) => k
 </div></section>
 <section class="blok"><div class="kap">
 <div class="bas"><p class="etiket">Insider tips</p><h2>What Mario wants you to know</h2></div>
-<ul class="ipucu">${r.ipuclari.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<ul class="ipucu">${r.ipuclari.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${FANS[r.yol] ? `\n<p style="margin-top:32px;max-width:780px">${FANS[r.yol]}</p>` : ''}
 <p class="fiyat-satir" style="margin-top:48px">${precio}</p>
 <p class="soluk" style="font-size:16px;max-width:780px">${r.fuera ? `${FUERA} ` : ''}Trains, admissions, meals and any private car with driver are paid separately, at cost. Free cancellation up to 72 hours before. <a href="/private/#prices">All prices</a></p>
 </div></section>
@@ -2350,9 +2538,9 @@ for (const c of RESPUESTAS) {
   const corps = `
 ${(c.kapak ? (x) => hero(c.kapak, c.kapakAlt, x, 'kisa') : heroDuz)(`<span class="etiket"><a href="/private/">Private guide</a> · ${c.otaku ? '<a href="/private/otaku-japan-private-guide/">Otaku Japan</a>' : c.servis ? '<a href="/private/japan-trip-for-seniors-private-guide/">Full-service trips</a>' : 'Plan your trip'}</span>
 <h1>${esc(c.h1)}</h1>${c.ofrece ? `\n<p class="alt">${esc(c.ofrece)}</p>` : ''}
-<p class="maj">Updated <time datetime="${HOY}">${HOY_EN}</time> · by Mario, private guide in Japan</p>`)}
+<p class="maj">Updated <time datetime="${c.hoy ?? HOY}">${c.hoy ? fechaEn(c.hoy) : HOY_EN}</time> · by Mario, private guide in Japan</p>`)}
 <section class="blok"><div class="kap giris">
-<div><p class="etiket">The short answer</p><p class="cevap">${esc(c.cevap)}</p></div>
+<div>${c.pregunta ? `<h2 class="etiket">${esc(c.pregunta)}</h2>` : '<p class="etiket">The short answer</p>'}<p class="cevap">${esc(c.cevap)}</p></div>
 ${fiche('Quick facts', [['Topic', esc(c.kisaBaslik)]])}
 </div></section>
 <section class="blok"><div class="kap">${contactCard(lien, c.cta ?? 'Get a day plan from Mario on WhatsApp')}</div></section>
@@ -2373,9 +2561,10 @@ ${bant(lien)}`
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Article', headline: c.h1, inLanguage: 'en', datePublished: PUBLICADO, dateModified: HOY, author: { '@id': MARIO_ID }, publisher: { '@id': `${BASE}/#negocio` }, mainEntityOfPage: `${BASE}/private/${c.yol}/`, description: c.desc, image: c.kapak ? imageDe(c.kapak) : PORTRAIT_URL },
+      { '@type': 'Article', headline: c.h1, inLanguage: 'en', datePublished: c.publicado ?? PUBLICADO, dateModified: c.hoy ?? HOY, author: { '@id': MARIO_ID }, publisher: { '@id': `${BASE}/#negocio` }, mainEntityOfPage: `${BASE}/private/${c.yol}/`, description: c.desc, image: c.kapak ? imageDe(c.kapak) : PORTRAIT_URL },
       marioLd,
-      faqLd([[c.h1, c.cevap], ...c.faq]),
+      ...(c.tur ? turLd(c) : []),
+      faqLd([[c.pregunta ?? c.h1, c.cevap], ...c.faq]),
       migas([[c.kisaBaslik, `${BASE}/private/${c.yol}/`]]),
     ],
   }
@@ -2427,6 +2616,7 @@ ${bant(WA_GENEL)}`
 {
   const FAQ_MARIO = [
     ['Who is Mario?', 'Mario is a professional private tour guide who has guided English-speaking travelers in Japan for four years. He also speaks Spanish, is based in Kansai (Kyoto, Osaka, Nara), married into a Japanese family, and is part of the Tony Kansai Guide team.'],
+    ['What does Mario specialize in?', 'Private tours in English in Kyoto and Osaka, with a strong specialty in anime, manga, Pokémon cards, games and Japanese pop culture, plus multi-day journeys across Japan.'],
     ['What languages does Mario speak?', 'English, for all his tours, and Spanish. He also handles reservations in Japanese on your behalf.'],
     ['Where does Mario guide?', 'He is based in Kansai, where day tours in Kyoto, Osaka and Nara are the default. He also guides anywhere else in Japan, including Tokyo, Mount Fuji and Hakone, Nikko, Kamakura and Hiroshima, with his train fare and hotel nights at cost. Multi-day journeys across Japan are his favorite.'],
     ['How do I contact Mario?', `Directly on WhatsApp at ${WA_VISIBLE}. Bookings go straight to him.`],
@@ -2443,7 +2633,8 @@ ${portraitGrand}
 <p class="cevap" style="margin-bottom:28px">Mario is a professional private tour guide who has guided English-speaking travelers in Japan for four years. He also speaks Spanish, is based in Kansai and married into a Japanese family. Day tours in Kyoto, Osaka and Nara are his home ground; beyond Kansai he travels with you, and multi-day journeys across Japan are his favorite way to guide.</p>
 <p>Being part of a Japanese family has given Mario an understanding of daily life that goes beyond sightseeing: how a household marks the seasons, what is polite at a shrine or a dinner table, and how to ask for something in a way that is gladly received. He shares that with guests naturally, as the day goes on.</p>
 <p>His great strength is organization. Mario plans the whole day, or the whole trip; he times trains and transfers, reserves restaurants and experiences in Japanese, and adapts on the spot when the weather turns or a sight is busier than expected.</p>
-<p>He is also a genuine otaku, with deep knowledge of anime, Pokémon and its trading card game, Japanese railways, cameras, and computers and electronics. Fans who travel with him find a guide who shares their passion; see <a href="/private/otaku-japan-private-guide/">Otaku Japan with Mario</a>.</p>
+<p>He is also a genuine otaku, with deep knowledge of anime, Pokémon and its trading card game, Japanese railways, cameras, and computers and electronics. Fans who travel with him find a guide who shares their passion; see <a href="/private/otaku-japan-private-guide/">his anime tours in Kyoto and Osaka</a>.</p>
+<p>You do not need to be an expert to join him. He explains the basics to a parent, slows down for a child, and talks card sets with a collector. And if only one person in the group is a fan, he balances the day with temples, gardens and food.</p>
 <p>And for travelers who want everything handled, he plans the whole trip: transport, luggage, the history of each place, and shopping. See <a href="/private/japan-trip-for-seniors-private-guide/">full-service trips</a>.</p>
 <p class="imza">Mario</p>
 </div>
@@ -2473,7 +2664,7 @@ ${bant(WA_GENEL)}`
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'ProfilePage', url: `${BASE}/private/about-mario/`, inLanguage: 'en', name: 'About Mario, private guide in Japan', dateModified: `${HOY}T09:00:00+09:00`, mainEntity: { '@id': MARIO_ID } },
+      { '@type': 'ProfilePage', url: `${BASE}/private/about-mario/`, inLanguage: 'en', name: 'About Mario, private guide in Japan', dateModified: '2026-12-26T09:00:00+09:00', mainEntity: { '@id': MARIO_ID } },
       marioLd, NEGOCIO_LD, faqLd(FAQ_MARIO),
       migas([['About Mario', `${BASE}/private/about-mario/`]]),
     ],
@@ -2481,7 +2672,7 @@ ${bant(WA_GENEL)}`
   ecrire('about-mario', page({
     yol: 'about-mario', image: PORTRAIT_URL, jsonld, corps,
     titre: 'About Mario, Private English-Speaking Guide in Japan',
-    desc: 'Mario, a Kansai-based private guide, has guided English-speaking travelers for four years. He speaks Spanish too and loves multi-day journeys across Japan.',
+    desc: 'Mario is a private English-speaking guide based in Kansai, with four years of experience and a true passion for anime, Pokémon and games in Kyoto and Osaka.',
   }))
 }
 

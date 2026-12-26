@@ -92,6 +92,7 @@ const CLAVE = [
   '/private/private-tour-guide-japan-cost/', '/private/luxury-private-tour-guide-japan/', '/private/japan-itinerary-two-weeks/',
   '/private/japan-honeymoon-private-guide/', '/private/kyoto-private-tour-car-driver/', '/private/japan-family-trip-private-guide/',
   '/private/multi-day-private-guide-japan/', '/private/japan-trip-for-seniors-private-guide/', '/private/about-mario/',
+  '/private/otaku-japan-private-guide/', '/private/anime-tour-kyoto/', '/private/anime-tour-osaka/', '/private/family-anime-tour-japan/',
   '/private/kyoto/', '/private/tokyo/', '/private/hiroshima-miyajima/',
   '/en/kyoto/', '/en/osaka/', '/en/nara/', '/en/hiroshima/', '/en/himeji/', '/en/kobe/', '/en/routes/',
   '/en/halal-kyoto-osaka/', '/en/muslim-female-guide-japan/', '/en/spanish-speaking-guide-japan/', '/en/arabic-speaking-guide-japan/',
@@ -123,7 +124,9 @@ for (const p of paginas) {
 // cite). Entran por encima del límite, al final, sin desplazar a ninguna otra.
 const SIEMPRE = ['/private/japan-honeymoon-private-guide/',
   // Ciudades que el tope puede dejar fuera al crecer otra página, y preguntas de clientes.
-  '/international/', '/es/tokio/', '/en/tokyo/', '/en/nara/', '/es/nara/', '/ar/nara/', '/ar/perks/agoda/', '/es/preguntas/', '/en/questions/', '/ar/questions/']
+  '/international/', '/es/tokio/', '/en/tokyo/', '/en/nara/', '/es/nara/', '/ar/nara/', '/ar/perks/agoda/', '/es/preguntas/', '/en/questions/', '/ar/questions/',
+  // Larion, guía en ruso (26-12-2026).
+  '/ru/larion/', '/ru/gid-v-kansae/', '/ru/semejnyj-gid-kioto/', '/en/russian-speaking-guide-japan/', '/en/russian-speaking-guide-kyoto/', '/en/russian-speaking-guide-osaka/', '/en/russian-speaking-guide-nara/', '/en/russian-family-tour-kyoto/', '/ja/larion/']
 for (const r of SIEMPRE) {
   const i = fuera.findIndex((p) => p.ruta === r)
   if (i !== -1) dentro.push(...fuera.splice(i, 1))

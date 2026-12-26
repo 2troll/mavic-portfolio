@@ -81,10 +81,12 @@ export function arbolEn(): ArbolEn {
     { id: 'tony', titulo: 'About us', enlaces: [
       ...respuestas.filter((r) => !DIAS.has(r.ruta) && !VIAJE.has(r.ruta)),
       { texto: 'What a private guide in Kyoto costs', ruta: '/en/kyoto-private-guide-cost/', app: true },
+      { texto: 'Kyoto and Osaka, anime and pop culture · Mario', ruta: '/private/otaku-japan-private-guide/', nuevo: true },
       { texto: 'Tokyo, anime and pop culture · Iheb', ruta: '/en/tokyo-anime-guide/' },
       { texto: 'Muslim guide in Tokyo', ruta: '/en/muslim-guide-tokyo/' },
       { texto: 'Muslim female guides', ruta: '/en/muslim-female-guide-japan/' },
       { texto: 'Larion · private guide in Kansai and Hiroshima', ruta: '/larion/' },
+      { texto: 'Russian-speaking guide in Japan', ruta: '/en/russian-speaking-guide-japan/' },
       { texto: 'Family and group trips (in Spanish)', ruta: '/familias/' },
       { texto: 'Spain · Madrid private guide (Zahra)', ruta: '/madrid/', nuevo: true },
       { texto: 'Spain · Madrid companion, interpreter & errands (Zahra)', ruta: '/madrid/services/', nuevo: true },
