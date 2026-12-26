@@ -35,7 +35,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
-import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, bromaHTML } from './iheb-formato.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, bromaHTML, bromaFinalHTML } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
 import { fujiIheb, organizadorIheb, recorridoIheb } from './iheb-extras.mjs'
@@ -1253,6 +1253,7 @@ ${FAQ.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></de
 <h2>Réserver</h2>
 <p>Indiquez vos dates et le nombre de personnes : Iheb vous répond en français.</p>
 ${contact}
+${bromaFinalHTML('fr')}
 </div>`
   const jsonld = {
     '@context': 'https://schema.org',

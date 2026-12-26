@@ -26,7 +26,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
-import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, CREDITOS, bromaHTML } from './iheb-formato.mjs'
+import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, CREDITOS, bromaHTML, bromaFinalHTML } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { fujiIheb, organizadorIheb, recorridoIheb } from './iheb-extras.mjs'
 import { ofertasTemporada, temporadasHTML, temporadasPortada, tituloTemporadas } from './iheb-temporadas.mjs'
@@ -488,6 +488,7 @@ ${carte('en', 'shibuya', 'Shibuya crossing', 'Travel agencies', 'Ground partner 
 </ul>
 <h2>Your quest map</h2>
 <ul class="izgara">${lugares.map(([k, alt, t, p]) => carte('en', k, alt, t, p)).join('')}</ul>
+${bromaHTML('en')}
 <h2>A sample quest day</h2>
 <ol class="adimlar">
 <li><strong>Morning, Akihabara:</strong> card shops, figures and retro games.</li>
@@ -514,7 +515,7 @@ ${faqHTML(EN_FAQ)}
   return ecrire('en/tokyo-anime-guide', page({ lang: 'en', ruta: '/en/tokyo-anime-guide/', alterna: 'portada',
     titre: 'Tokyo Anime & Pokémon Tour Guide: Iheb | Private Tours in English',
     desc: 'Private anime and Pokémon tour in Tokyo with Iheb, a Pokémon card and pop-culture expert: Akihabara, Nakano Broadway, Pokémon Centers, Nintendo TOKYO, Ghibli, Mt. Fuji. From ¥36,000 per group.',
-    image: imageDe('akihabara'), jsonld: [faqLd(EN_FAQ)], corps }))
+    image: imageDe('akihabara'), jsonld: [faqLd(EN_FAQ)], corps }).replace('</main>', () => `<div class="kap">${bromaFinalHTML('en')}</div>\n</main>`))
 }
 
 const EN_FAQ_AG = [
