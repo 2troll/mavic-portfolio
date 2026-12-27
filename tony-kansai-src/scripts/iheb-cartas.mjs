@@ -83,9 +83,10 @@ const CSS = `<style>
 .mz dl{display:grid;gap:10px;margin:14px 16px 0;padding-top:14px;border-top:2px solid var(--l)}.mz dt{font-weight:800;color:var(--l)}.mz dd{margin:0;color:#eceaf5;font-size:1rem;line-height:1.45}
 .mz-p{margin:auto 16px 0!important;padding-top:16px;color:#fff!important;font-weight:800;font-size:1.2rem}.mz-b{display:grid;gap:4px;padding:12px 16px 16px;text-align:center}.mz-b .btn{margin:0;background:var(--l);color:#100d24}.mz-b a:not(.btn){display:grid;place-items:center;min-height:44px;color:#fff}.mz a:focus-visible,.mazo button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .mazo .mz-n{font-size:.95rem}
-.alb{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px;margin:24px 0 46px;padding:0;list-style:none}.alb li{margin:0}.alb figure{margin:0;padding:10px 10px 0;background:var(--m);border-radius:var(--r);height:100%;box-sizing:border-box}.alb img{display:block;width:100%;aspect-ratio:3/4;height:auto;max-width:none;object-fit:cover;border-radius:calc(var(--ri,18px));transition:scale .5s var(--ease)}.alb .f{overflow:hidden;border-radius:var(--ri,18px)}@media(hover:hover){.alb img:hover{scale:1.04}}
-.alb figcaption{padding:12px 6px 16px;color:var(--t,#16132a);line-height:1.4}.alb figcaption strong{display:block;font-size:1.08rem}
-@media(max-width:860px){.mazo-n{display:none}.alb{grid-template-columns:repeat(2,1fr);gap:14px 12px}.alb li:nth-child(1),.alb li:nth-child(2){grid-column:span 2}.alb li:nth-child(1) img,.alb li:nth-child(2) img{aspect-ratio:4/4.4}}
+.alb{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(250px,25.5vw,350px);gap:18px;margin:24px 0 46px;padding:0;list-style:none}.alb li{margin:0;min-width:0}.alb li:nth-child(1){grid-area:span 2/span 2}.alb li:nth-child(6){grid-column:span 2}
+.alb figure{position:relative;height:100%;margin:0;padding:8px;box-sizing:border-box;background:#fff;border-radius:24px;box-shadow:0 0 0 1px #16132a1a,0 18px 34px -22px #16132a80}.alb .f{position:relative;height:100%;overflow:hidden;border-radius:16px;background:#16132a}.alb img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% var(--y,50%);border-radius:0;transition:transform .6s var(--ease)}@media(hover:hover){.alb li:hover img{transform:scale(1.04)}}
+.alb figcaption{position:absolute;inset:auto 8px 8px;padding:44px 14px 12px;border-radius:0 0 16px 16px;background:linear-gradient(transparent,#100d24b3 48%,#100d24e6);color:#fff;font-size:.95rem;line-height:1.35;pointer-events:none}.alb figcaption strong{display:block;font-size:1.12rem;color:#fff}.alb li:nth-child(1) strong{font-size:1.5rem}
+@media(max-width:860px){.mazo-n{display:none}.alb{display:flex;gap:12px;margin:20px calc(50% - 50vw) 34px;padding:4px 18px 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}.alb::-webkit-scrollbar{display:none}.alb li{flex:0 0 min(76vw,330px);aspect-ratio:3/4;scroll-snap-align:start}.alb li:nth-child(1) strong{font-size:1.12rem}}
 @media(prefers-reduced-motion:reduce){.mz>li,.mz-a::after,.alb img{transition:none}.mz>li:hover{translate:none}}
 </style>`
 const FLECHA = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
@@ -105,13 +106,13 @@ export function mazoIheb(lang, ruta = '') {
 <script src="/iheb/cartas.js?v=1" defer></script>`
 }
 
-// foto, marco, texto, radio exterior, radio interior
-const ALBUM = [
-  ['barque', '#c21f49', '#fff', '26px', '18px'], ['pont', '#12304f', '#fff', '26px 90px 26px 26px', '18px 80px 18px 18px'], ['bain', '#ffd23f', '#16132a', '26px', '999px 999px 18px 18px'], ['sourire', '#0f7f47', '#fff', '26px', '18px'],
-  ['bains', '#e9e4ff', '#16132a', '26px', '18px'], ['lemurien', '#f7b3c4', '#16132a', '90px 26px 26px 26px', '80px 18px 18px 18px'], ['cochon', '#fff4cc', '#16132a', '26px', '18px'], ['saut', '#16132a', '#fff', '26px', '18px 18px 80px 18px'],
-]
+// Mosaico copiado de «Iheb au mont Fuji» (iheb-extras.mjs), con el rótulo sobre la foto de «Le voyage
+// en photos» y, en móvil, el deslizable del mazo. Un solo marco blanco: que mande la foto.
+// sizes nunca por debajo de 310px: el visor (toque/skills.js) ignora fotos de 300 o menos.
+// foto, altura del encuadre. El orden importa: la 1.ª ocupa 2x2 y la 6.ª, dos columnas.
+const ALBUM = [['barque', '38%'], ['sourire', '88%'], ['bain', '55%'], ['lemurien', '35%'], ['saut', '55%'], ['pont', '62%'], ['bains', '55%'], ['cochon', '50%']]
 export function albumIheb(lang) {
   const t = T[lang]
   return `<h2 id="album">${t.ah}</h2><p>${t.ap}</p>
-<ul class="alb">${ALBUM.map(([k, m, x, r, ri], i) => `<li><figure style="--m:${m};--t:${x};--r:${r};--ri:${ri}"><div class="f"><img src="/fr/foto/iheb-album-${k}-640.webp" srcset="/fr/foto/iheb-album-${k}-640.webp 640w, /fr/foto/iheb-album-${k}-1080.webp 1080w" sizes="(max-width:860px) ${i < 2 ? '92vw' : '46vw'}, 270px" alt="${esc(t.a[k][0])}" loading="lazy" width="1080" height="1440"></div><figcaption><strong>${t.a[k][0]}</strong>${t.a[k][1]}</figcaption></figure></li>`).join('')}</ul>`
+<ul class="alb" tabindex="0" aria-labelledby="album">${ALBUM.map(([k, y], i) => `<li><figure style="--y:${y}"><div class="f"><img src="/fr/foto/iheb-album-${k}-640.webp" srcset="/fr/foto/iheb-album-${k}-640.webp 640w, /fr/foto/iheb-album-${k}-1080.webp 1080w" sizes="(max-width:860px) 330px, ${i === 0 || i === 5 ? '560px' : '310px'}" alt="${esc(t.a[k][0])}" loading="lazy" width="1080" height="1440"></div><figcaption><strong>${t.a[k][0]}</strong>${t.a[k][1]}</figcaption></figure></li>`).join('')}</ul>`
 }
