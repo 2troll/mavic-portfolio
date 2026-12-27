@@ -76,6 +76,7 @@ export const RECORTES_CSS = `
 .escena .visor-m::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,28,.82),rgba(13,11,28,.58) 38%,rgba(13,11,28,.08) 72%),linear-gradient(0deg,rgba(13,11,28,.5),rgba(13,11,28,0) 45%)}
 [dir=rtl] .escena .visor-m::after{background:linear-gradient(270deg,rgba(13,11,28,.82),rgba(13,11,28,.58) 38%,rgba(13,11,28,.08) 72%),linear-gradient(0deg,rgba(13,11,28,.5),rgba(13,11,28,0) 45%)}
 .escena .visor-f picture{display:contents}
+@media(max-width:900px) and (orientation:portrait){.escena .etiket,.escena h1{text-shadow:0 1px 2px rgba(12,10,28,.95),0 0 14px rgba(12,10,28,.85)}}
 .escena .visor-f[data-activa=true] img{animation:acerca 9s ease-out both}
 @keyframes acerca{from{transform:scale(1.07)}to{transform:none}}
 .escena .ortu{position:absolute;inset-inline-start:clamp(20px,4vw,60px);top:0;bottom:84px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(43rem,62%)}

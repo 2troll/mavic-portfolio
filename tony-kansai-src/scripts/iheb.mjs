@@ -28,6 +28,7 @@ import { equipoHTML, equipoCSS, equipoFuente } from './equipo-estatico.mjs'
 import { navHTML, pieHTML, menuCSS } from './menu-estatico.mjs'
 import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, CREDITOS, bromaHTML, bromaFinalHTML } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
+import { albumIheb, mazoIheb } from './iheb-cartas.mjs'
 import { fujiIheb, organizadorIheb, recorridoIheb } from './iheb-extras.mjs'
 import { ofertasTemporada, temporadasHTML, temporadasPortada, tituloTemporadas } from './iheb-temporadas.mjs'
 import { resenasIhebHTML, RESENAS_IHEB_CSS } from './iheb-resenas.mjs'
@@ -81,8 +82,8 @@ const carte = (lang, k, alt, titre, texte, href = null) => {
 }
 // La portada de cada idioma lleva cuatro fotos (la primera, la suya de siempre); las demás páginas, una.
 const VISOR = {
-  ar: { elegir: 'اختر الصورة', fotos: [['iheb-fuji-portada-ar', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/', 'iheb-fuji-movil'], ['akihabara', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['kamakura-kokomae', 'البحر', '/ar/tokyo/enoshima/'], ['shibuya', 'شيبويا', '/ar/tokyo/barnamaj-tokyo/']] },
-  en: { elegir: 'Choose a photo', fotos: [['akihabara', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['iheb-fuji-lago-h', 'Mount Fuji', '/en/tokyo-anime-guide/day-trips/'], ['kamakura-kokomae', 'The coast', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['shibuya', 'Shibuya', '/en/tokyo-anime-guide/tokyo-itinerary/']] },
+  ar: { elegir: 'اختر الصورة', fotos: [['iheb-fuji-portada-ar', 'جبل فوجي', '/ar/tokyo/rihlat-min-tokyo/', 'iheb-fuji-cara-movil'], ['akihabara', 'أكيهابارا', '/ar/tokyo/anime-pokemon/'], ['kamakura-kokomae', 'البحر', '/ar/tokyo/enoshima/'], ['shibuya', 'شيبويا', '/ar/tokyo/barnamaj-tokyo/']] },
+  en: { elegir: 'Choose a photo', fotos: [['iheb-fuji-portada', 'Mount Fuji', '/en/tokyo-anime-guide/day-trips/', 'iheb-fuji-cara-movil'], ['akihabara', 'Akihabara', '/en/tokyo-anime-guide/akihabara/'], ['kamakura-kokomae', 'The coast', '/en/tokyo-anime-guide/enoshima-kamakura/'], ['shibuya', 'Shibuya', '/en/tokyo-anime-guide/tokyo-itinerary/']] },
 }
 const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h })
 const hero = (lang, k, alt, contenu, portada = false) => heroIheb({
@@ -201,6 +202,7 @@ ${ihebIdiomas(ruta, lang)}
 ${navHTML({ etiqueta: l.menu, abrir: l.abrir, variante: 'fr', grupos, cta: { t: 'WhatsApp', h: l.waGenel, aria: l.waBoton } })}</div></header>
 <main>
 ${corps}
+${!indexar || corps.includes('id="cartes"') ? '' : mazoIheb(lang, ruta)}
 ${!indexar || /id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhebHTML(lang)}
 </main>
 <footer>${pieHTML({ variante: 'fr', mas: l.mas, intro, columnas: grupos.map((g) => ({ t: g.t, enlaces: g.enlaces })).concat([{ t: lang === 'ar' ? 'تواصل' : 'Contact', fija: true, html: `<p>WhatsApp: <a href="${l.waGenel}" dir="ltr">${WA_VISIBLE}</a></p><p><a href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></p>` }]),
@@ -285,6 +287,7 @@ function arPortada() {
 <div class="kap">
 <ul class="rozetler"><li>العربية</li><li>الفرنسية</li><li>الإنجليزية</li><li>طعام حلال</li><li>أوقات الصلاة</li><li>أنمي</li><li>بطاقات بوكيمون</li><li>عائلات</li><li>وكالات السفر</li></ul>
 <p class="cevap">إيهاب مرشد سياحي تونسي مسلم يعيش في اليابان، ويقدّم جولات خاصة بالعربية والفرنسية والإنجليزية في طوكيو ومنطقة كانتو، وحول جبل فوجي، وفي شيزوكا وناغانو. يبني يومك حول ما تحبّه: الأنمي وبطاقات بوكيمون، والتسوّق، والطبيعة، مع وجبات حلال ووقفات للصلاة. المرشد الخاص: من 36,000 ين لـ4 ساعات و55,000 ين لـ8 ساعات للمجموعة. واتساب: <span dir="ltr">${WA_VISIBLE}</span>.</p>
+</div>${mazoIheb('ar')}<div class="kap">
 ${organizadorIheb('ar')}
 <section class="guide" id="iheb"><div>${cartaIheb('ar')}</div><div>
 <p class="cevap">للعائلات الخليجية من قطر والإمارات والسعودية والبحرين وعُمان والكويت: سيارة خاصة مع سائق، حلال، وخصوصية تامة. <a href="/ar/tokyo/fakhira/">رحلات خاصة لعائلات الخليج ←</a></p>
@@ -297,6 +300,7 @@ ${organizadorIheb('ar')}
 </ul>
 <p><a class="btn" href="${L.ar.waGenel}">احجز على واتساب</a></p></div></section>
 ${temporadasPortada('ar')}
+${albumIheb('ar')}
 </div>${recorridoIheb('ar')}<div class="kap">
 ${fujiIheb('ar')}
 <h2>أماكن نزورها معًا</h2>
@@ -453,7 +457,7 @@ function enPortada() {
     ['kawaguchiko-fuji', 'Mount Fuji and Lake Kawaguchi', 'Mt. Fuji day trip', 'Fuji reflected in Lake Kawaguchi on clear days: the classic side quest.'],
     ['kamakura-kokomae', 'Kamakura-Kokomae railway crossing', 'Real anime locations', 'The famous seaside railway crossing from a basketball anime, and more.'],
   ]
-  const corps = `${hero('en', 'akihabara', 'Akihabara at night', `<p class="etiket">Tokyo · Anime · Pokémon</p>
+  const corps = `${hero('en', 'akihabara', 'Iheb in front of Mt. Fuji', `<p class="etiket">Tokyo · Anime · Pokémon</p>
 <h1>Your Tokyo anime &amp; Pokémon quest, with a real expert</h1>
 <p class="alt">Private tours in English with Iheb: card shops he actually knows, Pokémon Centers, Nintendo TOKYO, Ghibli and Mt. Fuji. Just your group, at your pace.</p>
 <p><a class="btn" href="${L.en.waGenel}">Message Iheb on WhatsApp</a></p>`, true)}
@@ -461,6 +465,7 @@ function enPortada() {
 <div class="serit" aria-hidden="true"><div><span><i>★</i>Akihabara</span><span><i>★</i>Pokémon cards</span><span><i>★</i>Nakano Broadway</span><span><i>★</i>Retro games</span><span><i>★</i>Ikebukuro</span><span><i>★</i>Nintendo TOKYO</span><span><i>★</i>Gundam</span><span><i>★</i>Mt. Fuji</span><span><i>★</i>Akihabara</span><span><i>★</i>Pokémon cards</span><span><i>★</i>Nakano Broadway</span><span><i>★</i>Retro games</span><span><i>★</i>Ikebukuro</span><span><i>★</i>Nintendo TOKYO</span><span><i>★</i>Gundam</span><span><i>★</i>Mt. Fuji</span></div></div>
 <ul class="rozetler"><li>English</li><li>Français</li><li>العربية</li><li>Pokémon cards</li><li>Anime</li><li>Retro games</li><li>Families</li><li>Halal-friendly</li></ul>
 <p class="cevap">Yes, you can explore Tokyo’s anime and Pokémon world with a specialist guide: Iheb, who lives in Japan, is a professional in anime, Japanese pop culture and Pokémon card collecting. A typical day links three neighborhoods by train: Akihabara (cards, figures, video games), Nakano Broadway (the collectors’ mall, with Mandarake) and Ikebukuro (Animate and Pokémon Center Mega Tokyo). Ghibli Museum, the Pokémon Café and real anime locations can be added with reservations or as a day trip. Private tour from ¥36,000 for 4 hours per group (<a href="/en/tokyo-anime-guide/prices/">all prices</a>).</p>
+</div>${mazoIheb('en')}<div class="kap">
 ${organizadorIheb('en')}
 <section class="guide" id="iheb"><div>${cartaIheb('en')}</div><div>
 <h2>Why go with Iheb?</h2>
@@ -473,6 +478,7 @@ ${organizadorIheb('en')}
 </ul>
 <p><a class="btn" href="${L.en.waGenel}">Plan my day</a></p></div></section>
 ${temporadasPortada('en')}
+${albumIheb('en')}
 </div>${recorridoIheb('en')}<div class="kap">
 ${fujiIheb('en')}
 <h2>Pick your path</h2>

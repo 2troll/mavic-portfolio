@@ -17,7 +17,7 @@ const { _nota, ...GUIAS } = JSON.parse(readFileSync(new URL('./fotos-guias.json'
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 // Empleo, guías musulmanas (van sin foto) y guías que no están en la lista: conservan su imagen.
-const FUERA = /muslim-female|musulman[ae]|muslima|muslimah|empleo|careers|wazaif|emploi|trabaj|jobs|marocain|marroqui|moroccan|\/guides\/johnny\/|photo-credits|\/ru\/kndr\/|\/legal\/|\/privacy\//
+const FUERA = /muslim-female|musulman[ae]|muslima|muslimah|empleo|careers|wazaif|emploi|trabaj|jobs|marocain|marroqui|moroccan|\/guides\/johnny\/|photo-credits|credits-photos|huquq-suwar|\/ru\/kndr\/|\/legal\/|\/privacy\//
 const GUIA_EN_RUTA = /guide|guia|rehber|gid(?!i)|murshid/
 
 /** [guía, idioma de la tarjeta] de una ruta, o null si la página conserva su imagen. */
@@ -29,10 +29,11 @@ function deQuien(ruta, lang, og) {
   // Su perfil y los tours de anime también presentan a Mario, aunque la ruta no diga «guide».
   if (ruta.startsWith('/private/')) return propia || /about-mario|anime-tour/.test(ruta) ? ['mario', 'en'] : null
   if (ruta.startsWith('/tr/')) return propia ? ['ferhat', 'tr'] : null
-  if (ruta.startsWith('/fr/')) return propia ? ['iheb', 'fr'] : null
+  // Iheb (27-12-2026, Tony): su foto sale en TODAS sus páginas al compartirlas o recomendarlas.
+  if (ruta.startsWith('/fr/')) return ['iheb', lang === 'en' ? 'en' : 'fr']
   if (ruta.startsWith('/familias/')) return propia ? ['antonio', 'es'] : null
-  if (ruta === '/ar/tokyo/') return ['iheb', 'ar']
-  if (ruta.startsWith('/en/tokyo-anime-guide/')) return ['iheb', 'en']
+  if (ruta.startsWith('/ar/tokyo/')) return ['iheb', 'ar']
+  if (/^\/en\/(tokyo-anime-guide|muslim-guide-tokyo|arabic-speaking-guide-tokyo)\//.test(ruta)) return ['iheb', 'en']
   // La portada de leyendas es la ficha (ProfilePage) de Tony: ChatGPT la cita como su biografía.
   const ficha = /^\/(es|en|ar)\/(leyendas|legends|asatir)\/$/.exec(ruta)
   if (ficha) return ['tony', ficha[1]]

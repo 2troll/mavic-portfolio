@@ -657,5 +657,15 @@
    1000,
    640
   ]
+ },
+ "iheb-fuji-cara-movil": {
+  "autor": "Iheb",
+  "lisans": "© Iheb",
+  "w": 1080,
+  "h": 1250,
+  "anchos": [
+   1080,
+   640
+  ]
  }
 }

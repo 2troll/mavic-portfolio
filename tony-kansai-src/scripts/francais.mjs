@@ -38,6 +38,7 @@ import { navHTML, pieHTML, tarjetasHTML, menuCSS } from './menu-estatico.mjs'
 import { FORMATO_CSS, FORMATO_JS, heroIheb, barraIheb, marcaIheb, anchosFoto, SIZES_CARTE, enlaceCreditos, bromaHTML, bromaFinalHTML } from './iheb-formato.mjs'
 import { ihebOpciones, fuentesIheb, ANIME_JS, IHEB_IDIOMAS_CSS, IHEB_PAISES, ihebHreflang, ihebIdiomas, ihebVersiones } from './iheb-estilo.mjs'
 import { RESENAS_ORIG_CSS, resenasIhebHTML, tarjetaIheb } from './iheb-resenas.mjs'
+import { albumIheb, mazoIheb } from './iheb-cartas.mjs'
 import { fujiIheb, organizadorIheb, recorridoIheb } from './iheb-extras.mjs'
 import { temporadasPortada } from './iheb-temporadas.mjs'
 
@@ -75,7 +76,7 @@ const photo = (k) => { if (!PHOTOS[k]) throw new Error(`francais: falta la foto 
 const grande = (k) => photo(k).anchos.find((w) => w <= 1920) ?? photo(k).anchos.at(-1)
 const srcset = (k) => anchosFoto(k).map((w) => `/fr/foto/${k}-${w}.webp ${Math.min(w, photo(k).w)}w`).join(', ')
 // La portada lleva cuatro fotos con índice; las demás páginas, una.
-const VISOR = [['iheb-fuji-portada', 'Mont Fuji', '/fr/hakone-mont-fuji/', 'iheb-fuji-lago-movil'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['akihabara', 'Akihabara', '/fr/akihabara-que-faire/'], ['kamakura-kokomae', 'Côté mer', '/fr/kamakura/']]
+const VISOR = [['iheb-fuji-portada', 'Mont Fuji', '/fr/hakone-mont-fuji/', 'iheb-fuji-cara-movil'], ['shibuya', 'Tokyo', '/fr/tokyo/'], ['akihabara', 'Akihabara', '/fr/akihabara-que-faire/'], ['kamakura-kokomae', 'Côté mer', '/fr/kamakura/']]
 const datoFoto = (k) => ({ src: `/fr/foto/${k}-${grande(k)}.webp`, srcset: srcset(k), w: photo(k).w, h: photo(k).h })
 const hero = (k, alt, contenu, portada = false) => heroIheb({
   fotos: portada ? VISOR.map(([f, lugar, href, movil], n) => ({ movil, k: f, alt: esc(n ? lugar : alt), lugar, href })) : [{ k, alt: esc(alt) }],
@@ -1097,6 +1098,7 @@ ${navHTML({ etiqueta: 'Menu principal', abrir: 'Ouvrir le menu', variante: 'fr',
 ], cta: { t: 'WhatsApp', h: WA_GENEL, aria: 'WhatsApp : Iheb' } })}</div></header>
 <main>
 ${corps}
+${/^(avis|avis-clients|emploi)$/.test(yol) || corps.includes('id="cartes"') ? '' : mazoIheb(lang, ruta)}
 ${yol === 'avis' || /id="(avisListe|ihebResenas)"/.test(corps) ? '' : resenasIhebHTML(lang)}
 </main>
 <footer>${pieHTML({ variante: 'fr', mas: 'Tout voir',
@@ -1195,10 +1197,12 @@ ${hero('iheb-fuji-portada', 'Iheb devant le mont Fuji', `<span class="etiket">Ja
 <p class="alt">Tokyo, Kamakura, Yokohama, Nikko, Hakone et le mont Fuji, Nagano et Shizuoka, racontés en français. Et pour les fans d’anime, de culture pop japonaise et de cartes Pokémon, un guide qui connaît le sujet. Le guide est là uniquement pour votre groupe.</p>
 ${contact}`, true)}
 <div class="kap">
+</div>${mazoIheb('fr')}<div class="kap">
 ${organizadorIheb('fr')}
 ${ihebOpciones('fr')}
 ${ficheRapide()}
 ${temporadasPortada('fr')}
+${albumIheb('fr')}
 </div>${recorridoIheb('fr')}<div class="kap">
 ${fujiIheb('fr')}
 <section class="guide" aria-labelledby="votre-guide">
