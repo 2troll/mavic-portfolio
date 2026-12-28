@@ -682,6 +682,7 @@ const ANIME = [
       ['Et les cartes ?', '<p>Les Pokémon Center vendent les boosters, coffrets et accessoires du jeu de cartes. Les nouveautés très demandées sont souvent limitées par personne, voire attribuées par tirage au sort pour le droit d’achat. Pour les cartes à l’unité, voyez les <a href="/fr/boutiques-cartes-pokemon-akihabara/">boutiques d’Akihabara</a>.</p>'],
     ],
     faq: [
+      ['Le magasin Pokémon Center Tokyo-Bay est-il à Tokyo ?', 'Non, il est dans la préfecture de Chiba : LaLaport Tokyo-Bay, aile Ouest, 2F, à Funabashi. Pour un magasin Pokémon dans Tokyo même, choisissez Ikebukuro, Nihonbashi, Shibuya, Oshiage ou la gare de Tokyo.'],
       ['Quel est le plus grand Pokémon Center de Tokyo ?', 'Le Pokémon Center Mega Tokyo, dans Sunshine City à Ikebukuro, est souvent présenté comme le plus grand.'],
       ['Combien y a-t-il de Pokémon Center à Tokyo ?', 'Quatre Pokémon Center (Mega Tokyo, Tokyo DX, Shibuya, Skytree Town) et un Pokémon Store à la gare de Tokyo, soit cinq boutiques officielles.'],
       ['Y a-t-il un Pokémon Center à Nagano ?', 'Non, la liste officielle n’en compte aucun dans la préfecture de Nagano. Le plus proche du Fuji est le Pokémon Store de Gotemba, côté Shizuoka.'],

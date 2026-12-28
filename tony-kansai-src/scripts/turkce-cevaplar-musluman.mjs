@@ -248,6 +248,12 @@ export function musulmanCevaplar({ WA_GENEL, WA_VISIBLE }) {
       kisa: 'Konaklama, yemek, ulaşım ve giriş ücretleri yen olarak; TL hesabı.',
       cevap: `Kansai'de (Kyoto, Osaka, Nara) orta seviye bir gezi için kişi başı günlük bütçe, konaklama hariç yaklaşık 6.000-10.000 ¥'dir: yemek 3.000-6.000 ¥, şehir içi ulaşım 1.000-1.500 ¥, tapınak girişleri 500-2.500 ¥. İki kişilik orta sınıf bir otel odası sezona göre gecelik yaklaşık 12.000-30.000 ¥ arasıdır. Döviz kuru sık değiştiği için bütçenizi yen olarak yapıp TL'ye güncel kurdan çevirin. Rehberli bir gün için 4 yıldır Japonya'da yaşayan Türk rehber Ferhat fiyatı gruba göre WhatsApp'tan bildirir: ${WA_VISIBLE}.`,
       bolumler: [
+        ['Japonya turu için ne kadar harçlık götürmeli?', `<p>Harçlık hesabı için otel ve uçak hariç kişi başı günlük 6.000-10.000 ¥ alın: yemek, şehir içi ulaşım ve girişler bunun içindedir. Alışveriş ve hediyelik ayrıdır.</p>
+<table><tr><th>Gezi süresi</th><th>1 kişi</th><th>2 kişi</th></tr>
+<tr><td>5 gün</td><td>30.000-50.000 ¥</td><td>60.000-100.000 ¥</td></tr>
+<tr><td>8 gün</td><td>48.000-80.000 ¥</td><td>96.000-160.000 ¥</td></tr>
+<tr><td>10 gün</td><td>60.000-100.000 ¥</td><td>120.000-200.000 ¥</td></tr></table>
+<p>TL karşılığı için yen tutarını o günkü 1 yen kuruyla çarpın.</p>`],
         ['Neden bütçeyi yen olarak yapmalı?', `<p>TL ile yen arasındaki kur kısa sürede çok değişebilir. Bu sayfadaki tüm rakamlar yen (¥) olarak verilmiştir; planladığınız toplamı, yola çıkmadan önce bankanızın veya güncel bir döviz sitesinin kuruyla TL'ye çevirin ve kur farkı için yüzde 10-15 pay bırakın. Japonya'da kartla ödeme yaygındır, ama küçük tapınaklar, pazar tezgâhları ve bazı restoranlar sadece nakit kabul eder; günlük 10.000-20.000 ¥ nakit bulundurmak iyi olur. Yen, 7-Eleven ATM'lerinden yabancı kartlarla çekilebilir.</p>`],
         ['Kalem kalem günlük harcamalar', `<table><tr><th>Kalem</th><th>Yaklaşık tutar (kişi başı)</th><th>Not</th></tr>
 <tr><td>Kahvaltı (konbini veya kafe)</td><td>500-1.500 ¥</td><td>Otel kahvaltısı genellikle daha pahalı.</td></tr>
@@ -282,6 +288,9 @@ export function musulmanCevaplar({ WA_GENEL, WA_VISIBLE }) {
       ],
       sss: [
         ["Japonya'da günlük ne kadar para harcanır?", "Kansai'de konaklama hariç kişi başı orta seviyede günlük yaklaşık 6.000-10.000 ¥. Helal wagyu gibi özel yemekler bunu artırır."],
+        ["Japonya'da 8 gün için ne kadar harçlık gerekir?", "Otel ve uçak hariç, orta seviyede kişi başı yaklaşık 48.000-80.000 ¥. Alışveriş ayrıdır."],
+        ["Japonya tatili ne kadar tutar?", "Uçak bileti hariç, iki kişilik orta seviye 5 gece Kansai gezisi yaklaşık 180.000-190.000 ¥ tutar: otel, yemek, ulaşım ve girişler dahil."],
+        ["Japonya'da yemek fiyatları ne kadar?", "Kişi başı yaklaşık: kahvaltı 500-1.500 ¥, öğle yemeği 1.200-2.000 ¥, akşam yemeği 2.000-5.000 ¥."],
         ["Japonya'ya ne kadar nakit götürmeliyim?", "Kart yaygın, ama günlük 10.000-20.000 ¥ nakit bulundurun. 7-Eleven ATM'lerinden yabancı kartla yen çekilebilir."],
         ["Japonya pahalı mı?", "Otel ve şehirler arası tren pahalı; günlük yemek ve şehir içi ulaşım Avrupa'ya göre makul. En büyük kalem genellikle uçak ve otel."],
         ["JR Pass almaya değer mi?", "Sadece Kansai'de kalacaksanız çoğu zaman hayır. Tokyo-Kyoto gidiş dönüş ve uzun yolculuklar varsa hesaplayın; 7 günlük pas resmi sitede 50.000 ¥, yurt dışındaki acentelerde 53.000 ¥."],

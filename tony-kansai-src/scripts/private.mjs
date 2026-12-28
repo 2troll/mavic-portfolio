@@ -1116,6 +1116,13 @@ ${tabla(['Day', 'Why guide it', 'Mario’s rate'], [
     govde: `<h2>Why Kyoto, more than Tokyo, suits a car</h2>
 <p>Kyoto’s subway has only two lines, and the most famous sights sit at the edges of the city: Fushimi Inari to the south, Kiyomizu-dera and Ginkaku-ji to the east, Kinkaku-ji to the north, Arashiyama to the west. Buses connect them, but they are slow and, in peak seasons, often too full to board. Taxis help, yet finding one at popular temples can take time.</p>
 <p>A car with driver turns those gaps into short, quiet rides. The driver waits near each entrance, your bags stay in the car, and the day can follow the light and the crowds instead of a bus timetable. For travelers with limited mobility, young children or grandparents, it can make the difference between a tiring day and a joyful one.</p>
+<h2>Private driver only, or a driver and a guide?</h2>
+<p>A chauffeur-driven tour of Kyoto can mean two different things, so check what is included before you compare prices.</p>
+${tabla(['Kyoto tour by car', 'Who is with you', 'Choose it if'], [
+  ['Private driver only', 'A driver who stays with the car and may speak little English', 'You already know what you want to see and only need the transport'],
+  ['English-speaking driver', 'A driver you can talk to on the way; he normally waits outside the temples', 'You want easy conversation in the car. Ask early, because few are available'],
+  ['Driver and private guide', 'A driver at the wheel and Mario walking with you, in English', 'You want the stories, the route and the reservations handled inside each place'],
+])}
 <h2>Car, taxi or train?</h2>
 ${tabla(['Option', 'Best for', 'Trade-offs'], [
   ['Car with driver (full day)', 'Families, mobility needs, four or more areas in one day', 'Highest cost; traffic near Kiyomizu in peak season'],
@@ -1160,6 +1167,8 @@ ${tabla(['Season', 'Mario, full day', 'Estimated total with car and driver'], TE
       ['How much is a private Kyoto tour with car, driver and English-speaking guide in total?', `As an estimate for one full day and one private group: ${TEMPORADAS_MARIO.map(([n, f, , c]) => `${n.toLowerCase()} (${f}) about ${yen(c + 50000)} to ${yen(c + 120000)}`).join('; ')}. It adds Mario’s guide fee and the car with driver; admissions, meals, tolls and parking are extra.`],
       ['How much is a private car with driver in Kyoto?', 'Roughly ¥50,000 to ¥120,000 for a full day of eight to ten hours, depending on the vehicle and season. With Mario the car is paid separately, at cost, in addition to his guide fee.'],
       ['Can we see Fushimi Inari, Kiyomizu-dera and Arashiyama in one day?', 'Yes, with an early start and a car with driver. By public transport it is possible but rushed.'],
+      ['Can I book a Kyoto private tour with an English-speaking driver?', 'You can ask for one, but availability is limited and it has to be confirmed for your date. With Mario you do not depend on it: he speaks English and stays with you all day while the driver handles the car.'],
+      ['How long is a private car tour of Kyoto?', 'Mario’s full day is 8 hours and covers areas far apart, such as Fushimi Inari and Arashiyama. The half day is 4 hours and works best with one or two areas.'],
       ['Does the driver also guide?', 'Usually not. Drivers in Japan typically focus on driving. Mario guides and coordinates, while the driver handles the car.'],
     ],
     voir: ['luxury-private-tour-guide-japan', 'private-tour-guide-japan-cost', 'japan-family-trip-private-guide'],
