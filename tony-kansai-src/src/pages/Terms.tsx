@@ -131,7 +131,7 @@ export default function Terms() {
               <p className="text-xs font-semibold text-japan-red uppercase tracking-widest mb-6">⛰️ {tc('Hiking Guide — additional terms')}</p>
 
               <Section title={tc('12. Mountain guiding service')}>
-                <p>{tc('Hiking routes are led personally by Tony Hanma as a private mountain guide. We are not a certified climbing company nor a licensed adventure-sports operator. The service consists of accompaniment, route-finding and narration of the places visited.')}</p>
+                <p>{tc('Hiking routes are led by the mountain guides on our team. We are not a certified climbing company nor a licensed adventure-sports operator. The service consists of accompaniment, route-finding and narration of the places visited.')}</p>
                 <p className="mt-2">{tc('Each route states its difficulty grade (Easy / Moderate / Hard / Technical / Expert Only). The client is responsible for honestly assessing their own fitness before booking. If there is any medical doubt, consult your doctor before confirming.')}</p>
               </Section>
 
