@@ -139,7 +139,7 @@ export function FichaApp({ a, id, lista, wa, final }: {
   const otras = [...APPS.filter((x) => x.cat === a.cat && x.clave !== a.clave), ...APPS.filter((x) => x.cat !== a.cat)].slice(0, 8)
   const marca = { ['--marca' as string]: a.marca.fondo, ['--marca-tinta' as string]: a.marca.tinta, ['--marca-boton' as string]: a.marca.boton ?? a.marca.tinta, ['--marca-boton-tinta' as string]: a.marca.botonTinta ?? a.marca.fondo }
   const Boton = () => (
-    <a className="vt-boton" href={href} target="_blank" rel="noopener noreferrer sponsored">{l.abrir} {a.nombre} <span aria-hidden="true">{flecha}</span></a>
+    <a className="vt-boton" href={href} target="_blank" rel="noopener noreferrer sponsored">{l.abrir} {nombreFicha(a, id)} <span aria-hidden="true">{flecha}</span></a>
   )
 
   return (
@@ -228,7 +228,7 @@ export function FichaApp({ a, id, lista, wa, final }: {
         </>
       )}
 
-      <GuiaTienda clave={a.clave} nombre={a.nombre} id={id} wa={wa} />
+      <GuiaTienda clave={a.clave} nombre={nombreFicha(a, id)} id={id} wa={wa} />
 
       {colabora && (
         <section className="vt-ficha-bloque">
