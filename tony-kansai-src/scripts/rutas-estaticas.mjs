@@ -159,10 +159,11 @@ for (const ruta of rutas) {
   // imagesizes igual que el sizes del <img>: si no, en escritorio se precarga la
   // de 1800 px y luego se pinta la de 900 (dos descargas).
   if (foto && TRONCAL.has(ruta)) {
+    // 75vw en móvil a propósito: en pantallas densas basta la de 900 px (la de 1200 pesa un 60 % más y no se nota).
     // Mismo srcset y sizes que el <img> del visor en móvil y en ordenador: una sola descarga.
-    html = html.replace('</head>', `  <link rel="preload" as="image" href="${foto}.webp" imagesrcset="${foto}-600.webp 600w, ${foto}-900.webp 900w, ${foto}-1200.webp 1200w, ${foto}.webp 1800w" imagesizes="(min-width: 901px) 620px, 100vw" fetchpriority="high" />\n  </head>`)
+    html = html.replace('</head>', `  <link rel="preload" as="image" href="${foto}.webp" imagesrcset="${foto}-600.webp 600w, ${foto}-900.webp 900w, ${foto}-1200.webp 1200w, ${foto}.webp 1800w" imagesizes="(min-width: 901px) 620px, 75vw" fetchpriority="high" />\n  </head>`)
   } else if (foto) {
-    html = html.replace('</head>', `  <link rel="preload" as="image" href="${foto}.webp" imagesrcset="${foto}-600.webp 600w, ${foto}-900.webp 900w, ${PRECARGA[ruta] ? '' : `${foto}-1200.webp 1200w, `}${foto}.webp 1800w" imagesizes="${PRECARGA[ruta] ? '(max-width: 900px) 70vw, 50vw' : '100vw'}" fetchpriority="high" />\n  </head>`)
+    html = html.replace('</head>', `  <link rel="preload" as="image" href="${foto}.webp" imagesrcset="${foto}-600.webp 600w, ${foto}-900.webp 900w, ${PRECARGA[ruta] ? '' : `${foto}-1200.webp 1200w, `}${foto}.webp 1800w" imagesizes="${PRECARGA[ruta] ? '(max-width: 900px) 70vw, 50vw' : '(max-width: 600px) 75vw, 100vw'}" fetchpriority="high" />\n  </head>`)
   }
 
   // Las fichas de ventajas también se pintan: sin esto, en el HTML que leen

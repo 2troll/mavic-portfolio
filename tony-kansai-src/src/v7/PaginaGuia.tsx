@@ -1435,7 +1435,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             musulmanes={MUSULMANES[p.lang]}
             visor={(
               <VisorPortada lang={p.lang}>
-                <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="(min-width: 901px) 620px, 100vw" src={`${baseHero}.webp`} alt={altHero} width={1800} height={1206} {...{ fetchpriority: 'high' }} />
+                <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="(min-width: 901px) 620px, 75vw" src={`${baseHero}.webp`} alt={altHero} width={1800} height={1206} {...{ fetchpriority: 'high' }} />
               </VisorPortada>
             )}
             resenas={seccionResenas}

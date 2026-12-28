@@ -16,7 +16,7 @@ export const icono = (n) => {
 // Anchos que se sirven de cada foto. El 3840 sigue en el servidor, pero no se ofrece: pesaba
 // hasta 1,7 MB y ninguna foto se pinta a más de 1920.
 const cacheAnchos = {}
-export const anchosFoto = (k) => cacheAnchos[k] ??= [1920, 1280, 1080, 640].filter((w) => existsSync(new URL(`../public/fr/foto/${k}-${w}.webp`, import.meta.url)))
+export const anchosFoto = (k) => cacheAnchos[k] ??= [1920, 1280, 1080, 880, 640].filter((w) => existsSync(new URL(`../public/fr/foto/${k}-${w}.webp`, import.meta.url)))
 export const SIZES_CARTE = '(max-width:767px) 50vw, 300px'
 
 // Autores y licencias: fuera de las fotos, en una página por idioma enlazada al pie.

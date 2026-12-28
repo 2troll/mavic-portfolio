@@ -45,7 +45,7 @@ export function escenaIheb({ lang, fotos, dato, contenu, elegir, icono }) {
     const img = n === 0
       ? `src="${d.src}" srcset="${d.srcset}" alt="${f.alt}" fetchpriority="high"`
       : `data-src="${d.src}" data-srcset="${d.srcset}" alt="${f.alt}" decoding="async"`
-    return `<figure class="visor-f f-${f.k}" data-activa="${n === 0}"${n ? ' aria-hidden="true"' : ''}>${f.movil ? `<picture><source media="(max-width:900px) and (orientation:portrait)" srcset="${dato(f.movil).srcset}" sizes="100vw">` : ''}<img ${img} sizes="100vw" width="${d.w}" height="${d.h}">${f.movil ? '</picture>' : ''}</figure>`
+    return `<figure class="visor-f f-${f.k}" data-activa="${n === 0}"${n ? ' aria-hidden="true"' : ''}>${f.movil ? `<picture><source media="(max-width:900px) and (orientation:portrait)" srcset="${dato(f.movil).srcset}" sizes="75vw">` : ''}<img ${img} sizes="100vw" width="${d.w}" height="${d.h}">${f.movil ? '</picture>' : ''}</figure>`
   }).join('')
   const paneles = fotos.map((f, n) => `<div class="esc-p" data-activa="${n === 0}"><b>${f.lugar}</b><p>${t.panel[n]}</p><a href="${f.href}" aria-label="${t.ver} : ${f.lugar}">${t.ver}${FLECHA}</a></div>`).join('')
   return `<section class="kahraman escena"><div class="escena-m" data-visor>

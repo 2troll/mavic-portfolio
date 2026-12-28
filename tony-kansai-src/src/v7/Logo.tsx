@@ -5,7 +5,7 @@
 export function Logo({ texto = true }: { texto?: boolean }) {
   return (
     <span className="v7-logo">
-      <img src="/logo-sello-192.png" width="28" height="28" alt="" aria-hidden="true" style={{ borderRadius: 4, display: 'block' }} />
+      <img src="/logo-sello-96.webp" width="28" height="28" alt="" aria-hidden="true" style={{ borderRadius: 4, display: 'block' }} />
       {texto && <span className="v7-logo-texto">Tony Kansai Guide</span>}
     </span>
   )

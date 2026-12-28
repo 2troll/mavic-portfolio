@@ -8,7 +8,7 @@ export function FotoTony({ l, clase, lado, perezosa = true }: { l: 'es' | 'en' |
   const c = G.tarjetas[l]
   return (
     <figure className={clase}>
-      <img src={G.foto} srcSet={`${G.foto.replace('.jpg', '-480.jpg')} 480w, ${G.foto} ${G.ancho}w`} sizes={`${lado}px`}
+      <img src={G.foto} srcSet={`${G.foto.replace('.jpg', '-320.jpg')} 320w, ${G.foto.replace('.jpg', '-480.jpg')} 480w, ${G.foto} ${G.ancho}w`} sizes={`${lado}px`}
         alt={c.alt} width={lado} height={lado} loading={perezosa ? 'lazy' : 'eager'} decoding="async" />
       <figcaption>{c.nombre}</figcaption>
     </figure>

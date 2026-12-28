@@ -189,7 +189,7 @@ export const CSS_REEL = `
 @media (max-width:899px){.rl-marco .rl-ret{top:20px;inset-inline-end:auto;inset-inline-start:18px;width:112px}.rl-panel{display:none}.rl-m{height:calc(100vh - 11rem);height:calc(100svh - 11rem);min-height:470px;max-height:660px}
 .rl-marco .rl-txt{inset-inline:18px;width:auto;justify-content:flex-end;bottom:84px;top:70px;gap:14px}.rl-marco .rl-txt h1{padding-inline-end:44px}
 .rl-marco .rl-foto::after,[dir=rtl] .rl-marco .rl-foto::after{background:linear-gradient(0deg,rgba(10,10,16,.9),rgba(10,10,16,.68) 50%,rgba(10,10,16,.2) 76%,rgba(10,10,16,.05))}
-.rl .rl-tb{min-height:58px;gap:14px}.rl-tb b{font-size:1rem}.rl-tb span{font-size:.76rem}.rl-tb-t{font-size:.84rem}.rl-tb::after{width:44px}
+.rl .rl-tb{min-height:58px;gap:14px}.rl-tb li{min-width:0}.rl-tb b{font-size:.94rem;white-space:normal;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}.rl-tb span{font-size:.76rem}.rl-tb-t{font-size:.84rem}.rl-tb::after{width:44px}
 .rl-ta{min-height:54px}.rl-marco .rl-n{top:66px;inset-inline-end:8px;gap:0}.rl-marco .rl-n button{width:44px;height:44px}}
 /* 4 · App */
 .rl-app .rl-g{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;max-width:1280px;margin-inline:auto;padding:14px;border:1.5px solid var(--lin);border-radius:calc(var(--r) + 8px);background:var(--sup)}
