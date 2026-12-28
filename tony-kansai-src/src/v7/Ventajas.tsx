@@ -35,6 +35,7 @@ import { PortadaRB, ComoFunciona, ExperienciasRB, CodigosRB, ClaroRB, PaseTony, 
 import type { Acuerdo } from './datosCanje'
 import { AYUDA, type Enlace } from './datosAyudaViaje'
 import { FichaApp, textoApp } from './FichaVentaja'
+import { descripcionFicha } from './descripcionFicha'
 import { HerramientasEnGuia, HERRAMIENTAS, esLenguaKit } from './KitGuia'
 const Pagina404 = lazy(() => import('./Pagina404'))
 import { ICONO_EXP } from './iconosExperiencia'
@@ -605,7 +606,7 @@ export default function Ventajas({ id, app }: { id: VentajasId; app?: string }) 
       <Helmet>
         <html lang={id} dir={dir} />
         <title>{appSel ? `${appSel.nombre} · ${p.titulo}` : p.titulo}</title>
-        <meta name="description" content={appSel ? textoApp(appSel, id).que : p.descripcion} />
+        <meta name="description" content={appSel ? descripcionFicha(appSel.clave, id, textoApp(appSel, id).que) : p.descripcion} />
         <link rel="canonical" href={url} />
         {enlacesHreflang(hermanas)}
         <meta property="og:title" content={p.titulo} />
