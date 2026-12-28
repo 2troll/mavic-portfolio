@@ -53,9 +53,11 @@ const T = {
     lead: 'Todas las zonas de la ciudad y lo mejor de alrededor: Hakone, el monte Fuji, Kanazawa. Un guía solo para tu grupo.',
     wa: 'Preguntar por WhatsApp', msg: 'Hola Tony, quiero un guía en Tokio y alrededores. Fechas y personas: ', nombre: 'Español', alt: 'La torre de Tokio iluminada de noche entre rascacielos', ir: 'Ir a', ver: 'Ver más',
     dias: '¿Cuántos días?', plan: [['3 días', 'Tokio: una zona antigua, una moderna y la bahía.'], ['5 días', 'Lo anterior, más Hakone o el Fuji y Kamakura o Nikko.'], ['8 días', 'Lo anterior, más Kanazawa, Shirakawa-go y Takayama.']],
+    undia: 'Un día en Tokio con guía', undiaP: 'Por la mañana, Asakusa y el templo Senso-ji, cuando hay menos gente. A mediodía, Ueno o Akihabara, que están al lado. Por la tarde, el bosque de Meiji y Harajuku, y al anochecer el cruce de Shibuya. Es una ruta de metro, con un solo cambio grande de zona.',
+    guiasH: 'Guías en Tokio según tu idioma', guias: [['Español', 'Escríbenos con tus fechas y te confirmamos el guía antes de reservar.', '', ''], ['Francés, árabe e inglés: Iheb', 'Vive en Japón y está especializado en anime y Pokémon. Desde 36.000 ¥ por 4 horas y 55.000 ¥ por 8 horas, por grupo.', '/en/tokyo-anime-guide/', 'Ver sus rutas (en inglés)'], ['Inglés: Mario', 'Rutas privadas por Tokio en inglés.', '/private/tokyo/', 'Ver Tokio con Mario (en inglés)']],
     dudas: 'Preguntas', faq: [
       ['¿Hay guía en español en Tokio?', 'Sí. Hacemos Tokio, Hakone y el monte Fuji, y viajes de varios días. Escríbenos con tus fechas y te confirmamos el guía antes de reservar.'],
-      ['¿Cuánto cuesta un guía privado en Tokio?', 'El precio es cerrado, por grupo y no por persona. Depende de la ruta y de los días: te lo damos por WhatsApp, gratis y sin compromiso.'],
+      ['¿Cuánto cuesta un guía privado en Tokio?', 'El precio es cerrado, por grupo y no por persona. Con Iheb (francés, árabe o inglés) empieza en 36.000 ¥ por 4 horas y 55.000 ¥ por 8 horas. En español depende de la ruta y de los días: te lo damos por WhatsApp, gratis y sin compromiso.'],
       ['¿Se puede ir a Hakone en un día desde Tokio?', 'Sí: el tren Romancecar tarda cerca de 1 h 30 min desde Shinjuku. Si puedes, duerme una noche en un ryokan con baños termales.'],
       ['¿Se ve siempre el monte Fuji?', 'No. Las mañanas despejadas de otoño e invierno son las mejores; en verano suele taparse con nubes. Conviene tener un plan alternativo.'],
       ['¿Cómo se llega a Kanazawa desde Tokio?', 'En shinkansen directo, en unas 2 horas y media. Con una o dos noches se ve con calma y se combina con Shirakawa-go y Takayama.'],
@@ -65,9 +67,11 @@ const T = {
     lead: 'Every area of the city and the best around it: Hakone, Mount Fuji, Kanazawa. A guide just for your group.',
     wa: 'Ask on WhatsApp', msg: 'Hi Tony, I would like a guide in Tokyo and around. Dates and people: ', nombre: 'English', alt: 'Tokyo Tower lit up at night among skyscrapers', ir: 'Go to', ver: 'See more',
     dias: 'How many days?', plan: [['3 days', 'Tokyo: an old area, a modern one and the bay.'], ['5 days', 'The above, plus Hakone or Mount Fuji and Kamakura or Nikko.'], ['8 days', 'The above, plus Kanazawa, Shirakawa-go and Takayama.']],
+    undia: 'One day in Tokyo with a guide', undiaP: 'Morning in Asakusa and Senso-ji, while it is quieter. Midday in Ueno or Akihabara, which are next to each other. Afternoon in the Meiji forest and Harajuku, and Shibuya crossing at dusk. The route runs by subway, with only one long move across the city.',
+    guiasH: 'Guides in Tokyo by language', guias: [['English, French and Arabic: Iheb', 'Lives in Japan and specializes in anime and Pokémon. From ¥36,000 for 4 hours and ¥55,000 for 8 hours, per group.', '/en/tokyo-anime-guide/', 'See his Tokyo routes'], ['English: Mario', 'Private routes around Tokyo in English.', '/private/tokyo/', 'See Tokyo with Mario'], ['Spanish', 'Send us your dates and we confirm the guide before you book.', '', '']],
     dudas: 'Questions', faq: [
       ['Do you have a private guide in Tokyo?', 'Yes. We cover Tokyo, Hakone and Mount Fuji, and trips of several days. Send us your dates and we confirm the guide before you book.'],
-      ['How much does a private guide in Tokyo cost?', 'The price is fixed, per group and not per person. It depends on the route and the days: we quote it on WhatsApp, free and with no obligation.'],
+      ['How much does a private guide in Tokyo cost?', 'The price is fixed, per group and not per person. With Iheb it starts at ¥36,000 for 4 hours and ¥55,000 for 8 hours. For longer trips it depends on the route and the days: we quote it on WhatsApp, free and with no obligation.'],
       ['Can you visit Hakone in one day from Tokyo?', 'Yes: the Romancecar train takes about 1 h 30 min from Shinjuku. If you can, stay one night at a ryokan with hot springs.'],
       ['Can you always see Mount Fuji?', 'No. Clear autumn and winter mornings are best; in summer it is often behind clouds. Keep an alternative plan.'],
       ['How do you get to Kanazawa from Tokyo?', 'By direct shinkansen, in about 2 and a half hours. One or two nights are enough to enjoy it and add Shirakawa-go and Takayama.'],
@@ -152,6 +156,8 @@ ${cab}
 <nav class="tq-ir" aria-label="${esc(t.ir)}">${GRUPOS.map((g) => `<a href="#${gid(g)}">${esc(g.t[lang].split(/[,:]/)[0])}</a>`).join('')}</nav></div>
 <figure class="tq-foto"><img src="/v7/fotos/tokio-noche-900.webp" srcset="/v7/fotos/tokio-noche-600.webp 600w, /v7/fotos/tokio-noche-900.webp 900w, /v7/fotos/tokio-noche-1200.webp 1200w" sizes="(min-width:760px) 580px, 100vw" width="1200" height="675" alt="${esc(t.alt)}" fetchpriority="high"></figure></div>
 ${GRUPOS.map((g) => `<section id="${gid(g)}"><h2>${esc(g.t[lang])}</h2><ul class="tq-lista tq-l${g.l.length}">${g.l.map(tarjeta).join('')}</ul></section>`).join('\n')}
+<section><h2>${esc(t.undia)}</h2><p>${esc(t.undiaP)}</p></section>
+<section><h2>${esc(t.guiasH)}</h2>${t.guias.map(([a, b, r, x]) => `<h3>${esc(a)}</h3><p>${esc(b)}${r ? ` <a href="${r}">${esc(x)}</a>` : ''}</p>`).join('')}</section>
 <div class="tq-dos"><section><h2>${esc(t.dias)}</h2><ul class="tq-plan">${t.plan.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>
 <section><h2>${esc(t.dudas)}</h2>${t.faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</section></div>
 <p class="tq-fin"><a class="tq-wa" href="${wa}" target="_blank" rel="noopener">${iconoWa} ${esc(t.wa)}</a></p>

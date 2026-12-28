@@ -51,6 +51,10 @@ export function yeniCevaplar({ WA_GENEL, WA_VISIBLE }) {
       cevap: `Tokyo'dan Kyoto'ya ulaşmanın en konforlu ve popüler yolu Tokaido Shinkansen hızlı trenidir. En hızlı sefer olan Nozomi treniyle yolculuk yaklaşık 2 saat 15 dakika, Hikari treniyle ise yaklaşık 2 saat 40 dakika sürer. JR Pass sahipleri için Hikari pasa dahildir; ancak Nozomi için ek bilet alınması gerekir. Kansai bölgesine ulaştığınızda Kyoto, Osaka ve Nara gezileriniz için Japonya'da 4 yıldır yaşayan Türkçe rehber Ferhat'tan özel tur desteği alabilirsiniz (Ferhat Tokyo'da değil, yalnızca Kansai bölgesinde rehberlik yapmaktadır).`,
       bolumler: [
         [
+          "Tokyo Kyoto arası hızlı tren kaç saat, bilet ne kadar?",
+          `<table><tr><th>Tren</th><th>Süre</th><th>JR Pass</th></tr><tr><td>Nozomi</td><td>yaklaşık 2 saat 15 dakika</td><td>ek bilet gerekir</td></tr><tr><td>Hikari</td><td>yaklaşık 2 saat 40 dakika</td><td>dahil</td></tr><tr><td>Kodama</td><td>yaklaşık 3 saat 40 dakika</td><td>dahil</td></tr></table><p>Nozomi'de normal sezonda rezervasyonlu standart koltuk kişi başı tek yön 14.170 ¥'dir (Kasım 2026). Fiyat sezona göre biraz değişir; bilet almadan önce JR Central veya smartEX'ten kontrol edin.</p>`
+        ],
+        [
           "Tokaido Shinkansen: Sefer Türleri ve Süreler",
           `<p>Tokyo İstasyonu veya Shinagawa İstasyonu'ndan kalkan <strong>Tokaido Shinkansen</strong> hattı, başkent ile eski başkent Kyoto arasındaki ana ulaşım omurgasıdır.</p><ul class="ozet"><li><strong>Nozomi:</strong> En az duraklayan ve en sık kalkan trendir; Tokyo-Kyoto arasını yaklaşık 2 saat 15 dakikada alır.</li><li><strong>Hikari:</strong> Birkaç ek istasyonda durur ve yolculuk yaklaşık 2 saat 40 dakika sürer.</li><li><strong>Kodama:</strong> Neredeyse her durakta durduğu için süre 3 saat 40 dakikayı aşar; uzun mesafe için nadiren tercih edilir.</li></ul>`
         ],
@@ -64,6 +68,10 @@ export function yeniCevaplar({ WA_GENEL, WA_VISIBLE }) {
         ]
       ],
       sss: [
+        [
+          "Tokyo Kyoto arası hızlı tren kaç saat sürer?",
+          "Nozomi ile yaklaşık 2 saat 15 dakika, Hikari ile yaklaşık 2 saat 40 dakika, Kodama ile yaklaşık 3 saat 40 dakika."
+        ],
         [
           "Tokyo-Kyoto Shinkansen biletini önceden almak şart mı?",
           "Normal dönemlerde istasyondan aynı güne bilet bulmak mümkündür; ancak Sakura ve Altın Hafta gibi yoğun tatil dönemlerinde önceden yer ayırtmak tavsiye edilir."
