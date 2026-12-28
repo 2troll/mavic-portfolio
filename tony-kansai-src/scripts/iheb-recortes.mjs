@@ -94,6 +94,7 @@ export const RECORTES_CSS = `
 .esc-ta::before{top:calc(100% - 1px);inset-inline-end:0;transform:rotate(180deg)}.esc-ta::after{inset-inline-end:calc(100% - 1px);transform:rotate(180deg)}
 [dir=rtl] .esc-tb::before,[dir=rtl] .esc-tb::after{transform:scaleX(-1)}
 [dir=rtl] .esc-ta::before,[dir=rtl] .esc-ta::after{transform:scaleY(-1)}
+.corte .visor-m{border-radius:0!important}.corte .esc-t{background:none}.corte .esc-t::before,.corte .esc-t::after{display:none}
 .esc-tb li{display:grid;line-height:1.2}
 .esc-tb b{font:400 1.22rem/1.2 "Dela Gothic One",system-ui,sans-serif;white-space:nowrap}
 .esc-tb span{font-size:.86rem;font-weight:800;color:var(--soluk);white-space:nowrap}

@@ -86,3 +86,20 @@
   const tras = () => setTimeout(() => { listo = true; arma() }, 1200)
   if (document.readyState === 'complete') tras(); else addEventListener('load', tras, { once: true })
 })()
+// Portada: la foto se recorta con UNA silueta continua (antes eran parches blancos encima y al
+// final de cada onda quedaba una esquina seca). Sin JS o sin clip-path: path() se ven los parches.
+;(() => {
+  const e = document.querySelector('.escena-m'), v = e && e.querySelector('.visor-m'), ta = e && e.querySelector('.esc-ta'), tb = e && e.querySelector('.esc-tb')
+  if (!v || !ta || !tb || !window.CSS || !CSS.supports('clip-path', 'path("M0 0H1V1Z")') || !window.ResizeObserver) return
+  const rtl = getComputedStyle(e).direction === 'rtl'
+  const corta = () => {
+    const W = e.clientWidth, H = e.clientHeight, movil = innerWidth < 992, R = movil ? 24 : 28, s = movil ? 58 : 76
+    const a = ta.offsetWidth, ha = ta.offsetHeight, b = tb.offsetWidth, hb = tb.offsetHeight
+    if (!W || a + s + R > W || b + s + R > W) { e.classList.remove('corte'); v.style.clipPath = ''; return }
+    const x = (n) => (rtl ? W - n : n).toFixed(1), g = rtl ? 0 : 1
+    const A = (px, py) => `A${R} ${R} 0 0 ${g} ${x(px)} ${py}`, C = (x0, y0, x1, y1) => `C${x((x0 + x1) / 2)} ${y0} ${x((x0 + x1) / 2)} ${y1} ${x(x1)} ${y1}`
+    v.style.clipPath = `path("M${x(0)} ${R}${A(R, 0)}L${x(W - a - s)} 0${C(W - a - s, 0, W - a, ha)}L${x(W - R)} ${ha}${A(W, ha + R)}L${x(W)} ${H - R}${A(W - R, H)}L${x(b + s)} ${H}${C(b + s, H, b, H - hb)}L${x(R)} ${H - hb}${A(0, H - hb - R)}Z")`
+    e.classList.add('corte')
+  }
+  const o = new ResizeObserver(corta); [e, ta, tb].forEach((n) => o.observe(n)); corta()
+})()

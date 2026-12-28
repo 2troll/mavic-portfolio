@@ -67,7 +67,7 @@ export function barraIheb(lang, ruta, wa) {
   const [nombre, enlaces] = BARRA[lang]
   return `<nav class="bajo" aria-label="${nombre}">${enlaces.map(([h, i, t]) => `<a href="${h}"${h === ruta ? ' aria-current="page"' : ''}>${icono(i)}${t}</a>`).join('')}<a class="bajo-wa" href="${wa}">${icono('message-circle')}${lang === 'ar' ? 'واتساب' : 'WhatsApp'}</a></nav>`
 }
-export const FORMATO_JS = '<script src="/iheb/formato.js?v=2" defer></script>'
+export const FORMATO_JS = '<script src="/iheb/formato.js?v=3" defer></script>'
 
 /** «Iheb · Guide francophone à Tokyo» → nombre grande y lema debajo. */
 export const marcaIheb = (texto) => {
