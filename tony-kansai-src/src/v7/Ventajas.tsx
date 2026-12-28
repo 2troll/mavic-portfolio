@@ -14,6 +14,7 @@
 // códigos, apps, herramientas, acuerdos con socios y preguntas) y cada parte acaba en una
 // sola acción. Cada socio enseña «cómo funciona» con él (Acuerdo.tsx) y la parte de
 // acuerdos los junta en una tabla filtrable. Nunca comisiones ni códigos de agente.
+import { nombreFicha, tituloFicha } from './nombreFicha'
 import { PlanesVenta } from './PlanesVenta'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -605,7 +606,7 @@ export default function Ventajas({ id, app }: { id: VentajasId; app?: string }) 
     <div ref={raiz} className={`vt lang-${id}${appSel ? '' : ' vn'}`} lang={id} dir={dir}>
       <Helmet>
         <html lang={id} dir={dir} />
-        <title>{appSel ? `${appSel.nombre} · ${p.titulo}` : p.titulo}</title>
+        <title>{appSel ? tituloFicha(appSel, id, p.titulo) : p.titulo}</title>
         <meta name="description" content={appSel ? descripcionFicha(appSel.clave, id, textoApp(appSel, id).que) : p.descripcion} />
         <link rel="canonical" href={url} />
         {enlacesHreflang(hermanas)}
@@ -634,13 +635,13 @@ export default function Ventajas({ id, app }: { id: VentajasId; app?: string }) 
           <div className="vn-cinta-fila">
             <div className="vn-cinta-pista">
               {[...ORDENADAS, ...ORDENADAS].map((a, n) => (
-                <a key={`${a.clave}-${n}`} href={`#${a.clave}`} tabIndex={-1} className="vn-cinta-socio"><IconoExp a={a} /><bdi dir="ltr">{a.nombre}</bdi></a>
+                <a key={`${a.clave}-${n}`} href={`#${a.clave}`} tabIndex={-1} className="vn-cinta-socio"><IconoExp a={a} /><bdi dir="ltr">{nombreFicha(a, id)}</bdi></a>
               ))}
             </div>
           </div>
           <div className="vn-cinta-fila es-apps">
             <div className="vn-cinta-pista">
-              {[...marquesina, ...marquesina].map((a, n) => <Link key={`${a.clave}-${n}`} to={`${RUTA[id]}${a.clave}/`} tabIndex={-1} title={a.nombre}><img src={`/v7/apps/${a.clave}.webp`} alt="" width="56" height="56" loading="lazy" decoding="async" /></Link>)}
+              {[...marquesina, ...marquesina].map((a, n) => <Link key={`${a.clave}-${n}`} to={`${RUTA[id]}${a.clave}/`} tabIndex={-1} title={nombreFicha(a, id)}><img src={`/v7/apps/${a.clave}.webp`} alt="" width="56" height="56" loading="lazy" decoding="async" /></Link>)}
             </div>
           </div>
         </div>
@@ -730,7 +731,7 @@ export default function Ventajas({ id, app }: { id: VentajasId; app?: string }) 
                         transition={{ type: 'spring', stiffness: 320, damping: 30 }}>
                         <Link to={`${RUTA[id]}${a.clave}/`} className="vn-app">
                           <IconoApp a={a} />
-                          <span className="vn-app-txt"><b dir="ltr">{a.nombre}</b><small>{textoApp(a, id).que}</small></span>
+                          <span className="vn-app-txt"><b dir="ltr">{nombreFicha(a, id)}</b><small>{textoApp(a, id).que}</small></span>
                           {cupon && <code className="vn-app-cod" dir="ltr">{cupon}</code>}
                         </Link>
                       </motion.li>

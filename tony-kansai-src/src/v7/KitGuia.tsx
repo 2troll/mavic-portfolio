@@ -8,6 +8,7 @@
 // Las herramientas son HTML estático (scripts/herramientas*.mjs, calculadora.mjs):
 // van con <a>, no con <Link>, para que el navegador cargue la página de verdad.
 
+import { nombreFicha } from './nombreFicha'
 import { Link } from 'react-router-dom'
 import { APPS, CATEGORIAS, CIUDADES, RUTA_VENTAJAS, ciudadesDe, cuponDe, enKansai, type App, type Ciudad } from './datosVentajas'
 import { ICONOS_APP } from './logosMarcas'
@@ -157,7 +158,7 @@ function TarjetaExp({ a, lang }: { a: App; lang: Lengua }) {
       </div>
       <div className="kg-exp-cuerpo">
         {/* El enlace cubre la tarjeta (::after); el crédito de la foto queda por encima. */}
-        <h3><Link to={`${RUTA_VENTAJAS[lang]}${a.clave}/`} className="kg-exp-enlace">{a.nombre}</Link></h3>
+        <h3><Link to={`${RUTA_VENTAJAS[lang]}${a.clave}/`} className="kg-exp-enlace">{nombreFicha(a, lang)}</Link></h3>
         <p>{a.t[lang].que}</p>
         <Sellos a={a} lang={lang} />
       </div>
@@ -194,7 +195,7 @@ export function VentajasEnGuia({ lang, ciudad }: { lang: string; ciudad?: string
           {resto.length > 0 && (
             <p className="kg-resto">
               <span>{t.mas(resto.length, nombreCiudad)}</span>{' '}
-              {resto.map((a, i) => <span key={a.clave}>{i > 0 && ' · '}<Link to={`${RUTA_VENTAJAS[lang]}${a.clave}/`}>{a.nombre}</Link></span>)}
+              {resto.map((a, i) => <span key={a.clave}>{i > 0 && ' · '}<Link to={`${RUTA_VENTAJAS[lang]}${a.clave}/`}>{nombreFicha(a, lang)}</Link></span>)}
             </p>
           )}
           <p className="kg-nota">{t.nota}</p>
@@ -209,7 +210,7 @@ export function VentajasEnGuia({ lang, ciudad }: { lang: string; ciudad?: string
             <li key={a.clave}>
               <Link to={`${RUTA_VENTAJAS[lang]}${a.clave}/`} className="kg-kit-fila">
                 <Logo a={a} />
-                <span className="kg-kit-texto"><strong>{a.nombre}</strong><small>{CATEGORIAS[a.cat][lang]}</small></span>
+                <span className="kg-kit-texto"><strong>{nombreFicha(a, lang)}</strong><small>{CATEGORIAS[a.cat][lang]}</small></span>
                 <Sellos a={a} lang={lang} />
               </Link>
             </li>

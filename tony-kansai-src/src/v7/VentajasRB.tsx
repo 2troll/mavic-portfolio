@@ -6,6 +6,7 @@
 // código para ti, te lo reservo yo, reservas tú y me mencionas, o solo recomendación.
 // Las experiencias van por zonas (Kioto, Osaka, resto de Kansai y resto de Japón) y la
 // tabla de acuerdos (parte 5 de la página) junta a todos los socios con su fecha.
+import { nombreFicha } from './nombreFicha'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -264,7 +265,7 @@ function FichaEmergente({ a, id, ruta, onCerrar, onPase }: { a: App; id: Id; rut
         </div>
         <div className="rb-modal-cuerpo">
           <p className="rb-modal-lugar">{a.ciudad ? ciudadesDe(a).map((c) => CIUDADES[c][id]).join(' · ') : 'Kansai'}{a.musulman && <span className="rb-sello-musulman"><Moon size={13} aria-hidden="true" /> {t.musulman}</span>}</p>
-          <h3 id={`rb-m-${a.clave}`}><bdi dir="ltr">{a.nombre}</bdi></h3>
+          <h3 id={`rb-m-${a.clave}`}><bdi dir="ltr">{nombreFicha(a, id)}</bdi></h3>
           <p className="rb-modal-que">{tx.que}</p>
           {a.vistazo && <div className="rb-modal-vistazo"><Vistazo a={a} id={id} /></div>}
           <AcuerdoSocio a={a} id={id} onPase={onPase} nivel="h4" />
@@ -344,7 +345,7 @@ export function ExperienciasRB({ id, ruta, filtroInicial, onPase }: { id: Id; ru
                       <FotoTarjeta a={a} id={id} />
                       <span className="rb-exp-cuerpo">
                         <span className="rb-exp-lugar">{a.ciudad ? CIUDADES[a.ciudad][id] : 'Kansai'}{a.musulman && <span className="rb-sello-musulman" title={t.musulman}><Moon size={12} aria-hidden="true" /> {t.musulman}</span>}</span>
-                        <b className="rb-exp-nombre"><bdi dir="ltr">{a.nombre}</bdi></b>
+                        <b className="rb-exp-nombre"><bdi dir="ltr">{nombreFicha(a, id)}</bdi></b>
                         <span className="rb-exp-que">{textoApp(a, id).que}</span>
                         {a.vistazo && <span className="rb-exp-meta"><MetaFila a={a} id={id} /></span>}
                       </span>
@@ -389,7 +390,7 @@ export function CodigosRB({ id, ruta, children }: { id: Id; ruta: string; childr
             <li key={a.clave} className="rb-billete vn-sube" style={estiloMarca(a)}>
               <div className="rb-billete-cab">
                 <IconoSocio a={a} />
-                <span><b dir="ltr">{a.nombre}</b><small>{CATEGORIAS[a.cat][id]}</small></span>
+                <span><b dir="ltr">{nombreFicha(a, id)}</b><small>{CATEGORIAS[a.cat][id]}</small></span>
               </div>
               <p className="rb-billete-dto" dir="ltr">{menosDe(a)}</p>
               <div className="rb-billete-corte" aria-hidden="true" />
@@ -467,7 +468,7 @@ export function TablaAcuerdos({ id, ruta }: { id: Id; ruta: string }) {
               const menos = menosDe(a)
               return (
                 <tr key={a.clave}>
-                  <th scope="row" className="ac-tabla-socio"><Link to={`${ruta}${a.clave}/`}><IconoSocio a={a} size={16} /><bdi dir="ltr">{a.nombre}</bdi></Link></th>
+                  <th scope="row" className="ac-tabla-socio"><Link to={`${ruta}${a.clave}/`}><IconoSocio a={a} size={16} /><bdi dir="ltr">{nombreFicha(a, id)}</bdi></Link></th>
                   <td className="ac-tabla-zona" data-th={t.cols[1]}>{zonaTxt(a)}</td>
                   <td data-th={t.cols[2]}>
                     <span className={`ac-chip es-${c}`}><Ico size={14} aria-hidden="true" /> {ACU_T[id][c].corto}</span>

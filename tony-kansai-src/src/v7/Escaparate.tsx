@@ -2,6 +2,7 @@
 // kimono, samuráis, cocina) van aparte de las apps, en tarjetas grandes con su ciudad,
 // sello de «apto para musulmanes» y de «ventaja con Tony», y un botón para reservar
 // conmigo por WhatsApp. Es lo que no encuentran en Klook: por eso va lo primero.
+import { nombreFicha } from './nombreFicha'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -93,7 +94,7 @@ export default function Escaparate({ id, ruta }: { id: Id; ruta: string }) {
                         {a.conTony && <span className="es-tony">{t.conTony}</span>}
                       </p>
                     )}
-                    <h3><bdi dir="ltr">{a.nombre}</bdi></h3>
+                    <h3><bdi dir="ltr">{nombreFicha(a, id)}</bdi></h3>
                     <p className="vt-exp-que">{tx.que}</p>
                     <p className="vt-exp-ventaja">{tx.ventaja}</p>
                     {cupon && <p className="vt-exp-cupon"><bdi dir="ltr"><code>{cupon}</code></bdi><Copiar texto={cupon} t={t} /></p>}

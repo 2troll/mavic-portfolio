@@ -2,6 +2,7 @@
 // qué es, para qué sirve en Kansai, cómo empezar paso a paso, consejos y precio.
 // Los textos largos están en datosVentajasDetalle.ts; aquí solo el armazón.
 
+import { nombreFicha } from './nombreFicha'
 import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
@@ -152,7 +153,7 @@ export function FichaApp({ a, id, lista, wa, final }: {
               <span className="vt-cat">{a.ciudad ? CIUDADES[a.ciudad][id] : CATEGORIAS[a.cat][id]}</span>
               <SelloVentaja a={a} id={id} grande />
             </div>
-            <h1 dir="ltr">{a.nombre}</h1>
+            <h1 dir={nombreFicha(a, id) === a.nombre ? 'ltr' : undefined}>{nombreFicha(a, id)}</h1>
             <p className="vt-que">{d?.intro ?? t.que}</p>
             {/* De un vistazo (17-11-2026): desde, duración, grupo y reserva, también en el HTML pregenerado. */}
             <Vistazo a={a} id={id} />
@@ -243,7 +244,7 @@ export function FichaApp({ a, id, lista, wa, final }: {
         <h2>{l.otras}</h2>
         <div className="vt-ficha-otras">
           {otras.map((x) => (
-            <Link key={x.clave} to={`${lista}${x.clave}/`}><Logo a={x} className="vt-ico" /><span dir="ltr">{x.nombre.replace('Google ', '')}</span></Link>
+            <Link key={x.clave} to={`${lista}${x.clave}/`}><Logo a={x} className="vt-ico" /><span dir="ltr">{nombreFicha(x, id).replace('Google ', '')}</span></Link>
           ))}
         </div>
       </section>

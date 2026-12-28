@@ -4,6 +4,7 @@
 // previas de WhatsApp ven el título de esa página, no el de la portada, sin
 // esperar a que arranque React. Usa los mismos datos que las páginas.
 
+import { tituloFicha } from '../v7/nombreFicha'
 import { PAGINAS, HERMANAS } from '../v7/contenido'
 import { MONTANA } from '../v7/datosMontana'
 import { OTONO } from '../v7/datosOtono'
@@ -110,7 +111,7 @@ export function cabeceras(): Record<string, Cabecera> {
       // El ruso de las fichas vive en T_RU (datosVentajasDetalle.ts), igual que en FichaVentaja.textoApp.
       const t = (a.t as Record<string, { que: string } | undefined>)[l] ?? (l === 'ru' ? T_RU[a.clave] : undefined) ?? a.t.en
       todas[sinBarras(`${RUTA_VENTAJAS[l]}${a.clave}`)] = {
-        titulo: `${a.nombre} · ${SEO_VENTAJAS[l].titulo}`, descripcion: descripcionFicha(a.clave, l, t.que), imagen: `/v8/og/${l}.jpg`, lang: l, dir: dirDe(l),
+        titulo: tituloFicha(a, l, SEO_VENTAJAS[l].titulo), descripcion: descripcionFicha(a.clave, l, t.que), imagen: `/v8/og/${l}.jpg`, lang: l, dir: dirDe(l),
         alternos: idiomasV.map((x) => [x, `${RUTA_VENTAJAS[x]}${a.clave}/`]),
       }
     }
