@@ -2,7 +2,7 @@ import { Scale } from 'lucide-react'
 import { LegalPage, Section, Li } from '../components/LegalPage'
 import { useLanguage } from '../contexts/LanguageContext'
 
-const UPDATED = 'October 2026'
+const UPDATED = 'December 2026'
 const SITE = 'tonykansaiguide.com'
 
 /*
@@ -32,13 +32,14 @@ export default function Legal() {
           <Li label={tc('Person responsible')}>Tony Hanma</Li>
           <Li label={tc('Trading name')}>Tony Hanma Private Kansai Tours</Li>
           <Li label={tc('Activity')}>{tc('Private guiding services in Kansai and elsewhere in Japan, provided personally by Tony Hanma or by the associated guide, Larion.')}</Li>
-          <Li label={tc('Based in')}>{tc('Osaka, Japan.')}</Li>
+          <Li label={tc('Based in')}>{tc('Umeda, Kita-ku, Osaka 530-0001, Japan (meeting point).')}</Li>
           <Li label={tc('Website')}>{SITE}</Li>
           <Li label={tc('Contact')}><span className="ltr-num">WhatsApp +34 665 777 507</span></Li>
+          <Li label={tc('Business email')}><a className="ltr-num underline" href="mailto:tony@tonykansaiguide.com">tony@tonykansaiguide.com</a></Li>
           <Li label={tc('Languages')}>{tc('English, Spanish, Arabic and Russian.')}</Li>
         </ul>
         <p className="mt-3">{tc('Tony Hanma has traded as a sole proprietor (個人事業主) in Osaka since July 2026. This is not a company, so there is no corporate registration number to publish. The business is not enrolled in Japan\'s qualified invoice system, which means invoices are issued without an インボイス registration number — worth knowing if your company needs to reclaim Japanese consumption tax.')}</p>
-        <p className="mt-3">{tc('WhatsApp is the only official channel. We never ask for payment through any other messaging account, and we never ask for card details by message.')}</p>
+        <p className="mt-3">{tc('Our official channels are WhatsApp and the email address above. We never ask for payment through any other account, and we never ask for card details by message.')}</p>
       </Section>
 
       <Section title={tc('2. What this service is, and is not')}>
