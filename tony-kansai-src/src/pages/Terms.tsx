@@ -6,7 +6,7 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { LegalFooterLinks } from '../components/LegalPage'
 
 const CONTACT_WA = 'https://wa.me/34665777507'
-const UPDATED = 'October 2026'
+const UPDATED = 'December 2026'
 
 export default function Terms() {
   const { tc } = useLanguage()
@@ -47,7 +47,7 @@ export default function Terms() {
             </div>
 
             <Section title={tc('1. About the Service')}>
-              <p>{tc('Tony Kansai Guide ("we", "us", "the guide") provides 100% private, bespoke guided tour experiences in the Kansai region and elsewhere in Japan, including Osaka, Kyoto, Nara, Kobe, Himeji, Kōyasan and Hiroshima. Tours are conducted personally by Tony Hanma or by our approved guide, Larion.')}</p>
+              <p>{tc('Tony Kansai Guide ("we", "us", "the guide") provides 100% private, bespoke guided tour experiences in the Kansai region and elsewhere in Japan, including Osaka, Kyoto, Nara, Kobe, Himeji, Kōyasan and Hiroshima. Tours are conducted by the professional guides on our team.')}</p>
               <p className="mt-2">{tc('All tours are private — your group only. We do not operate shared or group tours with other guests.')}</p>
             </Section>
 

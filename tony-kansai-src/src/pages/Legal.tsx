@@ -31,7 +31,7 @@ export default function Legal() {
         <ul className="mt-1 space-y-2 list-none">
           <Li label={tc('Person responsible')}>Tony Hanma</Li>
           <Li label={tc('Trading name')}>Tony Hanma Private Kansai Tours</Li>
-          <Li label={tc('Activity')}>{tc('Private guiding services in Kansai and elsewhere in Japan, provided personally by Tony Hanma or by the associated guide, Larion.')}</Li>
+          <Li label={tc('Activity')}>{tc('Private guiding services in Kansai and elsewhere in Japan, provided by the professional guides on our team.')}</Li>
           <Li label={tc('Based in')}>{tc('Umeda, Kita-ku, Osaka 530-0001, Japan (meeting point).')}</Li>
           <Li label={tc('Website')}>{SITE}</Li>
           <Li label={tc('Contact')}><span className="ltr-num">WhatsApp +34 665 777 507</span></Li>
