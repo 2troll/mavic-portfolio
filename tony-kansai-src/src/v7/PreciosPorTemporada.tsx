@@ -21,8 +21,10 @@ const lengua = (lang: string): L => (lang === 'es' || lang === 'ar' || lang === 
 /** Texto corto para sitios sin hueco para la lista (tarjetas de ruta, índice de ciudades). */
 export const textoPorTemporada = (lang: string) => TXT[lengua(lang)].ver
 
-export function PreciosPorTemporada({ tramo, tramos, lang, base, titulo = true, grupo = true }: {
+export function PreciosPorTemporada({ tramo, tramos, lang, base, titulo = true, grupo = true, enlaceFila, alTocar }: {
   tramo?: Tramo; tramos?: Tramo[]; lang: string; base?: number; titulo?: boolean; grupo?: boolean
+  /** Si se da, cada fila es un enlace (WhatsApp con esa temporada escrita): la gente toca los precios (Clarity, 12-2026). */
+  enlaceFila?: (temporada: string) => string; alTocar?: () => void
 }) {
   const l = lengua(lang)
   const lista: Tramo[] = tramos ?? [tramo ?? 'completo']
@@ -31,11 +33,13 @@ export function PreciosPorTemporada({ tramo, tramos, lang, base, titulo = true, 
     <div className="v7-ptemp">
       {titulo && <p className="v7-ptemp-titulo">{TXT[l].titulo}</p>}
       <ul>
-        {TEMPORADAS_PRECIO.map((t) => (
-          <li key={t.id}>
+        {TEMPORADAS_PRECIO.map((t) => {
+          const nombre = l === 'ru' ? TEMPORADAS_RU[t.id].nombre : t.nombre[l]
+          const fechas = l === 'ru' ? TEMPORADAS_RU[t.id].fechas : t.fechas[l]
+          const fila = <>
             <span className="v7-ptemp-temp">
-              <span aria-hidden="true">{t.emoji}</span> {l === 'ru' ? TEMPORADAS_RU[t.id].nombre : t.nombre[l]}
-              <small>{l === 'ru' ? TEMPORADAS_RU[t.id].fechas : t.fechas[l]}</small>
+              <span aria-hidden="true">{t.emoji}</span> {nombre}
+              <small>{fechas}</small>
             </span>
             <span className="v7-ptemp-precio">
               {lista.map((x, i) => (
@@ -43,12 +47,19 @@ export function PreciosPorTemporada({ tramo, tramos, lang, base, titulo = true, 
                   {varios && <small>{ETIQUETAS[l].nombres[x]} </small>}
                   {x === 'lejos' && <small>{TXT[l].desde} </small>}
                   <bdi dir="ltr">{yenLocal(precioTemporada(base && !varios ? base : PRECIO[x], t.recargo, t.fijo), lang)}</bdi>
-                  {i < lista.length - 1 && <small> · </small>}
+                  {i < lista.length - 1 && <small className="v7-ptemp-sep"> · </small>}
                 </span>
               ))}
             </span>
-          </li>
-        ))}
+          </>
+          return (
+            <li key={t.id}>
+              {enlaceFila
+                ? <a href={enlaceFila(`${nombre}, ${fechas}`)} target="_blank" rel="noopener noreferrer" onClick={alTocar}>{fila}<span className="v7-ptemp-ir" aria-hidden="true">›</span></a>
+                : fila}
+            </li>
+          )
+        })}
       </ul>
       {grupo && <p className="v7-ptemp-grupo">{TXT[l].grupo}</p>}
     </div>

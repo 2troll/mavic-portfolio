@@ -11,3 +11,19 @@
 .v7-ptemp-grupo { font-size: .78rem; opacity: .75; margin: .35rem 0 0; }
 .v7-ptemp-precio { text-align: end; }
 .v7-ptemp-tramo { display: inline-block; }
+/* En móvil, medio día y día completo van uno debajo del otro: en una sola línea el
+   segundo precio se salía de la caja y quedaba cortado (visto a 360 px, 29-12-2026). */
+@media (max-width: 560px) {
+  .v7-ptemp-tramo { display: block; }
+  .v7-ptemp-tramo + .v7-ptemp-tramo { margin-top: .15rem; }
+  .v7-ptemp-sep { display: none; }
+}
+/* La caja de precios de las páginas de ciudad es estrecha también en el ordenador. */
+.cv-precios .v7-ptemp-tramo { display: block; }
+.cv-precios .v7-ptemp-tramo + .v7-ptemp-tramo { margin-top: .15rem; }
+.cv-precios .v7-ptemp-sep { display: none; }
+/* Fila que abre WhatsApp: toda la fila es el enlace, con alto de dedo. */
+.v7-ptemp li a { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 44px; color: inherit; text-decoration: none; }
+.v7-ptemp-ir { color: #1f7a4d; font-size: 1.25rem; line-height: 1; }
+[dir="rtl"] .v7-ptemp-ir { transform: scaleX(-1); }
+.v7-ptemp li a:hover .v7-ptemp-temp, .v7-ptemp li a:focus-visible .v7-ptemp-temp { text-decoration: underline; }

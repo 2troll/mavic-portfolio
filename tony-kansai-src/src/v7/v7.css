@@ -1179,6 +1179,11 @@ html .v7 { --radio: 26px; --cristal-fondo: color-mix(in srgb, var(--superficie) 
 .v9-ficha div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 10px; }
 .v9-ficha dt { font-weight: 700; }
 .v9-ficha dd { margin: 0; color: var(--tinta); }
+/* Dato que abre WhatsApp: el enlace cubre la fila entera (también el rótulo). */
+.v9-ficha div { position: relative; }
+.v9-ficha .v9-ficha-wa { color: inherit; text-decoration: underline; text-decoration-color: rgba(31, 122, 77, .55); text-underline-offset: 3px; }
+.v9-ficha .v9-ficha-wa::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.v9-ficha .v9-ficha-wa span { color: #1f7a4d; font-weight: 700; }
 @media (max-width: 560px) { .v9-ficha div { grid-template-columns: 1fr; gap: 0; } }
 .v9-guia .v7-boton { margin-top: var(--e-2); }
 @media (max-width: 820px) { .v9-guia { grid-template-columns: 1fr; } .v9-guia-foto { max-height: 70svh; } }

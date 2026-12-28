@@ -4,6 +4,7 @@
 // pagos (efectivo el mismo día) y punto de encuentro en Umeda.
 import { TEMPORADAS_PRECIO, precioTemporada } from './preciosTemporada'
 import { yenLocal } from './formato'
+import { enlaceGuia } from './contenido'
 
 type L = 'es' | 'en' | 'ar'
 /** Fecha de la última revisión de estos datos (visible en la página). */
@@ -108,6 +109,15 @@ const T: Record<L, {
 
 const ETQ_PRECIO: Record<L, string> = { es: 'Precio', en: 'Price', ar: 'السعر' }
 
+/** Filas que la gente toca esperando algo (Clarity, 12-2026): abren WhatsApp con la pregunta escrita.
+ *  Son las de precio y estas posiciones de `filas`: tours cortos, reserva, pago y cancelación. */
+const FILAS_WA = [4, 7, 8, 9]
+const PREGUNTA: Record<L, (tema: string) => string> = {
+  es: (x) => `Hola, tengo una pregunta sobre el tour privado (${x}).\nFechas: \nPersonas: `,
+  en: (x) => `Hi, I have a question about the private tour (${x}).\nDates: \nGroup size: `,
+  ar: (x) => `السلام عليكم، لدي سؤال عن الجولة الخاصة (${x}).\nالتواريخ: \nعدد الأشخاص: `,
+}
+
 /** Bloque visible. `datos`: la lista de datos; `paraQuien`: las dos listas. ru y fr no lo llevan. */
 export function DatosRapidos({ lang, datos = true, paraQuien = true }: { lang: string; datos?: boolean; paraQuien?: boolean }) {
   if (lang !== 'es' && lang !== 'en' && lang !== 'ar') return null
@@ -116,13 +126,19 @@ export function DatosRapidos({ lang, datos = true, paraQuien = true }: { lang: s
     `${ETQ_PRECIO[lang]} · ${s.nombre[lang]} (${s.fechas[lang]})`,
     t.tramo(yenLocal(precioTemporada(38000, s.recargo, s.fijo), lang), yenLocal(precioTemporada(58000, s.recargo, s.fijo), lang)),
   ] as [string, string])
+  const conWa = new Set([...precios.map(([q]) => q), ...FILAS_WA.map((i) => t.filas[i][0])])
   const filas = [...t.filas.slice(0, 4), ...precios, ...t.filas.slice(4)]
   return (
     <section className="v7-seccion v7-datos-rapidos" id="datos-rapidos">
       {datos && <>
         <h2>{t.titulo}</h2>
         <dl className="v9-ficha">
-          {filas.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}
+          {filas.map(([q, a]) => (
+            <div key={q}><dt>{q}</dt><dd>{conWa.has(q)
+              ? <a className="v9-ficha-wa" href={enlaceGuia('tony', PREGUNTA[lang](q))} target="_blank" rel="noopener noreferrer"
+                  onClick={() => window.gtag?.('event', 'generate_lead', { pagina: 'datos-rapidos', canal: 'whatsapp_dato' })}>{a}<span aria-hidden="true"> ›</span></a>
+              : a}</dd></div>
+          ))}
         </dl>
       </>}
       {paraQuien && <>
