@@ -451,6 +451,7 @@ export const PAGINAS = [
       { h2: 'Qué aporta a tu agencia', parrafos: ['Una sola persona de contacto en Japón, en español, que conoce el terreno y resuelve sobre la marcha. Antonio vive en Japón desde hace cuatro años, habla japonés muy bien y también inglés y catalán, y ha coordinado familias muy grandes durante muchos días. Tu cliente viaja con tu marca y Antonio coordina en destino.'], lista: ['Diseño del itinerario y revisión de tiempos reales.', 'Guías en español en las visitas.', 'Hoteles y ryokan adecuados al tamaño del grupo.', 'Transporte privado para grupos de más de 8.', 'Tarjeta ICOCA con 5.000 ¥ por viajero.'] },
       { h2: 'Qué queda fuera', parrafos: ['Vuelos, seguro de viaje, comidas, traslado aeropuerto-hotel y billetes de shinkansen. Antonio coordina y gestiona; no actúa como agencia de viajes con licencia en Japón. Revisa las <a href="/familias/condiciones/">condiciones</a>.'] },
       { h2: 'Cómo empezar', parrafos: ['Escribe por WhatsApp con fechas, tamaño del grupo, perfil de los viajeros y ciudades. Recibirás una propuesta a medida.'] },
+      { h2: 'Guías y servicios del equipo para agencias', parrafos: ['El equipo de Tony Kansai Guide también trabaja con agencias que solo necesitan guías. Las condiciones están en <a href="/partners/japan-dmc/es/">guías y servicios en Japón para agencias</a>.'] },
     ],
     faq: [
       { p: '¿Trabaja con agencias de México y Centroamérica?', r: 'Sí, con agencias de España y de Latinoamérica.' },
