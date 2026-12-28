@@ -1,6 +1,7 @@
 // Datos estructurados de los tours (schema.org TouristTrip) para Google: una
 // lista en la página de cada guía y el tour completo en cada página de ciudad.
 // Precios y duraciones salen de los mismos tramos que las tarjetas.
+import { hoyJapon } from '../lib/hoyJapon'
 import { GUIAS, contactoLd } from '../v7/contenido'
 import { PRECIO } from '../v7/datosRutas'
 import type { Tramo } from '../v7/datosRutas'
@@ -10,7 +11,7 @@ import { tramos } from './Mosaico'
 import { TEMPORADAS_PRECIO, precioTemporada, proximaVentana } from '../v7/preciosTemporada'
 
 const BASE = 'https://tonykansaiguide.com'
-const HOY = new Date().toISOString().slice(0, 10)
+const HOY = hoyJapon()
 const NOMBRE_TEMPORADA: Record<string, string> = { sakura: 'cherry blossom season', otono: 'autumn season', invierno: 'winter', normal: 'rest of the year' }
 const NOMBRE_TRAMO: Record<Tramo, string> = { medio: 'Half day (4 h)', completo: 'Full day (8 h)', lejos: 'Long day trip' }
 

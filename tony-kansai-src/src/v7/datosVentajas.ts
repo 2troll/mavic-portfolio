@@ -758,10 +758,12 @@ const LISTA: App[] = [
   },
 ]
 
-/** El código que se copia (no los enlaces https://), mientras no haya caducado. */
+/** El código que se copia (no los enlaces https://), mientras no haya caducado.
+ *  Fecha de Japón como en lib/hoyJapon.ts, escrita aquí porque los scripts de Node
+ *  importan este archivo directamente y no resuelven rutas sin extensión. */
 export function cuponDe(a: App): string | undefined {
   if (!a.codigo || a.codigo.startsWith('http')) return undefined
-  if (a.caduca && new Date().toISOString().slice(0, 10) > a.caduca) return undefined
+  if (a.caduca && new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) > a.caduca) return undefined
   return a.codigo
 }
 

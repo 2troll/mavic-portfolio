@@ -1,3 +1,4 @@
+import { hoyJapon } from '../lib/hoyJapon'
 import { Link } from 'react-router-dom'
 import { MessageCircle, MapPin } from 'lucide-react'
 import { WHATSAPP, WHATSAPP_NUMBER } from '../lib/data'
@@ -99,7 +100,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/45">
-          <span>© {new Date().getFullYear()} {t.footer.rights}</span>
+          <span>© {hoyJapon().slice(0, 4)} {t.footer.rights}</span>
           <span>{t.footer.replies}</span>
         </div>
       </div>

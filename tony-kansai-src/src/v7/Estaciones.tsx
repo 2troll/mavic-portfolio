@@ -5,6 +5,7 @@
 // Todo en canvas 2D con «sprites» pintados una vez (nada de shadowBlur por
 // partícula), con el píxel limitado a 1,5 y parado fuera de pantalla. Con
 // «reducir movimiento» no hay partículas: solo el tinte de la estación.
+import { hoyJapon } from '../lib/hoyJapon'
 import { useEffect, useRef, useState } from 'react'
 import { dibujaPetalo, movimientoReducido } from './petalos'
 import './estaciones.css'
@@ -23,7 +24,7 @@ const NOMBRE: Record<Lengua, Record<Estacion, string>> = {
 const ETIQUETA: Record<Lengua, string> = { es: 'Ver la montaña en', en: 'See the mountains in', ar: 'شاهد الجبال في', ru: 'Горы в сезон' }
 
 /** La estación de Kansai según el mes (marzo-mayo, junio-agosto, sept.-nov., dic.-feb.). */
-function estacionDelMes(m = new Date().getMonth() + 1): Estacion {
+function estacionDelMes(m = Number(hoyJapon().slice(5, 7))): Estacion {
   return m >= 3 && m <= 5 ? 'primavera' : m <= 8 && m >= 6 ? 'verano' : m >= 9 && m <= 11 ? 'otono' : 'invierno'
 }
 
