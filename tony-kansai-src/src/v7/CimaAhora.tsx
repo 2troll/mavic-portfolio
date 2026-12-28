@@ -66,7 +66,11 @@ export function CimaAhora({ monte, lang }: { monte: MonteId; lang: Lengua }) {
   }, [monte])
 
   const c = CIMA[monte]
-  const sol = SunCalc.getTimes(new Date(), c.lat, c.lon)
+  // La hora del sol depende del día: si va en el HTML del build, al día siguiente no
+  // coincide con la del visitante y React tira la página entera y la repinta
+  // (errores 425/418/422 en Clarity, 25-12-2026). Se calcula ya en el navegador.
+  const [sol, setSol] = useState<ReturnType<typeof SunCalc.getTimes> | null>(null)
+  useEffect(() => { setSol(SunCalc.getTimes(new Date(), c.lat, c.lon)) }, [c])
   const ahora = s?.[0]
   const det = ahora?.data.instant.details
   const icono = ahora?.data.next_1_hours?.summary.symbol_code ?? ahora?.data.next_6_hours?.summary.symbol_code
@@ -103,9 +107,9 @@ export function CimaAhora({ monte, lang }: { monte: MonteId; lang: Lengua }) {
         </>
       )}
       <dl className="ex-tiempo-sol">
-        <div><dt>{t.amanece}</dt><dd>{hora(sol.sunrise, lang)}</dd></div>
-        <div><dt>{t.dorada}</dt><dd>{hora(sol.goldenHour, lang)}</dd></div>
-        <div><dt>{t.anochece}</dt><dd>{hora(sol.sunset, lang)}</dd></div>
+        <div><dt>{t.amanece}</dt><dd>{sol ? hora(sol.sunrise, lang) : '--:--'}</dd></div>
+        <div><dt>{t.dorada}</dt><dd>{sol ? hora(sol.goldenHour, lang) : '--:--'}</dd></div>
+        <div><dt>{t.anochece}</dt><dd>{sol ? hora(sol.sunset, lang) : '--:--'}</dd></div>
       </dl>
       <p className="ex-credito"><a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">{t.fuente}</a></p>
     </section>

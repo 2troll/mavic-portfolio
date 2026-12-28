@@ -8,7 +8,13 @@
  * un usuario, cambiarlo también en GUIA_POR_CONTACTO de src/lib/clarity.ts. */
 (function () {
   if (window.clarity || navigator.webdriver) return
-  try { if (localStorage.getItem('tkg-interno')) return } catch (e) { /* Safari privado */ }
+  // ?interno=1 deja este navegador fuera de los datos (los guías revisan aquí sus páginas).
+  try {
+    var interno = new URLSearchParams(location.search).get('interno')
+    if (interno === '1') localStorage.setItem('tkg-interno', '1')
+    if (interno === '0') localStorage.removeItem('tkg-interno')
+    if (localStorage.getItem('tkg-interno')) return
+  } catch (e) { /* Safari privado */ }
   var ID = 'yw7l1mlvxu'
   var WA = {
     '34665777507': 'tony', '34634193106': 'tony', '818085067586': 'larion', '817089968582': 'mario',

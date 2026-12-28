@@ -295,7 +295,7 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
             y la banda reserva su alto antes de que lleguen foto y tiempo (P11). */}
         <section className="v8-portada">
           <div className="v8-portada-foto">
-            <img className="v7-hero-foto" {...foto(fotoZona(c.portada ?? c.zonas[0].id))} alt="" {...{ fetchpriority: 'high' }} />
+            <img className="v7-hero-foto" {...foto(fotoZona(c.portada ?? c.zonas[0].id), '100vw', true)} alt="" {...{ fetchpriority: 'high' }} />
             <div className="v7-hero-velo" />
             {/* Fuera el kanji vertical (京都) y el tiempo de encima de la foto: adorno que
                 el público hispano no lee y datos delante del mensaje (crítica y BRIEF). */}
