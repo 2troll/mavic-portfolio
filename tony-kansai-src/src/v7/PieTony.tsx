@@ -14,7 +14,7 @@ export function PieTony({ lang, barra }: { lang: LangMundo; /** La página lleva
         <span>{SEDE[lang]}</span>
         <Link to={`/legal/?lang=${lang}`}>{t.legal}</Link>
       </div>
-      <p className="pie-tk-labs" lang="en" dir="ltr"><a href={`https://labs.tonykansaiguide.com/${lang === 'en' ? '' : lang + '/'}`} target="_blank" rel="nofollow noopener"><img src="/vida/powered.svg" width={30} height={33} alt="" loading="lazy" />Powered by <b>Hanma Labs</b></a></p>
+      <p className="pie-tk-labs" lang="en" dir="ltr"><a href={`https://labs.tonykansaiguide.com/${lang === 'en' ? '' : lang + '/'}`} target="_blank" rel="nofollow noopener"><img src="/vida/hanma-labs-oro.webp" width={40} height={40} alt="" loading="lazy" /><b>Hanma Labs</b></a></p>
       <Link to={`/${lang}/`} className="pie-tk-nombre" data-texto="Tony Kansai" lang="en" dir="ltr" aria-label={t.inicio}>Tony Kansai</Link>
     </footer>
   )
