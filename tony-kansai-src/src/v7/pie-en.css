@@ -181,3 +181,22 @@ html[lang="en"]:has(.pie-en) section.eq.eq-react .eq-guias > summary { font-size
 html[lang="en"]:has(.pie-en) section.eq.eq-react:not(#x) { padding-top: 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
 @media (max-width: 860px) { html[lang="en"]:has(.pie-en):has(.v7-cookies) section.eq.eq-react:not(#x) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
 @media (max-width: 720px) { html[lang="en"]:has(.pie-en) section.eq .eq-kap { justify-content: center; } }
+
+/* ── 29-12-2026 (noche): aún más simple («tiene que ser más simple», sin rosa) ──
+   A la vista: marca, lo principal, contacto, un desplegable y lo legal. Idiomas y
+   créditos de fotos, dentro del desplegable. */
+.pie-en .pie-en-otros { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 6px 0 10px; font-size: 14px; }
+.pie-en .pie-en-otros a, .pie-en .pie-en-otros nav { display: inline-flex; align-items: center; min-height: 44px; gap: 0 20px; }
+@media (max-width: 720px) {
+  .pie-en.pie-en { padding: 28px 0 12px; }
+  .pie-en .pie-en-in { gap: 6px; }
+  .pie-en .pie-en-primeros { justify-content: center; gap: 0 28px; }
+  .pie-en .pie-en-primeros a { min-height: 48px; font-size: 17px; }
+  .pie-en .pie-en-todo > summary { min-height: 48px; font-size: 16px; }
+  .pie-en .pie-en-otros { justify-content: center; }
+  .pie-en .pie-en-base { font-size: 14px; }
+  .pie-en .pie-en-legal { gap: 0 16px; }
+}
+/* Solo marca, «All pages», aviso legal y sede; lo demás, dentro. */
+.pie-en .pie-en-todo .pie-en-contacto { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin: 0; }
+.pie-en .eq-marca { display: none; }

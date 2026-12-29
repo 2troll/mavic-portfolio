@@ -1,0 +1,16 @@
+/* Botón del mundo: los idiomas, arriba y en un solo toque (Tony, 29-12-2026).
+   Patrón: component.gallery → Dropdown menu (<details>, sin JS); icono: Lucide «globe» (ISC). */
+.mundo { position: relative; flex: none; margin: 0; padding: 0; border: 0; background: none; }
+.mundo > summary, .cab-es .mundo > summary, .cab-en .mundo > summary { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; list-style: none; cursor: pointer; }
+.mundo > summary::-webkit-details-marker { display: none; }
+.mundo > summary::before, .mundo > summary::after { content: none !important; display: none; }
+.mundo > summary:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.mundo > nav { position: absolute; top: calc(100% + 4px); right: 0; z-index: 60; display: grid; min-width: 190px; padding: 6px; border: 1px solid #dfe4e9; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(20, 30, 40, .16); }
+[dir='rtl'] .mundo > nav { right: auto; left: 0; }
+.mundo > nav a, .cab-es .mundo > nav a, .cab-en .mundo > nav a { display: flex; align-items: center; min-height: 46px; padding: 0 14px; border-radius: 9px; color: #1e2a36; font: 500 16px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; text-decoration: none; }
+.mundo > nav a[aria-current] { background: #f1f4f6; font-weight: 700; }
+@media (hover: hover) { .mundo > nav a:hover { background: #f1f4f6; } }
+.cab-es .mundo, .cab-en .mundo { margin-inline-start: auto; }
+.cab-es[data-foto]:not([data-bajo]):not([data-abierto]) .mundo, .cab-en[data-foto]:not([data-bajo]):not([data-abierto]) .mundo { color: #fff; }
+.v7-cabecera[data-foto]:not([data-bajo]) .mundo { color: #fff; }
+.v7-cabecera .mundo { margin-inline-start: auto; }

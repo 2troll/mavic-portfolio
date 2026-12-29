@@ -37,11 +37,11 @@ h1,h2,h3{font-family:Bungee,'Bricolage Grotesque',sans-serif!important;font-weig
 html[dir=rtl] :is(h1,h2,h3){font-family:'IBM Plex Sans Arabic',sans-serif!important;font-weight:700!important}
 main :is(article,li[class],.resumen li a,details,figure,section>.kap>div[class]){border:3px solid #171513!important;border-radius:14px!important;box-shadow:none!important}
 main :is(article,.resumen li a,details):nth-of-type(4n+1){background:#ffe7c9!important}
-main :is(article,.resumen li a,details):nth-of-type(4n+2){background:#f2d4dc!important}
+main :is(article,.resumen li a,details):nth-of-type(4n+2){background:#dbe5ea!important}
 main :is(article,.resumen li a,details):nth-of-type(4n+3){background:#d6e6ff!important}
 main :is(article,.resumen li a,details):nth-of-type(4n+4){background:#e9dcff!important}
-html body .resumen li:nth-child(4n+1) a{background:#ffe7c9!important}html body .resumen li:nth-child(4n+2) a{background:#f2d4dc!important}html body .resumen li:nth-child(4n+3) a{background:#d6e6ff!important}html body .resumen li:nth-child(4n+4) a{background:#e9dcff!important}
-html body .tf-f:nth-child(4n+1),html body .tf-f:nth-child(4n+1) *{background-color:#ffe7c9!important}html body .tf-f:nth-child(4n+2),html body .tf-f:nth-child(4n+2) *{background-color:#f2d4dc!important}html body .tf-f:nth-child(4n+3),html body .tf-f:nth-child(4n+3) *{background-color:#d6e6ff!important}html body .tf-f:nth-child(4n+4),html body .tf-f:nth-child(4n+4) *{background-color:#e9dcff!important}html body .tf-f{border:3px solid #171513!important;border-radius:14px!important;padding:14px!important;margin-bottom:10px}
+html body .resumen li:nth-child(4n+1) a{background:#ffe7c9!important}html body .resumen li:nth-child(4n+2) a{background:#dbe5ea!important}html body .resumen li:nth-child(4n+3) a{background:#d6e6ff!important}html body .resumen li:nth-child(4n+4) a{background:#e9dcff!important}
+html body .tf-f:nth-child(4n+1),html body .tf-f:nth-child(4n+1) *{background-color:#ffe7c9!important}html body .tf-f:nth-child(4n+2),html body .tf-f:nth-child(4n+2) *{background-color:#dbe5ea!important}html body .tf-f:nth-child(4n+3),html body .tf-f:nth-child(4n+3) *{background-color:#d6e6ff!important}html body .tf-f:nth-child(4n+4),html body .tf-f:nth-child(4n+4) *{background-color:#e9dcff!important}html body .tf-f{border:3px solid #171513!important;border-radius:14px!important;padding:14px!important;margin-bottom:10px}
 html body .heroe .vidriera{border:0!important;outline:0}
 #caida,#caida-boton{display:none!important}
 /* ── Menú único y créditos (public/js/pestanas.js, 7-12): tema vidriera, cristal de colores con plomo negro ── */
@@ -69,7 +69,7 @@ html body .mu-cerrar{border:3px solid #171513;background:#fffaf2}
 html body .mu-panel .mu-grupo>h2{font:400 13px/1.3 Bungee,sans-serif!important;letter-spacing:.12em;color:#4a453f!important;text-transform:uppercase;margin-bottom:10px}
 html[dir=rtl] body .mu-panel .mu-grupo>h2{font:700 14px/1.3 'IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0}
 html body .mu-lista a{border:2px solid transparent}
-html body .mu-lista li:nth-child(4n+1) a:hover{background:#ffe7c9}html body .mu-lista li:nth-child(4n+2) a:hover{background:#f2d4dc}html body .mu-lista li:nth-child(4n+3) a:hover{background:#d6e6ff}html body .mu-lista li:nth-child(4n+4) a:hover{background:#e9dcff}
+html body .mu-lista li:nth-child(4n+1) a:hover{background:#ffe7c9}html body .mu-lista li:nth-child(4n+2) a:hover{background:#dbe5ea}html body .mu-lista li:nth-child(4n+3) a:hover{background:#d6e6ff}html body .mu-lista li:nth-child(4n+4) a:hover{background:#e9dcff}
 html body .mu-lista a:hover{border-color:#171513}
 html body .mu-lista a[aria-current=true],html body .mu-lista a[aria-current=true]:hover{background:#171513;color:#ffe7c9;border-color:#171513}
 html body .mu-lista a span{opacity:.75}
@@ -77,7 +77,7 @@ html body .mu-contacto a{border:3px solid #171513}
 /* Créditos: fondo de plomo negro bajo una tira de vidriera; papel en el color de cada cristal y nombres en crema.
    Orden: secciones de la web, lo principal, el equipo, la marca como título de cierre y, debajo, la letra pequeña. */
 html body footer.creditos{position:relative;display:flex!important;flex-direction:column;align-items:center;margin:0!important;padding:104px 20px 64px!important;background:#171513!important;color:#f4efe6!important;border:0!important;box-shadow:none!important}
-html body footer.creditos::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-bottom:4px solid #171513;background:repeating-linear-gradient(90deg,#ffe7c9 0 70px,#171513 70px 74px,#f2d4dc 74px 118px,#171513 118px 122px,#d6e6ff 122px 196px,#171513 196px 200px,#e9dcff 200px 250px,#171513 250px 254px)}
+html body footer.creditos::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-bottom:4px solid #171513;background:repeating-linear-gradient(90deg,#ffe7c9 0 70px,#171513 70px 74px,#dbe5ea 74px 118px,#171513 118px 122px,#d6e6ff 122px 196px,#171513 196px 200px,#e9dcff 200px 250px,#171513 250px 254px)}
 html body footer.creditos :is(.pie-es-in,.pie-en-in,.mn-pie){display:contents!important}
 html body footer.creditos>*,html body footer.creditos :is(.pie-es-in,.pie-en-in,.mn-pie)>*{width:100%;max-width:680px!important;margin-inline:auto!important;padding-inline:0!important;background:none!important;border:0!important;box-shadow:none!important}
 html body footer.creditos :is(.pie-es-cols,.pie-en-cols,.mn-cols){order:1}
@@ -87,7 +87,7 @@ html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza){order:4;margin-top:
 html body footer.creditos :is(.pie-es-base,.pie-en-base,.mn-fin){order:5;margin-top:40px!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;padding-top:28px!important;border-top:1px solid rgba(244,239,230,.18)!important}
 /* Papel (títulos): Bungee pequeño, cada uno de un color de cristal. */
 html body footer.creditos :is(summary,h2,h3,h4){font:400 13px/1.4 Bungee,sans-serif!important;letter-spacing:.24em!important;color:#ffe7c9!important;opacity:1!important;margin:56px auto 14px!important;text-decoration:none!important}
-html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+2)>summary{color:#f2d4dc!important}
+html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+2)>summary{color:#dbe5ea!important}
 html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+3)>summary{color:#d6e6ff!important}
 html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+4)>summary{color:#e9dcff!important}
 html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):first-of-type>summary,html body footer.creditos .mn-intro+.mn-col>summary{margin-top:0!important}
@@ -107,7 +107,7 @@ html body footer.creditos a{color:#f4efe6!important;font-size:clamp(17px,1.7vw,2
 html body footer.creditos a:hover{text-decoration:underline!important;text-decoration-color:#e7a3b5!important;text-underline-offset:5px}
 html body footer.creditos a:focus-visible{outline:3px solid #ffe7c9!important;outline-offset:2px;border-radius:8px}
 html body footer.creditos li{padding:0!important}
-html body footer.creditos :is(.pie-es-nuevo,.pie-en-nuevo){background:none!important;border:1.5px solid #f2d4dc;color:#f2d4dc!important;border-radius:999px;padding:1px 8px;font-size:11px!important;letter-spacing:.08em}
+html body footer.creditos :is(.pie-es-nuevo,.pie-en-nuevo){background:none!important;border:1.5px solid #dbe5ea;color:#dbe5ea!important;border-radius:999px;padding:1px 8px;font-size:11px!important;letter-spacing:.08em}
 html body footer.creditos p{color:#ddd5c8!important;font-size:15px!important}
 html body footer.creditos .mn-intro p{font-size:17px!important;line-height:1.7!important;max-width:520px}
 html body footer.creditos .mn-col p{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 6px}
@@ -121,7 +121,7 @@ html body footer.creditos .eq-guias>summary::after{display:none}
 html body footer.creditos .eq-guias ul{display:block!important;padding:0!important}
 html body footer.creditos .eq-guias li{display:flex!important;flex-direction:column-reverse;align-items:center;margin:0 0 18px!important;border:0!important;text-align:center}
 html body footer.creditos .eq-quien{font:400 11px/1.3 Bungee,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d6e6ff;margin-top:8px}
-html body footer.creditos .eq-guias li:nth-child(4n+1) .eq-quien{color:#ffe7c9}html body footer.creditos .eq-guias li:nth-child(4n+2) .eq-quien{color:#f2d4dc}html body footer.creditos .eq-guias li:nth-child(4n+4) .eq-quien{color:#e9dcff}
+html body footer.creditos .eq-guias li:nth-child(4n+1) .eq-quien{color:#ffe7c9}html body footer.creditos .eq-guias li:nth-child(4n+2) .eq-quien{color:#dbe5ea}html body footer.creditos .eq-guias li:nth-child(4n+4) .eq-quien{color:#e9dcff}
 html body footer.creditos .eq-guias a{min-height:40px}
 html body footer.creditos .eq-guias a[aria-current=page]{color:#ffe7c9!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
 html[dir=rtl] body footer.creditos .eq-quien{font:600 13px/1.3 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
@@ -129,7 +129,7 @@ html[dir=rtl] body footer.creditos .eq-quien{font:600 13px/1.3 'IBM Plex Sans Ar
 html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza){display:flex!important;flex-direction:column;align-items:center;gap:6px}
 html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza)>*{flex:none!important}
 html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-sakura{display:none!important}
-html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-texto{font:400 clamp(30px,6vw,60px)/1.05 Bungee,sans-serif!important;color:#f4efe6!important;letter-spacing:.01em!important;text-transform:uppercase;white-space:normal!important;display:inline-block!important;border:0!important;padding:0!important;background:linear-gradient(90deg,#ffe7c9,#f2d4dc 35%,#d6e6ff 65%,#e9dcff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
+html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-texto{font:400 clamp(30px,6vw,60px)/1.05 Bungee,sans-serif!important;color:#f4efe6!important;letter-spacing:.01em!important;text-transform:uppercase;white-space:normal!important;display:inline-block!important;border:0!important;padding:0!important;background:linear-gradient(90deg,#ffe7c9,#dbe5ea 35%,#d6e6ff 65%,#e9dcff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
 html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-guia{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;display:inline!important}
 html body footer.creditos :is(.pie-es-lema,.pie-en-lema){font-size:16px!important;color:#ddd5c8!important;margin:4px auto 10px!important}
 /* 29-12-2026: pie corto también aquí; las ramas, en un solo desplegable cerrado. */
@@ -456,7 +456,7 @@ function pagina(lang) {
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="${lang === 'es' ? '#fdeff2' : '#f3eee4'}">
+<meta name="theme-color" content="${lang === 'es' ? '#ffffff' : '#f3eee4'}">
 <link rel="canonical" href="${url}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${BASE}${RUTA.en}">
@@ -531,10 +531,10 @@ ${lang === 'es' ? '<script src="/caida.js" defer></script>\n' : ''}<script src="
 
 // Mismo papel y tinta que la página de precios (scripts/precios.mjs), solo texto.
 // 24-11-2026: la paleta «sakura empolvado» solo va en español; EN/AR siguen con la hoja de siempre.
-const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#f9e4e9;--eq-tenue:#515b67;--eq-acento:#2d684c}
+const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#ffffff;--eq-tenue:#515b67;--eq-acento:#2d684c}
 
-:root{--papel:#fdeff2;--papel2:#f9e4e9;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--acento:#2d684c;--acento-t:#fff;--rosa:#8e3b55;
---mn-tarjeta:#ffffff;--mn-texto:#1e2a36;--mn-linea:rgba(30,42,54,.18);--mn-suave:#f9e4e9;--mn-acento:#2d684c;
+:root{--papel:#ffffff;--papel2:#f1f4f6;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--acento:#2d684c;--acento-t:#fff;--rosa:#8e3b55;
+--mn-tarjeta:#ffffff;--mn-texto:#1e2a36;--mn-linea:rgba(30,42,54,.18);--mn-suave:#f1f4f6;--mn-acento:#2d684c;
 --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;--r:14px}
 html[dir=rtl]{--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--serif:'IBM Plex Sans Arabic',system-ui,sans-serif}
 *{box-sizing:border-box}

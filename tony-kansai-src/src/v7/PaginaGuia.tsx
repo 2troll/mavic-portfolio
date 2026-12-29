@@ -39,6 +39,8 @@ import { useBajo } from './useBajo'
 import { PieEn } from './PieEn'
 import './marca-en.css'
 import './marca-es.css'
+import { Mundo } from './Mundo'
+import { RUTA_CREDITOS } from './creditosRuta'
 import { PieEs, PieColumna, Creditos, DESTINOS_EXTRA } from './PieEs'
 import { useCambio } from './cambio'
 import './v7.css'
@@ -48,7 +50,7 @@ import './figuras.css'
 // Lo que les falta a las piezas de la portada troncal (después de la hoja de estilo general).
 import './portada.css'
 import './pie-es.css'
-import { PortadaTony } from './PortadaTony'
+import { PortadaTony, MasPortada } from './PortadaTony'
 import { useAparicion } from './aparicion'
 import { HistoriaManga } from '../v8/HistoriaManga'
 import { DIA, HISTORIA_LISTA, ROTULOS } from '../v8/historia'
@@ -374,7 +376,8 @@ function Cabecera({ p, troncal }: { p: Pagina; troncal: boolean }) {
       {/* En español, sin selector (Tony, 25-11-2026: «que el español, que es la mayoría
           de mis clientes, siempre vea la página en español»). El inglés y el árabe
           viven en /international/, enlazada desde el pie. Los hreflang no cambian. */}
-      {p.lang !== 'es' && <nav className="v7-idiomas" aria-label={p.nav.idioma}>
+      {p.lang === 'ar' && <Mundo lang="ar" />}
+      {p.lang !== 'es' && p.lang !== 'ar' && <nav className="v7-idiomas" aria-label={p.nav.idioma}>
         {HERMANAS[p.guia].map((h) => (
           <Link key={h.id} to={PAGINAS[h.id].ruta} lang={PAGINAS[h.id].lang} aria-current={h.id === p.id ? 'page' : undefined}>
             {h.etiqueta}
@@ -788,7 +791,6 @@ function diaEscrito(iso: string, local: string) {
  *  se preguntan luego en el chat. form.v7-formulario conserva la clase: Clarity lo marca. */
 function ContactoTroncal({ p }: { p: Pagina }) {
   const g = GUIAS[p.guia]
-  const c = p.contactoWa
   const [d, setD] = useState<DatosContacto>(VACIO)
   const t = TXT_FORM[p.lang] ?? TXT_FORM.en
   const [hoy, setHoy] = useState<string>()
@@ -813,7 +815,7 @@ function ContactoTroncal({ p }: { p: Pagina }) {
   const botonDia = useRef<HTMLButtonElement>(null)
   const cargaCal = () => { if (!Cal || Cal === 'falla') import('./CalendarioTour').then((m) => setCal({ C: m.default }), () => setCal('falla')) }
   const cierra = () => { setAbierto(false); botonDia.current?.focus({ preventScroll: true }) }
-  if (!c) return null
+  if (!p.contactoWa) return null
   const alterna = (i: string) => setD((x) => ({ ...x, intereses: x.intereses.includes(i) ? x.intereses.filter((y) => y !== i) : [...x.intereses, i] }))
   const avisaAnalytics = (canal: string) => window.gtag?.('event', 'generate_lead', { pagina: p.id, canal })
   return (
@@ -862,18 +864,19 @@ function ContactoTroncal({ p }: { p: Pagina }) {
             ))}
           </div>
         </fieldset>
-        <fieldset className="v7-intereses">
-          <legend>{t.gusta} <small>({t.opcional})</small></legend>
+        <details className="pt-gustos">
+        <summary>{t.gusta} <small>({t.opcional})</small></summary>
+        <fieldset className="v7-intereses" aria-label={t.gusta}>
           {p.contacto.opcionesIntereses.map((i) => (
             <button type="button" key={i} aria-pressed={d.intereses.includes(i)} onClick={() => alterna(i)}>{i}</button>
           ))}
         </fieldset>
+        </details>
         <button type="submit" className="v7-boton"><IconoCanal tg={false} /> {p.contacto.wa}</button>
       </form>
       <p className="v7-contacto-otros">{p.contacto.aviso}</p>
       <p className="v7-contacto-otros">
-        {p.lang === 'ar' ? 'واتساب' : 'WhatsApp'} <bdi dir="ltr">{telefono(g.wa ?? '')}</bdi> · {c.correo}{' '}
-        <a href={`mailto:${CORREO}?subject=${encodeURIComponent(p.contacto.asuntoMail)}&body=${encodeURIComponent(msg)}`} onClick={() => avisaAnalytics('email')}>{CORREO}</a>
+        <a href={`mailto:${CORREO}?subject=${encodeURIComponent(p.contacto.asuntoMail)}&body=${encodeURIComponent(msg)}`} onClick={() => avisaAnalytics('email')}>{{ es: 'Prefiero escribir un correo', en: 'I’d rather send an email', ar: 'أفضّل المراسلة بالبريد' }[l]}</a>
       </p>
       </div>
     </section>
@@ -1365,6 +1368,15 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
     </>
   )
 
+  const contactoPie = (
+    <div className="v7-pie-contacto">
+      <p>{p.pie.lema}</p>
+      <p className="v7-pie-wa"><a href={enlaceGuia(p.guia, msgCorto)} target="_blank" rel="noopener noreferrer"><IconoCanal tg={!!g.tg} /> <bdi dir="ltr">{g.tg ? `Telegram ${TG_LARION_VISIBLE}` : telefono(g.wa ?? '')}</bdi></a></p>
+      {g.tg && <p className="v7-nota-tg">{notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
+      <p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>
+    </div>
+  )
+  const masPortada = troncal && <MasPortada p={p} musulmanes={MUSULMANES[p.lang]} plegados={(enlaces) => <MasEs p={p} enlaces={enlaces} />} />
   return (
     <div className={`v7 v7-pagina lang-${p.lang}${troncal ? ' v7-troncal v7-simple' : ''}${p.guia === 'larion' ? ' v7-larion' : ''}`} lang={p.lang} dir={p.dir}>
       <Helmet>
@@ -1416,7 +1428,6 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             temporada={temporadaTxt(p.lang)}
             nota={resenas.length > 0 ? { media: mediaResenas(resenas, p.lang), texto: `${resenas.length} ${RESENAS_TXT[p.lang] ?? RESENAS_TXT.en}` } : undefined}
             gratis={GARANTIA_TXT[p.lang] ?? GARANTIA_TXT.en}
-            musulmanes={MUSULMANES[p.lang]}
             visor={(
               <VisorPortada lang={p.lang}>
                 <picture>
@@ -1428,7 +1439,6 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             )}
             resenas={seccionResenas}
             contacto={<ContactoTroncal p={p} />}
-            plegados={(enlaces) => <MasEs p={p} enlaces={enlaces} />}
           />
         ) : (<>
         {/* Portada de revista: texto sobre papel a un lado y la foto vertical al
@@ -1687,18 +1697,17 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
       {!troncal && <FranjaVentajas lang={p.lang} />}
 
       {/* Portada española: pie limpio de un solo índice (PieEs). */}
-      {esEs ? <PieEs p={p} /> : enEn ? <PieEn p={p} /> : (
+      {esEs ? <PieEs p={p} mas={masPortada} /> : enEn ? <PieEn p={p} mas={masPortada} /> : (
       <footer className="v7-pie">
         <div className="v7-pie-fila">
           <div>
             <strong><Logo /></strong>
-            <p>{p.pie.lema}</p>
-            <p className="v7-pie-wa"><a href={enlaceGuia(p.guia, msgCorto)} target="_blank" rel="noopener noreferrer"><IconoCanal tg={!!g.tg} /> <bdi dir="ltr">{g.tg ? `Telegram ${TG_LARION_VISIBLE}` : telefono(g.wa ?? '')}</bdi></a></p>
-            {g.tg && <p className="v7-nota-tg">{notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
-            <p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>
+            {p.lang !== 'ar' && contactoPie}
             {p.guia === 'tony' && SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}
           </div>
           <PieRamas ar={p.lang === 'ar'}>
+          {p.lang === 'ar' && contactoPie}
+          {masPortada}
           {/* Columnas cortas con título (patrón de nawatravel.ae): en el móvil son
               acordeones cerrados (PieColumna los cierra tras montar); el HTML las
               trae abiertas, así Google y las IAs leen todos los enlaces. */}
@@ -1804,9 +1813,11 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               {p.lang === 'ar' ? 'Tony Kansai Guide شركة من مجموعة HBH' : p.lang === 'es' ? 'Tony Kansai Guide es una empresa de HBH Group' : 'Tony Kansai Guide is a company of HBH Group'}
             </a>
           </PieColumna>
+          {p.lang === 'ar' && <p><a href={RUTA_CREDITOS.ar.ruta}>{RUTA_CREDITOS.ar.texto}</a></p>}
           </PieRamas>
+          {p.lang === 'ar' && <Link className="v7-pie-aviso" to="/legal/?lang=ar">{p.pie.legal}</Link>}
         </div>
-        <Creditos p={p} />
+        {p.lang !== 'ar' && <Creditos p={p} />}
       </footer>
       )}
     </div>

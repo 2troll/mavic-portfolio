@@ -6,6 +6,7 @@
 //
 //   import { cabeceraEnHTML, cabeceraEnCSS } from './cabecera-en.mjs'
 //   <style>…${cabeceraEnCSS}</style> … <body>${cabeceraEnHTML({ actual: '/en/prices/', enPagina, idiomas })}
+import { mundoHTML } from './mundo.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
@@ -27,7 +28,7 @@ const { arbolEn, SAKURA_D } = await cargarArbol()
 export const ARBOL_EN = arbolEn()
 
 /** paleta-en.css is not needed here: the header and footer carry their own colours. */
-export const cabeceraEnCSS = cssDe('cabecera-en.css')
+export const cabeceraEnCSS = cssDe('cabecera-en.css') + cssDe('mundo.css')
 
 /** The Logo.tsx mark in English: UIX flower + name (no torii). */
 // El mismo sello que src/v7/Logo.tsx (elegido el 17-12-2026).
@@ -73,12 +74,12 @@ export function cabeceraEnHTML({ actual = '', enPagina = [], tituloPagina = 'On 
   const ramas = ARBOL_EN.ramas.map((r) => `<details class="cab-en-rama cab-en-rama-${r.id}"><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map((e) => `<li>${enlaceArbolEn(e, actual)}</li>`).join('')}</ul></details>`).join('')
   return `<header class="cab-en" data-estatica><div class="cab-en-in">`
     + `<a href="/en/" class="cab-en-marca" aria-label="Tony Kansai Guide, home">${logoEn}</a>`
+    + mundoHTML('en', idiomas, actual)
     + `<button type="button" class="cab-en-boton" aria-expanded="false" aria-controls="cab-en-menu"><span class="cab-en-rayas" aria-hidden="true"><i></i><i></i><i></i></span><span class="cab-en-boton-txt">Menu</span></button></div>`
     + `<div class="cab-en-velo" aria-hidden="true"></div>`
     + `<div id="cab-en-menu" class="cab-en-panel" role="dialog" aria-modal="true" aria-label="Site menu">`
     + `<div class="cab-en-panel-cab"><span class="cab-en-panel-marca">${logoEn}</span><button type="button" class="cab-en-cerrar" aria-label="Close the menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>`
     + `<nav class="cab-en-arbol" aria-label="Menu"><ul class="cab-en-primeros">${ARBOL_EN.primeros.map((e) => `<li>${enlaceArbolEn(e, actual)}</li>`).join('')}</ul>${ramaPagina}${ramas}</nav>`
     + `<a class="cab-en-wa" href="${esc(ARBOL_EN.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} ${esc(ARBOL_EN.whatsapp.texto)}</a>`
-    + `<p class="cab-en-idiomas">${idiomasEnHTML(idiomas)}</p>`
     + `</div></header><script>${JS}</script>`
 }

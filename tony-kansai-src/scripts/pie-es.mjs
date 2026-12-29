@@ -3,6 +3,8 @@
 //
 //   import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 //   <style>…${pieEsCSS}</style> … ${pieEsHTML({ idiomas, creditos, extra, equipo })}
+import { RUTA_CREDITOS } from '../src/v7/creditosRuta.ts'
+import { apuntaCreditos } from './creditos-apunta.mjs'
 import { SEDE } from '../src/v7/sede.ts'
 import { fotoTony } from './foto-tony.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -12,7 +14,6 @@ import { ARBOL, cssDe, esc, iconoWa, logoEs, idiomasHTML, cabeceraEsHTML, cabece
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-const { CREDITOS } = await import('../src/v7/contenido.ts')
 export const pieEsCSS = cssDe('pie-es.css')
 const VISIBLES = 6
 
@@ -36,19 +37,18 @@ export function pieEsHTML({ idiomas = [], creditos = '', extra = '', equipo = ''
     const orden = [...r.enlaces.filter((e) => e.destacado), ...r.enlaces.filter((e) => !e.destacado)]
     const vis = orden.slice(0, VISIBLES), resto = orden.slice(VISIBLES)
     return `<details class="pie-es-col" open><summary>${esc(r.titulo)}</summary><ul>${vis.map(li).join('')}</ul>`
-      + (resto.length ? `<details class="pie-es-mas"><summary>Ver todo (${orden.length})</summary><ul>${resto.map(li).join('')}</ul></details>` : '')
+      + (resto.length ? `<details class="pie-es-mas"><summary>Ver todo</summary><ul>${resto.map(li).join('')}</ul></details>` : '')
       + '</details>'
   }).join('')
-  const comunes = CREDITOS.map((c) => `<li>${esc(c.tr?.es ?? c.foto)}: <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.autor)}</a>, ${esc(c.licencia)}</li>`).join('')
+  // Las fotos propias de cada página se apuntan aquí y salen en {es} de scripts/creditos.mjs.
+  if (creditos) apuntaCreditos('es', creditos)
   return `<footer class="pie-es"><div class="pie-es-in">`
     + `<div class="pie-es-cabeza"><a href="/es/" class="pie-es-marca" aria-label="Tony Kansai Guide, inicio">${logoEs}</a>${fotoTony('es', 'pie-es-foto')}<p class="pie-es-lema">${esc(ARBOL.lema)}</p>`
-    + `<p class="pie-es-contacto"><a href="${esc(ARBOL.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} WhatsApp</a><a href="mailto:${ARBOL.correo}">${ARBOL.correo}</a></p></div>`
-    + `<nav class="pie-es-primeros" aria-label="Lo principal">${ARBOL.primeros.map(enlace).join('')}</nav>`
-    + `<details class="pie-es-todo"><summary>Todas las páginas</summary><div class="pie-es-cols">${cols}</div></details>`
-    + `<div class="pie-es-base"><nav class="pie-es-idiomas" aria-label="${esc(ARBOL.otrosIdiomas)}">${idiomasHTML(idiomas)}</nav>`
-    + `<nav class="pie-es-legal" aria-label="${esc(ARBOL.legal[0].texto)}">${ARBOL.legal.map((e) => `<a href="${esc(e.ruta)}">${esc(e.texto)}</a>`).join('')}</nav>`
-    + `<details class="pie-es-creditos"><summary>${esc(ARBOL.creditos)}</summary><ul dir="ltr">${creditos}${comunes}</ul></details>`
-    + `${extra ? `<span class="pie-es-extra">${extra}</span>` : ''}<span class="pie-es-copy">© Tony Kansai Guide · ${SEDE.es}</span></div>`
+    + `</div>`
+    + `<details class="pie-es-todo"><summary>Todas las páginas</summary><p class="pie-es-contacto"><a href="${esc(ARBOL.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} WhatsApp</a><a href="mailto:${ARBOL.correo}">${ARBOL.correo}</a></p><nav class="pie-es-primeros" aria-label="Lo principal">${ARBOL.primeros.map(enlace).join('')}</nav><div class="pie-es-cols">${cols}</div><div class="pie-es-otros">${ARBOL.legal.slice(1).map(enlace).join('')}<a href="${RUTA_CREDITOS.es.ruta}">${RUTA_CREDITOS.es.texto}</a>${extra ? `<span class="pie-es-extra">${extra}</span>` : ''}</div></details>`
+    + `<div class="pie-es-base">`
+    + `<nav class="pie-es-legal" aria-label="${esc(ARBOL.legal[0].texto)}">${ARBOL.legal.slice(0, 1).map((e) => `<a href="${esc(e.ruta)}">${esc(e.texto)}</a>`).join('')}</nav>`
+    + `<span class="pie-es-copy">© Tony Kansai Guide · ${SEDE.es}</span></div>`
     + `</div>${equipo}</footer><script>${JS}</script>`
 }
 

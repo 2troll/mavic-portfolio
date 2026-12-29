@@ -4,7 +4,7 @@ const serif = '"Source Serif 4",Georgia,serif', geist = 'Geist,system-ui,-apple-
 const claro = { lin: 'rgba(30,30,40,.18)' }, oscuro = { lin: 'rgba(255,255,255,.2)' }
 const negro = { bg: '#000', fg: '#fafafa', sup: '#121212', ac: '#fff', acf: '#000', ff: sis, fw: 600, ls: '-.035em', ...oscuro }
 const papel = { bg: '#f3eee4', fg: '#1d1b18', sup: '#e8e0d1', ac: '#b8381f', acf: '#fff', ff: serif, fw: 600, ls: '-.01em', ...claro }
-const rosa = { bg: '#fdeff2', fg: '#1e2a36', sup: '#fff', ac: '#2f6b4f', acf: '#fff', ff: serif, fw: 600, ls: '-.01em', ...claro }
+const rosa = { bg: '#f1f4f6', fg: '#1e2a36', sup: '#fff', ac: '#2f6b4f', acf: '#fff', ff: serif, fw: 600, ls: '-.01em', ...claro }
 const ruso = { bg: '#f3f1ec', fg: '#14213a', sup: '#e6e3da', ac: '#1478a8', acf: '#fff', ff: 'Unbounded,"Arial Black",sans-serif', fw: 700, lh: 1.14, k: 0.78, ...claro }
 const P = { // firmas
   tony: { n: 'Tony Kansai Guide', s: 'ES · EN · AR' },
@@ -14,7 +14,7 @@ export const REEL = {
   'zahra-madrid': { sel: 'main .hero', estilo: 'galeria', forma: 'redonda', pool: 'madrid', marca: 'Zahra', tono: { bg: '#fbf7f2', fg: '#1d1a17', sup: '#f0e6da', ac: '#b5442b', acf: '#fff', ff: '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif', fw: 700, ls: '-.01em', ...claro } },
   tiktok: { cab: 64, sel: 'main>.heroe', estilo: 'galeria', forma: 'recta', marca: 'TikTok', tono: { bg: '#0d0d12', fg: '#f7f5f2', sup: '#1d1d26', ac: '#fe2c55', acf: '#fff', ff: 'inherit', fw: 800, ls: '-.02em', ...oscuro } },
   familias: { sel: 'main>.hero', estilo: 'galeria', forma: 'cuadro', marca: 'Antonio', cab: 72, tono: { bg: '#141210', fg: '#efe7da', hc: '#ffd29d', sup: '#231f1a', ac: '#ff9a62', acf: '#141210', ff: '"Big Shoulders Stencil Display","Big Shoulders Display",Impact,sans-serif', fw: 800, tt: 'uppercase', lh: 0.95, ...oscuro } },
-  destinos: { sel: 'main>.heroe', estilo: 'galeria', forma: 'redonda', pool: 'destinos', marca: 'Tony', tono: { ...rosa, sup: '#fbdfe6', ff: "Bungee,'Bricolage Grotesque',sans-serif", fw: 400, lh: 1.1, k: 0.82 } },
+  destinos: { sel: 'main>.heroe', estilo: 'galeria', forma: 'redonda', pool: 'destinos', marca: 'Tony', tono: { ...rosa, sup: '#ffffff', ff: "Bungee,'Bricolage Grotesque',sans-serif", fw: 400, lh: 1.1, k: 0.82 } },
   usa: { fotos: ['osaka-dotonbori'], sel: 'main>.hero', estilo: 'galeria', forma: 'redonda', marca: 'Tony', tono: { ...negro, ac: '#8fc7ff', acf: '#000' } },
 
   turkce: { sel: 'main>.kahraman,main>.giris,.giris', estilo: 'escalera', forma: 'redonda', marca: 'Ferhat', firma: { img: '/tr/foto/ferhat-rehber', n: 'Ferhat', s: 'Türkçe rehber' }, tono: { bg: '#fdfcfa', fg: '#1b1f2a', sup: '#eef3f4', ac: '#0d6e6e', acf: '#fff', ff: "'Zen Old Mincho',Georgia,serif", fw: 600, ...claro }, tonoPortada: { ff: "Nabla,'Tilt Warp',serif", fw: 400, bg: '#17120e', fg: '#fbf3e4', sup: '#29201a', ac: '#ffc857', acf: '#17120e', ...oscuro } },

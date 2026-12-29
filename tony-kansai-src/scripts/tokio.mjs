@@ -81,7 +81,7 @@ const T = {
 }
 
 const CSS = `
-:root{--tq-fondo:#fff8fa;--tq-caja:#fbe3ea;--tq-tinta:#2b2326;--tq-tenue:#5d5056;--tq-acento:#9d4569;--tq-boton:#2d684c;--tq-linea:#f3d6df}
+:root{--tq-fondo:#ffffff;--tq-caja:#eef2f4;--tq-tinta:#2b2326;--tq-tenue:#5d5056;--tq-acento:#9d4569;--tq-boton:#2d684c;--tq-linea:#f3d6df}
 @font-face{font-family:'TK Sans';src:url(/v7/letra/tk-sans-latin.woff2) format('woff2');font-weight:400 800;font-stretch:100% 112%;font-display:swap}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--tq-fondo);color:var(--tq-tinta);font:16px/1.5 'TK Sans',-apple-system,'Segoe UI',sans-serif}

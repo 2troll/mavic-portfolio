@@ -10,7 +10,7 @@
    estilo-sereno escritos a mano, porque la franja va fuera de .v7 y las
    variables de la página no le llegan: washi, tinta índigo, tenue y el verde de
    las acciones solo para el foco. Si el pie de la página va en sakura-velo
-   (#fbf1f4), basta con poner ese --eq-fondo en section.eq.eq-react. */
+   (#f6f8f9), basta con poner ese --eq-fondo en section.eq.eq-react. */
 section.eq {
   --eq-fondo: #fdfcfa; --eq-linea: rgba(30, 42, 54, 0.10); --eq-texto: #1e2a36; --eq-tenue: #56606c; --eq-acento: #2a7352;
   --eq-cuerpo: 'TK Sans', 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -59,3 +59,6 @@ section.eq.eq--tr, section.eq.eq--fr { --eq-fondo: var(--bg); --eq-linea: var(--
 section.eq.eq--filipp, section.eq.eq--kndr, section.eq.eq--familias { --eq-fondo: var(--bg); --eq-linea: var(--linea); --eq-texto: var(--tinta); --eq-tenue: var(--suave); --eq-acento: var(--acento); }
 section.eq.eq--private { --eq-fondo: #0b0b1a; --eq-linea: #1a1a36; --eq-texto: #f4f4ff; --eq-tenue: #c2c2e0; --eq-acento: #00e5ff; color-scheme: dark; }
 html.easy section.eq.eq--private { --eq-fondo: #fbf6ea; --eq-linea: #efe6cf; --eq-texto: #15131a; --eq-tenue: #3b3846; --eq-acento: #006c80; color-scheme: light; }
+
+/* 29-12-2026: la marca ya está en el pie, justo encima. */
+.eq-marca[data-repetida] { display: none; }

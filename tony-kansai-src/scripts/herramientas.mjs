@@ -895,7 +895,7 @@ function envoltorio({ lang, clave, title, desc, ld, cuerpo, msg, js = '' }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="${lang === 'es' ? '#fdeff2' : '#f3eee4'}" >
+<meta name="theme-color" content="${lang === 'es' ? '#ffffff' : '#f3eee4'}" >
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="${url}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[clave][l]}">`).join('\n')}
@@ -1128,12 +1128,12 @@ function clienteTaxi(D, B) {
 // mejor lee un camarero o un taxista.
 // ════════════════════════════════════════════════════════════════════════════
 // 24-11-2026: la paleta «sakura empolvado» solo va en español; EN/AR siguen con la hoja de siempre.
-const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#f9e4e9;--eq-tenue:#515b67;--eq-acento:#2d684c}
+const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#ffffff;--eq-tenue:#515b67;--eq-acento:#2d684c}
 
 @font-face{font-family:'TK Sans';src:url(/v7/letra/tk-sans-latin.woff2) format('woff2');font-weight:400 800;font-stretch:100% 112%;font-display:swap}
-:root{--papel:#fdeff2;--papel2:#f9e4e9;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--acento:#2d684c;--acento-t:#fff;--rosa:#8e3b55;--suave:#e8f3ec;
+:root{--papel:#ffffff;--papel2:#f1f4f6;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--acento:#2d684c;--acento-t:#fff;--rosa:#8e3b55;--suave:#e8f3ec;
 --noche:#ffffff;--noche-t:#1e2a36;--carta:#ffffff;--carta-t:#1e2a36;--carta-g:#515b67;
---mn-tarjeta:#ffffff;--mn-texto:#1e2a36;--mn-linea:rgba(30,42,54,.18);--mn-suave:#f9e4e9;--mn-acento:#2d684c;
+--mn-tarjeta:#ffffff;--mn-texto:#1e2a36;--mn-linea:rgba(30,42,54,.18);--mn-suave:#f1f4f6;--mn-acento:#2d684c;
 --sans:'TK Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'TK Sans',system-ui,sans-serif;
 --ja:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;--r:14px;color-scheme:light}
 html[dir=rtl]{--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--serif:'IBM Plex Sans Arabic',system-ui,sans-serif}

@@ -499,7 +499,7 @@ ${extras.length ? `<div class="pn-x"><p>${esc(t.extrasT)}</p><div>${extras.map((
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="${lang === 'es' ? '#fdeff2' : '#fdfcfa'}">
+<meta name="theme-color" content="${lang === 'es' ? '#ffffff' : '#fdfcfa'}">
 <link rel="canonical" href="${url}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${RUTA[l]}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${BASE}${RUTA.en}">
@@ -772,9 +772,9 @@ footer.creditos .mn-fin>span+span{font-size:14px;color:#c9bac4}
 @keyframes neon-parpadeo{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.heroe-t::before{animation:none}}
 `
-const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#f9e4e9;--eq-tenue:#515b67;--eq-acento:#2d684c}
+const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#ffffff;--eq-tenue:#515b67;--eq-acento:#2d684c}
 
-:root{--papel:#fdeff2;--papel2:#f9e4e9;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--acento:#2d684c;--acento-t:#fff;
+:root{--papel:#ffffff;--papel2:#f1f4f6;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--acento:#2d684c;--acento-t:#fff;
 --mn-tarjeta:#ffffff;--mn-texto:#1e2a36;--mn-linea:rgba(30,42,54,.14);--mn-suave:#ffffff;--mn-acento:#2d684c;
 --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;--r:14px}
 html[dir=rtl]{--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--serif:'IBM Plex Sans Arabic',system-ui,sans-serif}
@@ -842,7 +842,7 @@ figcaption a{color:inherit}
 .temporadas-tabla { overflow-x: auto; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(30,42,54,.1); -webkit-overflow-scrolling: touch; }
 .temporadas-tabla table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .95rem; }
 .temporadas-tabla th, .temporadas-tabla td { padding: 14px 16px; text-align: start; border-bottom: 1px solid rgba(30,42,54,.1); vertical-align: middle; }
-.temporadas-tabla thead th { background: #f9e4e9; font-size: .78rem; font-weight: 600; color: #515b67; }
+.temporadas-tabla thead th { background: #f1f4f6; font-size: .78rem; font-weight: 600; color: #515b67; }
 .temporadas-tabla tbody th small { display: block; margin-top: 2px; font-weight: 400; font-size: .8rem; color: #515b67; }
 .temporadas-tabla td { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .temporadas-tabla tr:last-child th, .temporadas-tabla tr:last-child td { border-bottom: 0; }
@@ -1174,7 +1174,7 @@ figcaption a{color:inherit}
 #preguntas details p{color:var(--gris);padding:0 0 16px;max-width:68ch}
 #preguntas h2{margin-bottom:20px}
 /* Cierre */
-.cierre{padding:64px 0;background:#fbf1f4;color:var(--tinta);text-align:center}
+.cierre{padding:64px 0;background:#f6f8f9;color:var(--tinta);text-align:center}
 .cierre h2{font-size:clamp(28px,5vw,44px)}
 .cierre p{color:var(--gris);margin:10px auto 24px;max-width:48ch}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--acento);color:var(--acento-t);font-weight:600;font-size:17px;text-decoration:none;transition:transform .15s;border-radius:12px}

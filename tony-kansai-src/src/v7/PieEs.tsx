@@ -17,6 +17,7 @@ import { FotoTony } from './FotoTony'
 import { IconoWa } from './IconoWa'
 import { arbolEs } from './arbolEs'
 import type { EnlaceArbol } from './arbolEs'
+import { RUTA_CREDITOS } from './creditosRuta'
 import './pie-es.css'
 
 /** Columna «Destinos» del pie (troncal), tras las 7 ciudades: lo que no es una
@@ -84,14 +85,13 @@ export interface CreditoPie { foto: string; autor: string; licencia?: string; ur
  * creditos: las fotos propias de esta página, que se suman a las comunes.
  * idiomas: esta misma página en inglés y árabe; si no hay, /international/.
  */
-export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoPie[]; idiomas?: { lang: string; ruta: string; texto: string }[] }) {
+export function PieEs({ p, mas }: { p: Pagina; mas?: ReactNode; creditos?: CreditoPie[]; idiomas?: { lang: string; ruta: string; texto: string }[] }) {
   const cols = useRef<HTMLDivElement>(null)
   // En el móvil, acordeones cerrados al montar (en el HTML van abiertos: Google).
   useEffect(() => {
     if (!cols.current || !window.matchMedia('(max-width: 720px)').matches) return
     cols.current.querySelectorAll<HTMLDetailsElement>(':scope > details').forEach((d) => { d.open = false })
   }, [])
-  const extra = (creditos ?? []).filter((c) => !CREDITOS.some((x) => x.url === c.url))
   return (
     <footer className="pie-es">
       <div className="pie-es-in">
@@ -99,16 +99,16 @@ export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
           <Link to="/es/" className="pie-es-marca" aria-label="Tony Kansai Guide, inicio"><Logo /></Link>
           <FotoTony l="es" clase="pie-es-foto" lado={64} />
           <p className="pie-es-lema">{p.pie.lema}</p>
+        </div>
+        <details className="pie-es-todo">
+        <summary>Todas las páginas</summary>
           <p className="pie-es-contacto">
             <a href={ARBOL.whatsapp.href} target="_blank" rel="noopener noreferrer"><IconoWa /> WhatsApp</a>
             <a href={`mailto:${ARBOL.correo}`}>{ARBOL.correo}</a>
           </p>
-        </div>
         <nav className="pie-es-primeros" aria-label="Lo principal">
           {ARBOL.primeros.map((e) => <EnlacePieEs key={e.ruta} e={e} />)}
         </nav>
-        <details className="pie-es-todo">
-        <summary>Todas las páginas</summary>
         <div className="pie-es-cols" ref={cols}>
           {ARBOL.ramas.map((r) => {
             // Lo destacado (la montaña) siempre a la vista, aunque en el menú vaya tras las ciudades.
@@ -120,7 +120,7 @@ export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
                 <ul>{vis.map((e) => <li key={e.ruta}><EnlacePieEs e={e} /></li>)}</ul>
                 {resto.length > 0 && (
                   <details className="pie-es-mas">
-                    <summary>Ver todo ({r.enlaces.length})</summary>
+                    <summary>Ver todo</summary>
                     <ul>{resto.map((e) => <li key={e.ruta}><EnlacePieEs e={e} /></li>)}</ul>
                   </details>
                 )}
@@ -128,28 +128,16 @@ export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
             )
           })}
         </div>
+        {mas}
+        <div className="pie-es-otros">
+          {ARBOL.legal.slice(1).map((e) => <Link key={e.ruta} to={e.ruta}>{e.texto}</Link>)}
+          <a href={RUTA_CREDITOS.es.ruta}>{RUTA_CREDITOS.es.texto}</a>
+        </div>
         </details>
         <div className="pie-es-base">
-          <nav className="pie-es-idiomas" aria-label={ARBOL.otrosIdiomas}>
-            {idiomas?.length
-              ? idiomas.map((o) => <a key={o.ruta} href={o.ruta} lang={o.lang} dir={o.lang === 'ar' ? 'rtl' : undefined}>{o.texto}</a>)
-              : <a href="/international/" lang="en">English · <span lang="ar" dir="rtl">العربية</span></a>}
-          </nav>
           <nav className="pie-es-legal" aria-label={p.pie.legal}>
-            {ARBOL.legal.map((e) => <Link key={e.ruta} to={e.ruta}>{e.texto}</Link>)}
+            {ARBOL.legal.slice(0, 1).map((e) => <Link key={e.ruta} to={e.ruta}>{e.texto}</Link>)}
           </nav>
-          <details className="pie-es-creditos">
-            <summary>{p.pie.creditos}</summary>
-            <ul dir="ltr">
-              {extra.map((c) => <li key={c.url}>{c.foto}: <a href={c.url} target="_blank" rel="noopener noreferrer">{c.autor}</a>{c.licencia && `, ${c.licencia}`}</li>)}
-              {CREDITOS.map((c) => (
-                <li key={c.url}>{(c.tr as Record<string, string> | undefined)?.es ?? c.foto}: <a href={c.url} target="_blank" rel="noopener noreferrer">{c.autor}</a>, {c.licencia}</li>
-              ))}
-              {CREDITOS_SONIDO.map((c) => (
-                <li key={c.url}>Sonido «{c.sonido}»: <a href={c.url} target="_blank" rel="noopener noreferrer">{c.autor}</a>, {c.licencia} (Wikimedia Commons)</li>
-              ))}
-            </ul>
-          </details>
           <span className="pie-es-copy">© Tony Kansai Guide · {SEDE.es}</span>
         </div>
       </div>

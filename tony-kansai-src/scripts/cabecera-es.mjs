@@ -6,6 +6,7 @@
 //
 //   import { cabeceraEsHTML, cabeceraEsCSS } from './cabecera-es.mjs'
 //   <style>…${cabeceraEsCSS}</style> … <body>${cabeceraEsHTML({ actual: '/es/precios/', enPagina, idiomas })}
+import { mundoHTML } from './mundo.mjs'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -28,7 +29,7 @@ export const ARBOL = arbolEs()
 
 /** CSS de un archivo de src/v7 en una línea (comentarios fuera). */
 export const cssDe = (archivo) => readFileSync(join(root, 'src/v7', archivo), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim()
-export const cabeceraEsCSS = cssDe('cabecera-es.css')
+export const cabeceraEsCSS = cssDe('cabecera-es.css') + cssDe('mundo.css')
 
 /** El path del icono de WhatsApp, del propio IconoWa.tsx (una sola fuente). */
 const WA_D = readFileSync(join(root, 'src/v7/IconoWa.tsx'), 'utf8').match(/export function IconoWa[\s\S]*?<path d="([^"]+)"/)[1]
@@ -71,13 +72,13 @@ export function cabeceraEsHTML({ actual = '', enPagina = [], tituloPagina = 'En 
   const ramas = ARBOL.ramas.map((r) => `<details class="cab-es-rama cab-es-rama-${r.id}"><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map((e) => `<li>${enlaceArbol(e, actual)}</li>`).join('')}</ul></details>`).join('')
   return `<header class="cab-es" data-estatica><div class="cab-es-in">`
     + `<a href="/es/" class="cab-es-marca" aria-label="Tony Kansai Guide, inicio">${logoEs}</a>`
+    + mundoHTML('es', idiomas, actual)
     + `<button type="button" class="cab-es-boton" aria-expanded="false" aria-controls="cab-es-menu"><span class="cab-es-rayas" aria-hidden="true"><i></i><i></i><i></i></span><span class="cab-es-boton-txt">Menú</span></button></div>`
     + `<div class="cab-es-velo" aria-hidden="true"></div>`
     + `<div id="cab-es-menu" class="cab-es-panel" role="dialog" aria-modal="true" aria-label="Menú de la web">`
     + `<div class="cab-es-panel-cab"><span class="cab-es-panel-marca">${logoEs}</span><button type="button" class="cab-es-cerrar" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>`
     + `<nav class="cab-es-arbol" aria-label="Menú"><ul class="cab-es-primeros">${ARBOL.primeros.map((e) => `<li>${enlaceArbol(e, actual)}</li>`).join('')}</ul>${ramaPagina}${ramas}</nav>`
     + `<a class="cab-es-wa" href="${esc(ARBOL.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} ${esc(ARBOL.whatsapp.texto)}</a>`
-    + `<p class="cab-es-idiomas">${idiomasHTML(idiomas)}</p>`
     + `</div></header><script>${JS}</script>`
 }
 

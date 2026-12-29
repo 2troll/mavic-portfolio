@@ -37,7 +37,7 @@ export function Equipo() {
   return (
     <section className="eq eq-react" aria-label={UI_EQUIPO.enlace[lang]} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="eq-kap">
-        <p className="eq-marca"><strong>Tony Kansai Guide</strong> · {UI_EQUIPO.lema[lang]}</p>
+        <p className="eq-marca" data-repetida={pathname.startsWith('/larion') || lang === 'ru' ? undefined : ''}><strong>Tony Kansai Guide</strong> · {UI_EQUIPO.lema[lang]}</p>
         <details className="eq-guias" id="eq-titulo">
           <summary>{UI_EQUIPO.enlace[lang]}</summary>
           <ul>

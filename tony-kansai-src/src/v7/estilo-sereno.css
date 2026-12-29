@@ -92,7 +92,7 @@
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) {
   /* Colores con nombre (no usar fuera de este bloque: usar los de rol). */
   --washi: #fdfcfa;          /* blanco papel, cálido apenas */
-  --sakura-velo: #fbf1f4;    /* banda de reseñas, huecos de foto */
+  --sakura-velo: #f6f8f9;    /* banda de reseñas, huecos de foto */
   --sakura: #f6d9e0;         /* pétalo: inicial de reseña, selección */
   --sakura-hondo: #e8a9b9;   /* solo adorno (kanji grande, filetes): no es texto */
   --cielo-velo: #edf4fa;     /* banda de contacto, selector de idioma */
@@ -458,7 +458,7 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
   background: var(--sakura-velo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%239d4569' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 16px no-repeat;
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s;
 }
-.v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-faq details[open] summary::after { content: ''; transform: rotate(45deg); background-color: #fbe3ea; }
+.v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-faq details[open] summary::after { content: ''; transform: rotate(45deg); background-color: #eef2f4; }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-faq summary:hover { color: var(--sakura-tinta); }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-faq details > :not(summary) { padding: 0 48px 22px 4px; margin: 0; color: var(--tenue); line-height: 1.65; max-width: 62ch; }
 @media (max-width: 560px) {
@@ -722,8 +722,8 @@ html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-cookies button.si { bac
 /* Pie de empresa (section.eq.eq-react, Equipo.tsx). Va DESPUÉS del pie y fuera
    de .v7, con sus propias variables (washi): se le da el mismo sakura-velo
    para que se lea como la última línea del pie y no como una franja suelta.
-   Contraste sobre #fbf1f4: tinta 13,2:1, tenue 5,78:1, verde del foco 5,2:1. */
-html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-fondo: #fbf1f4; --eq-linea: rgba(30, 42, 54, 0.10); --eq-texto: #1e2a36; --eq-tenue: #56606c; --eq-acento: #2a7352; border-top: 0; }
+   Contraste sobre #f6f8f9: tinta 13,2:1, tenue 5,78:1, verde del foco 5,2:1. */
+html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-fondo: #ffffff; --eq-linea: rgba(30, 42, 54, 0.10); --eq-texto: #1e2a36; --eq-tenue: #56606c; --eq-acento: #2a7352; border-top: 0; }
 :root[data-tema='oscuro']:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-fondo: #1d1a26; --eq-linea: rgba(237, 241, 246, 0.12); --eq-texto: #edf1f6; --eq-tenue: #a9b4c3; --eq-acento: #8fd3ac; }
 
 /* ── 17. Burbujas de descuento ──────────────────────────────────────────────
@@ -928,9 +928,9 @@ html:has(#portada-texto) .v7-cookies button.si { background: #2a7352; color: #ff
 
 /* ── 21. Temporada «sakura empolvado» (24-11-2026): SOLO las páginas en español ──
    Tony: lo nuevo, solo en español; /en/, /ar/, /ru/ y /larion/ se quedan con la
-   paleta de arriba. El rosa #fbeef2 le pareció «de pastel»: iba empolvado; el 25-11 Tony lo pidió «más clarito de Japón»: usuzakura #fdeff2 y bandas #f9e4e9 (texto ≥ 5,4:1).
+   paleta de arriba. El rosa #fbeef2 le pareció «de pastel»: iba empolvado; el 25-11 Tony lo pidió «más clarito de Japón»: usuzakura #ffffff y bandas #f1f4f6 (texto ≥ 5,4:1).
    Reparto 60 / 30 / 10
-     60 %  fondo #fdeff2 y bandas #f9e4e9 (reseñas, pie, cabeceras de tabla, huecos de foto).
+     60 %  fondo #ffffff y bandas #f1f4f6 (reseñas, pie, cabeceras de tabla, huecos de foto).
      30 %  blanco #ffffff: tarjetas, reseñas, cabecera y la banda de contacto.
      10 %  verde #2d684c (hover #23513c): el ÚNICO color de acción. Pedido #2f6b4f,
            oscurecido lo justo: daba 4,49:1 sobre la banda.
@@ -943,9 +943,9 @@ html:has(#portada-texto) .v7-cookies button.si { background: #2a7352; color: #ff
    <html>). Especificidad (0,4,1): gana a §1 (0,3,0) sin !important; el oscuro
    explícito (0,5,0) sigue ganando. */
 html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) {
-  --washi: #fdeff2;          /* el 60 %: usuzakura, fondo de página */
-  --sakura-velo: #f9e4e9;    /* banda: reseñas, pie, cabeceras de tabla, huecos de foto */
-  --sakura: #f9e4e9;         /* pétalo: inicial de reseña, chip «nuevo», selección */
+  --washi: #ffffff;          /* el 60 %: usuzakura, fondo de página */
+  --sakura-velo: #f1f4f6;    /* banda: reseñas, pie, cabeceras de tabla, huecos de foto */
+  --sakura: #f1f4f6;         /* pétalo: inicial de reseña, chip «nuevo», selección */
   --sakura-hondo: #ee9fb5;   /* solo adorno (kanji grande, filetes): no es texto */
   --sakura-tinta: #9d4569;   /* rosa sakura hondo para TEXTO de adorno: 5,39 fondo / 4,96 banda */
   --verde: #2d684c;
@@ -956,8 +956,8 @@ html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) {
 }
 html[lang="es"][data-tema='oscuro'] .v7:not(.v7-expedicion):not(.v7-sin-pixel) { --sakura-tinta: #e8a9b9; }
 
-html[lang="es"]:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)), html[lang="es"]:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) body { background-color: #fdeff2; color: #1e2a36; }
-html[lang="es"]:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) ::selection { background: #f9e4e9; color: #1e2a36; }
+html[lang="es"]:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)), html[lang="es"]:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) body { background-color: #ffffff; color: #1e2a36; }
+html[lang="es"]:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) ::selection { background: #f1f4f6; color: #1e2a36; }
 html[lang="es"][data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)), html[lang="es"][data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) body { background-color: #111723; color: #edf1f6; }
 
 /* Lo que iba en cielo pasa a blanco o a la banda: el azul queda en detalles mínimos. */
@@ -972,10 +972,10 @@ html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) #contacto {
 html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) :is(.v9-portada-foto, .v8-portada > .v7-hero-foto, .v9-fila-foto, .v8-otra, .v7-resena-foto) { background-color: var(--sakura-velo); }
 html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-barra-atajos a[aria-current='true'] { background: var(--sakura-velo); }
 html[lang="es"]:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-sugerencia-idioma a { background: #2d684c; }
-html[lang="es"]:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-cookies button { background: #fdeff2; }
+html[lang="es"]:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-cookies button { background: #ffffff; }
 html[lang="es"]:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-cookies button.si { background: #2d684c; }
-/* Pie de empresa (fuera de .v7): la misma banda. Sobre #f9e4e9: tinta 10,40, tenue 4,92, foco verde 4,69. */
-html[lang="es"]:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-fondo: #f9e4e9; --eq-tenue: #515b67; --eq-acento: #2d684c; }
+/* Pie de empresa (fuera de .v7): la misma banda. Sobre #f1f4f6: tinta 10,40, tenue 4,92, foco verde 4,69. */
+html[lang="es"]:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-fondo: #ffffff; --eq-tenue: #515b67; --eq-acento: #2d684c; }
 html[lang="es"][data-tema='oscuro']:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-fondo: #1d1a26; --eq-tenue: #a9b4c3; --eq-acento: #8fd3ac; }
 /* Las horas del «día de ejemplo» (otoño, invierno) iban en --acento (verde) y no son un control: rosa vino. */
 html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-otono-dia span { color: var(--sakura-tinta); }
@@ -1047,3 +1047,6 @@ html[data-tema='oscuro'] .v7 .v7-temporadas-tabla tr.v7-tp-sakura { background: 
 
 /* ── TK Sans (29-12-2026) ── Ruso: sin cirílico en TK Sans, sigue en Geist entera. */
 .v7.lang-ru, .v7.v7-larion { --letra: 'Geist Variable', system-ui, sans-serif; --letra-cifras: 'Geist Variable', system-ui, sans-serif; }
+
+/* 29-12-2026: pie árabe blanco y mínimo, como los otros dos. */
+.v7.v7-pagina[dir='rtl'] footer.v7-pie, [lang='ar'] footer.v7-pie { background: #fff; }

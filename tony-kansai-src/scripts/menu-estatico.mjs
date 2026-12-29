@@ -66,8 +66,10 @@ export function pieHTML({ intro = '', columnas, equipo = '', fin, mas = 'See all
   if (!Array.isArray(columnas) || columnas.length < 2 || columnas.length > 4) throw new Error('pieHTML: entre 2 y 4 columnas')
   const cols = columnas.map((c) => `<details class="mn-col" open${c.fija ? ' data-fijo' : ''}><summary>${esc(c.t)}</summary>`
     + (c.html ?? '') + (c.enlaces ? listaPlegada(c.enlaces, visibles, mas) : '') + '</details>').join('')
-  return `<div class="mn-pie${variante(v)}"><div class="kap mn-cols" style="--mn-n:${columnas.length}">`
-    + `<div class="mn-intro">${intro}</div>${cols}</div>`
+  const todo = `<div class="kap mn-cols" style="--mn-n:${columnas.length}"><div class="mn-intro">${intro}</div>${cols}</div>`
+  // En árabe, igual que el pie de es/en: a la vista solo «كل الصفحات», la sede y lo legal.
+  return `<div class="mn-pie${variante(v)}">`
+    + (/[\u0600-\u06ff]/.test(mas) ? `<details class="mn-todo"><summary>كل الصفحات</summary>${todo}</details>` : todo)
     + equipo
     + `<div class="kap mn-fin">${conSede(fin, mas)}</div></div>`
     + `<script>${JS}</script>`
@@ -139,6 +141,13 @@ html.easy .mn--private{--mn-tarjeta:#ffffff;--mn-texto:#15131a;--mn-linea:#15131
 .mn-fin{display:flex!important;flex-wrap:wrap;justify-content:space-between;gap:6px 18px!important;padding-block:18px;margin-top:8px;border-top:1px solid rgba(127,127,127,.3);font-size:13px;opacity:.9}
 .mn-fin a{color:inherit}
 .mn-pie .eq{margin:0}
+.mn-todo{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 auto!important}
+.mn-todo>summary{display:flex!important;align-items:center;justify-content:center!important;gap:10px;min-height:48px;padding:0 16px!important;margin:0!important;list-style:none;cursor:pointer;font-size:16px;font-weight:600;color:inherit;background:none!important}
+.mn-todo>summary::-webkit-details-marker{display:none}
+.mn-todo>summary::before{display:none!important}
+.mn-todo>summary::after{content:""!important;position:static!important;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;background:none!important;transform:translateY(-2px) rotate(45deg)}
+.mn-todo[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.mn-todo>.mn-cols{padding-top:12px}
 @media (max-width:719px){
 .mn-cols{grid-template-columns:1fr;gap:0!important;padding-bottom:20px}
 .mn-intro{padding-bottom:12px}

@@ -48,22 +48,19 @@ interface Props {
   temporada: string
   nota?: { media: string; texto: string }
   gratis: string
-  musulmanes?: { txt: string; ruta: string }
   visor: ReactNode
   resenas: ReactNode
   contacto: ReactNode
-  /** Preguntas plegadas; recibe los enlaces que cierran la última. */
-  plegados: (enlaces: ReactNode) => ReactNode
 }
 
 /** Página de preguntas con buscador (scripts/preguntas.mjs). */
-const PREGUNTAS: Record<Idioma, { titulo: string; sub: string; boton: string; mas: string; texto: string; ruta: string }> = {
-  es: { titulo: '¿Tienes una pregunta?', sub: 'Precios, trenes, niños, lluvia, comida halal… Escríbela y mira la respuesta.', boton: 'Ver todas las preguntas', mas: 'Precios por temporada y más información', texto: 'Todas las preguntas y respuestas', ruta: '/es/preguntas/' },
-  en: { titulo: 'Do you have a question?', sub: 'Prices, trains, children, rain, halal food… Type it and see the answer.', boton: 'See all the questions', mas: 'Prices by season and more information', texto: 'All questions and answers', ruta: '/en/questions/' },
-  ar: { titulo: 'هل لديك سؤال؟', sub: 'الأسعار، القطارات، الأطفال، المطر، الطعام الحلال… اكتب سؤالك واقرأ الجواب.', boton: 'كل الأسئلة', mas: 'الأسعار حسب الموسم ومعلومات أخرى', texto: 'كل الأسئلة والأجوبة', ruta: '/ar/questions/' },
+const PREGUNTAS: Record<Idioma, { titulo: string; boton: string; texto: string; ruta: string }> = {
+  es: { titulo: '¿Tienes una pregunta?', boton: 'Ver todas las preguntas', texto: 'Todas las preguntas y respuestas', ruta: '/es/preguntas/' },
+  en: { titulo: 'Do you have a question?', boton: 'See all the questions', texto: 'All questions and answers', ruta: '/en/questions/' },
+  ar: { titulo: 'هل لديك سؤال؟', boton: 'كل الأسئلة', texto: 'كل الأسئلة والأجوبة', ruta: '/ar/questions/' },
 }
 
-export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes, visor, resenas, contacto, plegados }: Props) {
+export function PortadaTony({ p, wa, precio, temporada, nota, gratis, visor, resenas, contacto }: Props) {
   const l = p.lang as Idioma
   const flecha = p.dir === 'rtl' ? '←' : '→'
   const e = p.experiencias, r = p.precioRef
@@ -129,30 +126,36 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
           sobre blanco; y cierra «Cuéntanos tu viaje» sobre foto (Tony, 29-12-2026). */}
       <section className="pt-bloque pt-mas">
         <h2>{PREGUNTAS[l].titulo}</h2>
-        <p className="pt-mas-sub">{PREGUNTAS[l].sub}</p>
         <a className="pt-mas-boton" href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].boton}</a>
-        {/* Sigue en el HTML: respalda el FAQPage y lo leen los buscadores. */}
-        <details className="pt-mas-todo">
-        <summary>{PREGUNTAS[l].mas}</summary>
-        {plegados(
-          <ul className="pt-puertas">
-            {musulmanes && <li><a href={musulmanes.ruta}>{musulmanes.txt} {flecha}</a></li>}
-            {e?.otras.map((o) => <li key={o.ruta}><a href={o.ruta}>{o.texto} {flecha}</a></li>)}
-            <li><a href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].texto} {flecha}</a></li>
-            {p.resenas && <li><a href={`/opinar.html?lang=${l}`}>{p.resenas.opinar} {flecha}</a></li>}
-          </ul>,
-        )}
-        {e && (
-          <details className="v7-plegado">
-            <summary>{e.titulo}</summary>
-            <p>{e.sub}</p>
-            {e.lista.map((x) => <p key={x.ruta}><a href={x.ruta}><b>{x.titulo}</b></a>. {x.texto}</p>)}
-          </details>
-        )}
-        </details>
       </section>
 
       {contacto}
+    </div>
+  )
+}
+
+/** Lo que antes iba plegado bajo las preguntas (temporadas, ficha, FAQ del JSON-LD y rutas).
+ *  Tony, 29-12-2026: «tiene que ser un botón, no más información». Vive dentro de «Todas las
+ *  páginas» del pie: fuera de la vista, pero en el HTML para Google y las IAs. */
+export function MasPortada({ p, musulmanes, plegados }: { p: Pagina; musulmanes?: { txt: string; ruta: string }; plegados: (enlaces: ReactNode) => ReactNode }) {
+  const l = p.lang as Idioma, e = p.experiencias, flecha = p.dir === 'rtl' ? '←' : '→'
+  return (
+    <div className="pie-mas">
+      {plegados(
+        <ul className="pt-puertas">
+          {musulmanes && <li><a href={musulmanes.ruta}>{musulmanes.txt} {flecha}</a></li>}
+          {e?.otras.map((o) => <li key={o.ruta}><a href={o.ruta}>{o.texto} {flecha}</a></li>)}
+          <li><a href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].texto} {flecha}</a></li>
+          {p.resenas && <li><a href={`/opinar.html?lang=${l}`}>{p.resenas.opinar} {flecha}</a></li>}
+        </ul>,
+      )}
+      {e && (
+        <details className="v7-plegado">
+          <summary>{e.titulo}</summary>
+          <p>{e.sub}</p>
+          {e.lista.map((x) => <p key={x.ruta}><a href={x.ruta}><b>{x.titulo}</b></a>. {x.texto}</p>)}
+        </details>
+      )}
     </div>
   )
 }

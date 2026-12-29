@@ -2,10 +2,11 @@
 // Página de preguntas y respuestas en es/en/ar, con buscador (26-12-2026).
 // Textos: scripts/preguntas-datos.mjs. Precios: src/v7 (fuente única).
 // Cabecera y pie: los de la web (cabecera-es/en, pie-es/en). Ejecutar: node scripts/preguntas.mjs
+import { mundoHTML } from './mundo.mjs'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { cabeceraEsHTML, cabeceraEsCSS, esc, iconoWa } from './cabecera-es.mjs'
+import { cssDe, cabeceraEsHTML, cabeceraEsCSS, esc, iconoWa } from './cabecera-es.mjs'
 import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 import { cabeceraEnHTML, cabeceraEnCSS, logoEn } from './cabecera-en.mjs'
 import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
@@ -43,7 +44,7 @@ async function precios() {
 }
 
 const CSS = `
-:root{--pq-fondo:#fff;--pq-caja:#f9e4e9;--pq-tinta:#2b2326;--pq-acento:#9d4569;--pq-boton:#2d684c;--pq-linea:#ecd9df}
+:root{--pq-fondo:#fff;--pq-caja:#f1f4f6;--pq-tinta:#1e2a36;--pq-acento:#1e2a36;--pq-boton:#2d684c;--pq-linea:#dfe4e9}
 html[lang=en]{--pq-caja:#efe9dc;--pq-tinta:#1c2733;--pq-acento:#7d5f1c;--pq-boton:#1f3a5f;--pq-linea:#e2d9c6}
 @font-face{font-family:'TK Sans';src:url(/v7/letra/tk-sans-latin.woff2) format('woff2');font-weight:400 800;font-stretch:100% 112%;font-display:swap}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -83,9 +84,9 @@ body{margin:0;background:var(--pq-fondo);color:var(--pq-tinta);font:17px/1.6 'TK
 @media (max-width:859px){.pq-foto>div{min-height:460px;padding:48px 0}.pq-cuerpo{display:block;padding:24px 0 56px}
 .pq-temas{position:static;flex-direction:row;gap:8px;margin:0 -20px 32px;padding:2px 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pq-temas::-webkit-scrollbar{display:none}
 .pq-temas a{flex:none;padding:0 16px;border:1px solid #c9d0d8;border-radius:10px}.pq-temas small{display:none}}
-.pq-cab-ar{background:#f9e4e9}.pq-cab-ar>div,.pq-pie-ar>div{width:min(100% - 32px,1120px);margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:64px}
+${cssDe('mundo.css')}.pq-cab-ar{background:#fff}.pq-cab-ar>div,.pq-pie-ar>div{width:min(100% - 32px,1120px);margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:64px}
 .pq-cab-ar a,.pq-pie-ar a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.pq-cab-ar a:first-child{margin-inline-end:auto;font-weight:650}
-.pq-pie-ar{background:#f9e4e9;padding:20px 0}
+.pq-pie-ar{background:#fff;padding:20px 0}
 @media (max-width:520px){.pq-wa{width:100%}}
 `
 // Buscador: entiende frases («cuánto cuesta ir con mi hijo»). Quita palabras vacías, acentos y
@@ -120,9 +121,9 @@ function pagina(lang, TT) {
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Tony Kansai Guide', item: `${BASE}/${lang}/` }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] },
   ] }
   const cab = lang === 'es' ? cabeceraEsHTML({ actual: RUTAS_PREGUNTAS.es, idiomas }) : lang === 'en' ? cabeceraEnHTML({ actual: RUTAS_PREGUNTAS.en, idiomas })
-    : `<header class="pq-cab-ar"><div><a href="/ar/">Tony Kansai Guide</a><a href="/ar/prices/">الأسعار</a><a href="/ar/#contacto">تواصل</a></div></header>`
+    : `<header class="pq-cab-ar"><div><a href="/ar/">Tony Kansai Guide</a><a href="/ar/prices/">الأسعار</a>${mundoHTML('ar', idiomas, RUTAS_PREGUNTAS.ar)}</div></header>`
   const pie = lang === 'es' ? pieEsHTML({ idiomas }) : lang === 'en' ? pieEnHTML({ idiomas })
-    : `<footer class="pq-pie-ar"><div><a href="/ar/">الرئيسية</a><a href="/ar/#experiencias">الجولات</a><a href="/ar/prices/">الأسعار</a>${idiomas.map((i) => `<a href="${i.ruta}" lang="${i.lang}" hreflang="${i.lang}">${i.texto}</a>`).join('')}<span>© Tony Kansai Guide · ${SEDE.ar}</span></div></footer>`
+    : `<footer class="pq-pie-ar"><div><a href="/ar/">الرئيسية</a><a href="/legal/?lang=ar">إشعار قانوني</a><span>© Tony Kansai Guide · ${SEDE.ar}</span></div></footer>`
   let n = 0
   return `<!doctype html>
 <html lang="${lang}"${rtl ? ' dir="rtl"' : ''} data-estatica="preguntas">

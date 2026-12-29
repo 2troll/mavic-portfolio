@@ -5,10 +5,10 @@
    en «Ver todo»—, que en el móvil son acordeones de 56 px; y una línea final
    pequeña con idioma, lo legal, créditos y ©. Lo usan igual React y las páginas
    estáticas (el generador pega este archivo en su <style>): no depende de .v7 y
-   trae sus colores. Banda #f9e4e9: tinta #1e2a36 12,0:1, tenue #515b67 5,7:1,
+   trae sus colores. Banda #f1f4f6: tinta #1e2a36 12,0:1, tenue #515b67 5,7:1,
    vino #8e3b55 6,0:1; foco verde #2d684c 5,4:1. */
 .pie-es {
-  --pe-banda: #f9e4e9;
+  --pe-banda: #ffffff;
   --pe-tinta: #1e2a36;
   --pe-tenue: #515b67;
   --pe-vino: #9d4569;
@@ -119,7 +119,7 @@ html[data-tema='oscuro'] .pie-es .pie-es-nuevo { background: #2c2838; }
 
 /* Franja del equipo (Equipo.tsx, fuera de .v7) tras el pie español: la misma
    banda, sin repetir la marca, como última línea del pie. */
-html[lang="es"]:has(.pie-es) section.eq.eq-react { border-top: 0; padding: 0 16px 20px; background: #f9e4e9; }
+html[lang="es"]:has(.pie-es) section.eq.eq-react { border-top: 0; padding: 0 16px 20px; background: #ffffff; }
 html[lang="es"]:has(.pie-es) section.eq.eq-react .eq-kap { max-width: 1132px; }
 html[lang="es"]:has(.pie-es) section.eq.eq-react .eq-marca { display: none; }
 html[lang="es"]:has(.pie-es) section.eq.eq-react .eq-guias > summary { font-size: 13px; min-height: 44px; color: #515b67; }
@@ -181,3 +181,22 @@ html[lang="es"]:has(.pie-es) section.eq.eq-react .eq-guias > summary { font-size
 html[lang="es"]:has(.pie-es) section.eq.eq-react:not(#x) { padding-top: 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
 @media (max-width: 860px) { html[lang="es"]:has(.pie-es):has(.v7-cookies) section.eq.eq-react:not(#x) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
 @media (max-width: 720px) { html[lang="es"]:has(.pie-es) section.eq .eq-kap { justify-content: center; } }
+
+/* ── 29-12-2026 (noche): aún más simple («tiene que ser más simple», sin rosa) ──
+   A la vista: marca, lo principal, contacto, un desplegable y lo legal. Idiomas y
+   créditos de fotos, dentro del desplegable. */
+.pie-es .pie-es-otros { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 6px 0 10px; font-size: 14px; }
+.pie-es .pie-es-otros a, .pie-es .pie-es-otros nav { display: inline-flex; align-items: center; min-height: 44px; gap: 0 20px; }
+@media (max-width: 720px) {
+  .pie-es.pie-es { padding: 28px 0 12px; }
+  .pie-es .pie-es-in { gap: 6px; }
+  .pie-es .pie-es-primeros { justify-content: center; gap: 0 28px; }
+  .pie-es .pie-es-primeros a { min-height: 48px; font-size: 17px; }
+  .pie-es .pie-es-todo > summary { min-height: 48px; font-size: 16px; }
+  .pie-es .pie-es-otros { justify-content: center; }
+  .pie-es .pie-es-base { font-size: 14px; }
+  .pie-es .pie-es-legal { gap: 0 16px; }
+}
+/* Solo marca, «Todas las páginas», aviso legal y sede; lo demás, dentro. */
+.pie-es .pie-es-todo .pie-es-contacto { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin: 0; }
+.pie-es .eq-marca { display: none; }

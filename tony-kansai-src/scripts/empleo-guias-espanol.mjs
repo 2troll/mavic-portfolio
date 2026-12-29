@@ -170,7 +170,7 @@ function faqPage(t) {
   }
 }
 
-const CSS_ES = `:root{--fg:#1e2a36;--suave:#515b67;--fondo:#fdeff2;--verde:#2d684c;--bermellon:#2d684c;--linea:#eccdd5;--rosa:#8e3b55}
+const CSS_ES = `:root{--fg:#1e2a36;--suave:#515b67;--fondo:#ffffff;--verde:#2d684c;--bermellon:#2d684c;--linea:#eccdd5;--rosa:#8e3b55}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fondo);color:var(--fg);font:18px/1.7 'Source Sans 3',system-ui,sans-serif}
 [dir=rtl] body,[lang=ar] body{font-family:Tajawal,system-ui,sans-serif}
@@ -298,7 +298,7 @@ ${alternos}
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:image" content="${BASE}${FOTO}-1920.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${es ? '#fdeff2' : '#123f3a'}">
+<meta name="theme-color" content="${es ? '#ffffff' : '#123f3a'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify(jobPosting(lang, t))}</script>
 <script type="application/ld+json">${JSON.stringify(faqPage(t))}</script>

@@ -15,6 +15,7 @@ import { useBajo } from './useBajo'
 import { arbolEn } from './arbolEn'
 import type { EnlaceArbol } from './arbolEn'
 import './paleta-en.css'
+import { Mundo } from './Mundo'
 import './cabecera-en.css'
 
 const ARBOL = arbolEn()
@@ -66,11 +67,11 @@ export function CabeceraEn({ activo, enPagina, idiomas, sobreFoto = false }: { a
   }, [abierto])
   useEffect(() => { setAbierto(false) }, [pathname])
 
-  const otras = idiomas?.length ? idiomas : IDIOMAS_EN
   return (
     <header className="cab-en" data-abierto={abierto ? '' : undefined} data-foto={sobreFoto ? '' : undefined} data-bajo={bajo ? '' : undefined}>
       <div className="cab-en-in">
         <Link to="/en/" className="cab-en-marca" aria-label="Tony Kansai Guide, home"><Logo /></Link>
+        <Mundo lang="en" otras={idiomas} />
         <button ref={boton} type="button" className="cab-en-boton" aria-expanded={abierto} aria-controls="cab-en-menu" onClick={() => setAbierto((a) => !a)}>
           <span className="cab-en-rayas" aria-hidden="true"><i /><i /><i /></span>
           <span className="cab-en-boton-txt">Menu</span>
@@ -102,9 +103,6 @@ export function CabeceraEn({ activo, enPagina, idiomas, sobreFoto = false }: { a
           ))}
         </nav>
         <a className="cab-en-wa" href={ARBOL.whatsapp.href} target="_blank" rel="noopener noreferrer"><IconoWa /> {ARBOL.whatsapp.texto}</a>
-        <p className="cab-en-idiomas">
-          {otras.map((o, i) => <span key={o.ruta}>{i > 0 && ' · '}<a href={o.ruta} lang={o.lang} dir={o.lang === 'ar' ? 'rtl' : undefined}>{o.texto}</a></span>)}
-        </p>
       </div>
     </header>
   )
