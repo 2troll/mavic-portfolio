@@ -761,21 +761,45 @@ function TablaTemporadas({ lang, titulo = true }: { lang: string; titulo?: boole
 }
 
 
+/** Pie árabe corto: las ramas, dentro de un solo desplegable (como PieEs/PieEn). En ruso, a la vista. */
+function PieRamas({ ar, children }: { ar: boolean; children: React.ReactNode }) {
+  if (!ar) return <>{children}</>
+  return <details className="v7-pie-todo"><summary>كل الصفحات</summary><div>{children}</div></details>
+}
+
+/** Textos del formulario de toques. El país no se pregunta: lo dice el prefijo del WhatsApp. */
+const TXT_FORM: Record<string, { dia: string; elige: string; cuantos: string; gusta: string; opcional: string; local: string }> = {
+  es: { dia: '¿Qué día?', elige: 'Elige el día', cuantos: '¿Cuántos sois?', gusta: '¿Qué os apetece?', opcional: 'opcional', local: 'es-ES' },
+  en: { dia: 'What day?', elige: 'Choose the day', cuantos: 'How many people?', gusta: 'What would you like?', opcional: 'optional', local: 'en-GB' },
+  ar: { dia: 'في أي يوم؟', elige: 'اختر اليوم', cuantos: 'كم عددكم؟', gusta: 'ماذا تحبون؟', opcional: 'اختياري', local: 'ar-EG-u-ca-gregory-nu-latn' },
+}
+/** «2027-01-14» → «14 de enero de 2027», sin pasar por UTC (cambiaría de día). */
+function diaEscrito(iso: string, local: string) {
+  const [a, m, d] = iso.split('-').map(Number)
+  if (!a || !m || !d) return ''
+  return new Date(a, m - 1, d).toLocaleDateString(local, { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 /** Contacto de la portada troncal: formulario corto a la vista (Luigi, 26-12-2026:
- *  «actualiza el formulario, todo más fácil»). Tres datos y unas etiquetas, ninguno
- *  obligatorio; el botón abre WhatsApp con el mensaje escrito. Nombre, hotel y lo demás
+ *  «actualiza el formulario, todo más fácil»). Desde el 29-12, todo a toques:
+ *  día, cuántos y qué apetece, nada obligatorio; el botón abre WhatsApp con el mensaje escrito. Nombre, hotel y lo demás
  *  se preguntan luego en el chat. form.v7-formulario conserva la clase: Clarity lo marca. */
 function ContactoTroncal({ p }: { p: Pagina }) {
   const g = GUIAS[p.guia]
   const c = p.contactoWa
   const [d, setD] = useState<DatosContacto>(VACIO)
-  const msg = useMemo(() => p.contacto.plantilla(d), [d, p])
+  const t = TXT_FORM[p.lang] ?? TXT_FORM.en
+  const [hoy, setHoy] = useState<string>()
+  // Solo en el navegador: el HTML se genera antes y «hoy» no coincidiría al hidratar.
+  useEffect(() => { const n = new Date(); setHoy(`${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`) }, [])
+  const msg = useMemo(() => p.contacto.plantilla({ ...d, fechas: diaEscrito(d.fechas, t.local) }), [d, p, t])
   if (!c) return null
-  const cambia = (k: 'fechas' | 'personas' | 'pais') => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setD((x) => ({ ...x, [k]: e.target.value }))
   const alterna = (i: string) => setD((x) => ({ ...x, intereses: x.intereses.includes(i) ? x.intereses.filter((y) => y !== i) : [...x.intereses, i] }))
-  const avisaAnalytics = (canal: string) => window.gtag?.('event', 'generate_lead', { pagina: p.id, pais: d.pais || 'sin_decir', canal })
+  const avisaAnalytics = (canal: string) => window.gtag?.('event', 'generate_lead', { pagina: p.id, canal })
   return (
-    <section id="contacto" className="v7-seccion">
+    <section id="contacto" className="pt-plena">
+      <img className="pt-plena-foto" {...foto('/v8/zonas/lejos-amanohashidate', '(max-width: 759px) 75vw, 100vw')} alt="" loading="lazy" decoding="async" />
+      <div className="pt-plena-in">
       <h2>{p.contacto.titulo}</h2>
       <p className="v7-entradilla">{p.contacto.sub}</p>
       <form className="v7-formulario pt-form" onSubmit={(e) => {
@@ -783,23 +807,24 @@ function ContactoTroncal({ p }: { p: Pagina }) {
         avisaAnalytics('whatsapp')
         window.open(enlaceGuia(p.guia, msg), '_blank', 'noopener')
       }}>
-        <div className="v7-campos">
-          <label><span>{p.contacto.fechas}</span><input value={d.fechas} onChange={cambia('fechas')} placeholder={EJ_FECHAS[p.lang] ?? EJ_FECHAS.en} autoComplete="off" /></label>
-          <label><span>{p.contacto.personas}</span>
-            <select value={d.personas} onChange={cambia('personas')}>
-              <option value="">—</option>
-              {['1', '2', '3', '4', '5', '6', '7+'].map((x) => <option key={x}>{x}</option>)}
-            </select>
-          </label>
-          <label><span>{p.contacto.pais}</span>
-            <select value={d.pais} onChange={cambia('pais')}>
-              <option value="">—</option>
-              {p.contacto.paises.map((x) => <option key={x}>{x}</option>)}
-            </select>
-          </label>
-        </div>
+        <label className="pt-dia" data-vacio={d.fechas ? undefined : ''}>
+          <span>{t.dia}</span>
+          <span className="pt-dia-caja">
+            <input type="date" value={d.fechas} min={hoy} onChange={(e) => { const v = e.target.value; setD((x) => ({ ...x, fechas: v })) }}
+              onClick={(e) => { try { e.currentTarget.showPicker?.() } catch { /* el navegador ya abre el suyo */ } }} />
+            <span className="pt-dia-elige" aria-hidden="true">{t.elige}</span>
+          </span>
+        </label>
+        <fieldset className="pt-cuantos">
+          <legend>{t.cuantos}</legend>
+          <div dir="ltr">
+            {['1', '2', '3', '4', '5', '6', '7+'].map((x) => (
+              <label key={x}><input type="radio" name="personas" value={x} checked={d.personas === x} onChange={() => setD((y) => ({ ...y, personas: x }))} /><span>{x}</span></label>
+            ))}
+          </div>
+        </fieldset>
         <fieldset className="v7-intereses">
-          <legend>{p.contacto.intereses}</legend>
+          <legend>{t.gusta} <small>({t.opcional})</small></legend>
           {p.contacto.opcionesIntereses.map((i) => (
             <button type="button" key={i} aria-pressed={d.intereses.includes(i)} onClick={() => alterna(i)}>{i}</button>
           ))}
@@ -811,6 +836,7 @@ function ContactoTroncal({ p }: { p: Pagina }) {
         {p.lang === 'ar' ? 'واتساب' : 'WhatsApp'} <bdi dir="ltr">{telefono(g.wa ?? '')}</bdi> · {c.correo}{' '}
         <a href={`mailto:${CORREO}?subject=${encodeURIComponent(p.contacto.asuntoMail)}&body=${encodeURIComponent(msg)}`} onClick={() => avisaAnalytics('email')}>{CORREO}</a>
       </p>
+      </div>
     </section>
   )
 }
@@ -1083,23 +1109,20 @@ const FICHA_RAPIDA: Record<string, [string, string][]> = {
  *  plegado y en el HTML (los enlaces siguen ahí y el JSON-LD FAQPage sigue
  *  respaldado por el texto visible al abrir). */
 const TEMPORADA_KANSAI: Record<string, string> = { es: 'Esta temporada en Kansai', en: 'This season in Kansai', ar: 'هذا الموسم في كانساي' }
-function MasEs({ p }: { p: Pagina }) {
+function MasEs({ p, enlaces }: { p: Pagina; enlaces: React.ReactNode }) {
   const r = p.precioRef
   const ficha = FICHA_RAPIDA[p.lang]
   // Tras montar (como TemporadaPortada): el HTML pregenerado no lleva fecha.
   const hayTemporada = useTemporadas().length > 0
   return (
     <>
-      {r && hayTemporada && (
-        <details className="v7-plegado">
-          <summary>{TEMPORADA_KANSAI[p.lang] ?? TEMPORADA_KANSAI.es}</summary>
-          <TemporadaPortada p={p} />
-        </details>
-      )}
+      <h2>{PREGUNTAS_FRECUENTES[p.lang] ?? PREGUNTAS_FRECUENTES.es}</h2>
       {p.guia === 'tony' && TXT_TEMPORADAS[p.lang as 'es' | 'en' | 'ar'] && (
         <details className="v7-plegado v7-plegado-temporadas">
           <summary>{TXT_TEMPORADAS[p.lang as 'es' | 'en' | 'ar'].titulo}</summary>
           <TablaTemporadas lang={p.lang} titulo={false} />
+          {r && hayTemporada && <h3>{TEMPORADA_KANSAI[p.lang] ?? TEMPORADA_KANSAI.es}</h3>}
+          {r && hayTemporada && <TemporadaPortada p={p} />}
         </details>
       )}
       {r && ficha && (
@@ -1111,7 +1134,7 @@ function MasEs({ p }: { p: Pagina }) {
         </details>
       )}
       <details className="v7-faq-plegada">
-        <summary><h2>{PREGUNTAS_FRECUENTES[p.lang] ?? PREGUNTAS_FRECUENTES.es} <span className="v7-faq-cuantas">({p.faq.items.length})</span></h2></summary>
+        <summary>{TODAS_LAS_PREGUNTAS[p.lang] ?? TODAS_LAS_PREGUNTAS.es} <span className="v7-faq-cuantas">({p.faq.items.length})</span></summary>
         <div className="v7-faq">
           {p.faq.items.map((f) => (
             <details key={f.q}>
@@ -1121,13 +1144,15 @@ function MasEs({ p }: { p: Pagina }) {
             </details>
           ))}
         </div>
+        {enlaces}
       </details>
     </>
   )
 }
 
 const RESPUESTAS_TITULO: Record<string, string> = { es: 'Guías y precios', en: 'Guides and prices', ar: 'أدلة وأسعار' }
-/** Título del plegable de preguntas en la portada troncal. */
+const TODAS_LAS_PREGUNTAS: Record<string, string> = { es: 'Todas las preguntas', en: 'All questions', ar: 'كل الأسئلة' }
+/** Título de la zona de preguntas en la portada troncal. */
 const PREGUNTAS_FRECUENTES: Record<string, string> = { es: 'Preguntas frecuentes', en: 'Frequently asked questions', ar: 'الأسئلة الشائعة' }
 export default function PaginaGuia({ id }: { id: PaginaId }) {
   const p = PAGINAS[id]
@@ -1366,7 +1391,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             )}
             resenas={seccionResenas}
             contacto={<ContactoTroncal p={p} />}
-            plegados={<MasEs p={p} />}
+            plegados={(enlaces) => <MasEs p={p} enlaces={enlaces} />}
           />
         ) : (<>
         {/* Portada de revista: texto sobre papel a un lado y la foto vertical al
@@ -1635,6 +1660,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             {g.tg && <p className="v7-nota-tg">{notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
             <p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>
           </div>
+          <PieRamas ar={p.lang === 'ar'}>
           {/* Columnas cortas con título (patrón de nawatravel.ae): en el móvil son
               acordeones cerrados (PieColumna los cierra tras montar); el HTML las
               trae abiertas, así Google y las IAs leen todos los enlaces. */}
@@ -1740,6 +1766,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
               {p.lang === 'ar' ? 'Tony Kansai Guide شركة من مجموعة HBH' : p.lang === 'es' ? 'Tony Kansai Guide es una empresa de HBH Group' : 'Tony Kansai Guide is a company of HBH Group'}
             </a>
           </PieColumna>
+          </PieRamas>
         </div>
         <Creditos p={p} />
       </footer>

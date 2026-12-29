@@ -43,7 +43,7 @@ export function pieEsHTML({ idiomas = [], creditos = '', extra = '', equipo = ''
     + `<div class="pie-es-cabeza"><a href="/es/" class="pie-es-marca" aria-label="Tony Kansai Guide, inicio">${logoEs}</a>${fotoTony('es', 'pie-es-foto')}<p class="pie-es-lema">${esc(ARBOL.lema)}</p>`
     + `<p class="pie-es-contacto"><a href="${esc(ARBOL.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} WhatsApp</a><a href="mailto:${ARBOL.correo}">${ARBOL.correo}</a></p></div>`
     + `<nav class="pie-es-primeros" aria-label="Lo principal">${ARBOL.primeros.map(enlace).join('')}</nav>`
-    + `<div class="pie-es-cols">${cols}</div>`
+    + `<details class="pie-es-todo"><summary>Todas las páginas</summary><div class="pie-es-cols">${cols}</div></details>`
     + `<div class="pie-es-base"><nav class="pie-es-idiomas" aria-label="${esc(ARBOL.otrosIdiomas)}">${idiomasHTML(idiomas)}</nav>`
     + `<nav class="pie-es-legal" aria-label="${esc(ARBOL.legal[0].texto)}">${ARBOL.legal.map((e) => `<a href="${esc(e.ruta)}">${esc(e.texto)}</a>`).join('')}</nav>`
     + `<details class="pie-es-creditos"><summary>${esc(ARBOL.creditos)}</summary><ul dir="ltr">${creditos}${comunes}</ul></details>`

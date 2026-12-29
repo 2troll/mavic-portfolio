@@ -59,10 +59,8 @@ html .v7.v7-simple .pt .pt-cab h2 { margin: 0; }
 
 /* Reseñas, contacto y plegados: las piezas de siempre, sin bandas ni huecos. */
 html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto {
-  width: min(100% - 32px, 1200px); max-width: none; margin: 40px auto 0; padding: 0; background: none; box-shadow: none;
+  width: auto; max-width: none; margin: 0; padding: 0; background: #1b2434; box-shadow: none; clip-path: none;
 }
-html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { background: var(--pt-rosa); border-radius: 20px; padding: 28px 20px; margin-top: 52px; }
-@media (min-width: 760px) { html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { padding: 40px; } }
 .v7-simple .pt .pt-mas { padding-bottom: 48px; }
 .v7-simple .pt .pt-mas p { max-width: 70ch; }
 .v7-simple .pt .pt-mas p a { color: inherit; }
@@ -71,18 +69,13 @@ html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { backgrou
    que dejaban huecos en blanco (v7.css, view()). */
 html .v7.v7-simple main .v7-entradilla, html .v7.v7-simple main .tarjeta,
 html .v7.v7-simple main .v7-plegado, html .v7.v7-simple main h2 { animation: none; opacity: 1; transform: none; }
-/* «Preguntas frecuentes» es un pliegue más, no un título de sección. */
-html .v7.v7-simple .pt .pt-mas:not(#x) summary h2 { font: inherit; font-size: 17px; line-height: 1.4; margin: 0; display: inline; letter-spacing: normal; }
 .v7-simple .pt .pt-todas { margin: 22px 0 0; }
 
 /* Formulario corto: tres datos en una fila en ordenador, uno debajo de otro en el móvil. */
 html .v7.v7-simple .pt .pt-form { background: none; border: 0; box-shadow: none; padding: 0; margin: 0 0 18px; }
-.v7-simple .pt .pt-form .v7-campos { grid-template-columns: 1fr; }
-.v7-simple .pt .pt-form :is(input, select) { min-height: 52px; font-size: 16px; width: 100%; }
 .v7-simple .pt .pt-form .v7-intereses button { min-height: 44px; }
 .v7-simple .pt .pt-form > .v7-boton { min-height: 56px; padding-inline: 28px; font-size: 17px; width: 100%; justify-content: center; }
 @media (min-width: 760px) {
-  .v7-simple .pt .pt-form .v7-campos { grid-template-columns: 1.4fr .8fr 1fr; }
   .v7-simple .pt .pt-form > .v7-boton { width: auto; justify-self: start; }
 }
 /* El índice de la foto también se toca con el dedo. */
@@ -115,10 +108,6 @@ html .v7.v7-troncal.v7-simple { --pt-rosa: #fbe3ea; background: #fff8fa; }
   .v7-simple .pt .pt-puertas { margin-top: 10px; gap: 8px; }
   .v7-simple .pt .pt-puertas a { min-height: 46px; padding: 6px 14px; }
   .v7-simple .pt .pt-letra { margin-top: 8px; font-size: .9375rem; }
-  html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { margin-top: 28px; padding: 18px 16px; }
-  .v7-simple .pt .pt-form .v7-campos { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .v7-simple .pt .pt-form .v7-campos > :first-child { grid-column: 1 / -1; }
-  .v7-simple .pt .pt-form :is(input, select) { min-height: 46px; min-width: 0; }
   .v7-simple .pt .pt-form > .v7-boton { min-height: 50px; }
   .v7-simple .pt .pt-mas { padding-bottom: 24px; }
 }
@@ -247,7 +236,6 @@ html .v7.v7-simple .pt .ru-fila :is(.v7-resena-traducida, .v7-resena-traducida *
 .v7-simple .pt .pt-plena .pt-pildora { min-height: 52px; margin-top: 26px; padding: 0 24px; background: #fff; color: #1e2a36; }
 /* Contacto y enlaces finales, en blanco y sin cajas. */
 html .v7.v7-troncal.v7-simple { background: #fff; }
-html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { background: none; padding: 0; margin-top: 56px; width: min(100% - 40px, 860px); }
 .v7-simple .pt .pt-mas { width: min(100% - 40px, 860px); }
 .v7-simple .pt .pt-puertas { display: block; margin: 14px 0 0; }
 .v7-simple .pt .pt-puertas a { display: inline-flex; align-items: center; height: auto; min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
@@ -263,3 +251,66 @@ html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not([data-bajo]):not(#x) :is(
 /* El velo rosa fijo de 30 px tapaba la foto por arriba; aquí la cabecera ya cubre esa franja al bajar. */
 html .v7.v7-pagina.v7-troncal.v7-simple:not(#x)::after { content: none; display: none; }
 html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not(#x) { top: 0; }
+
+/* ── Bajo los precios (29-12-2026) ── Preguntas sobre blanco con el mismo título grande
+   que «¿Adónde te llevamos?» y acordeón de GitHub Primer (component.gallery). */
+html .v7.v7-simple .pt .pt-mas:not(#x) { padding: 64px 0; }
+html .v7.v7-simple .pt .pt-mas:not(#x) > h2 { margin: 0 0 24px; text-align: center; font-size: clamp(1.75rem, 3.4vw, 2.6rem); line-height: 1.15; max-width: none; }
+html .v7.v7-simple .pt .pt-mas > details:not(#x) { margin: 0; border: 0; border-bottom: 1px solid var(--linea); }
+html .v7.v7-simple .pt .pt-mas > details:last-child:not(#x) { border-bottom: 0; }
+html .v7.v7-simple .pt .pt-mas > details:not(#x) > summary { min-height: 72px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.v7-simple .pt .pt-mas .v7-faq-cuantas { margin-inline-end: auto; font-weight: 400; color: var(--tenue); }
+/* Contacto: la última foto; el formulario, delante. */
+html .v7.v7-simple .pt #contacto h2:not(#x) { margin: 0 0 10px; color: #fff; font-size: clamp(1.75rem, 3.4vw, 2.6rem); line-height: 1.15; }
+html .v7.v7-simple .pt #contacto .v7-entradilla:not(#x) { margin: 0 0 24px; max-width: 50ch; color: #fff; font-size: 1.0625rem; line-height: 1.5; text-align: center; }
+/* A toques (29-12-2026): día con el calendario del móvil, cuántos en un control
+   segmentado (GitHub Primer, component.gallery) y etiquetas opcionales. */
+html .v7.v7-simple .pt #contacto .pt-form:not(#x) { width: 100%; max-width: 520px; gap: 22px; }
+html .v7.v7-simple .pt #contacto .pt-form:not(#x) :is(.pt-dia > span:first-child, legend) { width: 100%; margin: 0 0 8px; padding: 0; color: #fff; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; text-align: center; }
+html .v7.v7-simple .pt #contacto .pt-form:not(#x) legend small { font-size: .875rem; font-weight: 400; }
+.v7-simple .pt .pt-form .pt-dia { display: block; }
+.v7-simple .pt .pt-form .pt-dia > span:first-child { display: block; }
+.v7-simple .pt .pt-form .pt-dia-caja { position: relative; display: block; }
+html .v7.v7-simple .pt #contacto .pt-form:not(#x) .pt-dia input { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; height: 56px; padding: 0 18px; border: 0; border-radius: 10px; background: #fff; color: #1e2a36; font-size: 1.0625rem; font-weight: 600; text-align: center; cursor: pointer; }
+.v7-simple .pt .pt-form .pt-dia input::-webkit-date-and-time-value { text-align: center; }
+.v7-simple .pt .pt-form .pt-dia-elige { display: none; position: absolute; top: 0; right: 0; bottom: 0; left: 0; align-items: center; justify-content: center; color: #1e2a36; font-size: 1.0625rem; font-weight: 600; pointer-events: none; }
+html .v7.v7-simple .pt #contacto .pt-form:not(#x) .pt-dia[data-vacio] input:not(:focus) { color: transparent; }
+.v7-simple .pt .pt-form .pt-dia[data-vacio] input:not(:focus) + .pt-dia-elige { display: flex; }
+.v7-simple .pt .pt-form .pt-cuantos { min-width: 0; margin: 0; padding: 0; border: 0; }
+.v7-simple .pt .pt-form .pt-cuantos > div { display: flex; padding: 4px; border-radius: 10px; background: #fff; }
+.v7-simple .pt .pt-form .pt-cuantos label { position: relative; display: block; flex: 1 1 0; min-width: 0; cursor: pointer; }
+html .v7.v7-simple .pt #contacto .pt-form:not(#x) .pt-cuantos input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.v7-simple .pt .pt-form .pt-cuantos label span { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 7px; color: #1e2a36; font-size: 1.0625rem; font-weight: 600; }
+.v7-simple .pt .pt-form .pt-cuantos input:checked + span { background: #1e2a36; color: #fff; }
+.v7-simple .pt .pt-form .pt-cuantos input:focus-visible + span { outline: 2px solid #1e2a36; outline-offset: -4px; }
+.v7-simple .pt .pt-form .pt-cuantos input:checked:focus-visible + span { outline-color: #fff; }
+html .v7.v7-simple .pt #contacto .v7-intereses:not(#x) { justify-content: center; text-align: center; }
+html .v7.v7-simple .pt #contacto .v7-intereses:not(#x) button { border: 1px solid rgba(255, 255, 255, .75); background: none; color: #fff; }
+html .v7.v7-simple .pt #contacto .v7-intereses:not(#x) button[aria-pressed='true'] { background: #fff; color: #1e2a36; }
+html .v7.v7-simple .pt #contacto .pt-form:not(#x) > .v7-boton { justify-self: stretch; width: 100%; min-height: 56px; }
+html .v7.v7-simple .pt #contacto .v7-contacto-otros:not(#x) { margin: 6px 0 0; max-width: 60ch; color: #fff; font-size: .9375rem; text-align: center; }
+html .v7.v7-simple .pt #contacto .v7-contacto-otros:not(#x) :is(a, bdi) { color: #fff; overflow-wrap: anywhere; }
+/* La foto llega hasta el pie. */
+html[lang] .v7.v7-troncal.v7-simple main:not(#x) { padding-bottom: 0; margin-bottom: 0; }
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie:not(#x) { margin-top: 0; padding: 18px 24px 4px; }
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila:not(#x) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > div:first-child:not(#x) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 0; }
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > div:first-child p:not(#x) { margin: 0; }
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > div:first-child strong + p:not(#x) { display: none; }
+.v7-simple .v7-pie .v7-pie-todo > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; color: var(--inverso-tinta); font-weight: 600; }
+.v7-simple .v7-pie .v7-pie-todo > summary::-webkit-details-marker { display: none; }
+.v7-simple .v7-pie .v7-pie-todo > summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.v7-simple .v7-pie .v7-pie-todo[open] { flex-basis: 100%; }
+.v7-simple .v7-pie .v7-pie-todo > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px 28px; padding: 8px 0 16px; }
+html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-creditos:not(#x) { margin: 0; }
+@media (max-width: 759px) {
+  html .v7.v7-simple .pt .pt-mas:not(#x) { padding: 48px 0 40px; }
+  html .v7.v7-simple .pt .pt-mas > details:not(#x) > summary { min-height: 64px; font-size: 1.125rem; }
+  .v7-simple .v7-pie .v7-pie-todo > div { gap: 0; }
+  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila:not(#x), html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > div:first-child:not(#x) { flex-direction: column; justify-content: center; }
+}
+html[lang="ar"]:has(.v7-simple) section.eq.eq-react:not(#x) .eq-marca { display: none; }
+@media (max-width: 759px) {
+  html[lang="ar"]:has(.v7-simple) section.eq.eq-react .eq-kap { justify-content: center; }
+  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-creditos:not(#x) { text-align: center; }
+}

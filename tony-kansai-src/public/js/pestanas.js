@@ -336,7 +336,8 @@
     if (!pie || pie.classList.contains('creditos')) return
     pie.classList.add('creditos')
     // En el móvil el pie se queda plegado: abierto ocupaba un tercio de la página.
-    if (!matchMedia('(max-width:720px)').matches) [].slice.call(pie.querySelectorAll('details')).forEach(function (d) { if (!/credit|autor|foto/i.test(d.className + ' ' + (d.querySelector('summary') || {}).textContent)) d.open = true })
+    if (!matchMedia('(max-width:720px)').matches) [].slice.call(pie.querySelectorAll('details')).forEach(function (d) { if (!d.closest('.pie-es,.pie-en,html[lang^="ar"] .mn-pie') && !/credit|autor|foto/i.test(d.className + ' ' + (d.querySelector('summary') || {}).textContent)) d.open = true })
+    // El pie común de Tony (29-12-2026) es corto: tampoco se abre en el ordenador.
     // Las líneas aparecen una tras otra, como cuando suben los créditos.
     var lineas = [].slice.call(pie.querySelectorAll('h2,h3,h4,h5,summary,li,p,a:not(li a):not(p a)'))
     if (!('IntersectionObserver' in window) || quieto) return

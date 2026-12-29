@@ -52,7 +52,8 @@ interface Props {
   visor: ReactNode
   resenas: ReactNode
   contacto: ReactNode
-  plegados: ReactNode
+  /** Preguntas plegadas; recibe los enlaces que cierran la última. */
+  plegados: (enlaces: ReactNode) => ReactNode
 }
 
 /** Página de preguntas con buscador (scripts/preguntas.mjs). */
@@ -124,10 +125,17 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
         </section>
       )}
 
-      {contacto}
-
+      {/* Sigue el ritmo de arriba: foto · blanco · foto. Tras los precios, las preguntas
+          sobre blanco; y cierra «Cuéntanos tu viaje» sobre foto (Tony, 29-12-2026). */}
       <section className="pt-bloque pt-mas">
-        {plegados}
+        {plegados(
+          <ul className="pt-puertas">
+            {musulmanes && <li><a href={musulmanes.ruta}>{musulmanes.txt} {flecha}</a></li>}
+            {e?.otras.map((o) => <li key={o.ruta}><a href={o.ruta}>{o.texto} {flecha}</a></li>)}
+            <li><a href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].texto} {flecha}</a></li>
+            {p.resenas && <li><a href={`/opinar.html?lang=${l}`}>{p.resenas.opinar} {flecha}</a></li>}
+          </ul>,
+        )}
         {e && (
           <details className="v7-plegado">
             <summary>{e.titulo}</summary>
@@ -135,13 +143,9 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
             {e.lista.map((x) => <p key={x.ruta}><a href={x.ruta}><b>{x.titulo}</b></a>. {x.texto}</p>)}
           </details>
         )}
-        <ul className="pt-puertas">
-          {musulmanes && <li><a href={musulmanes.ruta}>{musulmanes.txt} {flecha}</a></li>}
-          {e?.otras.map((o) => <li key={o.ruta}><a href={o.ruta}>{o.texto} {flecha}</a></li>)}
-          <li><a href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].texto} {flecha}</a></li>
-          {p.resenas && <li><a href={`/opinar.html?lang=${l}`}>{p.resenas.opinar} {flecha}</a></li>}
-        </ul>
       </section>
+
+      {contacto}
     </div>
   )
 }

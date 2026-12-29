@@ -59,6 +59,8 @@ export function PieEn({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
         <nav className="pie-en-primeros" aria-label="Main">
           {ARBOL.primeros.map((e) => <EnlacePieEn key={e.ruta} e={e} />)}
         </nav>
+        <details className="pie-en-todo">
+        <summary>All pages</summary>
         <div className="pie-en-cols" ref={cols}>
           {ARBOL.ramas.map((r) => {
             // The highlighted link (hiking) always on view.
@@ -78,6 +80,7 @@ export function PieEn({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
             )
           })}
         </div>
+        </details>
         <div className="pie-en-base">
           <nav className="pie-en-idiomas" aria-label={ARBOL.otrosIdiomas}>
             {otras.map((o) => <a key={o.ruta} href={o.ruta} lang={o.lang} dir={o.lang === 'ar' ? 'rtl' : undefined}>{o.texto}</a>)}

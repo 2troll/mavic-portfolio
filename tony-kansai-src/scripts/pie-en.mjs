@@ -38,7 +38,7 @@ export function pieEnHTML({ idiomas = [], creditos = '', extra = '', equipo = ''
     + `<div class="pie-en-cabeza"><a href="/en/" class="pie-en-marca" aria-label="Tony Kansai Guide, home">${logoEn}</a>${fotoTony('en', 'pie-en-foto')}<p class="pie-en-lema">${esc(ARBOL_EN.lema)}</p>`
     + `<p class="pie-en-contacto"><a href="${esc(ARBOL_EN.whatsapp.href)}" target="_blank" rel="noopener noreferrer">${iconoWa} WhatsApp</a><a href="mailto:${ARBOL_EN.correo}">${ARBOL_EN.correo}</a></p></div>`
     + `<nav class="pie-en-primeros" aria-label="Main">${ARBOL_EN.primeros.map(enlace).join('')}</nav>`
-    + `<div class="pie-en-cols">${cols}</div>`
+    + `<details class="pie-en-todo"><summary>All pages</summary><div class="pie-en-cols">${cols}</div></details>`
     + `<div class="pie-en-base"><nav class="pie-en-idiomas" aria-label="${esc(ARBOL_EN.otrosIdiomas)}">${idiomasEnHTML(idiomas, '')}</nav>`
     + `<nav class="pie-en-legal" aria-label="${esc(ARBOL_EN.legal[0].texto)}">${ARBOL_EN.legal.map((e) => `<a href="${esc(e.ruta)}">${esc(e.texto)}</a>`).join('')}</nav>`
     + `<details class="pie-en-creditos"><summary>${esc(ARBOL_EN.creditos)}</summary><ul dir="ltr">${creditos}${comunes}</ul></details>`

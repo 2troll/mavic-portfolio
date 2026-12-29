@@ -142,36 +142,42 @@ html[lang="en"]:has(.pie-en) section.eq.eq-react .eq-guias > summary { font-size
 .pie-en.pie-en .pie-en-col > summary { letter-spacing: .16em; text-transform: uppercase; font-size: 13px; color: var(--pn-vino); }
 .pie-en .pie-en-primeros a { font-weight: 500; }
 
-/* ── 26-12-2026: pie compacto (Tony: «mucho menos scroll») ── mismos enlaces, menos
-   alto: marca y foto en una línea, ramas de dos en dos y línea final junta. */
-.pie-en.pie-en { padding: 20px 0 6px; }
-.pie-en .pie-en-cabeza { padding-bottom: 8px; gap: 2px 20px; }
-.pie-en .pie-en-foto img { width: 44px; height: 44px; }
-.pie-en .pie-en-primeros { padding: 0; }
-.pie-en .pie-en-primeros a { min-height: 44px; font-size: 16px; }
-.pie-en .pie-en-base { margin-top: 6px; padding-top: 2px; gap: 0 20px; font-size: 13px; }
+/* ── 29-12-2026: pie corto (Tony: «más corto, menos cosas y más eficiente») ──
+   Composición del pie de github.com: dos líneas finas. Arriba, marca, lo principal y
+   contacto; abajo, lo legal. Las ramas enteras van en un solo desplegable cerrado:
+   todos los enlaces siguen en el HTML para Google y las IAs. */
+.pie-en.pie-en { padding: 22px 0 6px; }
+.pie-en .pie-en-in { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 28px; }
+.pie-en .pie-en-cabeza { display: contents; }
+.pie-en .pie-en-foto, .pie-en .pie-en-lema { display: none; }
+.pie-en .pie-en-marca { order: 1; }
+.pie-en .pie-en-primeros { order: 2; padding: 0; border: 0; }
+.pie-en .pie-en-primeros a { min-height: 44px; font-size: 15px; font-weight: 500; }
+.pie-en .pie-en-contacto { order: 4; margin-inline-start: auto; }
+.pie-en .pie-en-todo { order: 3; margin: 0; padding: 0; border: 0; background: none; }
+.pie-en .pie-en-todo[open] { order: 5; flex-basis: 100%; }
+.pie-en .pie-en-todo > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; color: var(--pn-tinta); font-size: 14px; font-weight: 600; }
+.pie-en .pie-en-todo > summary::-webkit-details-marker { display: none; }
+.pie-en .pie-en-todo > summary::after { content: ''; position: static; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; background: none; transform: translateY(-2px) rotate(45deg); }
+.pie-en .pie-en-todo[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.pie-en .pie-en-base { order: 6; flex: 1 0 100%; justify-content: flex-start; margin: 0; padding: 0; border: 0; gap: 0 20px; font-size: 13px; }
+.pie-en .pie-en-copy { margin-inline-start: auto; }
 @media (min-width: 721px) {
-  .pie-en .pie-en-cols { gap: 18px 32px; padding: 18px 0 0; }
+  .pie-en .pie-en-cols { gap: 18px 32px; padding: 10px 0 14px; }
   .pie-en .pie-en-col > summary { margin-bottom: 4px; }
   .pie-en .pie-en-col a, .pie-en .pie-en-mas > summary { min-height: 30px; }
 }
 @media (max-width: 720px) {
-  .pie-en .pie-en-cabeza { justify-content: space-between; }
-  .pie-en .pie-en-foto { font-size: 14px; }
-  .pie-en .pie-en-lema { order: 3; flex-basis: 100%; font-size: 14px; line-height: 1.4; }
-  .pie-en .pie-en-contacto { order: 4; }
-  .pie-en .pie-en-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .pie-en .pie-en-in { flex-direction: column; gap: 0; text-align: center; }
+  .pie-en .pie-en-contacto { margin: 0; justify-content: center; }
+  .pie-en .pie-en-todo, .pie-en .pie-en-todo[open] { order: 5; }
+  .pie-en .pie-en-todo[open] { flex-basis: auto; width: 100%; }
+  .pie-en .pie-en-cols { text-align: start; }
   .pie-en .pie-en-col > summary { min-height: 46px; font-size: 15px; line-height: 1.25; }
-  .pie-en .pie-en-col[open] { grid-column: 1 / -1; }
-  .pie-en .pie-en-copy { padding: 0 0 4px; }
+  .pie-en .pie-en-base { flex: none; width: 100%; justify-content: center; gap: 0 18px; }
+  .pie-en .pie-en-base nav { justify-content: center; }
+  .pie-en .pie-en-copy { flex-basis: auto; margin: 0; padding: 0; }
 }
 html[lang="en"]:has(.pie-en) section.eq.eq-react:not(#x) { padding-top: 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
 @media (max-width: 860px) { html[lang="en"]:has(.pie-en):has(.v7-cookies) section.eq.eq-react:not(#x) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
-@media (max-width: 720px) {
-  .pie-en .pie-en-base { gap: 0 18px; justify-content: space-between; }
-  .pie-en .pie-en-base > :is(nav, details):not([open]) { flex: 0 0 auto; }
-  .pie-en .pie-en-idiomas { order: 1; }
-  .pie-en .pie-en-creditos { order: 2; }
-  .pie-en .pie-en-base > nav:not(.pie-en-idiomas) { order: 3; flex-basis: 100%; justify-content: space-between; }
-  .pie-en .pie-en-copy { order: 10; }
-}
+@media (max-width: 720px) { html[lang="en"]:has(.pie-en) section.eq .eq-kap { justify-content: center; } }

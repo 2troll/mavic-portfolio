@@ -313,7 +313,7 @@ const es: Pagina = {
   },
   contacto: {
     titulo: 'Cuéntanos tu viaje',
-    sub: 'Rellena lo que sepas y se abrirá WhatsApp con el mensaje listo. Esta web no guarda nada.',
+    sub: 'Elige lo que sepas y se abre WhatsApp con el mensaje ya escrito.',
     nombre: 'Tu nombre', pais: '¿De dónde venís?', ciudad: 'Ciudad', fechas: 'Fechas', personas: 'Personas',
     hotel: 'Hotel o zona donde os alojáis', intereses: 'Qué os apetece', notas: 'Algo más (niños, movilidad, comida…)',
     paises: ['España', 'México', 'Argentina', 'Colombia', 'Chile', 'Perú', 'Estados Unidos', 'Otro país'],
@@ -500,7 +500,7 @@ const en: Pagina = {
   },
   contacto: {
     titulo: 'Tell us about your trip',
-    sub: 'Fill in what you know and WhatsApp opens with the message ready. Nothing is stored on this site.',
+    sub: 'Pick what you know and WhatsApp opens with the message already written.',
     nombre: 'Your name', pais: 'Where are you travelling from?', ciudad: 'City', fechas: 'Dates', personas: 'People',
     hotel: 'Hotel or area you\'re staying in', intereses: 'What you\'d like', notas: 'Anything else (children, mobility, food…)',
     paises: ['United Kingdom', 'Ireland', 'United States', 'Canada', 'Australia', 'Other country'],
@@ -680,7 +680,7 @@ const ar: Pagina = {
   },
   contacto: {
     titulo: 'خطّط ليومك',
-    sub: 'املأ ما تعرفه وسيُفتح واتساب والرسالة جاهزة. لا يحفظ هذا الموقع أي شيء.',
+    sub: 'اختر ما تعرفه وسيُفتح واتساب والرسالة مكتوبة.',
     nombre: 'اسمك', pais: 'من أين تأتون؟', ciudad: 'المدينة', fechas: 'التواريخ', personas: 'عدد الأشخاص',
     hotel: 'الفندق أو المنطقة التي تقيمون فيها', intereses: 'ما الذي تحبونه', notas: 'شيء آخر (أطفال، حركة، طعام…)',
     paises: ['الإمارات', 'السعودية', 'قطر', 'الكويت', 'البحرين', 'عُمان', 'مصر', 'الأردن', 'المغرب', 'دولة أخرى'],

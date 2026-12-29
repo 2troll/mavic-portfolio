@@ -106,6 +106,8 @@ export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
         <nav className="pie-es-primeros" aria-label="Lo principal">
           {ARBOL.primeros.map((e) => <EnlacePieEs key={e.ruta} e={e} />)}
         </nav>
+        <details className="pie-es-todo">
+        <summary>Todas las páginas</summary>
         <div className="pie-es-cols" ref={cols}>
           {ARBOL.ramas.map((r) => {
             // Lo destacado (la montaña) siempre a la vista, aunque en el menú vaya tras las ciudades.
@@ -125,6 +127,7 @@ export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
             )
           })}
         </div>
+        </details>
         <div className="pie-es-base">
           <nav className="pie-es-idiomas" aria-label={ARBOL.otrosIdiomas}>
             {idiomas?.length

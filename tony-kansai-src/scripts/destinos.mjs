@@ -132,6 +132,12 @@ html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-sakura{displ
 html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-texto{font:400 clamp(30px,6vw,60px)/1.05 Bungee,sans-serif!important;color:#f4efe6!important;letter-spacing:.01em!important;text-transform:uppercase;white-space:normal!important;display:inline-block!important;border:0!important;padding:0!important;background:linear-gradient(90deg,#ffe7c9,#f2d4dc 35%,#d6e6ff 65%,#e9dcff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
 html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-guia{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;display:inline!important}
 html body footer.creditos :is(.pie-es-lema,.pie-en-lema){font-size:16px!important;color:#ddd5c8!important;margin:4px auto 10px!important}
+/* 29-12-2026: pie corto también aquí; las ramas, en un solo desplegable cerrado. */
+html body footer.creditos.creditos :is(.pie-es-todo,.pie-en-todo){order:1;width:100%;margin:0 auto!important;text-align:center}
+html body footer.creditos.creditos :is(.pie-es-todo,.pie-en-todo)>summary{justify-content:center;margin:0 auto!important}
+html body footer.creditos.creditos{padding:44px 20px 28px!important}
+html body footer.creditos.creditos :is(.pie-es-cabeza,.pie-en-cabeza,.mn-pie>:first-child){margin-top:20px!important}
+html body footer.creditos.creditos :is(.pie-es-primeros,.pie-en-primeros,.pie-es-base,.pie-en-base,.eq){margin-top:12px!important}
 html body footer.creditos :is(.pie-es-contacto,.pie-en-contacto){display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 html body footer.creditos :is(.pie-es-contacto,.pie-en-contacto) a{font-weight:600}
 /* Árabe: no tiene marca propia en el pie; la línea de la marca del equipo cierra en grande. */

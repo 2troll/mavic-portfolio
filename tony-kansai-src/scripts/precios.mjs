@@ -753,6 +753,12 @@ html[dir=rtl] footer.creditos .mn-fin>span:first-child{font:600 clamp(26px,4.4vw
 header.top{z-index:70}
 footer.creditos .v7-logo-guia{display:inline!important;margin:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-transform:none!important}
 footer.creditos :is(.pie-es-lema,.pie-en-lema){margin-top:22px!important;font-size:17px!important;color:#e7d9e1}
+/* 29-12-2026: pie corto también aquí; las ramas, en un solo desplegable cerrado. */
+html footer.creditos :is(.pie-es-todo,.pie-en-todo){order:1;width:100%;margin:0 auto!important;text-align:center}
+html footer.creditos :is(.pie-es-todo,.pie-en-todo)>summary{justify-content:center;margin:0 auto!important}
+html footer.creditos{padding:44px 20px 28px!important}
+html footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza,.mn-pie>:first-child){margin-top:20px!important}
+html footer.creditos :is(.pie-es-primeros,.pie-en-primeros,.pie-es-base,.pie-en-base,.eq){margin-top:12px!important}
 footer.creditos :is(.pie-es-contacto,.pie-en-contacto){display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:14px!important}
 footer.creditos :is(.pie-es-contacto,.pie-en-contacto) svg{display:inline-block;margin-inline-end:8px}
 /* Árabe: el pie es otro (columnas mn-); misma idea. */
