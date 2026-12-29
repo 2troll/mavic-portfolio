@@ -8,6 +8,7 @@
 // see every link. Static pages get the same piece in HTML: scripts/cabecera-en.mjs.
 // Stable signature: <CabeceraEn activo? enPagina? idiomas? />. Never on /larion/.
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from './Logo'
 import { IconoWa } from './IconoWa'
@@ -28,9 +29,9 @@ function EnlaceMenu({ e, actual, onIr }: { e: EnlaceArbol; actual: string; onIr:
   const clase = e.destacado ? 'cab-en-destacado' : undefined
   const dentro = <>{e.texto}{e.nuevo && <small className="cab-en-nuevo">new</small>}</>
   const aqui = e.ruta === actual ? 'page' as const : undefined
-  if (e.fuera) return <a href={e.ruta} className={clase} target="_blank" rel="noopener">{dentro}</a>
-  if (e.app) return <Link to={e.ruta} className={clase} aria-current={aqui} onClick={onIr}>{dentro}</Link>
-  return <a href={e.ruta} className={clase} aria-current={aqui} onClick={onIr}>{dentro}</a>
+  if (e.fuera) return <a href={e.ruta} lang={e.lang} className={clase} target="_blank" rel="noopener">{dentro}</a>
+  if (e.app) return <Link to={e.ruta} lang={e.lang} className={clase} aria-current={aqui} onClick={onIr}>{dentro}</Link>
+  return <a href={e.ruta} lang={e.lang} className={clase} aria-current={aqui} onClick={onIr}>{dentro}</a>
 }
 
 /**
@@ -38,7 +39,7 @@ function EnlaceMenu({ e, actual, onIr }: { e: EnlaceArbol; actual: string; onIr:
  * enPagina: shortcuts to this page's sections («On this page», folded).
  * idiomas: this same page in Spanish and Arabic; without it, the other home pages.
  */
-export function CabeceraEn({ activo, enPagina, idiomas, sobreFoto = false }: { activo?: string; /** Portada: transparente sobre la foto hasta que se baja. */ sobreFoto?: boolean; enPagina?: EnlacePaginaEn[]; idiomas?: { lang: string; ruta: string; texto: string }[] } = {}) {
+export function CabeceraEn({ activo, enPagina, idiomas, mas, sobreFoto = false }: { /** Lo plegado de la portada (precios por temporada, qué incluye, preguntas). */ mas?: ReactNode; activo?: string; /** Portada: transparente sobre la foto hasta que se baja. */ sobreFoto?: boolean; enPagina?: EnlacePaginaEn[]; idiomas?: { lang: string; ruta: string; texto: string }[] } = {}) {
   const { pathname } = useLocation()
   const actual = activo?.startsWith('/') ? activo : (pathname.endsWith('/') ? pathname : `${pathname}/`)
   const [abierto, setAbierto] = useState(false)
@@ -101,6 +102,12 @@ export function CabeceraEn({ activo, enPagina, idiomas, sobreFoto = false }: { a
               <ul>{r.enlaces.map((e) => <li key={e.ruta}><EnlaceMenu e={e} actual={actual} onIr={cerrar} /></li>)}</ul>
             </details>
           ))}
+          {mas && (
+            <details className="cab-en-rama cab-en-rama-info">
+              <summary>Prices and questions</summary>
+              {mas}
+            </details>
+          )}
         </nav>
         <a className="cab-en-wa" href={ARBOL.whatsapp.href} target="_blank" rel="noopener noreferrer"><IconoWa /> {ARBOL.whatsapp.texto}</a>
       </div>

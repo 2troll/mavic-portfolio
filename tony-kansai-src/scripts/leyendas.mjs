@@ -202,7 +202,7 @@ function generar(c) {
       .replace(/<header class="barra">[\s\S]*?<\/header>/, cabeceraEsHTML({ actual: '/es/leyendas/', idiomas: [{ lang: 'en', ruta: '/en/legends/', texto: 'English' }, { lang: 'ar', ruta: '/ar/asatir/', texto: 'العربية' }] }))
       .replace(/<footer>[\s\S]*?<\/footer>/, pieEsHTML({ idiomas: [{ lang: 'en', ruta: '/en/legends/', texto: 'English' }, { lang: 'ar', ruta: '/ar/asatir/', texto: 'العربية' }], extra: 'Relatos originales © Tony Hanma. Fotos de Wikimedia Commons con su autor y licencia en cada imagen.' }))
       .replace('</style>', `${cabeceraEsCSS}${pieEsCSS}</style>`)
-    if (html === antes || !html.includes('class="cab-es"') || !html.includes('class="pie-es"')) throw new Error('leyendas: no se pudo poner la cabecera/pie común en español')
+    if (html === antes || !html.includes('class="cab-es"') || !html.includes('class="pie-tk"')) throw new Error('leyendas: no se pudo poner la cabecera/pie común en español')
   }
   // In English, the common English header and footer (25-11-2026). The legends
   // WhatsApp message of the old bar stays, as a link in the footer's last line.
@@ -214,7 +214,7 @@ function generar(c) {
       .replace(/<header class="barra">[\s\S]*?<\/header>/, cabeceraEnHTML({ actual: '/en/legends/', idiomas }))
       .replace(/<footer>[\s\S]*?<\/footer>/, pieEnHTML({ idiomas, extra: `${waLeyendas ? `<a href="${waLeyendas}">The legends tour on WhatsApp</a> · ` : ''}Original stories © Tony Hanma. Photos from Wikimedia Commons, with author and licence on each image.` }))
       .replace('</style>', `${cabeceraEnCSS}${pieEnCSS}</style>`)
-    if (html === antes || !waLeyendas || !html.includes('class="cab-en"') || !html.includes('class="pie-en"')) throw new Error('legends: could not put the common English header/footer')
+    if (html === antes || !waLeyendas || !html.includes('class="cab-en"') || !html.includes('class="pie-tk"')) throw new Error('legends: could not put the common English header/footer')
   }
 
   const dest = join(raiz, 'public', c.ruta)

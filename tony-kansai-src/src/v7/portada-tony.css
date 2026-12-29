@@ -120,14 +120,6 @@ html .v7.v7-simple .pt .pt-mas-todo > :is(details, .v7-plegado):not(#x) { margin
 }
 
 /* Pie árabe de la portada, igual de compacto. */
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie:not(#x) { margin-top: 12px; padding-top: 20px; padding-bottom: 14px; }
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-creditos:not(#x) { margin-top: 10px; }
-html[lang="ar"]:has(.v7-simple) section.eq.eq-react:not(#x) { padding-top: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
-html[lang="ar"]:has(.v7-simple):has(.v7-cookies) section.eq.eq-react:not(#x) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
-@media (max-width: 720px) {
-  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila:not(#x) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
-  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > :is(div:first-child, details[open]):not(#x) { grid-column: 1 / -1; }
-}
 
 /* Móvil: nombre y precio sobre la foto, con velo oscuro para que se lean. */
 @media (max-width: 759px) {
@@ -283,27 +275,9 @@ html .v7.v7-simple .pt #contacto .v7-contacto-otros:not(#x) { margin: 6px 0 0; m
 html .v7.v7-simple .pt #contacto .v7-contacto-otros:not(#x) :is(a, bdi) { color: #fff; overflow-wrap: anywhere; }
 /* La foto llega hasta el pie. */
 html[lang] .v7.v7-troncal.v7-simple main:not(#x) { padding-bottom: 0; margin-bottom: 0; }
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie:not(#x) { margin-top: 0; padding: 18px 24px 4px; }
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila:not(#x) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > div:first-child:not(#x) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 0; }
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > div:first-child p:not(#x) { margin: 0; }
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-aviso { display: inline-flex; align-items: center; min-height: 44px; }
-.v7-simple .v7-pie .v7-pie-todo > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; color: var(--inverso-tinta); font-weight: 600; }
-.v7-simple .v7-pie .v7-pie-todo > summary::-webkit-details-marker { display: none; }
-.v7-simple .v7-pie .v7-pie-todo > summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-.v7-simple .v7-pie .v7-pie-todo[open] { flex-basis: 100%; }
-.v7-simple .v7-pie .v7-pie-todo > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px 28px; padding: 8px 0 16px; }
-html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-creditos:not(#x) { margin: 0; }
 @media (max-width: 759px) {
   html .v7.v7-simple .pt .pt-mas:not(#x) { padding: 48px 0 40px; }
   html .v7.v7-simple .pt .pt-mas-todo > details:not(#x) > summary { min-height: 64px; font-size: 1.125rem; }
-  .v7-simple .v7-pie .v7-pie-todo > div { gap: 0; }
-  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila:not(#x), html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-pie-fila > div:first-child:not(#x) { flex-direction: column; justify-content: center; }
-}
-html[lang="ar"]:has(.v7-simple) section.eq.eq-react:not(#x) .eq-marca { display: none; }
-@media (max-width: 759px) {
-  html[lang="ar"]:has(.v7-simple) section.eq.eq-react .eq-kap { justify-content: center; }
-  html[lang="ar"] .v7.v7-troncal.v7-simple .v7-pie .v7-creditos:not(#x) { text-align: center; }
 }
 
 /* Botón a la página de preguntas y un solo plegado (29-12-2026). */
@@ -370,8 +344,8 @@ html .v7.v7-simple .pt .pt-mas:not(#x) > h2 { margin-bottom: 24px; }
   .v7-simple .pt .pt-mas .pt-mas-boton { display: flex; width: 100%; }
   html .v7.v7-simple .pt .pt-mas:not(#x) { padding: 48px 0; }
 }
-/* Lo plegado de la portada, dentro de «Todas las páginas» del pie. */
-.pie-mas { flex-basis: 100%; grid-column: 1 / -1; min-width: 0; text-align: start; }
+/* Lo plegado de la portada, dentro del menú (claro). */
+.pie-mas { padding: 0 0 12px; color: #1e2a36; min-width: 0; text-align: start; }
 .pie-mas details { margin: 0; padding: 0; border: 0; border-bottom: 1px solid rgba(128, 140, 152, .35); background: none; }
 .pie-mas summary { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0; list-style: none; cursor: pointer; font-size: 15px; font-weight: 600; }
 .pie-mas summary::-webkit-details-marker { display: none; }
@@ -384,9 +358,7 @@ html .v7.v7-simple .pt .pt-mas:not(#x) > h2 { margin-bottom: 24px; }
 .v7-simple .pt-gustos > summary::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .v7-simple .pt-gustos[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 html .v7.v7-simple .pt :is(.ru, .pt-plena):not(#x) { background-color: #1b2434; }
-/* El pie inglés es azul oscuro: lo plegado hereda su tinta clara. */
-html .pie-en .pie-mas.pie-mas :is(summary, summary *, dt, dd, div, time, em, i, h2, h3, p, li, b, strong, td, th, a, small, span):not(#x) { color: #f7f4ed; background-color: transparent; }
-html .pie-en .pie-mas.pie-mas :is(table, tr, td, th, details, div, ul, aside, dl, dt, dd):not(#x) { background-color: transparent; border-color: rgba(247, 244, 237, .16); }
 /* Sin el degradado rosa de la sakura: todas las temporadas, iguales. */
 html .v7 .pie-mas.pie-mas :is(tr, td, th, aside, div):not(#x) { background-image: none; }
-html .pie-en .pie-mas.pie-mas :is(td, dt, dd)::before { color: #bcc6d3; }
+
+.pie-mas.pie-mas :is(summary, dt, dd, td, th, p, li, a, b, strong, small, span, em, time):not(#x) { color: #1e2a36; background-color: transparent; }

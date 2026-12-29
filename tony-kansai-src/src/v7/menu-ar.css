@@ -1,0 +1,20 @@
+/* Menú árabe (MenuAr.tsx): panel claro bajo la barra, con desplazamiento propio. */
+.menu-ar { flex: none; margin: 0; padding: 0; border: 0; background: none; }
+.menu-ar > summary { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0; padding: 0; border-radius: 12px; color: inherit; list-style: none; cursor: pointer; }
+.menu-ar > summary::-webkit-details-marker { display: none; }
+.menu-ar > summary::before, .menu-ar > summary::after { content: none !important; }
+.menu-ar > summary:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.v7-cabecera[data-foto]:not([data-bajo]) .menu-ar > summary { color: #fff; }
+.menu-ar-panel { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 70; box-sizing: border-box; max-height: calc(100vh - 100px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 8px 18px 20px; border: 1px solid #dfe4e9; border-radius: 16px; background: #fff; color: #1e2a36; box-shadow: 0 16px 40px rgba(20, 30, 40, .2); text-align: start; white-space: normal; }
+@media (min-width: 900px) { .menu-ar-panel { right: auto; width: 440px; } }
+.menu-ar-panel details:not(#x) { width: auto; margin: 0; padding: 0; border: 0; border-bottom: 1px solid #e6eaee; background: none; }
+.menu-ar-panel summary:not(#x) { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; color: #1e2a36; font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-decoration: none; list-style: none; cursor: pointer; }
+.menu-ar-panel summary:not(#x)::after { content: ''; flex: none; position: static; width: 8px !important; height: 8px !important; margin: 0 12px 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; background: none; transform: translateY(-2px) rotate(45deg); }
+.menu-ar-panel summary:not(#x)::before { content: none !important; }
+.menu-ar-panel details[open] > summary:not(#x)::after { transform: translateY(2px) rotate(-135deg); }
+.menu-ar-panel nav { display: grid; gap: 0; padding: 0 0 8px; }
+.menu-ar-panel a:not(#x) { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; color: #1e2a36; font-size: 16px; line-height: 1.4; text-decoration: none; }
+.menu-ar-panel a[dir='ltr']:not(#x) { justify-content: flex-end; }
+.menu-ar-panel p, .menu-ar-panel :is(td, th, dt, dd, li):not(#x) { color: #1e2a36; }
+.menu-ar-panel p { margin: 6px 0; font-size: 15px; line-height: 1.6; }
+@media (hover: hover) { .menu-ar-panel a:not(#x):hover { text-decoration: underline; } }

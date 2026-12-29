@@ -14,6 +14,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cabeceraEsHTML, cabeceraEsCSS, esc, iconoWa } from './cabecera-es.mjs'
+import { apuntaCreditos } from './creditos-apunta.mjs'
 import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 import { cabeceraEnHTML, cabeceraEnCSS } from './cabecera-en.mjs'
 import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
@@ -532,7 +533,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f);fo
   .mr-lista{grid-template-columns:1fr}
   .mr-banda .an{gap:10px;flex-wrap:wrap;row-gap:2px}.mr-banda h2{flex-basis:100%}
   .mr-sec{padding-block:34px 48px}
-  .mr-fijo{display:block}.mr-letra{padding-bottom:96px}
+  .mr-fijo{display:block}.pie-tk.pie-tk.pie-tk{padding-bottom:calc(128px + env(safe-area-inset-bottom))}.mr-letra{padding-bottom:96px}
   .mr-final .mr-correo{display:block;margin:14px 0 0}
 }
 `
@@ -574,6 +575,7 @@ function pagina(lang) {
   const idiomas = Object.entries(RUTAS_ACOMPANANTE).filter(([l]) => l !== lang).map(([l, r]) => ({ lang: l, ruta: r, texto: NOMBRE[l] }))
   const enPagina = [[t.bandas.como[1], '#como'], [t.bandas.precios[1], '#precios'], [t.bandas.packs[1], '#packs'], [t.bandas.incluye[1], '#incluye'], [t.bandas.faq[1], '#faq']]
   const creditos = Object.values(FOTOS).map((f) => `<li>${esc(t.alt[f === FOTOS.kix ? 'kix' : 'tren'])}: <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.autor)}</a>, ${esc(f.licencia)}</li>`).join('')
+  if (lang === 'ar') apuntaCreditos('ar', creditos)
   const extra = `${esc(t.actualizado)}: <time datetime="${MODIFICADO}">${MODIFICADO}</time>`
   const cabecera = lang === 'es' ? cabeceraEsHTML({ actual: RUTAS_ACOMPANANTE.es, enPagina, idiomas })
     : lang === 'en' ? cabeceraEnHTML({ actual: RUTAS_ACOMPANANTE.en, enPagina, idiomas })

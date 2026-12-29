@@ -23,6 +23,9 @@ import { Helmet } from 'react-helmet-async'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../contexts/LanguageContext'
 import { CORREO, enlaceGuia, NOTA_TG, PAGINAS } from './contenido'
+import { Mundo } from './Mundo'
+import { MenuAr } from './MenuAr'
+import { PieTony } from './PieTony'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { CabeceraEn } from './CabeceraEn'
@@ -258,20 +261,22 @@ function Barra({ id, sufijo, wa, boton }: { id: VentajasId; sufijo: string; wa: 
   return (
     <header className="vt-barra">
       <Link to={id === 'ru' ? '/ru/' : `/${id}/`} className="vt-marca" aria-label="Tony Kansai Guide"><Logo /></Link>
-      <nav className="vt-idiomas" aria-label="Language">
+      {id === 'ar' ? <Mundo lang="ar" otras={(['es', 'en', 'ru'] as const).map((k) => ({ lang: k, ruta: `${RUTA[k]}${sufijo}`, texto: k === 'ru' ? 'Русский' : '' }))} /> : <nav className="vt-idiomas" aria-label="Language">
         {(Object.keys(RUTA) as VentajasId[]).map((k) => (
           <Link key={k} to={`${RUTA[k]}${sufijo}`} lang={k} aria-current={k === id ? 'page' : undefined}>{NOMBRE[k]}</Link>
         ))}
-      </nav>
+      </nav>}
       <a className="vt-wa" href={wa} target="_blank" rel="noopener noreferrer" aria-label={boton}>
         <IconoCanal tg={id === 'ru'} /><span className="vt-solo-ancho">{boton}</span>
       </a>
+        {id === 'ar' && <MenuAr />}
     </header>
   )
 }
 
 function Pie({ id }: { id: VentajasId }) {
   const pie = PIE[id]
+  if (id === 'ar') return <PieTony lang="ar" />
   return (
     <footer className="vt-pie">
       <span><Logo /></span>

@@ -20,9 +20,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const json = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'))
 const titulo = (archivo) => decodeURIComponent(archivo).replace(/^File:/, '').replace(/\.\w+$/, '').replace(/[_-]+/g, ' ')
 const T = {
-  es: { sonido: 'Sonido', sub: 'Gracias a quienes comparten sus fotos, sonidos y datos con licencia libre.', datos: 'Datos y mapas' },
-  en: { sonido: 'Sound', sub: 'Thank you to everyone who shares photos, sounds and data under a free licence.', datos: 'Data and maps' },
-  ar: { sonido: 'صوت', sub: 'شكرًا لكل من يشارك صوره وأصواته وبياناته برخصة حرة.', datos: 'البيانات والخرائط' },
+  es: { sonido: 'Sonido', sub: 'Gracias a quienes comparten sus fotos, sonidos y datos con licencia libre. Los relatos de leyendas son originales: © Tony Hanma.', datos: 'Datos y mapas' },
+  en: { sonido: 'Sound', sub: 'Thank you to everyone who shares photos, sounds and data under a free licence. The legend stories are original: © Tony Hanma.', datos: 'Data and maps' },
+  ar: { sonido: 'صوت', sub: 'شكرًا لكل من يشارك صوره وأصواته وبياناته برخصة حرة. حكايات الأساطير أصلية: © Tony Hanma.', datos: 'البيانات والخرائط' },
 }
 const DATOS = [
   ['Open-Meteo', 'CC BY 4.0', 'https://open-meteo.com/'], ['Japan Meteorological Agency', '', 'https://www.jma.go.jp/bosai/map.html#contents=typhoon'],

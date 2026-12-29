@@ -41,7 +41,7 @@ export const logoEs = `<span class="v7-logo"><img src="/logo-sello-96.webp" widt
 export function enlaceArbol(e, actual, clase = '') {
   const cls = [clase, e.destacado ? 'cab-es-destacado' : ''].filter(Boolean).join(' ')
   const nuevo = e.nuevo ? '<small class="cab-es-nuevo">nuevo</small>' : ''
-  return `<a href="${esc(e.ruta)}"${cls ? ` class="${cls}"` : ''}${e.ruta === actual ? ' aria-current="page"' : ''}${e.fuera ? ' target="_blank" rel="noopener"' : ''}>${esc(e.texto)}${nuevo}</a>`
+  return `<a href="${esc(e.ruta)}"${cls ? ` class="${cls}"` : ''}${e.ruta === actual ? ' aria-current="page"' : ''}${e.lang ? ` lang="${e.lang}"` : ''}${e.fuera ? ' target="_blank" rel="noopener"' : ''}>${esc(e.texto)}${nuevo}</a>`
 }
 
 export function idiomasHTML(idiomas) {

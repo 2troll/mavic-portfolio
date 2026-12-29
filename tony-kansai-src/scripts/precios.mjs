@@ -615,31 +615,29 @@ ${lang === 'es' ? '<script src="/caida.js" defer></script>\n' : ''}<script src="
 // noche, rosa neón y la fuente Monoton en un letrero decorativo. El letrero va en CSS (::before),
 // así el texto de la página no cambia. Solo aspecto.
 const AMBIENTE_NEON = `
-:root{--papel:#0e0b12;--papel2:#16111b;--tarjeta:#1b1520;--tinta:#f6e9f0;--gris:#bcaeb8;--linea:rgba(246,233,240,.13);--acento:#ff6fae;--acento-t:#14080f;
---mn-tarjeta:#1b1520;--mn-texto:#f6e9f0;--mn-linea:rgba(246,233,240,.14);--mn-suave:#241a2a;--mn-acento:#ff6fae;color-scheme:dark}
+:root{--papel:#0e0b12;--papel2:#16111b;--tarjeta:#1b1520;--tinta:#f6e9f0;--gris:#bcaeb8;--linea:rgba(246,233,240,.13);--acento:#f0b060;--acento-t:#14080f;
+--mn-tarjeta:#1b1520;--mn-texto:#f6e9f0;--mn-linea:rgba(246,233,240,.14);--mn-suave:#241a2a;--mn-acento:#f0b060;color-scheme:dark}
 body{background:var(--papel);color:var(--tinta)}
-html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#16111b;--eq-tenue:#bcaeb8;--eq-acento:#ff6fae}
-.heroe-t::before{display:block;margin:0 0 18px;font:400 clamp(44px,7vw,92px)/1 Monoton,var(--sans);color:#ffd1e6;text-shadow:0 0 6px #ff6fae,0 0 18px #ff3d8b,0 0 42px #ff3d8b;animation:neon-parpadeo 6s infinite}
+html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#16111b;--eq-tenue:#bcaeb8;--eq-acento:#f0b060}
+.heroe-t::before{display:block;margin:0 0 18px;font:400 clamp(44px,7vw,92px)/1 Monoton,var(--sans);color:#ffe7c9;text-shadow:0 0 6px #f0b060,0 0 18px #e0913a,0 0 42px #e0913a;animation:neon-parpadeo 6s infinite}
 html[lang=es] .heroe-t::before{content:'PRECIOS'}html[lang=en] .heroe-t::before{content:'PRICES'}
-h1{text-shadow:0 0 24px rgba(255,111,174,.25)}
-.resumen b,.tarifa .precio,.precio b{color:#ffd1e6;text-shadow:0 0 10px rgba(255,61,139,.55)}
-html .cab-es.cab-es{--ce-barra:rgba(14,11,18,.97);--ce-panel:#1b1520;--ce-banda:#16111b;--ce-tinta:#f6e9f0;--ce-tenue:#bcaeb8;--ce-vino:#ff9cc8;--ce-velo:#241a2a;--ce-activo:#2c1f33;--ce-verde:#ff6fae;--ce-verde-hondo:#ff8fbd;--ce-linea:rgba(246,233,240,.13)}
-html .pie-es.pie-es{--pe-banda:#0a080d;--pe-tinta:#f6e9f0;--pe-tenue:#bcaeb8;--pe-vino:#ff9cc8;--pe-verde:#ff6fae;--pe-linea:rgba(246,233,240,.14)}
+h1{text-shadow:0 0 24px rgba(240,176,96,.25)}
+.resumen b,.tarifa .precio,.precio b{color:#ffe7c9;text-shadow:0 0 10px rgba(224,145,58,.55)}
+html .cab-es.cab-es{--ce-barra:rgba(14,11,18,.97);--ce-panel:#1b1520;--ce-banda:#16111b;--ce-tinta:#f6e9f0;--ce-tenue:#bcaeb8;--ce-vino:#ffcf8f;--ce-velo:#241a2a;--ce-activo:#2c1f33;--ce-verde:#f0b060;--ce-verde-hondo:#ff8fbd;--ce-linea:rgba(246,233,240,.13)}
 html .temporadas-tabla,html .temporadas-tabla tr{background:var(--tarjeta)!important;box-shadow:0 0 0 1px var(--linea)!important}
 html .temporadas-tabla thead th{background:#241a2a;color:var(--gris)}
 html .temporadas-tabla tr.tp-sakura{background:linear-gradient(90deg,#3a1d2c,transparent)!important}
 body,body *:not(svg):not(svg *){font-family:'Tilt Neon',Geist,system-ui,sans-serif}
 html[dir=rtl] body,html[dir=rtl] body *:not(svg):not(svg *){font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
-h1,h2,h3{font-family:'Tilt Neon',Geist,sans-serif!important;font-weight:400!important;color:#ffe3f0!important;text-shadow:0 0 6px rgba(255,111,174,.8),0 0 20px rgba(255,61,139,.45)}
+h1,h2,h3{font-family:'Tilt Neon',Geist,sans-serif!important;font-weight:400!important;color:#fff1dc!important;text-shadow:0 0 6px rgba(240,176,96,.8),0 0 20px rgba(224,145,58,.45)}
 html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:'IBM Plex Sans Arabic',sans-serif!important}
 .heroe-t::before,html .heroe-t::before{font-family:Monoton,var(--sans)!important}
-main section+section{border-top:1px solid rgba(255,111,174,.35);box-shadow:0 -1px 14px rgba(255,61,139,.25)}
-main :is(article,details,li[class],.regla-k>div,.tarifa,.temporadas-tabla,figure){border-radius:16px;box-shadow:0 0 0 1px rgba(255,111,174,.55),0 0 18px rgba(255,61,139,.18)!important}
-main a.btn,main .btn,.cab-es a[class*=cta],.wa{background:transparent!important;color:#ffe3f0!important;border:2px solid #ff6fae!important;border-radius:999px!important;box-shadow:0 0 10px #ff3d8b,inset 0 0 10px rgba(255,61,139,.5)!important;text-shadow:0 0 6px #ff6fae}
-main img{filter:saturate(.9) contrast(1.05) drop-shadow(0 0 18px rgba(255,61,139,.35))}
+main section+section{border-top:1px solid rgba(240,176,96,.35);box-shadow:0 -1px 14px rgba(224,145,58,.25)}
+main :is(article,details,li[class],.regla-k>div,.tarifa,.temporadas-tabla,figure){border-radius:16px;box-shadow:0 0 0 1px rgba(240,176,96,.55),0 0 18px rgba(224,145,58,.18)!important}
+main a.btn,main .btn,.cab-es a[class*=cta],.wa{background:transparent!important;color:#fff1dc!important;border:2px solid #f0b060!important;border-radius:999px!important;box-shadow:0 0 10px #e0913a,inset 0 0 10px rgba(224,145,58,.5)!important;text-shadow:0 0 6px #f0b060}
+main img{filter:saturate(.9) contrast(1.05) drop-shadow(0 0 18px rgba(224,145,58,.35))}
 html .temporadas-tabla th small,html .temporadas-nota,html .temporadas-tabla td small{color:#d9c8d2!important}
-html .pie-es .pie-es-nuevo{background:#ff6fae!important;color:#14080f!important}
-html section.eq,html section.eq:not([class*="eq--"]){--eq-fondo:#16111b!important;--eq-texto:#f6e9f0!important;--eq-tenue:#bcaeb8!important;--eq-acento:#ff6fae!important;--eq-linea:rgba(246,233,240,.14)!important;color:#f6e9f0}
+html section.eq,html section.eq:not([class*="eq--"]){--eq-fondo:#16111b!important;--eq-texto:#f6e9f0!important;--eq-tenue:#bcaeb8!important;--eq-acento:#f0b060!important;--eq-linea:rgba(246,233,240,.14)!important;color:#f6e9f0}
 html section.eq strong,html section.eq summary{color:#f6e9f0!important}
 #caida,#caida-boton{display:none!important}
 /* Revisión 7-12: el borde de neón se pintaba en cajas que no tenían relleno lateral (texto pegado al
@@ -661,114 +659,53 @@ main .regla-k{gap:12px}
 .temporadas-tabla tbody th small{display:block;margin-top:2px;font-weight:400;font-size:.82rem}
 .temporadas-tabla td{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .temporadas-tabla tr:last-child th,.temporadas-tabla tr:last-child td{border-bottom:0}
-.temporadas-tabla tr.tp-sakura td{color:#ff9cc8}
+.temporadas-tabla tr.tp-sakura td{color:#ffcf8f}
 .temporadas-nota{margin:10px 2px 0;font-size:.9rem}
 @media (max-width:640px){html .temporadas-tabla{overflow:visible;background:none!important;box-shadow:none!important;border-radius:0}
 .temporadas-tabla table,.temporadas-tabla tbody,.temporadas-tabla tr{display:block;min-width:0}.temporadas-tabla thead{display:none}
-html .temporadas-tabla tr{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,111,174,.45)!important;overflow:hidden}
+html .temporadas-tabla tr{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px;border-radius:16px;box-shadow:0 0 0 1px rgba(240,176,96,.45)!important;overflow:hidden}
 .temporadas-tabla tbody th{grid-column:1/-1;padding:14px 14px 6px;border:0}
 .temporadas-tabla td{align-self:end;padding:6px 14px 14px;border:0;font-size:1rem;white-space:normal}
 .temporadas-tabla td::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:500;color:#d9c8d2;margin-bottom:2px}}
-html .cab-en.cab-en{--cn-barra:rgba(14,11,18,.97);--cn-panel:#1b1520;--cn-banda:#16111b;--cn-tinta:#f6e9f0;--cn-tenue:#bcaeb8;--cn-ai:#ff6fae;--cn-ai-hondo:#ff8fbd;--cn-oro:#ff6fae;--cn-oro-tinta:#ff9cc8;--cn-linea:rgba(246,233,240,.13);--logo-flor:#ff9cc8}
-html .pie-en.pie-en{--pn-banda:#0a080d;--pn-tinta:#f6e9f0;--pn-tenue:#bcaeb8;--pn-rosa:#ff9cc8;--pn-vino:#ff9cc8;--pn-verde:#ff6fae;--pn-linea:rgba(246,233,240,.14);--logo-flor:#ff9cc8;border-top-color:#ff6fae}
+html .cab-en.cab-en{--cn-barra:rgba(14,11,18,.97);--cn-panel:#1b1520;--cn-banda:#16111b;--cn-tinta:#f6e9f0;--cn-tenue:#bcaeb8;--cn-ai:#f0b060;--cn-ai-hondo:#ff8fbd;--cn-oro:#f0b060;--cn-oro-tinta:#ffcf8f;--cn-linea:rgba(246,233,240,.13);--logo-flor:#ffcf8f}
 .top .marca>span[aria-hidden]{display:none}
-footer details li,.pie-en details li{overflow-wrap:anywhere}
+footer details li{overflow-wrap:anywhere}
 main .cierre{background:var(--papel2)!important;color:var(--tinta)}main .cierre p{color:var(--gris)!important}
-main details.plegado{border-radius:0!important;box-shadow:none!important;border-block:1px solid rgba(255,111,174,.35)}
-main details.plegado>summary{color:#ffe3f0}
-main details.plegado>summary::after{border-color:#ff9cc8}
+main details.plegado{border-radius:0!important;box-shadow:none!important;border-block:1px solid rgba(240,176,96,.35)}
+main details.plegado>summary{color:#fff1dc}
+main details.plegado>summary::after{border-color:#ffcf8f}
 main figure{overflow:hidden}main figure figcaption{margin:0;padding:7px 12px 9px;font-size:12px;color:#d9c8d2}
 main figure img{border-radius:0!important;filter:saturate(.95)}
 main .cd-c figure{box-shadow:none!important;border-radius:12px}
 .resumen{grid-template-columns:repeat(2,minmax(0,1fr))!important}.resumen li{grid-column:auto!important}
-.resumen a{border-color:rgba(255,111,174,.35)}
+.resumen a{border-color:rgba(240,176,96,.35)}
 /* ── Menú único y créditos (public/js/pestanas.js, 7-12): variables del tema neón ── */
-:root{--m-fondo:#0e0b12;--m-superficie:#16111b;--m-tinta:#f6e9f0;--m-tenue:#c9bac4;--m-acento:#ff6fae;--m-acento-tinta:#14080f;--m-linea:rgba(255,111,174,.28);--m-letra:'Tilt Neon',Geist,system-ui,sans-serif;--m-letra-titulo:'Tilt Neon',Geist,system-ui,sans-serif}
+:root{--m-fondo:#0e0b12;--m-superficie:#16111b;--m-tinta:#f6e9f0;--m-tenue:#c9bac4;--m-acento:#f0b060;--m-acento-tinta:#14080f;--m-linea:rgba(240,176,96,.28);--m-letra:'Tilt Neon',Geist,system-ui,sans-serif;--m-letra-titulo:'Tilt Neon',Geist,system-ui,sans-serif}
 html[dir=rtl]{--m-letra:'IBM Plex Sans Arabic',system-ui,sans-serif;--m-letra-titulo:'IBM Plex Sans Arabic',system-ui,sans-serif}
-html .mu-fondo-barra{background:rgba(14,11,18,.97);border-bottom:1px solid rgba(255,111,174,.45);box-shadow:0 6px 18px rgba(255,61,139,.16)}
+html .mu-fondo-barra{background:rgba(14,11,18,.97);border-bottom:1px solid rgba(240,176,96,.45);box-shadow:0 6px 18px rgba(224,145,58,.16)}
 /* Dos botones, dos papeles: el «Menú» de la cabecera lleva a otras páginas; el de la barra es el índice
    de esta página (más el contacto y los enlaces del pie). Se rotula «En esta página» para no confundirlos. */
-html .mu-abrir{gap:0;font-size:0!important;background:transparent;color:#ffe3f0;border:2px solid #ff6fae;box-shadow:0 0 10px rgba(255,61,139,.55),inset 0 0 8px rgba(255,61,139,.3);text-shadow:0 0 6px #ff6fae}
+html .mu-abrir{gap:0;font-size:0!important;background:transparent;color:#fff1dc;border:2px solid #f0b060;box-shadow:0 0 10px rgba(224,145,58,.55),inset 0 0 8px rgba(224,145,58,.3);text-shadow:0 0 6px #f0b060}
 html .mu-abrir::after{content:'En esta página';margin-inline-start:10px;font:400 16px/1 var(--m-letra)}
 html[lang=en] .mu-abrir::after{content:'On this page'}html[lang=ar] .mu-abrir::after{content:'في هذه الصفحة'}
-html .mu-abrir:hover{background:#ff6fae;color:#14080f;text-shadow:none}
-html .mu-donde b{color:#f6e9f0}html .mu-donde b small{opacity:1;color:#ff9cc8}
-html .mu-panel{border-inline-start:1px solid rgba(255,111,174,.45);box-shadow:0 0 40px rgba(255,61,139,.22)}
+html .mu-abrir:hover{background:#f0b060;color:#14080f;text-shadow:none}
+html .mu-donde b{color:#f6e9f0}html .mu-donde b small{opacity:1;color:#ffcf8f}
+html .mu-panel{border-inline-start:1px solid rgba(240,176,96,.45);box-shadow:0 0 40px rgba(224,145,58,.22)}
 html .mu-panel h2,html .mu-grupo>h2{color:var(--m-tenue)!important;text-shadow:none!important;font:600 13px/1.3 var(--m-letra)!important;letter-spacing:.14em}
 html[dir=rtl] .mu-grupo>h2{letter-spacing:0;font-size:14px!important}
-html .mu-cab strong{color:#ffe3f0;text-shadow:0 0 8px rgba(255,111,174,.7)}
-html .mu-lista a span{opacity:1;color:#ff9cc8}html .mu-lista a[aria-current=true] span{color:#14080f}
-html .mu-contacto a{box-shadow:0 0 12px rgba(255,61,139,.5)}
+html .mu-cab strong{color:#fff1dc;text-shadow:0 0 8px rgba(240,176,96,.7)}
+html .mu-lista a span{opacity:1;color:#ffcf8f}html .mu-lista a[aria-current=true] span{color:#14080f}
+html .mu-contacto a{box-shadow:0 0 12px rgba(224,145,58,.5)}
 /* Un solo menú: fuera las listas de partes que repetían el índice (cabecera ES/EN/AR y la franja de la página). */
 main nav.indice,.cab-es details.cab-es-rama:not([class*="cab-es-rama-"]),.cab-en details.cab-en-rama:not([class*="cab-en-rama-"]),.top .mn-g:first-child{display:none!important}
 /* Créditos de película: el papel en rosa neón y espaciado, los nombres en grande; la marca al final como letrero. */
-footer.creditos{display:flex!important;flex-direction:column;align-items:stretch;padding:96px 20px 80px!important;background:#0a080d!important;border-top:1px solid rgba(255,111,174,.4)!important;box-shadow:0 -1px 18px rgba(255,61,139,.22)}
-footer.creditos :is(.pie-es-in,.pie-en-in,.mn-pie,.pie-es-cols,.pie-en-cols,.pie-es-base,.pie-en-base){display:contents!important}
-footer.creditos :is(.pie-es-primeros,.pie-en-primeros){order:1}
-footer.creditos :is(.pie-es-col,.pie-en-col){order:2}
-footer.creditos .mn-cols{order:2;padding:0!important}
-footer.creditos section.eq{order:3}
-footer.creditos :is(.pie-es-idiomas,.pie-en-idiomas,.pie-es-legal,.pie-en-legal){order:4}
-footer.creditos :is(.pie-es-creditos,.pie-en-creditos){order:5}
-footer.creditos :is(.pie-es-extra,.pie-en-extra,.pie-es-copy,.pie-en-copy){order:6}
-footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza,.mn-fin){order:7}
-footer.creditos :is(summary,h2,h3,h4){margin:56px auto 14px!important;color:#ff9cc8!important;opacity:1!important;font:600 13px/1.4 'Tilt Neon',Geist,sans-serif!important;letter-spacing:.3em!important;text-shadow:0 0 8px rgba(255,61,139,.55)}
-html[dir=rtl] footer.creditos :is(summary,h2,h3,h4){font:700 15px/1.5 'IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important}
-footer.creditos a{color:#f6e9f0!important;min-height:44px;display:inline-flex!important;align-items:center;justify-content:center;font-size:clamp(17px,1.7vw,21px)!important}
-footer.creditos a:hover,footer.creditos a:focus-visible{color:#ffd1e6!important;text-shadow:0 0 10px #ff6fae}
-footer.creditos li{padding:0!important}
-footer.creditos :is(.pie-es-primeros,.pie-en-primeros,.pie-es-idiomas,.pie-en-idiomas,.pie-es-legal,.pie-en-legal){display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 26px;max-width:720px;margin:28px auto 0!important}
-footer.creditos :is(.pie-es-legal,.pie-en-legal) a{font-size:16px!important;color:#c9bac4!important}
 /* «Ver todo (N)»: el resto de la lista sigue debajo, más pequeño y en filas, como el reparto secundario. */
-footer.creditos :is(.pie-es-mas,.pie-en-mas)>summary{display:none!important}
-footer.creditos :is(.pie-es-mas,.pie-en-mas)>ul{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 22px;max-width:720px!important;margin-top:6px!important}
-footer.creditos :is(.pie-es-mas,.pie-en-mas) a{font-size:16px!important;color:#d9c8d2!important}
-footer.creditos :is(.pie-es-nuevo,.pie-en-nuevo){margin-inline-start:8px;padding:2px 8px;border-radius:999px;font-size:12px;vertical-align:middle}
 /* Créditos de las fotos: plegados, pero se pueden abrir (ratón y teclado). */
-footer.creditos :is(.pie-es-creditos,.pie-en-creditos)>summary{pointer-events:auto!important;cursor:pointer!important;min-height:44px;display:flex!important;align-items:center;justify-content:center;width:max-content;max-width:100%;margin-top:48px!important;padding:0 18px;border:1px solid rgba(255,111,174,.4);border-radius:999px;letter-spacing:.2em!important}
-footer.creditos :is(.pie-es-creditos,.pie-en-creditos) li{font-size:14px;line-height:1.5;color:#c9bac4;padding:4px 0!important}
-footer.creditos :is(.pie-es-creditos,.pie-en-creditos) a{min-height:0;display:inline!important;font-size:14px!important;text-decoration:underline!important}
-footer.creditos :is(.pie-es-extra,.pie-en-extra,.pie-es-copy,.pie-en-copy){display:block;text-align:center!important;margin:10px 0 0!important;font-size:14px;color:#c9bac4}
-footer.creditos :is(.pie-es-extra,.pie-en-extra){margin-top:40px!important}
-footer.creditos summary:not(:is(.pie-es-creditos,.pie-en-creditos)>summary)::after,footer.creditos summary::before{display:none!important}
-footer.creditos :is(.pie-es-primeros,.pie-en-primeros) a{font:400 21px/1.3 'Tilt Neon',Geist,sans-serif!important}
 /* Nuestros guías: el reparto. El enlace en grande y el nombre debajo, en rosa. */
-footer.creditos section.eq{background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
-footer.creditos .eq-marca{display:none!important}
-html footer.creditos section.eq summary{color:#ff9cc8!important;text-align:center!important;justify-content:center}
-footer.creditos .eq-guias li{display:flex!important;flex-direction:column;align-items:center;margin-bottom:14px!important}
-footer.creditos .eq-guias li a{min-height:40px}
-footer.creditos .eq-quien{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#ff9cc8!important}
-footer.creditos .eq-guias li a[aria-current]{color:#ffd1e6!important}
 /* Título de cierre: el nombre de la web como letrero de neón. */
-footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza){margin-top:80px!important;padding-top:64px;border-top:1px solid rgba(255,111,174,.3)}
-footer.creditos .v7-logo{display:flex;justify-content:center}
-footer.creditos .v7-logo svg{display:none!important}
-footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza,.pie-es-marca,.pie-en-marca,.v7-logo){max-width:none!important;width:auto}
-footer.creditos .v7-logo-texto{display:block!important;text-align:center}
-footer.creditos .v7-logo-texto,footer.creditos .mn-fin>span:first-child{display:block;font:400 clamp(30px,6vw,60px)/1.15 Monoton,'Tilt Neon',sans-serif!important;letter-spacing:.02em!important;color:#ffd1e6!important;text-shadow:0 0 6px #ff6fae,0 0 18px #ff3d8b,0 0 40px #ff3d8b;text-transform:none!important;border:0!important;padding:0!important;text-decoration:none!important}
-footer.creditos :is(.v7-logo-texto,.v7-logo,.pie-es-marca,.pie-en-marca)::after{display:none!important}
-footer.creditos :is(.pie-es-marca,.pie-en-marca,.v7-logo,.v7-logo-texto){border:0!important;box-shadow:none!important;text-decoration:none!important;background:none!important}
-html[dir=rtl] footer.creditos .mn-fin>span:first-child{font:600 clamp(26px,4.4vw,42px)/1.2 'IBM Plex Sans Arabic',system-ui,sans-serif!important}
 header.top{z-index:70}
-footer.creditos .v7-logo-guia{display:inline!important;margin:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-transform:none!important}
-footer.creditos :is(.pie-es-lema,.pie-en-lema){margin-top:22px!important;font-size:17px!important;color:#e7d9e1}
 /* 29-12-2026: pie corto también aquí; las ramas, en un solo desplegable cerrado. */
-html footer.creditos :is(.pie-es-todo,.pie-en-todo){order:1;width:100%;margin:0 auto!important;text-align:center}
-html footer.creditos :is(.pie-es-todo,.pie-en-todo)>summary{justify-content:center;margin:0 auto!important}
-html footer.creditos{padding:44px 20px 28px!important}
-html footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza,.mn-pie>:first-child){margin-top:20px!important}
-html footer.creditos :is(.pie-es-primeros,.pie-en-primeros,.pie-es-base,.pie-en-base,.eq){margin-top:12px!important}
-footer.creditos :is(.pie-es-contacto,.pie-en-contacto){display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:14px!important}
-footer.creditos :is(.pie-es-contacto,.pie-en-contacto) svg{display:inline-block;margin-inline-end:8px}
 /* Árabe: el pie es otro (columnas mn-); misma idea. */
-footer.creditos .mn-intro p{font-size:17px!important;color:#e7d9e1}
-footer.creditos :is(.mn-intro,.mn-intro p,.mn-col,.mn-col summary,.mn-col ul,.mn-col li,.mn-col p){text-align:center!important}
-footer.creditos .mn-cols p{font-size:17px!important}
-footer.creditos .mn-fin{margin-top:80px!important;padding-top:64px!important;border-top:1px solid rgba(255,111,174,.3);display:flex!important;flex-direction:column;align-items:center;gap:14px;max-width:none!important}
-footer.creditos .mn-fin>span:first-child{direction:ltr}
-footer.creditos .mn-fin>span+span{font-size:14px;color:#c9bac4}
-@media (max-width:600px){footer.creditos{padding:72px 16px 64px!important}footer.creditos :is(summary,h2,h3,h4){margin-top:44px!important}}
 @keyframes neon-parpadeo{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.heroe-t::before{animation:none}}
 `

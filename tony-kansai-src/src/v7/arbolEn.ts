@@ -6,6 +6,8 @@
 import { PAGINAS, CORREO, enlaceGuia } from './contenido'
 import { RESPUESTAS_PROPIAS } from './datosRespuestas'
 import { RUTA_INVIERNO } from './datosInvierno'
+import { RUTA_CREDITOS } from './creditosRuta'
+import { EQUIPO_TXT, enlacesEquipo } from './enlacesEquipo'
 import { CIUDADES, CIUDADES_TONY } from '../v8/ciudades'
 import type { EnlaceArbol, RamaArbol } from './arbolEs'
 
@@ -101,6 +103,23 @@ export function arbolEn(): ArbolEn {
   // Each link appears once.
   const visto = new Set<string>(['/en/', '/en/prices/'])
   for (const r of ramas) r.enlaces = r.enlaces.filter((e) => !visto.has(e.ruta) && !!visto.add(e.ruta))
+  const legal: EnlaceArbol[] = [
+    { texto: p.pie.legal, ruta: '/legal/?lang=en', app: true },
+    { texto: p.pie.privacidad, ruta: '/privacy/?lang=en', app: true },
+    { texto: p.pie.condiciones, ruta: '/terms/?lang=en', app: true },
+    { texto: p.pie.cookies, ruta: '/cookies/?lang=en', app: true },
+  ]
+  // 29-12-2026: el pie se queda en dirección, aviso legal y nombre; lo demás que llevaba vive aquí.
+  ramas.push(
+    { id: 'guias', titulo: EQUIPO_TXT.en, enlaces: enlacesEquipo('en').filter((e) => !visto.has(e.ruta)) },
+    { id: 'mas', titulo: 'More', enlaces: [
+      ...legal,
+      { texto: RUTA_CREDITOS.en.texto, ruta: RUTA_CREDITOS.en.ruta },
+      { texto: 'Leave a review', ruta: '/opinar.html?lang=en' },
+      { texto: 'Instagram', ruta: 'https://www.instagram.com/tonykansaiguide/', fuera: true },
+      { texto: CORREO, ruta: `mailto:${CORREO}` },
+    ].filter((e) => !visto.has(e.ruta)) },
+  )
   return {
     primeros: [
       { texto: 'Home', ruta: '/en/', app: true },
@@ -108,12 +127,7 @@ export function arbolEn(): ArbolEn {
       { texto: 'Prices', ruta: '/en/prices/' },
     ],
     ramas,
-    legal: [
-      { texto: p.pie.legal, ruta: '/legal/?lang=en', app: true },
-      { texto: p.pie.privacidad, ruta: '/privacy/?lang=en', app: true },
-      { texto: p.pie.condiciones, ruta: '/terms/?lang=en', app: true },
-      { texto: p.pie.cookies, ruta: '/cookies/?lang=en', app: true },
-    ],
+    legal,
     lema: p.pie.lema, correo: CORREO, creditos: p.pie.creditos, otrosIdiomas: p.pie.otrosIdiomas,
     // The same greeting the home page contact template starts with.
     whatsapp: { texto: 'Message Tony on WhatsApp', href: enlaceGuia('tony', 'Hi Tony, I\'m writing from your website.') },

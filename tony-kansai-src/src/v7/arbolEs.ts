@@ -6,6 +6,8 @@
 import { PAGINAS, CORREO, enlaceGuia } from './contenido'
 import { RESPUESTAS_PROPIAS } from './datosRespuestas'
 import { RUTA_INVIERNO } from './datosInvierno'
+import { RUTA_CREDITOS } from './creditosRuta'
+import { EQUIPO_TXT, enlacesEquipo } from './enlacesEquipo'
 import { CIUDADES, CIUDADES_TONY } from '../v8/ciudades'
 
 export interface EnlaceArbol {
@@ -16,6 +18,8 @@ export interface EnlaceArbol {
   /** Sitio de fuera: se abre en otra pestaña. */
   fuera?: boolean
   nuevo?: boolean
+  /** Idioma del texto, si no es el de la página. */
+  lang?: string
   /** Se ve resaltada en el menú (la montaña: Tony quiere venderla). */
   destacado?: boolean
 }
@@ -93,6 +97,23 @@ export function arbolEs(): ArbolEs {
   // están en «Experiencias»).
   const visto = new Set<string>(['/es/', '/es/precios/'])
   for (const r of ramas) r.enlaces = r.enlaces.filter((e) => !visto.has(e.ruta) && !!visto.add(e.ruta))
+  const legal: EnlaceArbol[] = [
+    { texto: p.pie.legal, ruta: '/legal/?lang=es', app: true },
+    { texto: p.pie.privacidad, ruta: '/privacy/?lang=es', app: true },
+    { texto: p.pie.condiciones, ruta: '/terms/?lang=es', app: true },
+    { texto: p.pie.cookies, ruta: '/cookies/?lang=es', app: true },
+  ]
+  // 29-12-2026: el pie se queda en dirección, aviso legal y nombre; lo demás que llevaba vive aquí.
+  ramas.push(
+    { id: 'guias', titulo: EQUIPO_TXT.es, enlaces: enlacesEquipo('es').filter((e) => !visto.has(e.ruta)) },
+    { id: 'mas', titulo: 'Más', enlaces: [
+      ...legal,
+      { texto: RUTA_CREDITOS.es.texto, ruta: RUTA_CREDITOS.es.ruta },
+      { texto: 'Deja tu reseña', ruta: '/opinar.html?lang=es' },
+      { texto: 'Instagram', ruta: 'https://www.instagram.com/tonykansaiguide/', fuera: true },
+      { texto: CORREO, ruta: `mailto:${CORREO}` },
+    ].filter((e) => !visto.has(e.ruta)) },
+  )
   return {
     primeros: [
       { texto: 'Inicio', ruta: '/es/', app: true },
@@ -100,12 +121,7 @@ export function arbolEs(): ArbolEs {
       { texto: 'Precios', ruta: '/es/precios/' },
     ],
     ramas,
-    legal: [
-      { texto: p.pie.legal, ruta: '/legal/?lang=es', app: true },
-      { texto: p.pie.privacidad, ruta: '/privacy/?lang=es', app: true },
-      { texto: p.pie.condiciones, ruta: '/terms/?lang=es', app: true },
-      { texto: p.pie.cookies, ruta: '/cookies/?lang=es', app: true },
-    ],
+    legal,
     lema: p.pie.lema, correo: CORREO, creditos: p.pie.creditos, otrosIdiomas: p.pie.otrosIdiomas,
     // El mismo saludo con que empieza la plantilla de contacto de la portada.
     whatsapp: { texto: 'Escribir a Tony por WhatsApp', href: enlaceGuia('tony', 'Hola Tony, te escribo desde la web.') },

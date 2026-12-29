@@ -13,3 +13,5 @@ export function idiomasMundo(lang: LangMundo, otras?: OtroIdioma[]): { actual: s
   const resto = (otras ?? []).filter((o) => o.lang !== lang && !base.some((b) => b.lang === o.lang))
   return { actual: NOMBRE[lang], otras: [...base.map((b) => ({ ...b, texto: NOMBRE[b.lang as LangMundo] })), ...resto] }
 }
+/** Bandera de cada idioma (public/banderas, circle-flags MIT). La del árabe es la del idioma, no la de un país. */
+export const bandera = (lang: string) => `/banderas/${lang.slice(0, 2)}.svg`

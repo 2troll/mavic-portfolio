@@ -40,7 +40,7 @@ export const IDIOMAS_EN = [{ lang: 'es', ruta: '/es/', texto: 'Español' }, { la
 export function enlaceArbolEn(e, actual) {
   const cls = e.destacado ? ' class="cab-en-destacado"' : ''
   const nuevo = e.nuevo ? '<small class="cab-en-nuevo">new</small>' : ''
-  return `<a href="${esc(e.ruta)}"${cls}${e.ruta === actual ? ' aria-current="page"' : ''}${e.fuera ? ' target="_blank" rel="noopener"' : ''}>${esc(e.texto)}${nuevo}</a>`
+  return `<a href="${esc(e.ruta)}"${cls}${e.ruta === actual ? ' aria-current="page"' : ''}${e.lang ? ` lang="${e.lang}"` : ''}${e.fuera ? ' target="_blank" rel="noopener"' : ''}>${esc(e.texto)}${nuevo}</a>`
 }
 
 export function idiomasEnHTML(idiomas, sep = ' · ') {

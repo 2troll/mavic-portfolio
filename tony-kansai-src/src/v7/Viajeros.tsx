@@ -13,6 +13,9 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR, CREDITOS, enlaceGuia, contactoLd } from './contenido'
 import { PagoEnEfectivo } from './Pagos'
 import { PAGINAS } from './contenido'
+import { Mundo } from './Mundo'
+import { MenuAr } from './MenuAr'
+import { PieTony } from './PieTony'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { CabeceraEn } from './CabeceraEn'
@@ -85,10 +88,11 @@ export default function Viajeros({ id }: { id: MercadoId }) {
       {m.lang === 'es' ? <CabeceraEs activo={m.ruta} /> : m.lang === 'en' && (m.guia ?? 'tony') === 'tony' ? <CabeceraEn activo={m.ruta} /> : <header className="v7-cabecera cristal">
         <Link to={m.inicio} className="v7-marca" aria-label="Tony Kansai Guide"><Logo /></Link>
         {/* Sin selector de idiomas: el hueco empuja los botones a la derecha. */}
-        <span aria-hidden="true" style={{ flex: 1 }} />
+        {m.lang === 'ar' ? <Mundo lang="ar" /> : <span aria-hidden="true" style={{ flex: 1 }} />}
         <a className="v7-boton v7-boton-peq" href={wa} target="_blank" rel="noopener noreferrer" aria-label={visible(m.final.boton)}>
           <span className="v7-solo-ancho">{m.escribe}</span><span className="v7-solo-movil"><IconoCanal tg={tg} /></span>
         </a>
+        {m.lang === 'ar' && <MenuAr />}
       </header>}
 
       <main>
@@ -172,7 +176,7 @@ export default function Viajeros({ id }: { id: MercadoId }) {
 
       <FranjaVentajas lang={m.lang} />
 
-      {m.lang === 'es' ? <PieEs p={PAGINAS.es} creditos={credito ? [credito] : undefined} /> : m.lang === 'en' && (m.guia ?? 'tony') === 'tony' ? <PieEn p={PAGINAS.en} creditos={credito ? [credito] : undefined} /> : <footer className="v7-pie">
+      {m.lang === 'es' ? <PieEs p={PAGINAS.es} creditos={credito ? [credito] : undefined} /> : m.lang === 'en' && (m.guia ?? 'tony') === 'tony' ? <PieEn p={PAGINAS.en} creditos={credito ? [credito] : undefined} /> : m.lang === 'ar' ? <PieTony lang="ar" /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
           <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{SEDE[m.lang] && <p>{SEDE[m.lang]}</p>}</div>
           <nav>

@@ -7,6 +7,9 @@ import { Helmet } from 'react-helmet-async'
 import { HIKING_ROUTES } from '../lib/data'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR, PAGINAS, enlaceGuia, contactoLd, NOTA_TG } from './contenido'
+import { Mundo } from './Mundo'
+import { MenuAr } from './MenuAr'
+import { PieTony } from './PieTony'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { CabeceraEn } from './CabeceraEn'
@@ -247,15 +250,16 @@ export default function Montana({ id }: { id: MontanaId }) {
           <a href="#cumbres">{TEXTOS_CUMBRES[p.lang].menu}</a>
           <a href="#oficio">{p.oficio.titulo}</a>
         </nav>
-        <nav className="v7-idiomas" aria-label="Language">
+        {p.lang === 'ar' ? <Mundo lang="ar" otras={IDIOMAS.filter((x) => x.id !== id).map((x) => ({ lang: MONTANA[x.id].lang, ruta: MONTANA[x.id].ruta, texto: x.etiqueta }))} /> : <nav className="v7-idiomas" aria-label="Language">
           {IDIOMAS.map((x) => (
             <Link key={x.id} to={MONTANA[x.id].ruta} lang={MONTANA[x.id].lang} aria-current={x.id === id ? 'page' : undefined}>{x.etiqueta}</Link>
           ))}
-        </nav>
+        </nav>}
         <BotonSonido lang={p.lang} ambiente="montana" />
         <a className={`v7-boton v7-boton-peq${tg ? ' v7-tg' : ''}`} href={wa(p.guias[0], '')} target="_blank" rel="noopener noreferrer" aria-label={`${p.final.escribir(nombreGuia(p.guias[0]))} — ${tg ? 'Telegram' : 'WhatsApp'}`}>
           <span className="v7-solo-ancho">{p.final.escribir(nombreGuia(p.guias[0]))}</span><span className="v7-solo-movil"><IconoCanal tg={tg} /></span>
         </a>
+        {p.lang === 'ar' && <MenuAr />}
       </header>}
 
       <main>
@@ -350,7 +354,11 @@ export default function Montana({ id }: { id: MontanaId }) {
             ]}
             idiomas={IDIOMAS.filter((x) => x.id !== id).map((x) => ({ lang: MONTANA[x.id].lang, ruta: MONTANA[x.id].ruta, texto: x.etiqueta }))} /></div>
         </>
-      ) : <footer className="v7-pie">
+      ) : p.lang === 'ar' ? <>
+          {/* La fuente del mapa es obligatoria: se queda encima del pie, como en es/en. */}
+          <aside className="mv-es-extra"><p>{p.et.fuente}</p><p dir="ltr">3D flight: MapLibre GL (BSD-3), aerial photo 出典 国土地理院, terrain AWS Terrain Tiles, trails OpenFreeMap © OpenStreetMap</p></aside>
+          <div className="v7 lang-ar mv-comun"><PieTony lang="ar" /></div>
+        </> : <footer className="v7-pie">
         <div className="v7-pie-fila">
           <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{p.guias[0] !== 'larion' && SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}</div>
           <nav>

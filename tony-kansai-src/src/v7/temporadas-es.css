@@ -91,4 +91,3 @@ html[lang="es"]:not([data-tema='oscuro']) .v7.tmp-es:not(.v7-expedicion):not(.v7
 html[lang="es"]:not([data-tema='oscuro']) .v7.tmp-invierno .cab-es { --ce-barra: rgba(237, 243, 248, .92); --ce-banda: #dfe9f2; --ce-verde: #1b5a86; --ce-verde-hondo: #123f60; }
 html[lang="es"]:not([data-tema='oscuro']) .v7.tmp-otono .cab-es { --ce-barra: rgba(247, 240, 230, .92); --ce-banda: #efe2d1; --ce-verde: #8c311f; --ce-verde-hondo: #6c2415; }
 html[lang="es"]:not([data-tema='oscuro']) .v7.tmp-sakura .cab-es { --ce-barra: rgba(255, 248, 250, .92); --ce-banda: #fbe6ed; --ce-verde: #9c2f58; --ce-verde-hondo: #7a2243; }
-html[lang="es"]:not([data-tema='oscuro']) .v7.tmp-es .pie-es { --pe-banda: var(--sakura-velo); --pe-tinta: var(--tinta); --pe-tenue: var(--tenue); --pe-verde: var(--verde); --pe-linea: var(--linea-fuerte); }

@@ -5,20 +5,12 @@
 // pintan el mismo pie en HTML (scripts/pie-es.mjs) con el mismo CSS (pie-es.css).
 // PieColumna, Creditos y DESTINOS_EXTRA los usa también el pie de /en/, /ar/ y
 // /ru/ en PaginaGuia: no cambian.
-import { SEDE } from './sede'
 import { Children, useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { CREDITOS } from './contenido'
 import type { Pagina } from './contenido'
 import { CREDITOS_SONIDO } from './sonido'
-import { Logo } from './Logo'
-import { FotoTony } from './FotoTony'
-import { IconoWa } from './IconoWa'
-import { arbolEs } from './arbolEs'
-import type { EnlaceArbol } from './arbolEs'
-import { RUTA_CREDITOS } from './creditosRuta'
-import './pie-es.css'
+import { PieTony } from './PieTony'
 
 /** Columna «Destinos» del pie (troncal), tras las 7 ciudades: lo que no es una
  *  ciudad de Kansai. Rutas existentes (App.tsx, datosOtono, datosTemporadas). */
@@ -66,83 +58,12 @@ export function Creditos({ p }: { p: Pagina }) {
   )
 }
 
-/** Enlaces a la vista en cada columna; el resto, en «Ver todo (N)» (en el HTML). */
-const VISIBLES = 6
-const ARBOL = arbolEs()
-
-function EnlacePieEs({ e }: { e: EnlaceArbol }) {
-  const dentro = <>{e.texto}{e.nuevo && <small className="pie-es-nuevo">nuevo</small>}</>
-  if (e.fuera) return <a href={e.ruta} target="_blank" rel="noopener">{dentro}</a>
-  if (e.app) return <Link to={e.ruta}>{dentro}</Link>
-  return <a href={e.ruta}>{dentro}</a>
-}
-
 /** Créditos de una foto de la página (además de los comunes de CREDITOS). */
 export interface CreditoPie { foto: string; autor: string; licencia?: string; url: string }
 
-/**
- * p: PAGINAS.es (lema y rótulos del pie).
- * creditos: las fotos propias de esta página, que se suman a las comunes.
- * idiomas: esta misma página en inglés y árabe; si no hay, /international/.
- */
-export function PieEs({ p, mas }: { p: Pagina; mas?: ReactNode; creditos?: CreditoPie[]; idiomas?: { lang: string; ruta: string; texto: string }[] }) {
-  const cols = useRef<HTMLDivElement>(null)
-  // En el móvil, acordeones cerrados al montar (en el HTML van abiertos: Google).
-  useEffect(() => {
-    if (!cols.current || !window.matchMedia('(max-width: 720px)').matches) return
-    cols.current.querySelectorAll<HTMLDetailsElement>(':scope > details').forEach((d) => { d.open = false })
-  }, [])
-  return (
-    <footer className="pie-es">
-      <div className="pie-es-in">
-        <div className="pie-es-cabeza">
-          <Link to="/es/" className="pie-es-marca" aria-label="Tony Kansai Guide, inicio"><Logo /></Link>
-          <FotoTony l="es" clase="pie-es-foto" lado={64} />
-          <p className="pie-es-lema">{p.pie.lema}</p>
-        </div>
-        <details className="pie-es-todo">
-        <summary>Todas las páginas</summary>
-          <p className="pie-es-contacto">
-            <a href={ARBOL.whatsapp.href} target="_blank" rel="noopener noreferrer"><IconoWa /> WhatsApp</a>
-            <a href={`mailto:${ARBOL.correo}`}>{ARBOL.correo}</a>
-          </p>
-        <nav className="pie-es-primeros" aria-label="Lo principal">
-          {ARBOL.primeros.map((e) => <EnlacePieEs key={e.ruta} e={e} />)}
-        </nav>
-        <div className="pie-es-cols" ref={cols}>
-          {ARBOL.ramas.map((r) => {
-            // Lo destacado (la montaña) siempre a la vista, aunque en el menú vaya tras las ciudades.
-            const orden = [...r.enlaces.filter((e) => e.destacado), ...r.enlaces.filter((e) => !e.destacado)]
-            const vis = orden.slice(0, VISIBLES), resto = orden.slice(VISIBLES)
-            return (
-              <details key={r.id} className="pie-es-col" open>
-                <summary>{r.titulo}</summary>
-                <ul>{vis.map((e) => <li key={e.ruta}><EnlacePieEs e={e} /></li>)}</ul>
-                {resto.length > 0 && (
-                  <details className="pie-es-mas">
-                    <summary>Ver todo</summary>
-                    <ul>{resto.map((e) => <li key={e.ruta}><EnlacePieEs e={e} /></li>)}</ul>
-                  </details>
-                )}
-              </details>
-            )
-          })}
-        </div>
-        {mas}
-        <div className="pie-es-otros">
-          {ARBOL.legal.slice(1).map((e) => <Link key={e.ruta} to={e.ruta}>{e.texto}</Link>)}
-          <a href={RUTA_CREDITOS.es.ruta}>{RUTA_CREDITOS.es.texto}</a>
-        </div>
-        </details>
-        <div className="pie-es-base">
-          <nav className="pie-es-legal" aria-label={p.pie.legal}>
-            {ARBOL.legal.slice(0, 1).map((e) => <Link key={e.ruta} to={e.ruta}>{e.texto}</Link>)}
-          </nav>
-          <span className="pie-es-copy">© Tony Kansai Guide · {SEDE.es}</span>
-        </div>
-      </div>
-    </footer>
-  )
+/** Pie español: el pie único. Las fotos propias salen en la página de créditos; los idiomas, en el botón de la barra. */
+export function PieEs({ barra }: { p: Pagina; barra?: boolean; creditos?: CreditoPie[]; idiomas?: { lang: string; ruta: string; texto: string }[] }) {
+  return <PieTony lang="es" barra={barra} />
 }
 
 /** Columna del pie: título + hasta 6 enlaces a la vista; el resto en «Ver todo (N)».

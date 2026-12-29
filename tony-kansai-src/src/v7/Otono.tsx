@@ -13,6 +13,9 @@ import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR, PAGINAS, enlaceGuia, contactoLd } from './contenido'
 import { PagoEnEfectivo } from './Pagos'
+import { Mundo } from './Mundo'
+import { MenuAr } from './MenuAr'
+import { PieTony } from './PieTony'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { foto } from './foto'
@@ -107,14 +110,15 @@ export default function Otono({ id }: { id: OtonoId }) {
 
       {es ? <CabeceraEs /> : en ? <CabeceraEn activo={p.ruta} idiomas={familia.filter((x) => x !== p).map((x) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_LANG[x.lang] }))} /> : <header className="v7-cabecera cristal">
         <Link to={p.inicio} className="v7-marca" aria-label="Tony Kansai Guide"><Logo /></Link>
-        <nav className="v7-idiomas" aria-label="Language">
+        {p.lang === 'ar' ? <Mundo lang="ar" otras={familia.filter((x) => x !== p).map((x) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_LANG[x.lang] }))} /> : <nav className="v7-idiomas" aria-label="Language">
           {familia.map((x) => (
             <Link key={x.ruta} to={x.ruta} lang={x.lang} aria-current={x === p ? 'page' : undefined}>{NOMBRE_LANG[x.lang]}</Link>
           ))}
-        </nav>
+        </nav>}
         <a className={`v7-boton v7-boton-peq${claseBoton}`} href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${visible(p.final.boton)}`}>
           <span className="v7-solo-ancho">{visible(p.final.boton)}</span><span className="v7-solo-movil"><IconoCanal tg={tg} /></span>
         </a>
+        {p.lang === 'ar' && <MenuAr />}
       </header>}
 
       <main>
@@ -253,7 +257,7 @@ export default function Otono({ id }: { id: OtonoId }) {
         </>
       ) : en ? (
         <PieEn p={PAGINAS.en} creditos={[{ foto: lugar, autor: credito.autor, licencia: credito.licencia, url: credito.url }]} idiomas={familia.filter((x) => x !== p).map((x) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_LANG[x.lang] }))} />
-      ) : <footer className="v7-pie">
+      ) : p.lang === 'ar' ? <PieTony lang="ar" /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
           <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}</div>
           <nav>

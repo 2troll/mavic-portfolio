@@ -13,6 +13,9 @@ import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, CREDITOS, PAGINAS, enlaceGuia } from './contenido'
 import { CREDITOS_ITIN } from './creditosItin'
+import { Mundo } from './Mundo'
+import { MenuAr } from './MenuAr'
+import { PieTony } from './PieTony'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { CabeceraEn } from './CabeceraEn'
@@ -107,14 +110,15 @@ export default function Itinerarios({ id }: { id: ItinPaginaId }) {
         <nav className="v7-anclas">
           <Link to={pg.ciudad}>{flecha === '→' ? '←' : '→'} {et.volver}</Link>
         </nav>
-        <nav className="v7-idiomas" aria-label="Language">
+        {lang === 'ar' && guia === 'tony' ? <Mundo lang="ar" otras={hermanas.filter((k) => k !== id).map((k) => ({ lang: PAGINAS_ITIN[k].lang, ruta: PAGINAS_ITIN[k].ruta, texto: PAGINAS_ITIN[k].etiqueta }))} /> : <nav className="v7-idiomas" aria-label="Language">
           {hermanas.map((k) => (
             <Link key={k} to={PAGINAS_ITIN[k].ruta} lang={PAGINAS_ITIN[k].lang} aria-current={k === id ? 'page' : undefined}>{PAGINAS_ITIN[k].etiqueta}</Link>
           ))}
-        </nav>
+        </nav>}
         <a className="v7-boton v7-boton-peq" href={wa('')} target="_blank" rel="noopener noreferrer" aria-label={`${g} — WhatsApp`}>
           <span className="v7-solo-ancho">{tg ? 'Telegram' : 'WhatsApp'}</span><span className="v7-solo-movil"><IconoCanal tg={tg} /></span>
         </a>
+        {lang === 'ar' && guia === 'tony' && <MenuAr />}
       </header>}
 
       <main>
@@ -190,7 +194,7 @@ export default function Itinerarios({ id }: { id: ItinPaginaId }) {
 
       <FranjaVentajas lang={lang} />
 
-      {lang === 'es' ? <PieEs p={PAGINAS.es} creditos={CREDITOS_ITIN} idiomas={hermanas.filter((k) => k !== id).map((k) => ({ lang: PAGINAS_ITIN[k].lang, ruta: PAGINAS_ITIN[k].ruta, texto: PAGINAS_ITIN[k].etiqueta }))} /> : lang === 'en' && guia === 'tony' ? <PieEn p={PAGINAS.en} creditos={CREDITOS_ITIN} idiomas={hermanas.filter((k) => k !== id).map((k) => ({ lang: PAGINAS_ITIN[k].lang, ruta: PAGINAS_ITIN[k].ruta, texto: PAGINAS_ITIN[k].etiqueta }))} /> : <footer className="v7-pie">
+      {lang === 'es' ? <PieEs p={PAGINAS.es} creditos={CREDITOS_ITIN} idiomas={hermanas.filter((k) => k !== id).map((k) => ({ lang: PAGINAS_ITIN[k].lang, ruta: PAGINAS_ITIN[k].ruta, texto: PAGINAS_ITIN[k].etiqueta }))} /> : lang === 'en' && guia === 'tony' ? <PieEn p={PAGINAS.en} creditos={CREDITOS_ITIN} idiomas={hermanas.filter((k) => k !== id).map((k) => ({ lang: PAGINAS_ITIN[k].lang, ruta: PAGINAS_ITIN[k].ruta, texto: PAGINAS_ITIN[k].etiqueta }))} /> : lang === 'ar' && guia === 'tony' ? <PieTony lang="ar" /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
           <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{guia !== 'larion' && SEDE[lang] && <p>{SEDE[lang]}</p>}</div>
           <nav>

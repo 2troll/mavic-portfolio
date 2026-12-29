@@ -85,7 +85,7 @@ body{margin:0;background:var(--pq-fondo);color:var(--pq-tinta);font:17px/1.6 'TK
 .pq-temas{position:static;flex-direction:row;gap:8px;margin:0 -20px 32px;padding:2px 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pq-temas::-webkit-scrollbar{display:none}
 .pq-temas a{flex:none;padding:0 16px;border:1px solid #c9d0d8;border-radius:10px}.pq-temas small{display:none}}
 ${cssDe('mundo.css')}.pq-cab-ar{background:#fff}.pq-cab-ar>div,.pq-pie-ar>div{width:min(100% - 32px,1120px);margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:64px}
-.pq-cab-ar a,.pq-pie-ar a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.pq-cab-ar a:first-child{margin-inline-end:auto;font-weight:650}
+.pq-cab-ar a,.pq-pie-ar a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.pq-cab-ar>div>a:first-child{margin-inline-end:auto;font-weight:650}
 .pq-pie-ar{background:#fff;padding:20px 0}
 @media (max-width:520px){.pq-wa{width:100%}}
 `

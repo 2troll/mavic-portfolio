@@ -1,0 +1,13 @@
+/* Pie único de Tony (29-12-2026: «arriba solo la dirección y el aviso legal; al final, el nombre
+   grande, Tony Kansai, nada más»). Patrón: component.gallery → Footer; el nombre a lo ancho, como
+   el letrero de cierre que ya llevaban las páginas de precios y destinos. */
+.pie-tk.pie-tk { display: block; box-sizing: border-box; clear: both; width: 100%; max-width: none; margin: 0; padding: 28px 20px calc(20px + env(safe-area-inset-bottom)); border: 0; background: #14202b; color: #f4f1ea; text-align: start; overflow: hidden; }
+.pie-tk .pie-tk-linea { display: flex !important; flex-wrap: wrap !important; align-items: center; justify-content: space-between; gap: 0 28px !important; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0; font: 400 15px/1.5 'TK Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
+.pie-tk .pie-tk-linea span { color: #d5dbe1; }
+.pie-tk .pie-tk-linea a:not(#x) { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: #f4f1ea; font: inherit; font-size: 15px !important; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pie-tk .pie-tk-nombre:not(#x) { display: block; width: 100%; max-width: 1320px; margin: 12px auto 0; padding: 0; border: 0; background: none; color: #f4f1ea; font: 800 15.4vw/1.02 'TK Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: min(15.4vw, 218px) !important; letter-spacing: -.035em; text-align: center; text-decoration: none; text-transform: none; text-shadow: none; white-space: nowrap; }
+.pie-tk a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 860px) {
+  /* Sitio para la barra fija de WhatsApp del móvil. */
+  .pie-tk.pie-tk[data-barra] { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}

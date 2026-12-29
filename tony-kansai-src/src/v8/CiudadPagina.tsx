@@ -16,6 +16,9 @@ import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, enlaceGuia, NOTA_TG } from '../v7/contenido'
 import { PAGINAS } from '../v7/contenido'
+import { Mundo } from '../v7/Mundo'
+import { MenuAr } from '../v7/MenuAr'
+import { PieTony } from '../v7/PieTony'
 import { CabeceraEs } from '../v7/CabeceraEs'
 import { FotoTony } from '../v7/FotoTony'
 import { PieEs } from '../v7/PieEs'
@@ -290,12 +293,13 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
             ? NAV_TONY[prefijo as '/es' | '/en' | '/ar'].map(([ruta, txt]) => <a key={ruta} href={ruta}>{txt}</a>)
             : otras.slice(0, 4).map((o) => <Link key={o} to={`${prefijo}/${o}/`}>{CIUDADES[o].nombre[lang]}</Link>)}
         </nav>
-        <nav className="v7-idiomas" aria-label="Language">
+        {prefijo === '/ar' ? <Mundo lang="ar" otras={idiomasOtros} /> : <nav className="v7-idiomas" aria-label="Language">
           {hermanas.map((h) => <Link key={h} to={`${h}/${c.id}/`} lang={langDe(h)} aria-current={h === prefijo ? 'page' : undefined}>{etiquetaIdioma[h]}</Link>)}
-        </nav>
+        </nav>}
         <a className="v7-boton v7-boton-peq" href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${g} WhatsApp`}>
           <span className="v7-solo-ancho">{tg ? 'Telegram' : 'WhatsApp'}</span><span className="v7-solo-movil"><IconoCanal tg={tg} /></span>
         </a>
+        {prefijo === '/ar' && <MenuAr />}
       </header>}
 
       <main>
@@ -486,23 +490,9 @@ export default function CiudadPagina({ pg }: { pg: PaginaCiudad }) {
           flotante que saltaba encima de los botones va oculta en v8.css (auditoría P8). */}
       <SelloCiudad id={c.id} lang={lang} guia={guia} />
 
-      {/* /en/: el pie inglés común (PieEn) no lleva créditos; los de las fotos (CC BY)
-          y los idiomas hermanos se quedan aquí encima para no perder atribución ni enlaces. */}
-      {prefijo === '/en' && (
-        <div className="v7-seccion cv-creditos-en">
-          <nav aria-label="Language">{idiomasOtros.map((i) => <Link key={i.ruta} to={i.ruta} lang={i.lang}>{i.texto}</Link>)}</nav>
-          <details className="v7-creditos">
-            <summary>{PIE.en.creditos}</summary>
-            <ul lang="en" dir="ltr">
-              {c.zonas.map((z) => CREDITOS[z.id] && <li key={z.id}>{z.nombre.en}: <a href={CREDITOS[z.id].url} target="_blank" rel="noopener noreferrer">{CREDITOS[z.id].autor}</a>, {CREDITOS[z.id].licencia}</li>)}
-              <li>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0); typhoons: <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener noreferrer">Japan Meteorological Agency</a></li>
-            </ul>
-          </details>
-        </div>
-      )}
-      {prefijo === '/es' ? <PieEs p={PAGINAS.es} creditos={[...c.zonas.flatMap((z) => CREDITOS[z.id] ? [{ foto: z.nombre.es, ...CREDITOS[z.id] }] : []), { foto: 'Tiempo', autor: 'Open-Meteo', licencia: 'CC BY 4.0', url: 'https://open-meteo.com/' }, { foto: 'Tifones', autor: 'Agencia Meteorológica de Japón', url: 'https://www.jma.go.jp/bosai/map.html#contents=typhoon' }]} idiomas={idiomasOtros} /> : prefijo === '/en' ? <PieEn p={PAGINAS.en} /> : <footer className="v7-pie">
+      {prefijo === '/es' ? <PieEs p={PAGINAS.es} creditos={[...c.zonas.flatMap((z) => CREDITOS[z.id] ? [{ foto: z.nombre.es, ...CREDITOS[z.id] }] : []), { foto: 'Tiempo', autor: 'Open-Meteo', licencia: 'CC BY 4.0', url: 'https://open-meteo.com/' }, { foto: 'Tifones', autor: 'Agencia Meteorológica de Japón', url: 'https://www.jma.go.jp/bosai/map.html#contents=typhoon' }]} idiomas={idiomasOtros} /> : prefijo === '/en' ? <PieEn p={PAGINAS.en} /> : prefijo === '/ar' ? <PieTony lang="ar" /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong>Tony Kansai Guide</strong>{prefijo === '/ar' && <FotoTony l="ar" clase="v7-pie-foto" lado={64} />}<p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
           <nav>
             <Link to={`${prefijo}/`}>{et.volver}</Link>
             <Link to={`/legal/?lang=${lang}`}>{(PIE[lang] ?? PIE.en).legal}</Link>

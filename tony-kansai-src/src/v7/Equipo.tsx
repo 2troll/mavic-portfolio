@@ -31,6 +31,9 @@ export function Equipo() {
   const { lang: elegido } = useLanguage()
   // La portada solo redirige; el panel no es una página pública.
   if (pathname === '/' || pathname.startsWith('/admin')) return null
+  // 29-12-2026: en es/en/ar los guías van en el menú y el pie se queda en lo mínimo. Las páginas de
+  // reseña de otros guías no llevan menú, así que conservan la franja.
+  if (/^\/(es|en|ar)\//.test(pathname) && !/\/(review|taqyim)\/?$/.test(pathname)) return null
   const { lang } = dePagina(pathname, elegido)
   // «Estás aquí» solo en la página exacta del guía (antes salía en todas las suyas).
   const aqui = pathname.replace(/\/?$/, '/')

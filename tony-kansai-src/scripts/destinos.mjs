@@ -76,84 +76,16 @@ html body .mu-lista a span{opacity:.75}
 html body .mu-contacto a{border:3px solid #171513}
 /* Créditos: fondo de plomo negro bajo una tira de vidriera; papel en el color de cada cristal y nombres en crema.
    Orden: secciones de la web, lo principal, el equipo, la marca como título de cierre y, debajo, la letra pequeña. */
-html body footer.creditos{position:relative;display:flex!important;flex-direction:column;align-items:center;margin:0!important;padding:104px 20px 64px!important;background:#171513!important;color:#f4efe6!important;border:0!important;box-shadow:none!important}
-html body footer.creditos::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-bottom:4px solid #171513;background:repeating-linear-gradient(90deg,#ffe7c9 0 70px,#171513 70px 74px,#dbe5ea 74px 118px,#171513 118px 122px,#d6e6ff 122px 196px,#171513 196px 200px,#e9dcff 200px 250px,#171513 250px 254px)}
-html body footer.creditos :is(.pie-es-in,.pie-en-in,.mn-pie){display:contents!important}
-html body footer.creditos>*,html body footer.creditos :is(.pie-es-in,.pie-en-in,.mn-pie)>*{width:100%;max-width:680px!important;margin-inline:auto!important;padding-inline:0!important;background:none!important;border:0!important;box-shadow:none!important}
-html body footer.creditos :is(.pie-es-cols,.pie-en-cols,.mn-cols){order:1}
-html body footer.creditos :is(.pie-es-primeros,.pie-en-primeros){order:2;margin-top:52px!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 22px}
-html body footer.creditos .eq{order:3;margin-top:64px!important}
-html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza){order:4;margin-top:96px!important}
-html body footer.creditos :is(.pie-es-base,.pie-en-base,.mn-fin){order:5;margin-top:40px!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;padding-top:28px!important;border-top:1px solid rgba(244,239,230,.18)!important}
 /* Papel (títulos): Bungee pequeño, cada uno de un color de cristal. */
-html body footer.creditos :is(summary,h2,h3,h4){font:400 13px/1.4 Bungee,sans-serif!important;letter-spacing:.24em!important;color:#ffe7c9!important;opacity:1!important;margin:56px auto 14px!important;text-decoration:none!important}
-html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+2)>summary{color:#dbe5ea!important}
-html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+3)>summary{color:#d6e6ff!important}
-html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):nth-of-type(4n+4)>summary{color:#e9dcff!important}
-html body footer.creditos :is(.pie-es-col,.pie-en-col,.mn-col):first-of-type>summary,html body footer.creditos .mn-intro+.mn-col>summary{margin-top:0!important}
-html[dir=rtl] body footer.creditos :is(summary,h2,h3,h4){font:700 15px/1.5 'IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important}
 /* Todo centrado, sin las rayas ni flechas de los desplegables del pie (están abiertos). */
-html body footer.creditos :is(.mn-cols,.mn-col,.mn-col ul,.mn-intro,.eq,.eq-kap,.eq-guias,.eq-guias ul){text-align:center!important;border:0!important;justify-content:center}
-html body footer.creditos :is(.mn-col,.eq-guias)>summary{display:block!important;text-align:center!important;padding:0!important;min-height:0!important;border:0!important;background:none!important}
-html body footer.creditos :is(.mn-col,.eq-guias)>summary::after,html body footer.creditos :is(.mn-col,.eq-guias)>summary::before{display:none!important;content:none!important}
-html body footer.creditos .mn-intro{margin-bottom:56px!important}
-html body footer.creditos :is(.pie-es-col,.pie-en-col,.pie-es-mas,.pie-en-mas){border:0!important;box-shadow:none!important}
-html body footer.creditos :is(.pie-es-primeros,.pie-en-primeros) a{font-family:'Bricolage Grotesque',sans-serif!important;font-weight:600!important}
-html body footer.creditos .eq-guias>summary{margin-top:0!important}
 /* «Ver todo» ya está abierto: su rótulo sobra en mitad de la lista. */
-html body footer.creditos :is(.pie-es-mas,.pie-en-mas)>summary{display:none!important}
 /* Nombres: grandes y en crema. */
-html body footer.creditos a{color:#f4efe6!important;font-size:clamp(17px,1.7vw,21px)!important;line-height:1.5!important;padding:6px 8px!important;min-height:44px;display:inline-flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;text-align:center}
-html body footer.creditos a:hover{text-decoration:underline!important;text-decoration-color:#e7a3b5!important;text-underline-offset:5px}
-html body footer.creditos a:focus-visible{outline:3px solid #ffe7c9!important;outline-offset:2px;border-radius:8px}
-html body footer.creditos li{padding:0!important}
-html body footer.creditos :is(.pie-es-nuevo,.pie-en-nuevo){background:none!important;border:1.5px solid #dbe5ea;color:#dbe5ea!important;border-radius:999px;padding:1px 8px;font-size:11px!important;letter-spacing:.08em}
-html body footer.creditos p{color:#ddd5c8!important;font-size:15px!important}
-html body footer.creditos .mn-intro p{font-size:17px!important;line-height:1.7!important;max-width:520px}
-html body footer.creditos .mn-col p{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 6px}
 /* El equipo: el nombre del guía arriba en pequeño (como el papel) y su página debajo en grande. */
-html body footer.creditos .eq{color:#f4efe6}
-html body footer.creditos .eq-kap{display:flex!important;flex-direction:column;align-items:center;max-width:680px!important}
-html body footer.creditos .eq-marca{color:#ddd5c8!important;font-size:15px!important;order:1}
-html body footer.creditos .eq-marca strong{color:#f4efe6}
-html body footer.creditos .eq-guias{order:0;width:100%}
-html body footer.creditos .eq-guias>summary::after{display:none}
-html body footer.creditos .eq-guias ul{display:block!important;padding:0!important}
-html body footer.creditos .eq-guias li{display:flex!important;flex-direction:column-reverse;align-items:center;margin:0 0 18px!important;border:0!important;text-align:center}
-html body footer.creditos .eq-quien{font:400 11px/1.3 Bungee,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d6e6ff;margin-top:8px}
-html body footer.creditos .eq-guias li:nth-child(4n+1) .eq-quien{color:#ffe7c9}html body footer.creditos .eq-guias li:nth-child(4n+2) .eq-quien{color:#dbe5ea}html body footer.creditos .eq-guias li:nth-child(4n+4) .eq-quien{color:#e9dcff}
-html body footer.creditos .eq-guias a{min-height:40px}
-html body footer.creditos .eq-guias a[aria-current=page]{color:#ffe7c9!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
-html[dir=rtl] body footer.creditos .eq-quien{font:600 13px/1.3 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 /* Título de cierre: la marca grande en Bungee, con el lema y el contacto debajo. */
-html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza){display:flex!important;flex-direction:column;align-items:center;gap:6px}
-html body footer.creditos :is(.pie-es-cabeza,.pie-en-cabeza)>*{flex:none!important}
-html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-sakura{display:none!important}
-html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-texto{font:400 clamp(30px,6vw,60px)/1.05 Bungee,sans-serif!important;color:#f4efe6!important;letter-spacing:.01em!important;text-transform:uppercase;white-space:normal!important;display:inline-block!important;border:0!important;padding:0!important;background:linear-gradient(90deg,#ffe7c9,#dbe5ea 35%,#d6e6ff 65%,#e9dcff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
-html body footer.creditos :is(.pie-es-marca,.pie-en-marca) .v7-logo-guia{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;display:inline!important}
-html body footer.creditos :is(.pie-es-lema,.pie-en-lema){font-size:16px!important;color:#ddd5c8!important;margin:4px auto 10px!important}
 /* 29-12-2026: pie corto también aquí; las ramas, en un solo desplegable cerrado. */
-html body footer.creditos.creditos :is(.pie-es-todo,.pie-en-todo){order:1;width:100%;margin:0 auto!important;text-align:center}
-html body footer.creditos.creditos :is(.pie-es-todo,.pie-en-todo)>summary{justify-content:center;margin:0 auto!important}
-html body footer.creditos.creditos{padding:44px 20px 28px!important}
-html body footer.creditos.creditos :is(.pie-es-cabeza,.pie-en-cabeza,.mn-pie>:first-child){margin-top:20px!important}
-html body footer.creditos.creditos :is(.pie-es-primeros,.pie-en-primeros,.pie-es-base,.pie-en-base,.eq){margin-top:12px!important}
-html body footer.creditos :is(.pie-es-contacto,.pie-en-contacto){display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 18px}
-html body footer.creditos :is(.pie-es-contacto,.pie-en-contacto) a{font-weight:600}
 /* Árabe: no tiene marca propia en el pie; la línea de la marca del equipo cierra en grande. */
-html body footer.creditos .mn-pie .eq-marca{order:2;margin-top:72px!important;font-size:16px!important;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-html body footer.creditos .mn-pie .eq-marca strong{font:700 clamp(28px,6vw,52px)/1.1 'IBM Plex Sans Arabic',sans-serif;color:#ffe7c9}
 /* Letra pequeña. */
-html body footer.creditos :is(.pie-es-idiomas,.pie-en-idiomas,.pie-es-legal,.pie-en-legal){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;color:#ddd5c8}
-html body footer.creditos :is(.pie-es-legal,.pie-en-legal) a{font-size:15px!important;color:#ddd5c8!important}
-html body footer.creditos :is(.pie-es-extra,.pie-en-extra,.pie-es-copy,.pie-en-copy),html body footer.creditos .mn-fin>span{display:block;font-size:14px;color:#c9c1b3;text-align:center;margin-inline:auto!important}
 /* Créditos de las fotos: plegados, pero se pueden abrir con clic o teclado. */
-html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos)>summary{pointer-events:auto!important;cursor:pointer!important;display:inline-flex!important;align-items:center;min-height:44px;margin:18px auto 6px!important;padding:0 16px!important;font-size:12px!important;color:#ddd5c8!important;border:1.5px solid rgba(244,239,230,.3);border-radius:999px}
-html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos)>summary:hover{border-color:#ffe7c9;color:#ffe7c9!important}
-html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos) ul{list-style:none!important;padding:0!important;margin-top:10px!important;font-size:14px;line-height:1.6;color:#c9c1b3}
-html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos) li{padding:3px 0!important}
-html body footer.creditos :is(.pie-es-creditos,.pie-en-creditos) a{display:inline!important;min-height:0;padding:0!important;font-size:14px!important;color:#ffe7c9!important;text-decoration:underline!important}
-@media (max-width:719px){html body footer.creditos{padding:88px 16px 56px!important}html body footer.creditos :is(summary,h2,h3,h4){margin-top:44px!important}}
 html body ol.tf{border-top:0}
 html body .tf-f{margin-bottom:14px}
 .kap.estrecho{max-width:1120px}.kap.estrecho>*{max-width:780px}

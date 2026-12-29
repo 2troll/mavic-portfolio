@@ -32,6 +32,8 @@ import { foto } from './foto'
 import { VisorPortada } from './VisorPortada'
 import { CREDITOS_SONIDO } from './sonido'
 import { Logo } from './Logo'
+import { MenuAr, EquipoAr } from './MenuAr'
+import { PieTony } from './PieTony'
 import { CabeceraEs } from './CabeceraEs'
 import { CabeceraEn } from './CabeceraEn'
 import { ResenasUna } from './ResenasUna'
@@ -49,7 +51,6 @@ import { IconoCanal } from './IconoWa'
 import './figuras.css'
 // Lo que les falta a las piezas de la portada troncal (después de la hoja de estilo general).
 import './portada.css'
-import './pie-es.css'
 import { PortadaTony, MasPortada } from './PortadaTony'
 import { useAparicion } from './aparicion'
 import { HistoriaManga } from '../v8/HistoriaManga'
@@ -353,7 +354,7 @@ const ATAJOS_TRONCAL: Record<string, [string, string, string]> = {
   es: ['Experiencias', 'Precio', 'Reseñas'], en: ['Experiences', 'Price', 'Reviews'], ar: ['التجارب', 'السعر', 'التقييمات'],
 }
 
-function Cabecera({ p, troncal }: { p: Pagina; troncal: boolean }) {
+function Cabecera({ p, troncal, menu }: { p: Pagina; troncal: boolean; menu?: React.ReactNode }) {
   const activa = useSeccionActiva(troncal ? ['experiencias', 'precios', 'resenas', 'contacto'] : ['zona', 'ciudades', 'rutas', 'como', 'precios', 'contacto'])
   const bajo = useBajo(troncal)
   const g = GUIAS[p.guia]
@@ -390,6 +391,7 @@ function Cabecera({ p, troncal }: { p: Pagina; troncal: boolean }) {
       {g.tg && <a className="v7-boton v7-boton-peq v7-boton-wa" href={waLarion(msg)} target="_blank" rel="noopener noreferrer" aria-label={`${p.nav.contacto} — WhatsApp`}>
         <IconoCanal tg={false} /> <span className="v7-solo-ancho">WhatsApp</span>
       </a>}
+      {menu && <MenuAr>{menu}</MenuAr>}
     </header>
   )
 }
@@ -767,11 +769,6 @@ function TablaTemporadas({ lang, titulo = true }: { lang: string; titulo?: boole
 
 
 /** Pie árabe corto: las ramas, dentro de un solo desplegable (como PieEs/PieEn). En ruso, a la vista. */
-function PieRamas({ ar, children }: { ar: boolean; children: React.ReactNode }) {
-  if (!ar) return <>{children}</>
-  return <details className="v7-pie-todo"><summary>كل الصفحات</summary><div>{children}</div></details>
-}
-
 /** Textos del formulario de toques. El país no se pregunta: lo dice el prefijo del WhatsApp. */
 const TXT_FORM: Record<string, { dia: string; elige: string; cuantos: string; gusta: string; opcional: string; local: string; cambia: string; cuanto: string; grupo: string; alDia: string; aMedida: string }> = {
   es: { dia: '¿Qué día?', elige: 'Elige el día', cuantos: '¿Cuántos sois?', gusta: '¿Qué os apetece?', opcional: 'opcional', local: 'es-ES', cambia: 'Cambiar', cuanto: '¿Medio día o día completo?', grupo: 'por grupo, no por persona', alDia: 'cada día, por grupo', aMedida: 'Para este viaje te damos el precio cerrado por WhatsApp.' },
@@ -1377,6 +1374,120 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
     </div>
   )
   const masPortada = troncal && <MasPortada p={p} musulmanes={MUSULMANES[p.lang]} plegados={(enlaces) => <MasEs p={p} enlaces={enlaces} />} />
+  // Las ramas de enlaces: en árabe van en el menú ☰; en los demás idiomas, en su pie.
+  const ramas = (
+        <>
+          {p.lang === 'ar' && contactoPie}
+          {masPortada}
+          {/* Columnas cortas con título (patrón de nawatravel.ae): en el móvil son
+              acordeones cerrados (PieColumna los cierra tras montar); el HTML las
+              trae abiertas, así Google y las IAs leen todos los enlaces. */}
+          {/* Las páginas de respuesta no salían enlazadas desde ningún sitio (solo el
+              sitemap): Google y las IAs dan menos peso a una página huérfana. */}
+          {p.guia === 'tony' && RESPUESTAS_PROPIAS.some(([, r]) => r.lang === p.lang) && (
+            <PieColumna lang={p.lang} titulo={RESPUESTAS_TITULO[p.lang] ?? 'Guides'}>
+              {RESPUESTAS_PROPIAS.filter(([, r]) => r.lang === p.lang).map(([, r]) => (
+                <Link key={r.ruta} to={r.ruta}>{r.titulo}</Link>
+              ))}
+            </PieColumna>
+          )}
+          {/* Destinos (troncal): las ciudades que antes enseñaba el mosaico de la
+              portada, las rutas fuera de Kansai, la montaña, las temporadas y la guía
+              práctica. Así cada URL del JSON-LD ItemList sigue enlazada desde la
+              portada, y ganan enlace /es/rutas/, la sakura y /es/destinos/. */}
+          {troncal && p.destinosTitulo && (
+            <PieColumna lang={p.lang} titulo={p.destinosTitulo}>
+              {CIUDADES_TONY.map((c) => (
+                <Link key={c} to={`${p.ruta}${c}/`}>{CIUDADES[c].nombre[p.lang as Lengua]}</Link>
+              ))}
+              {DESTINOS_EXTRA[p.lang]?.map((d) => (
+                // /es/destinos/ es HTML estático (scripts/destinos.mjs): <a>, no <Link>.
+                d.estatica ? <a key={d.ruta} href={d.ruta}>{d.texto}</a> : <Link key={d.ruta} to={d.ruta}>{d.texto}</Link>
+              ))}
+              {p.mercado.enlaces?.map((e) => <Link key={e.ruta} to={e.ruta}>{e.texto}</Link>)}
+            </PieColumna>
+          )}
+          {/* 21-11-2026 (crítica): «Aviso legal» era la primera columna y llevaba dentro
+              Ventajas, Yuru Camp, TikTok… Ahora lo útil va en «Más» y lo legal, al final. */}
+          <PieColumna lang={p.lang} titulo={MAS_PIE[p.lang] ?? MAS_PIE.en}>
+            {VENTAJAS[p.id] && <Link to={VENTAJAS[p.id].ruta}>{VENTAJAS[p.id].corto}</Link>}
+            {/* La guía halal vive fuera de la web; enlazarla aquí ayuda a que Google la descubra. */}
+            {p.lang === 'ar' && <a href="https://2troll.github.io/yubisashi/dalil/">دليل الحلال في كانساي</a>}
+            {p.id === 'en' && <a href="https://2troll.github.io/yubisashi/panduan/" lang="id">Panduan Halal Kansai</a>}
+            {p.id === 'ar' && <a href="https://2troll.github.io/yubisashi/">تطبيق المحادثة للمطاعم</a>}
+            {/* App de Yuru Camp△ de Tony: enlazarla desde aquí ayuda a que Bing (y ChatGPT) la descubran. */}
+            {p.guia === 'tony' && p.lang === 'es' && <a href="https://2troll.github.io/yurucamp-mapa/guia/">Mapa de Yuru Camp△ (anime)</a>}
+            {p.guia === 'tony' && p.lang === 'en' && <a href="https://2troll.github.io/yurucamp-mapa/guia/en.html">Yuru Camp△ anime map</a>}
+            {/* Sitios virales de TikTok por temporada + Ruta TikTok (HTML estático, scripts/tiktok.mjs). */}
+            {p.guia === 'tony' && (p.lang === 'es' || p.lang === 'en' || p.lang === 'ar') && (
+              <a href={p.lang === 'es' ? '/tiktok/' : `/tiktok/${p.lang}/`}>
+                {p.lang === 'ar' ? 'يابان تيك توك · سعر خاص' : p.lang === 'es' ? 'Japón de TikTok · precio especial' : 'TikTok Japan · special price'}
+              </a>
+            )}
+            {/* Herramientas gratis (HTML estático, scripts/herramientas*.mjs). */}
+            {p.guia === 'tony' && esLenguaKit(p.lang) && (
+              <a href={HERRAMIENTAS[p.lang].hub}>
+                {p.lang === 'ar' ? 'أدوات مجانية للسفر في كانساي' : p.lang === 'es' ? 'Herramientas gratis para Kansai' : 'Free Kansai travel tools'}
+              </a>
+            )}
+            {/* Calculadora «¿te compensa un guía privado?» (HTML estático, scripts/calculadora.mjs). */}
+            {p.guia === 'tony' && (p.lang === 'es' || p.lang === 'en' || p.lang === 'ar') && (
+              <a href={p.lang === 'es' ? '/es/calculadora-guia/' : `/${p.lang}/private-guide-calculator/`}>
+                {p.lang === 'ar' ? 'هل يستحق المرشد الخاص؟ حاسبة' : p.lang === 'es' ? '¿Te compensa un guía? Calculadora' : 'Is a private guide worth it? Calculator'}
+              </a>
+            )}
+            {/* Perfil de leyendas de Tony (HTML estático, scripts/leyendas.mjs). */}
+            {p.guia === 'tony' && (p.lang === 'es' || p.lang === 'en' || p.lang === 'ar') && (
+              <a href={p.lang === 'es' ? '/es/leyendas/' : p.lang === 'en' ? '/en/legends/' : '/ar/asatir/'}>
+                {p.lang === 'ar' ? 'أساطير اليابان وأماكنها المفقودة' : p.lang === 'es' ? 'Leyendas y lugares perdidos de Japón' : 'Legends and lost places of Japan'}
+              </a>
+            )}
+          </PieColumna>
+          <PieColumna lang={p.lang} titulo={p.pie.otrosIdiomas}>
+            {(Object.keys(PAGINAS) as PaginaId[]).filter((k) => k !== p.id).map((k) => (
+              <Link key={k} to={PAGINAS[k].ruta} lang={PAGINAS[k].lang}>
+                {k === 'larion' ? 'English · Larion' : HERMANAS[PAGINAS[k].guia].find((h) => h.id === k)?.etiqueta}
+              </Link>
+            ))}
+            {/* 21-11-2026 (plan-equipo, paso 8): /tr/, /fr/, /private/ y /familias/
+                ya no se repiten aquí: los lleva la franja del equipo, justo debajo. */}
+            <a href={p.lang === 'ar' ? '/partners/?lang=ar' : p.lang === 'es' ? '/partners/' : '/partners/?lang=en'}>
+              {p.lang === 'ar' ? 'للوكالات · Hanma Travel Partners' : p.lang === 'es' ? 'Agencias · Hanma Travel Partners' : 'Agencies · Hanma Travel Partners'}
+            </a>
+            {/* Presupuesto de guía para agencias: formularios de Fillout (plan gratis), uno por idioma. */}
+            {p.guia === 'tony' && (
+              <a
+                href={p.lang === 'ar' ? 'https://forms.fillout.com/t/encVfQCtzEus' : p.lang === 'es' ? 'https://forms.fillout.com/t/3Pq2Nob6Wkus' : 'https://forms.fillout.com/t/shhKbMZeRtus'}
+                target="_blank"
+                rel="noopener"
+              >
+                {p.lang === 'ar' ? 'للوكالات · اطلب عرض سعر' : p.lang === 'es' ? 'Agencias · Pide presupuesto de guía' : 'Agencies · Request a guide quote'}
+              </a>
+            )}
+            {p.guia === 'larion' && <a href="/ru/kndr/" lang="ru">Туры в КНДР · Макс</a>}
+            {p.guia === 'larion' && <a href="/ru/otvety/" lang="ru">Гид на русском: ответы · Ларион</a>}
+            {p.guia === 'larion' && <a href="/ru/larion/" lang="ru">Ларион: родился в Японии</a>}
+            {p.guia === 'larion' && <a href="/ru/gid-v-kansae/" lang="ru">Русский гид в Кансае</a>}
+            {p.guia === 'larion' && <a href="/ru/semejnyj-gid-kioto/" lang="ru">Семейный гид в Киото</a>}
+            {p.guia === 'larion' && <a href="/en/russian-speaking-guide-japan/" lang="en">Russian-speaking guide in Japan</a>}
+          </PieColumna>
+          <PieColumna lang={p.lang} titulo={p.pie.legal}>
+            <Link to={`/legal/?lang=${p.lang}`}>{p.pie.legal}</Link>
+            <Link to={`/privacy/?lang=${p.lang}`}>{p.pie.privacidad}</Link>
+            <Link to={`/terms/?lang=${p.lang}`}>{p.pie.condiciones}</Link>
+            <Link to={`/cookies/?lang=${p.lang}`}>{p.pie.cookies}</Link>
+          </PieColumna>
+          {/* Solo el grupo: cada marca va por separado y únicamente HBH las reúne todas.
+              Un cliente de café vio la marca de guía y se confundió (20-11-2026). */}
+          <PieColumna lang={p.lang} titulo="HBH Group">
+            <a href={`https://hbh.tonykansaiguide.com/${p.lang === 'es' || p.lang === 'ar' ? p.lang + '/' : ''}`}>
+              {p.lang === 'ar' ? 'Tony Kansai Guide شركة من مجموعة HBH' : p.lang === 'es' ? 'Tony Kansai Guide es una empresa de HBH Group' : 'Tony Kansai Guide is a company of HBH Group'}
+            </a>
+          </PieColumna>
+          {p.lang === 'ar' && <EquipoAr />}
+          {p.lang === 'ar' && <p><a href={RUTA_CREDITOS.ar.ruta}>{RUTA_CREDITOS.ar.texto}</a></p>}
+        </>
+  )
   return (
     <div className={`v7 v7-pagina lang-${p.lang}${troncal ? ' v7-troncal v7-simple' : ''}${p.guia === 'larion' ? ' v7-larion' : ''}`} lang={p.lang} dir={p.dir}>
       <Helmet>
@@ -1415,9 +1526,9 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
 
       <a className="v7-saltar" href="#contacto">{p.nav.contacto}</a>
       {/* Español: la cabecera común de todas las páginas (marca + ☰). EN/AR, la suya. */}
-      {esEs ? <CabeceraEs activo="inicio" sobreFoto />
-        : enEn ? <CabeceraEn activo="inicio" sobreFoto />
-        : <Cabecera p={p} troncal={troncal} />}
+      {esEs ? <CabeceraEs activo="inicio" sobreFoto mas={masPortada} />
+        : enEn ? <CabeceraEn activo="inicio" sobreFoto mas={masPortada} />
+        : <Cabecera p={p} troncal={troncal} menu={p.lang === 'ar' ? ramas : undefined} />}
 
       <main ref={principal}>
         {troncal ? (
@@ -1697,127 +1808,17 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
       {!troncal && <FranjaVentajas lang={p.lang} />}
 
       {/* Portada española: pie limpio de un solo índice (PieEs). */}
-      {esEs ? <PieEs p={p} mas={masPortada} /> : enEn ? <PieEn p={p} mas={masPortada} /> : (
+      {esEs ? <PieEs p={p} barra /> : enEn ? <PieEn p={p} barra /> : p.lang === 'ar' ? <PieTony lang="ar" barra /> : (
       <footer className="v7-pie">
         <div className="v7-pie-fila">
           <div>
             <strong><Logo /></strong>
-            {p.lang !== 'ar' && contactoPie}
+            {contactoPie}
             {p.guia === 'tony' && SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}
           </div>
-          <PieRamas ar={p.lang === 'ar'}>
-          {p.lang === 'ar' && contactoPie}
-          {masPortada}
-          {/* Columnas cortas con título (patrón de nawatravel.ae): en el móvil son
-              acordeones cerrados (PieColumna los cierra tras montar); el HTML las
-              trae abiertas, así Google y las IAs leen todos los enlaces. */}
-          {/* Las páginas de respuesta no salían enlazadas desde ningún sitio (solo el
-              sitemap): Google y las IAs dan menos peso a una página huérfana. */}
-          {p.guia === 'tony' && RESPUESTAS_PROPIAS.some(([, r]) => r.lang === p.lang) && (
-            <PieColumna lang={p.lang} titulo={RESPUESTAS_TITULO[p.lang] ?? 'Guides'}>
-              {RESPUESTAS_PROPIAS.filter(([, r]) => r.lang === p.lang).map(([, r]) => (
-                <Link key={r.ruta} to={r.ruta}>{r.titulo}</Link>
-              ))}
-            </PieColumna>
-          )}
-          {/* Destinos (troncal): las ciudades que antes enseñaba el mosaico de la
-              portada, las rutas fuera de Kansai, la montaña, las temporadas y la guía
-              práctica. Así cada URL del JSON-LD ItemList sigue enlazada desde la
-              portada, y ganan enlace /es/rutas/, la sakura y /es/destinos/. */}
-          {troncal && p.destinosTitulo && (
-            <PieColumna lang={p.lang} titulo={p.destinosTitulo}>
-              {CIUDADES_TONY.map((c) => (
-                <Link key={c} to={`${p.ruta}${c}/`}>{CIUDADES[c].nombre[p.lang as Lengua]}</Link>
-              ))}
-              {DESTINOS_EXTRA[p.lang]?.map((d) => (
-                // /es/destinos/ es HTML estático (scripts/destinos.mjs): <a>, no <Link>.
-                d.estatica ? <a key={d.ruta} href={d.ruta}>{d.texto}</a> : <Link key={d.ruta} to={d.ruta}>{d.texto}</Link>
-              ))}
-              {p.mercado.enlaces?.map((e) => <Link key={e.ruta} to={e.ruta}>{e.texto}</Link>)}
-            </PieColumna>
-          )}
-          {/* 21-11-2026 (crítica): «Aviso legal» era la primera columna y llevaba dentro
-              Ventajas, Yuru Camp, TikTok… Ahora lo útil va en «Más» y lo legal, al final. */}
-          <PieColumna lang={p.lang} titulo={MAS_PIE[p.lang] ?? MAS_PIE.en}>
-            {VENTAJAS[p.id] && <Link to={VENTAJAS[p.id].ruta}>{VENTAJAS[p.id].corto}</Link>}
-            {/* La guía halal vive fuera de la web; enlazarla aquí ayuda a que Google la descubra. */}
-            {p.lang === 'ar' && <a href="https://2troll.github.io/yubisashi/dalil/">دليل الحلال في كانساي</a>}
-            {p.id === 'en' && <a href="https://2troll.github.io/yubisashi/panduan/" lang="id">Panduan Halal Kansai</a>}
-            {p.id === 'ar' && <a href="https://2troll.github.io/yubisashi/">تطبيق المحادثة للمطاعم</a>}
-            {/* App de Yuru Camp△ de Tony: enlazarla desde aquí ayuda a que Bing (y ChatGPT) la descubran. */}
-            {p.guia === 'tony' && p.lang === 'es' && <a href="https://2troll.github.io/yurucamp-mapa/guia/">Mapa de Yuru Camp△ (anime)</a>}
-            {p.guia === 'tony' && p.lang === 'en' && <a href="https://2troll.github.io/yurucamp-mapa/guia/en.html">Yuru Camp△ anime map</a>}
-            {/* Sitios virales de TikTok por temporada + Ruta TikTok (HTML estático, scripts/tiktok.mjs). */}
-            {p.guia === 'tony' && (p.lang === 'es' || p.lang === 'en' || p.lang === 'ar') && (
-              <a href={p.lang === 'es' ? '/tiktok/' : `/tiktok/${p.lang}/`}>
-                {p.lang === 'ar' ? 'يابان تيك توك · سعر خاص' : p.lang === 'es' ? 'Japón de TikTok · precio especial' : 'TikTok Japan · special price'}
-              </a>
-            )}
-            {/* Herramientas gratis (HTML estático, scripts/herramientas*.mjs). */}
-            {p.guia === 'tony' && esLenguaKit(p.lang) && (
-              <a href={HERRAMIENTAS[p.lang].hub}>
-                {p.lang === 'ar' ? 'أدوات مجانية للسفر في كانساي' : p.lang === 'es' ? 'Herramientas gratis para Kansai' : 'Free Kansai travel tools'}
-              </a>
-            )}
-            {/* Calculadora «¿te compensa un guía privado?» (HTML estático, scripts/calculadora.mjs). */}
-            {p.guia === 'tony' && (p.lang === 'es' || p.lang === 'en' || p.lang === 'ar') && (
-              <a href={p.lang === 'es' ? '/es/calculadora-guia/' : `/${p.lang}/private-guide-calculator/`}>
-                {p.lang === 'ar' ? 'هل يستحق المرشد الخاص؟ حاسبة' : p.lang === 'es' ? '¿Te compensa un guía? Calculadora' : 'Is a private guide worth it? Calculator'}
-              </a>
-            )}
-            {/* Perfil de leyendas de Tony (HTML estático, scripts/leyendas.mjs). */}
-            {p.guia === 'tony' && (p.lang === 'es' || p.lang === 'en' || p.lang === 'ar') && (
-              <a href={p.lang === 'es' ? '/es/leyendas/' : p.lang === 'en' ? '/en/legends/' : '/ar/asatir/'}>
-                {p.lang === 'ar' ? 'أساطير اليابان وأماكنها المفقودة' : p.lang === 'es' ? 'Leyendas y lugares perdidos de Japón' : 'Legends and lost places of Japan'}
-              </a>
-            )}
-          </PieColumna>
-          <PieColumna lang={p.lang} titulo={p.pie.otrosIdiomas}>
-            {(Object.keys(PAGINAS) as PaginaId[]).filter((k) => k !== p.id).map((k) => (
-              <Link key={k} to={PAGINAS[k].ruta} lang={PAGINAS[k].lang}>
-                {k === 'larion' ? 'English · Larion' : HERMANAS[PAGINAS[k].guia].find((h) => h.id === k)?.etiqueta}
-              </Link>
-            ))}
-            {/* 21-11-2026 (plan-equipo, paso 8): /tr/, /fr/, /private/ y /familias/
-                ya no se repiten aquí: los lleva la franja del equipo, justo debajo. */}
-            <a href={p.lang === 'ar' ? '/partners/?lang=ar' : p.lang === 'es' ? '/partners/' : '/partners/?lang=en'}>
-              {p.lang === 'ar' ? 'للوكالات · Hanma Travel Partners' : p.lang === 'es' ? 'Agencias · Hanma Travel Partners' : 'Agencies · Hanma Travel Partners'}
-            </a>
-            {/* Presupuesto de guía para agencias: formularios de Fillout (plan gratis), uno por idioma. */}
-            {p.guia === 'tony' && (
-              <a
-                href={p.lang === 'ar' ? 'https://forms.fillout.com/t/encVfQCtzEus' : p.lang === 'es' ? 'https://forms.fillout.com/t/3Pq2Nob6Wkus' : 'https://forms.fillout.com/t/shhKbMZeRtus'}
-                target="_blank"
-                rel="noopener"
-              >
-                {p.lang === 'ar' ? 'للوكالات · اطلب عرض سعر' : p.lang === 'es' ? 'Agencias · Pide presupuesto de guía' : 'Agencies · Request a guide quote'}
-              </a>
-            )}
-            {p.guia === 'larion' && <a href="/ru/kndr/" lang="ru">Туры в КНДР · Макс</a>}
-            {p.guia === 'larion' && <a href="/ru/otvety/" lang="ru">Гид на русском: ответы · Ларион</a>}
-            {p.guia === 'larion' && <a href="/ru/larion/" lang="ru">Ларион: родился в Японии</a>}
-            {p.guia === 'larion' && <a href="/ru/gid-v-kansae/" lang="ru">Русский гид в Кансае</a>}
-            {p.guia === 'larion' && <a href="/ru/semejnyj-gid-kioto/" lang="ru">Семейный гид в Киото</a>}
-            {p.guia === 'larion' && <a href="/en/russian-speaking-guide-japan/" lang="en">Russian-speaking guide in Japan</a>}
-          </PieColumna>
-          <PieColumna lang={p.lang} titulo={p.pie.legal}>
-            <Link to={`/legal/?lang=${p.lang}`}>{p.pie.legal}</Link>
-            <Link to={`/privacy/?lang=${p.lang}`}>{p.pie.privacidad}</Link>
-            <Link to={`/terms/?lang=${p.lang}`}>{p.pie.condiciones}</Link>
-            <Link to={`/cookies/?lang=${p.lang}`}>{p.pie.cookies}</Link>
-          </PieColumna>
-          {/* Solo el grupo: cada marca va por separado y únicamente HBH las reúne todas.
-              Un cliente de café vio la marca de guía y se confundió (20-11-2026). */}
-          <PieColumna lang={p.lang} titulo="HBH Group">
-            <a href={`https://hbh.tonykansaiguide.com/${p.lang === 'es' || p.lang === 'ar' ? p.lang + '/' : ''}`}>
-              {p.lang === 'ar' ? 'Tony Kansai Guide شركة من مجموعة HBH' : p.lang === 'es' ? 'Tony Kansai Guide es una empresa de HBH Group' : 'Tony Kansai Guide is a company of HBH Group'}
-            </a>
-          </PieColumna>
-          {p.lang === 'ar' && <p><a href={RUTA_CREDITOS.ar.ruta}>{RUTA_CREDITOS.ar.texto}</a></p>}
-          </PieRamas>
-          {p.lang === 'ar' && <Link className="v7-pie-aviso" to="/legal/?lang=ar">{p.pie.legal}</Link>}
+          {ramas}
         </div>
-        {p.lang !== 'ar' && <Creditos p={p} />}
+        <Creditos p={p} />
       </footer>
       )}
     </div>

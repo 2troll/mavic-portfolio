@@ -11,6 +11,9 @@ import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../contexts/LanguageContext'
 import { GUIAS, CORREO, PAGAR } from './contenido'
 import { PAGINAS } from './contenido'
+import { Mundo } from './Mundo'
+import { MenuAr } from './MenuAr'
+import { PieTony } from './PieTony'
 import { CabeceraEs } from './CabeceraEs'
 import { PieEs } from './PieEs'
 import { CabeceraEn } from './CabeceraEn'
@@ -114,14 +117,15 @@ export default function PaginaRespuesta({ id }: { id: RespuestaId }) {
       {/* En español e inglés (Tony), la cabecera y el pie comunes (árbol de la web, 25-11-2026). */}
       {p.lang === 'es' ? <CabeceraEs activo={p.ruta} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : p.lang === 'en' ? <CabeceraEn activo={p.ruta} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : <header className="v7-cabecera cristal">
         <Link to={p.inicio} className="v7-marca" aria-label="Tony Kansai Guide"><Logo /></Link>
-        <nav className="v7-idiomas" aria-label="Language">
+        {p.lang === 'ar' ? <Mundo lang="ar" otras={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : <nav className="v7-idiomas" aria-label="Language">
           {hermanas.length > 1
             ? hermanas.map(([k, x]) => <Link key={k} to={x.ruta} lang={x.lang} aria-current={k === id ? 'page' : undefined}>{NOMBRE_IDIOMA[x.lang]}</Link>)
             : <Link to={p.inicio} lang={p.lang}>{NOMBRE_IDIOMA[p.lang]}</Link>}
-        </nav>
+        </nav>}
         <a className="v7-boton v7-boton-peq" href={wa} target="_blank" rel="noopener noreferrer" aria-label={visible(p.final.boton)}>
           <span className="v7-solo-ancho">{visible(p.final.boton)}</span><span className="v7-solo-movil"><IconoWa /></span>
         </a>
+        {p.lang === 'ar' && <MenuAr />}
       </header>}
 
       <main>
@@ -208,7 +212,7 @@ export default function PaginaRespuesta({ id }: { id: RespuestaId }) {
 
       <FranjaVentajas lang={p.lang} />
 
-      {p.lang === 'es' ? <PieEs p={PAGINAS.es} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : p.lang === 'en' ? <PieEn p={PAGINAS.en} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : <footer className="v7-pie">
+      {p.lang === 'es' ? <PieEs p={PAGINAS.es} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : p.lang === 'en' ? <PieEn p={PAGINAS.en} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : p.lang === 'ar' ? <PieTony lang="ar" /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
           <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}</div>
           <nav>

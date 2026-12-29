@@ -53,7 +53,6 @@
 
 /* Envoltorio .v7 claro de la cabecera y el pie comunes dentro de la página oscura. */
 .v7-expedicion .mv-comun { min-height: 0; background: transparent; overflow: visible; }
-.v7-expedicion .mv-comun:has(.pie-es) { background: var(--fondo); color: var(--tinta); }
 .v7-expedicion .mv-comun :is(h1, h2, h3, h4) { font-family: var(--titular, inherit); }
 
 /* Idiomas, seguridad y créditos sobre el pie común. */

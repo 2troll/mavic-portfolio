@@ -62,5 +62,3 @@
 }
 
 /* /en/: idiomas hermanos y créditos de fotos antes del pie inglés común. */
-.cv-creditos-en { display: grid; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
-.cv-creditos-en nav { display: flex; gap: 16px; flex-wrap: wrap; }
