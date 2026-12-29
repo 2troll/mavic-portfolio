@@ -1,13 +1,26 @@
 /* Pie único de Tony (29-12-2026: «arriba solo la dirección y el aviso legal; al final, el nombre
    grande, Tony Kansai, nada más»). Patrón: component.gallery → Footer; el nombre a lo ancho, como
    el letrero de cierre que ya llevaban las páginas de precios y destinos. */
-.pie-tk.pie-tk { display: block; box-sizing: border-box; clear: both; width: 100%; max-width: none; margin: 0; padding: 28px 20px calc(20px + env(safe-area-inset-bottom)); border: 0; background: #14202b; color: #f4f1ea; text-align: start; overflow: hidden; }
+.pie-tk.pie-tk { display: block; box-sizing: border-box; clear: both; width: 100%; max-width: none; margin: 0; padding: 28px 20px calc(20px + env(safe-area-inset-bottom)); border: 0; background: #14202b radial-gradient(120% 90% at 50% 115%, rgba(242, 169, 59, .16), rgba(20, 32, 43, 0) 62%); color: #f4f1ea; text-align: start; overflow: hidden; }
 .pie-tk .pie-tk-linea { display: flex !important; flex-wrap: wrap !important; align-items: center; justify-content: space-between; gap: 0 28px !important; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0; font: 400 15px/1.5 'TK Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
 .pie-tk .pie-tk-linea span { color: #d5dbe1; }
 .pie-tk .pie-tk-linea a:not(#x) { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; color: #f4f1ea; font: inherit; font-size: 15px !important; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .pie-tk .pie-tk-nombre:not(#x) { display: block; width: 100%; max-width: 1320px; margin: 12px auto 0; padding: 0; border: 0; background: none; color: #f4f1ea; font: 800 15.4vw/1.02 'TK Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: min(15.4vw, 218px) !important; letter-spacing: -.035em; text-align: center; text-decoration: none; text-transform: none; text-shadow: none; white-space: nowrap; }
+.pie-tk .pie-tk-labs:not(#x) { display: flex; align-items: center; justify-content: center; gap: 7px; max-width: none; margin: 14px 0 0; padding: 0; color: #c3cbd3; font: 400 14px/1.4 'TK Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px !important; letter-spacing: 0; text-align: center; text-transform: none; }
+.pie-tk .pie-tk-labs img:not(#x) { display: block; flex: none; width: 20px; height: 20px; margin: 0; border: 0; border-radius: 5px; }
+.pie-tk .pie-tk-labs b { color: #f4f1ea; font-weight: 600; }
 .pie-tk a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* Movimiento (public/vida/vida.js, motores de React Bits): letras, brillo y reflejo de los botones. */
+.vida-palabra { display: inline-block; white-space: nowrap; }
+.vida-letra { display: inline-block; will-change: transform, opacity; }
+.pie-tk .pie-tk-nombre.vida-brillo:not(#x) { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.vida-reflejo.vida-reflejo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; width: auto; height: auto; margin: 0; padding: 0; border: 0; border-radius: inherit; overflow: hidden; background: none; pointer-events: none; }
+.vida-reflejo > span { position: absolute; top: 50%; left: 50%; display: block; padding: 0; margin: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.05) 25%, rgba(255,255,255,.16) 38%, rgba(255,255,255,.62) 50%, rgba(255,255,255,.16) 62%, rgba(255,255,255,.05) 75%, rgba(255,255,255,0) 100%); }
 @media (max-width: 860px) {
   /* Sitio para la barra fija de WhatsApp del móvil. */
   .pie-tk.pie-tk[data-barra] { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
+/* El degradado solo pinta dentro de la caja: hueco para el rabo de la «y», sin mover nada. */
+.pie-tk .pie-tk-nombre.vida-brillo:not(#x) { padding-bottom: .24em !important; margin-bottom: -.24em !important; }
+/* Las páginas de precios y destinos esconden cada línea hasta que se ve (.cr-linea): en el pie, nunca. */
+.pie-tk .cr-linea:not(#x) { opacity: 1 !important; transform: none !important; clip-path: none !important; }

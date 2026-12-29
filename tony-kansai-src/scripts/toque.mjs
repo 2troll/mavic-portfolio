@@ -158,10 +158,13 @@ const FERHAT = readdirSync(aqui('../public/tr/foto/')).filter((x) => x.startsWit
 // --- 2.ª pasada: escribir ---
 mkdirSync(join(raiz, 'toque'), { recursive: true }); writeFileSync(join(raiz, 'toque/reel.css'), CSS_REEL)
 const js = readFileSync(aqui('../public/toque/reel.js'), 'utf8'), v = createHash('md5').update(CSS_REEL + js).digest('hex').slice(0, 7)
+const vVida = createHash('md5').update(readFileSync(aqui('../public/vida/vida.js'), 'utf8')).digest('hex').slice(0, 7)
 const cuenta = {}
 for (const p of paginas) {
   let html = p.html, cab = cabezaToque(p.fam)
   if (p.hero) { html = recompone(p); cab = `<link rel="stylesheet" href="/toque/reel.css?v=${v}">\n<script src="/toque/reel.js?v=${v}" defer></script>\n` + cab }
+  // Reflejos, brillo y entradas (React Bits): solo en las páginas con el pie de Tony.
+  if (html.includes('class="pie-tk"')) cab += `<script src="/vida/vida.js?v=${vVida}" defer></script>\n`
   const corte = html.lastIndexOf('</head>', html.search(/<body/i) + 1 || undefined)
   if (corte < 0) continue
   writeFileSync(join(raiz, p.f), html.slice(0, corte) + cab + html.slice(corte))

@@ -26,9 +26,9 @@ export function Mundo({ lang, otras }: { lang: LangMundo; otras?: OtroIdioma[] }
         <Bandera lang={lang} lado={28} /><svg className="mundo-flecha" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </summary>
       <nav aria-label={t.boton}>
-        <a href={pathname} lang={lang} aria-current="true"><Bandera lang={lang} />{m.actual}</a>
-        {m.otras.map((o) => <a key={o.ruta} href={o.ruta} lang={o.lang} hrefLang={o.lang} dir={o.lang === 'ar' ? 'rtl' : 'ltr'}><Bandera lang={o.lang} />{o.texto}</a>)}
-        <a href="/international/">{t.mas}</a>
+        <a href={pathname} lang={lang} aria-current="true"><Bandera lang={lang} /><span>{m.actual}</span></a>
+        {m.otras.map((o) => <a key={o.ruta} href={o.ruta} lang={o.lang} hrefLang={o.lang} dir={o.lang === 'ar' ? 'rtl' : 'ltr'}><Bandera lang={o.lang} /><span>{o.texto}</span></a>)}
+        <a href="/international/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><span>{t.mas}</span></a>
       </nav>
     </details>
   )

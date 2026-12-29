@@ -7,7 +7,7 @@ const img = (l, n = 24) => `<img src="${bandera(l)}" width="${n}" height="${n}" 
 export function mundoHTML(lang, otras, actual = '') {
   const m = idiomasMundo(lang, otras), t = TXT_MUNDO[lang]
   return `<details class="mundo"><summary aria-label="${t.boton}">${img(lang, 28)}<svg class="mundo-flecha" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="${t.boton}">`
-    + `<a href="${esc(actual || '#')}" lang="${lang}" aria-current="true">${img(lang)}${m.actual}</a>`
-    + m.otras.map((o) => `<a href="${esc(o.ruta)}" lang="${o.lang}" hreflang="${o.lang}" dir="${o.lang === 'ar' ? 'rtl' : 'ltr'}">${img(o.lang)}${esc(o.texto)}</a>`).join('')
-    + `<a href="/international/">${t.mas}</a></nav></details><script>${JS}</script>`
+    + `<a href="${esc(actual || '#')}" lang="${lang}" aria-current="true">${img(lang)}<span>${m.actual}</span></a>`
+    + m.otras.map((o) => `<a href="${esc(o.ruta)}" lang="${o.lang}" hreflang="${o.lang}" dir="${o.lang === 'ar' ? 'rtl' : 'ltr'}">${img(o.lang)}<span>${esc(o.texto)}</span></a>`).join('')
+    + `<a href="/international/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>${t.mas}</span></a></nav></details><script>${JS}</script>`
 }
