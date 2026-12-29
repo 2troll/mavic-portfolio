@@ -1,7 +1,7 @@
 /* Movimiento de las páginas de Tony (29-12-2026). Los motores son los de React Bits
    (reactbits.dev, © 2026 David Haz, MIT + Commons Clause: se puede usar en la web, no revender):
-   GlareHover → reflejo de los botones · ScrollFloat → letras del nombre grande ·
-   ShinyText → brillo del nombre · AnimatedContent → entrada de las tarjetas.
+   GlareHover → reflejo de los botones · AnimatedContent → entrada
+   de las tarjetas. El foco dorado del nombre es el del pie de NAWA.
    Pasados a JS suelto para que valgan igual en las páginas React y en las estáticas, y sin
    color-mix (iOS 15). Sin JS, o con «reducir movimiento», todo se ve quieto y completo. */
 (() => {
@@ -56,49 +56,30 @@
     if (v.length) v[turno++ % v.length].vidaPasa()
   }, 4200)
 
-  // ---------- ShinyText (direction left, trigger view/loop): brillo de derecha a izquierda ----------
-  const brillo = (n) => {
-    const A = [244, 241, 234], B = [242, 169, 59], W = 34, RAMPA = [0, 0.2, 0.4, 0.6, 0.8, 1]
-    const mezcla = (k) => 'rgb(' + A.map((a, i) => Math.round(Math.pow(Math.pow(a / 255, 2.2) * (1 - k) + Math.pow(B[i] / 255, 2.2) * k, 1 / 2.2) * 255)).join(',') + ')'
-    const pinta = (p) => {
-      const s = []
-      for (const lado of [-1, 1]) for (const f of RAMPA) s.push([p + lado * (W / 2) * (0.2 + 0.8 * (1 - f)), f * f * (3 - 2 * f)])
-      s.sort((a, b) => a[0] - b[0])
-      n.style.backgroundImage = `linear-gradient(120deg,${mezcla(0)} 0%,${s.map(([a, k]) => `${mezcla(k)} ${a.toFixed(2)}%`).join(',')},${mezcla(0)} 100%)`
-    }
-    let ve = false, corre = false
-    const fin = W / 2 + 2
-    const pasa = () => {
-      if (corre || !ve || document.hidden || !n.isConnected) return
-      corre = true; n.classList.add('vida-brillo')
-      const t0 = performance.now()
-      const paso = (t) => {
-        const k = Math.min(1, (t - t0) / 2200)
-        pinta(100 + fin - (100 + 2 * fin) * pausa(k))
-        if (k < 1) requestAnimationFrame(paso)
-        else { corre = false; n.classList.remove('vida-brillo'); n.style.backgroundImage = ''; setTimeout(pasa, 3200) }
-      }
-      requestAnimationFrame(paso)
-    }
-    new IntersectionObserver((e) => { ve = e[e.length - 1].isIntersecting; if (ve) pasa() }, { threshold: 0.5 }).observe(n)
-  }
-
-  // ---------- ScrollFloat (effect float, splitBy chars) ----------
-  const letras = (n, gsap) => {
+  // ---------- Foco dorado sobre el nombre gigante (pie de NAWA) ----------
+  // Se mueve por JS y no por @keyframes: iOS 15 no sabe animar variables CSS.
+  const foco = (n) => {
     if (n.vida) return
     n.vida = 1
-    const texto = n.textContent
-    if (n.getBoundingClientRect().top < innerHeight) return brillo(n)
-    n.setAttribute('aria-label', texto)
-    n.innerHTML = texto.split(' ').map((p) => `<span class="vida-palabra" aria-hidden="true">${[...p].map((c) => `<span class="vida-letra">${c}</span>`).join('')}</span>`).join(' ')
-    const l = n.querySelectorAll('.vida-letra')
-    gsap.set(l, { opacity: 0, yPercent: 120, scaleY: 2.3, scaleX: 0.7, transformOrigin: '50% 0%' })
-    const io = new IntersectionObserver((e) => {
-      if (!e.some((x) => x.isIntersecting)) return
-      io.disconnect()
-      gsap.to(l, { opacity: 1, yPercent: 0, scaleY: 1, scaleX: 1, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.045, onComplete: () => { n.textContent = texto; n.removeAttribute('aria-label'); brillo(n) } })
-    }, { threshold: 0.25 })
-    io.observe(n)
+    const pie = n.closest('.pie-tk')
+    let ve = false, raton = null, x = 8, y = 60, raf = 0
+    const paso = (t) => {
+      raf = 0
+      if (!ve || document.hidden || !n.isConnected) return
+      const v = (t / 4500) % 2, k = pausa(v > 1 ? 2 - v : v)
+      const d = raton || [4 + 92 * (1 - k), 50 + 14 * Math.sin(t / 1500)]
+      x += (d[0] - x) * 0.12; y += (d[1] - y) * 0.12
+      n.style.setProperty('--rx', x.toFixed(2) + '%'); n.style.setProperty('--ry', y.toFixed(2) + '%')
+      raf = requestAnimationFrame(paso)
+    }
+    const sigue = () => { if (!raf && ve) raf = requestAnimationFrame(paso) }
+    new IntersectionObserver((e) => { ve = e[e.length - 1].isIntersecting; sigue() }).observe(n)
+    document.addEventListener('visibilitychange', sigue)
+    pie.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return
+      const r = n.getBoundingClientRect(); raton = [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]
+    })
+    pie.addEventListener('pointerleave', () => { raton = null })
   }
 
   // ---------- AnimatedContent (direction vertical, ease power3.out, once) ----------
@@ -122,12 +103,13 @@
     const n = document.querySelector('.pie-tk-nombre')
     if (!n) return
     document.querySelectorAll(BOTONES).forEach((b) => { if (!b.querySelector(':scope>.vida-reflejo') && !b.closest('dialog,[data-sin-toque]') && b.clientWidth) reflejo(b) })
-    if (window.gsap) { letras(n, window.gsap); entra(window.gsap) }
+    foco(n)
+    if (window.gsap) entra(window.gsap)
   }
   const arranca = () => {
     mira()
     const s = document.createElement('script')
-    s.src = '/vida/gsap.min.js'; s.onload = mira; s.onerror = () => { const n = document.querySelector('.pie-tk-nombre'); if (n && !n.vida) { n.vida = 1; brillo(n) } }
+    s.src = '/vida/gsap.min.js'; s.onload = mira
     document.head.append(s)
     // Al cambiar de página sin recargar (React) aparecen botones y pie nuevos.
     let t

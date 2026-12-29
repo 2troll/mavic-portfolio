@@ -7,6 +7,6 @@ export const pieTonyCSS = readFileSync(new URL('../src/v7/pie-tony.css', import.
 export function pieTonyHTML(lang) {
   const t = PIE_TONY[lang]
   return `<footer class="pie-tk"><div class="pie-tk-linea"><span>${SEDE[lang]}</span><a href="/legal/?lang=${lang}">${t.legal}</a></div>`
-    + `<a href="/${lang}/" class="pie-tk-nombre" lang="en" dir="ltr" aria-label="${t.inicio}">Tony Kansai</a>`
-    + `<p class="pie-tk-labs" lang="en" dir="ltr">Powered by <img src="/vida/hanma-labs.svg" width="20" height="20" alt="" loading="lazy"><b>Hanma Labs</b></p></footer>`
+    + `<p class="pie-tk-labs" lang="en" dir="ltr">Powered by <img src="/vida/hanma-studio.webp" width="36" height="36" alt="" loading="lazy"><b>HANMA Studio</b></p>`
+    + `<a href="/${lang}/" class="pie-tk-nombre" data-texto="Tony Kansai" lang="en" dir="ltr" aria-label="${t.inicio}">Tony Kansai</a></footer>`
 }

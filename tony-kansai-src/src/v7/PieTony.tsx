@@ -1,5 +1,5 @@
 // Pie único de Tony en es/en/ar: la dirección, el aviso legal, el nombre en grande y la firma
-// «Powered by Hanma Labs» (Tony, 29-12-2026). Todos los demás enlaces viven en el menú de arriba. Mismo HTML en scripts/pie-tony.mjs.
+// «Powered by HANMA Studio» (Tony, 29-12-2026). Todos los demás enlaces viven en el menú de arriba. Mismo HTML en scripts/pie-tony.mjs.
 import { Link } from 'react-router-dom'
 import { SEDE } from './sede'
 import { PIE_TONY } from './pieTonyDatos'
@@ -14,8 +14,8 @@ export function PieTony({ lang, barra }: { lang: LangMundo; /** La página lleva
         <span>{SEDE[lang]}</span>
         <Link to={`/legal/?lang=${lang}`}>{t.legal}</Link>
       </div>
-      <Link to={`/${lang}/`} className="pie-tk-nombre" lang="en" dir="ltr" aria-label={t.inicio}>Tony Kansai</Link>
-      <p className="pie-tk-labs" lang="en" dir="ltr">Powered by <img src="/vida/hanma-labs.svg" width={20} height={20} alt="" loading="lazy" /><b>Hanma Labs</b></p>
+      <p className="pie-tk-labs" lang="en" dir="ltr">Powered by <img src="/vida/hanma-studio.webp" width={36} height={36} alt="" loading="lazy" /><b>HANMA Studio</b></p>
+      <Link to={`/${lang}/`} className="pie-tk-nombre" data-texto="Tony Kansai" lang="en" dir="ltr" aria-label={t.inicio}>Tony Kansai</Link>
     </footer>
   )
 }
