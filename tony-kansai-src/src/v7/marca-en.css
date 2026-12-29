@@ -20,7 +20,7 @@
 .v7 .en-placa-nombre .v7-logo .v7-logo-torii { display: none; }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .en-placa-nombre .v7-logo svg.v7-logo-sakura { display: block; color: #d9b877; width: 20px; height: 20px; }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .en-placa-nombre .v7-logo .v7-logo-texto {
-  display: inline; font-family: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 600;
+  display: inline; font-family: 'TK Sans', 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 600;
   font-size: clamp(14px, 1.35vw, 16px); letter-spacing: 0.24em; text-transform: uppercase; color: #f7f4ed; line-height: 1.4;
 }
 .v7 .en-placa-linea { justify-self: stretch; height: 1px; margin: 6px 0 4px; background: #d9b877; }

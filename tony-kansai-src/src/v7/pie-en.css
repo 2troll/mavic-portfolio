@@ -14,8 +14,8 @@
   --pn-rosa: #d9b877;
   --pn-verde: #8fb0d8;
   --pn-linea: rgba(247, 244, 237, .16);
-  --pn-titular: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
-  --pn-letra: 'Geist Variable', 'Geist TK', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pn-titular: 'TK Sans', 'Geist TK', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pn-letra: 'TK Sans', 'Geist Variable', 'Geist TK', system-ui, -apple-system, 'Segoe UI', sans-serif;
   display: block; width: 100%; max-width: none; margin: 0; padding: clamp(40px, 6vw, 64px) 0 20px;
   background: var(--pn-banda); color: var(--pn-tenue); border: 0; border-top: 2px solid #a8843f;
   font: 400 15px/1.5 var(--pn-letra); text-align: start;

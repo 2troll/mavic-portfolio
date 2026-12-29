@@ -67,7 +67,7 @@ if(e.key!=='Tab')return;var l=f();if(!l.length)return;var a=l[0],z=l[l.length-1]
 export function cabeceraEsHTML({ actual = '', enPagina = [], tituloPagina = 'En esta página', ramasPagina = [], idiomas = [] } = {}) {
   const propias = [...(enPagina.length ? [{ titulo: tituloPagina, enlaces: enPagina }] : []), ...ramasPagina].filter((r) => r.enlaces.length)
   const ramaPagina = propias.map((r) => `<details class="cab-es-rama"><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map(([t, h]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul></details>`).join('')
-  const ramas = ARBOL.ramas.map((r) => `<details class="cab-es-rama cab-es-rama-${r.id}"${r.id === 'experiencias' ? ' open' : ''}><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map((e) => `<li>${enlaceArbol(e, actual)}</li>`).join('')}</ul></details>`).join('')
+  const ramas = ARBOL.ramas.map((r) => `<details class="cab-es-rama cab-es-rama-${r.id}"><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map((e) => `<li>${enlaceArbol(e, actual)}</li>`).join('')}</ul></details>`).join('')
   return `<header class="cab-es" data-estatica><div class="cab-es-in">`
     + `<a href="/es/" class="cab-es-marca" aria-label="Tony Kansai Guide, inicio">${logoEs}</a>`
     + `<button type="button" class="cab-es-boton" aria-expanded="false" aria-controls="cab-es-menu"><span class="cab-es-rayas" aria-hidden="true"><i></i><i></i><i></i></span><span class="cab-es-boton-txt">Menú</span></button></div>`

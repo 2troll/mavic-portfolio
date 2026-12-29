@@ -82,11 +82,11 @@ const T = {
 
 const CSS = `
 :root{--tq-fondo:#fff8fa;--tq-caja:#fbe3ea;--tq-tinta:#2b2326;--tq-tenue:#5d5056;--tq-acento:#9d4569;--tq-boton:#2d684c;--tq-linea:#f3d6df}
-@font-face{font-family:'Geist TK';src:url(/v7/letra/geist-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'TK Sans';src:url(/v7/letra/tk-sans-latin.woff2) format('woff2');font-weight:400 800;font-stretch:100% 112%;font-display:swap}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--tq-fondo);color:var(--tq-tinta);font:16px/1.5 'Geist TK',-apple-system,'Segoe UI',sans-serif}
+body{margin:0;background:var(--tq-fondo);color:var(--tq-tinta);font:16px/1.5 'TK Sans',-apple-system,'Segoe UI',sans-serif}
 .tq{width:min(100% - 32px,1120px);margin:0 auto;padding:20px 0 36px}
-.tq h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;margin:0 0 12px;font-weight:650;letter-spacing:-.02em}
+.tq h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;margin:0 0 12px;font-weight:700;font-stretch:112%;letter-spacing:-.02em}
 .tq h2{font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.2;margin:30px 0 12px;font-weight:650}
 .tq-heroe{display:grid;gap:18px}.tq-heroe p{margin:0 0 16px;color:var(--tq-tenue);font-size:17px}
 .tq-foto{position:relative;margin:0;overflow:hidden;border-radius:20px;background:var(--tq-caja)}.tq-foto::before{content:"";display:block;padding-top:56%}

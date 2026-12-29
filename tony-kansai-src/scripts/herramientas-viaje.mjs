@@ -1022,7 +1022,7 @@ function pie(lang, t, rutas) {
 function documento({ lang, rutas, t, ld, cuerpo, script }) {
   const rtl = lang === 'ar'
   const url = BASE + rutas[lang]
-  const fuentes = rtl ? 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700' : 'family=Geist:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600'
+  const fuentes = rtl ? 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700' : ''
   return `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}" data-estatica="herramientas-viaje">
 <head>
@@ -1046,8 +1046,8 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${BASE}${rutas[l
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fuentes}&display=swap">
+${fuentes ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fuentes}&display=swap">` : ''}
 <style>${lang === 'es' ? CSS_ES : CSS}${menuCSS}${equipoCSS}${lang === 'es' ? cabeceraEsCSS + pieEsCSS : lang === 'en' ? cabeceraEnCSS + pieEnCSS : ''}</style>
 </head>
 <body>
@@ -1322,16 +1322,17 @@ f.addEventListener('change',pinta)})()`
 // 24-11-2026: la paleta «sakura empolvado» solo va en español; EN/AR siguen con la hoja de siempre.
 const CSS_ES = `html[lang=es] section.eq:not([class*="eq--"]){--eq-fondo:#f9e4e9;--eq-tenue:#515b67;--eq-acento:#2d684c}
 
+@font-face{font-family:'TK Sans';src:url(/v7/letra/tk-sans-latin.woff2) format('woff2');font-weight:400 800;font-stretch:100% 112%;font-display:swap}
 :root{--papel:#fdeff2;--papel2:#f9e4e9;--tarjeta:#ffffff;--tinta:#1e2a36;--gris:#515b67;--linea:rgba(30,42,54,.12);--linea2:#6b7683;--acento:#2d684c;--acento-t:#fff;--acento-suave:#f9e4e9;--hondo:#ffffff;--hondo-t:#1e2a36;--hondo-g:#515b67;--rosa:#8e3b55;
 --mn-tarjeta:var(--tarjeta);--mn-texto:var(--tinta);--mn-linea:var(--linea2);--mn-suave:var(--papel2);--mn-acento:var(--acento);
---sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;--r:14px;color-scheme:light}
+--sans:'TK Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'TK Sans',system-ui,sans-serif;--r:14px;color-scheme:light}
 html[dir=rtl]{--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--serif:'IBM Plex Sans Arabic',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.6 var(--sans);overflow-x:hidden}
 a{color:inherit;text-underline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:700;font-stretch:112%;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.02em}
 html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.4;font-weight:700}
 p{margin:0}
 bdi,.est,.fl{unicode-bidi:isolate}
@@ -1527,14 +1528,14 @@ main h1,main h2,main h3,main dt,main td,main th{overflow-wrap:break-word}
 const CSS = `
 :root{--papel:#f3eee4;--papel2:#ebe4d6;--tarjeta:#fbf8f2;--tinta:#1d1b18;--gris:#5c574f;--linea:rgba(29,27,24,.14);--linea2:rgba(29,27,24,.28);--acento:#b8381f;--acento-t:#fff;--acento-suave:rgba(184,56,31,.09);--hondo:#1d1b18;--hondo-t:#f3eee4;--hondo-g:rgba(243,238,228,.78);
 --mn-tarjeta:var(--tarjeta);--mn-texto:var(--tinta);--mn-linea:var(--linea2);--mn-suave:var(--papel2);--mn-acento:var(--acento);
---sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;--r:14px;color-scheme:light}
+--sans:'TK Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'TK Sans',system-ui,sans-serif;--r:14px;color-scheme:light}
 html[dir=rtl]{--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--serif:'IBM Plex Sans Arabic',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.6 var(--sans);overflow-x:hidden}
 a{color:inherit;text-underline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:700;font-stretch:112%;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.02em}
 html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.4;font-weight:700}
 p{margin:0}
 bdi,.est,.fl{unicode-bidi:isolate}

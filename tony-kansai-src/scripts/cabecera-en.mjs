@@ -69,7 +69,7 @@ export function cabeceraEnHTML({ actual = '', enPagina = [], tituloPagina = 'On 
   const solas = ramasPagina.map((r) => ({ ...r, enlaces: r.enlaces.filter(([, h]) => !enArbol.has(h) && !(h.endsWith('/') ? false : enArbol.has(`${h}/`))) }))
   const propias = [...(enPagina.length ? [{ titulo: tituloPagina, enlaces: enPagina }] : []), ...solas].filter((r) => r.enlaces.length)
   const ramaPagina = propias.map((r) => `<details class="cab-en-rama"><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map(([t, h]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul></details>`).join('')
-  const ramas = ARBOL_EN.ramas.map((r) => `<details class="cab-en-rama cab-en-rama-${r.id}"${r.id === 'experiencias' ? ' open' : ''}><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map((e) => `<li>${enlaceArbolEn(e, actual)}</li>`).join('')}</ul></details>`).join('')
+  const ramas = ARBOL_EN.ramas.map((r) => `<details class="cab-en-rama cab-en-rama-${r.id}"><summary>${esc(r.titulo)}</summary><ul>${r.enlaces.map((e) => `<li>${enlaceArbolEn(e, actual)}</li>`).join('')}</ul></details>`).join('')
   return `<header class="cab-en" data-estatica><div class="cab-en-in">`
     + `<a href="/en/" class="cab-en-marca" aria-label="Tony Kansai Guide, home">${logoEn}</a>`
     + `<button type="button" class="cab-en-boton" aria-expanded="false" aria-controls="cab-en-menu"><span class="cab-en-rayas" aria-hidden="true"><i></i><i></i><i></i></span><span class="cab-en-boton-txt">Menu</span></button></div>`

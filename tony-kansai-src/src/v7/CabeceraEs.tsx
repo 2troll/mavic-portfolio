@@ -11,13 +11,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from './Logo'
 import { IconoWa } from './IconoWa'
+import { useBajo } from './useBajo'
 import { arbolEs } from './arbolEs'
 import type { EnlaceArbol } from './arbolEs'
 import './cabecera-es.css'
 
 const ARBOL = arbolEs()
-/** Las ramas que van abiertas al abrir el menú (la primera: lo que se vende). */
-const ABIERTA = 'experiencias'
 
 export interface EnlacePagina { texto: string; ruta: string }
 
@@ -35,11 +34,12 @@ function EnlaceMenu({ e, actual, onIr }: { e: EnlaceArbol; actual: string; onIr:
  * enPagina: atajos a las secciones de esta página (rama «En esta página», plegada).
  * idiomas: la misma página en inglés y árabe; si no hay, /international/.
  */
-export function CabeceraEs({ activo, enPagina, idiomas }: { activo?: string; enPagina?: EnlacePagina[]; idiomas?: { lang: string; ruta: string; texto: string }[] } = {}) {
+export function CabeceraEs({ activo, enPagina, idiomas, sobreFoto = false }: { activo?: string; /** Portada: transparente sobre la foto hasta que se baja. */ sobreFoto?: boolean; enPagina?: EnlacePagina[]; idiomas?: { lang: string; ruta: string; texto: string }[] } = {}) {
   const { pathname } = useLocation()
   // activo puede ser una ruta ('/es/rutas/') o un nombre ('inicio' en la portada): entonces manda la URL.
   const actual = activo?.startsWith('/') ? activo : (pathname.endsWith('/') ? pathname : `${pathname}/`)
   const [abierto, setAbierto] = useState(false)
+  const bajo = useBajo(sobreFoto)
   const boton = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const cerrar = () => setAbierto(false)
@@ -67,7 +67,7 @@ export function CabeceraEs({ activo, enPagina, idiomas }: { activo?: string; enP
 
   const otras = idiomas?.length ? idiomas : null
   return (
-    <header className="cab-es" data-abierto={abierto ? '' : undefined}>
+    <header className="cab-es" data-abierto={abierto ? '' : undefined} data-foto={sobreFoto ? '' : undefined} data-bajo={bajo ? '' : undefined}>
       <div className="cab-es-in">
         <Link to="/es/" className="cab-es-marca" aria-label="Tony Kansai Guide, inicio"><Logo /></Link>
         <button ref={boton} type="button" className="cab-es-boton" aria-expanded={abierto} aria-controls="cab-es-menu" onClick={() => setAbierto((a) => !a)}>
@@ -94,7 +94,7 @@ export function CabeceraEs({ activo, enPagina, idiomas }: { activo?: string; enP
             </details>
           )}
           {ARBOL.ramas.map((r) => (
-            <details key={r.id} className={`cab-es-rama cab-es-rama-${r.id}`} open={r.id === ABIERTA}>
+            <details key={r.id} className={`cab-es-rama cab-es-rama-${r.id}`}>
               <summary>{r.titulo}</summary>
               <ul>{r.enlaces.map((e) => <li key={e.ruta}><EnlaceMenu e={e} actual={actual} onIr={cerrar} /></li>)}</ul>
             </details>

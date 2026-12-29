@@ -72,19 +72,19 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
   return (
     <div className="pt">
       <section className="pt-heroe">
+        {/* Como la portada de github.com: la imagen llena todo el ancho y, centrados
+            encima, quiénes somos, el titular, la frase y el botón (Tony, 29-12-2026). */}
+        <div className="pt-visor">{visor}</div>
         <div className="pt-heroe-texto">
+          <FotoTony l={l} clase="pt-foto" lado={104} perezosa={false} />
           <h1>{p.hero.titulo}</h1>
-          <div className="pt-quien">
-            <FotoTony l={l} clase="pt-foto" lado={104} perezosa={false} />
-            <p className="pt-lead">{p.hero.sub}</p>
-          </div>
+          <p className="pt-lead">{p.hero.sub}</p>
           <div className="pt-acciones">
             {botonWa(p.hero.cta)}
             <a className="pt-pildora" href="#precios">{TXT.desde[l]} <bdi dir="ltr">{precio.medio}</bdi> {TXT.grupo[l]}</a>
           </div>
           {nota && <p className="pt-nota"><a href="#resenas"><span aria-hidden="true">★★★★★</span> <b>{nota.media}</b> · {nota.texto}</a></p>}
         </div>
-        <div className="pt-visor">{visor}</div>
       </section>
 
       <section id="experiencias" className="pt-bloque">
@@ -95,8 +95,7 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
               {/* <a> y no <Link>: varias de estas páginas son HTML estático fuera del router. */}
               <a className="pt-tarjeta" href={s.ruta[l]}>
                 <span className="pt-marco">
-                  <img {...foto((l === 'ar' && s.fotoAr) || s.foto, '(max-width: 720px) 46vw, 290px')} alt={s.nombre[l]} width={600} height={400} loading="lazy" decoding="async" />
-                  <span className="pt-kanji" lang="ja" aria-hidden="true">{s.kanji}</span>
+                  <img {...foto((l === 'ar' && s.fotoAr) || s.foto, '(max-width: 759px) 75vw, 45vw')} alt={s.nombre[l]} width={600} height={400} loading="lazy" decoding="async" />
                 </span>
                 <h3>{s.nombre[l]}</h3>
                 <p>{s.tramo ? <>{TXT.desde[l]} <b><bdi dir="ltr">{precio[s.tramo]}</bdi></b></> : s.dato?.[l]}</p>
@@ -104,20 +103,15 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
             </li>
           ))}
         </ul>
-        <ul className="pt-puertas">
-          {musulmanes && <li><a href={musulmanes.ruta}>{musulmanes.txt} {flecha}</a></li>}
-          {e?.otras.map((o) => <li key={o.ruta}><a href={o.ruta}>{o.texto} {flecha}</a></li>)}
-        </ul>
       </section>
 
       {resenas}
 
       {r && (
-        <section id="precios" className="pt-bloque">
-          <div className="pt-cab">
-            <h2>{r.titulo}</h2>
-            <a className="pt-pildora" href={r.ruta}>{r.enlace}</a>
-          </div>
+        <section id="precios" className="pt-plena">
+          <img className="pt-plena-foto" {...foto('/v8/zonas/kioto-arashiyama', '(max-width: 759px) 75vw, 100vw')} alt="" loading="lazy" decoding="async" />
+          <div className="pt-plena-in">
+          <h2>{r.titulo}</h2>
           <ul className="pt-precios">
             {(['medio', 'completo', 'lejos'] as const).map((k) => (
               <li key={k}><span>{TXT[k][l]}</span><b><bdi dir="ltr">{precio[k]}</bdi></b></li>
@@ -125,6 +119,8 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
           </ul>
           <p className="pt-letra">{r.texto}</p>
           <p className="pt-letra">{temporada} · {TXT.grupo[l]} · {gratis}</p>
+          <a className="pt-pildora" href={r.ruta}>{r.enlace}</a>
+          </div>
         </section>
       )}
 
@@ -132,7 +128,6 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
 
       <section className="pt-bloque pt-mas">
         {plegados}
-        <p className="pt-todas"><a className="pt-pildora" href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].texto} {flecha}</a></p>
         {e && (
           <details className="v7-plegado">
             <summary>{e.titulo}</summary>
@@ -140,6 +135,12 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
             {e.lista.map((x) => <p key={x.ruta}><a href={x.ruta}><b>{x.titulo}</b></a>. {x.texto}</p>)}
           </details>
         )}
+        <ul className="pt-puertas">
+          {musulmanes && <li><a href={musulmanes.ruta}>{musulmanes.txt} {flecha}</a></li>}
+          {e?.otras.map((o) => <li key={o.ruta}><a href={o.ruta}>{o.texto} {flecha}</a></li>)}
+          <li><a href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].texto} {flecha}</a></li>
+          {p.resenas && <li><a href={`/opinar.html?lang=${l}`}>{p.resenas.opinar} {flecha}</a></li>}
+        </ul>
       </section>
     </div>
   )

@@ -3,18 +3,14 @@
    hondo (--sakura-tinta) y el botón, el verde de WhatsApp (--verde).
    Todo cuelga de .v7 .pt con doble clase para ganar a las hojas generales sin !important. */
 html .v7.v7-troncal.v7-simple { --pt-rosa: var(--sakura-velo); --pt-radio: 16px; background: #fff; }
-html .v7.v7-troncal.v7-simple .pt { padding-top: 72px; color: var(--tinta); }
+html .v7.v7-troncal.v7-simple .pt { padding-top: 0; color: var(--tinta); }
 .v7-simple .pt :is(ul) { list-style: none; margin: 0; padding: 0; }
-.v7-simple .pt :is(.pt-heroe, .pt-bloque) { width: min(100% - 32px, 1200px); margin-inline: auto; }
+.v7-simple .pt .pt-bloque { width: min(100% - 32px, 1200px); margin-inline: auto; }
 .v7-simple .pt .pt-bloque { padding: 36px 0 0; scroll-margin-top: 72px; }
 html .v7.v7-simple .pt :is(.pt-bloque, #resenas, #contacto) h2 {
   font-size: clamp(1.75rem, 3.4vw, 2.6rem); line-height: 1.15; margin: 0 0 18px; max-width: none; animation: none; opacity: 1; transform: none;
 }
 
-/* Portada: texto a la izquierda, foto grande a la derecha con su índice 01–04. */
-.v7-simple .pt .pt-heroe { display: grid; gap: 20px; padding: 16px 0 8px; }
-html .v7.v7-simple .pt .pt-heroe h1 { font-size: clamp(2.2rem, 10.4vw, 3rem); line-height: 1.08; margin: 0 0 14px; max-width: 14ch; text-wrap: balance; }
-.v7-simple .pt .pt-lead { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.55; color: var(--tenue); max-width: 44ch; }
 .v7-simple .pt .pt-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .v7-simple .pt .pt-boton {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 10px 26px;
@@ -28,36 +24,6 @@ html .v7.v7-simple .pt .pt-heroe h1 { font-size: clamp(2.2rem, 10.4vw, 3rem); li
 }
 .v7-simple .pt .pt-pildora:hover { background: var(--sakura-tinta); color: #fff; }
 .v7-simple .pt a:focus-visible { outline: 3px solid var(--sakura-tinta); outline-offset: 3px; }
-/* Foto de Tony con su nombre, al lado de la frase: no añade un bloque más. */
-.v7-simple .pt .pt-quien { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; }
-.v7-simple .pt .pt-quien .pt-lead { margin: 0; flex: 1 1 0; min-width: 0; }
-.v7-simple .pt .pt-foto { flex: none; margin: 0; width: 104px; text-align: center; }
-.v7-simple .pt .pt-foto img { display: block; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
-.v7-simple .pt .pt-foto figcaption { margin-top: 6px; font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--tinta); }
-.v7-simple .pt .pt-nota { margin: 16px 0 0; }
-.v7-simple .pt .pt-nota a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4em; min-height: 44px; color: var(--tinta); text-decoration: none; }
-.v7-simple .pt .pt-nota span { color: var(--estrella); letter-spacing: 2px; }
-
-.v7-simple .pt .pt-visor { min-width: 0; }
-.v7-simple .pt .v7-visor { position: relative; }
-.v7-simple .pt .v7-visor::before { content: ""; display: block; padding-top: 88%; }
-.v7-simple .pt .v7-visor-f { overflow: hidden; border-radius: var(--pt-radio); background: var(--pt-rosa); }
-.v7-simple .pt .v7-visor-f img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-
-@media (min-width: 901px) {
-  .v7-simple .pt .pt-heroe { grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 32px 0 16px; }
-  html .v7.v7-simple .pt .pt-heroe h1 { font-size: clamp(3rem, 4.9vw, 4.4rem); margin-bottom: 20px; }
-  .v7-simple .pt .pt-lead { font-size: 1.125rem; margin-bottom: 28px; }
-  .v7-simple .pt .v7-visor { padding-bottom: 70px; counter-reset: foto; }
-  .v7-simple .pt .v7-visor::before { padding-top: 72%; }
-  .v7-simple .pt .v7-visor-f { bottom: 70px; }
-  .v7-simple .pt .v7-visor-i { top: auto; bottom: 0; left: 0; right: 0; }
-  .v7-simple .pt .v7-visor-i button { counter-increment: foto; min-height: 58px; padding: 8px 12px; text-align: start; background: #f6f6f6; color: var(--tenue); font-size: 1rem; }
-  .v7-simple .pt .v7-visor-i button::before { content: "0" counter(foto); display: block; font-size: .8125rem; letter-spacing: .08em; }
-  .v7-simple .pt .v7-visor-i button[aria-pressed='true'] { background: var(--pt-rosa); color: var(--sakura-tinta); }
-  .v7-simple .pt .v7-visor-i button:focus-visible { outline-color: var(--sakura-tinta); }
-}
-
 /* Destinos: tarjeta con foto, kanji y precio. Dos por fila en el móvil, cuatro en ordenador. */
 .v7-simple .pt .pt-tarjetas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .v7-simple .pt .pt-tarjeta {
@@ -92,11 +58,11 @@ html .v7.v7-simple .pt .pt-cab h2 { margin: 0; }
 }
 
 /* Reseñas, contacto y plegados: las piezas de siempre, sin bandas ni huecos. */
-html .v7.v7-troncal.v7-simple .pt #resenas, html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto {
+html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto {
   width: min(100% - 32px, 1200px); max-width: none; margin: 40px auto 0; padding: 0; background: none; box-shadow: none;
 }
 html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { background: var(--pt-rosa); border-radius: 20px; padding: 28px 20px; margin-top: 52px; }
-@media (min-width: 760px) { html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { padding: 40px; } html .v7.v7-troncal.v7-simple .pt #resenas { margin-top: 56px; } }
+@media (min-width: 760px) { html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { padding: 40px; } }
 .v7-simple .pt .pt-mas { padding-bottom: 48px; }
 .v7-simple .pt .pt-mas p { max-width: 70ch; }
 .v7-simple .pt .pt-mas p a { color: inherit; }
@@ -139,13 +105,6 @@ html .v7.v7-troncal.v7-simple { --pt-rosa: #fbe3ea; background: #fff8fa; }
   .v7-simple .pt .pt-bloque { padding-top: 40px; }
 }
 @media (max-width: 759px) {
-  html .v7.v7-troncal.v7-simple .pt { padding-top: 64px; }
-  .v7-simple .pt .pt-heroe { gap: 14px; padding: 10px 0 0; }
-  .v7-simple .pt .pt-quien { margin-bottom: 14px; gap: 14px; }
-  .v7-simple .pt .pt-foto, .v7-simple .pt .pt-foto img { width: 84px; }
-  .v7-simple .pt .pt-foto img { height: 84px; }
-  .v7-simple .pt .pt-nota { margin-top: 6px; }
-  .v7-simple .pt .v7-visor::before { padding-top: 72%; }
   .v7-simple .pt .pt-bloque { padding-top: 26px; }
   html .v7.v7-simple .pt :is(.pt-bloque, #resenas, #contacto) h2 { font-size: 1.6rem; margin-bottom: 12px; }
   .v7-simple .pt .pt-cab { margin-bottom: 12px; }
@@ -156,8 +115,6 @@ html .v7.v7-troncal.v7-simple { --pt-rosa: #fbe3ea; background: #fff8fa; }
   .v7-simple .pt .pt-puertas { margin-top: 10px; gap: 8px; }
   .v7-simple .pt .pt-puertas a { min-height: 46px; padding: 6px 14px; }
   .v7-simple .pt .pt-letra { margin-top: 8px; font-size: .9375rem; }
-  html .v7.v7-troncal.v7-simple .pt #resenas { margin-top: 28px; }
-  html .v7.v7-troncal.v7-simple .pt #resenas :is(.v7-resena-foto, .v7-resena-sinfoto):not(#x) { height: 130px; max-height: 130px; aspect-ratio: auto; }
   html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { margin-top: 28px; padding: 18px 16px; }
   .v7-simple .pt .pt-form .v7-campos { grid-template-columns: 1fr 1fr; gap: 10px; }
   .v7-simple .pt .pt-form .v7-campos > :first-child { grid-column: 1 / -1; }
@@ -168,12 +125,8 @@ html .v7.v7-troncal.v7-simple { --pt-rosa: #fbe3ea; background: #fff8fa; }
 html .v7.v7-simple .pt .pt-mas > :is(details, .v7-plegado):not(#x) { margin-block: 0; }
 .v7-simple .pt .pt-mas .pt-todas { margin: 12px 0; }
 @media (max-width: 759px) {
-  html .v7.v7-simple .pt .pt-heroe h1 { font-size: clamp(2rem, 9.4vw, 2.6rem); margin-bottom: 10px; }
   .v7-simple .pt .pt-cab { flex-wrap: nowrap; }
   .v7-simple .pt .pt-cab .pt-pildora { padding: 8px 14px; font-size: .9375rem; text-align: center; }
-  html .v7.v7-troncal.v7-simple .pt #resenas :is(.v7-resena-foto, .v7-resena-sinfoto):not(#x) { height: 110px; max-height: 110px; }
-  html .v7.v7-troncal.v7-simple .pt #resenas .v7-resena-recorte:not(.abierto):not(#x) blockquote { -webkit-line-clamp: 5; line-clamp: 5; }
-  html .v7.v7-troncal.v7-simple .pt #resenas .rs-resumen:not(#x) { margin-bottom: 12px; }
   html .v7.v7-troncal.v7-simple .pt #contacto .v7-entradilla:not(#x) { font-size: 1rem; line-height: 1.45; margin: 0 0 12px; }
 }
 
@@ -200,27 +153,113 @@ html[lang="ar"]:has(.v7-simple):has(.v7-cookies) section.eq.eq-react:not(#x) { p
 /* También en árabe, donde quedaba sin fondo. */
 .v7-simple .pt .pt-marco .pt-kanji:not(#x) { background: var(--sakura-tinta); color: #fff; }
 
-/* 26-12-2026: las reseñas, a mitad de portada, como golpe de efecto: franja a todo lo
-   ancho con foto real (Yoshino en flor, acreditada en contenido.ts), nota gigante y las
-   tarjetas encima. La foto se ancla abajo: solo cerezos y bosque, sin el templo (árabe). */
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) {
-  width: 100%; margin: 36px 0 0; padding: 44px max(16px, calc((100% - 1200px) / 2)) 28px; color: #fff;
-  background: #2b1420 url('/v8/zonas/nara-yoshino-900.webp') 50% 100% / cover no-repeat;
-  background-image: linear-gradient(180deg, rgba(64, 18, 42, .74), rgba(64, 18, 42, .34) 50%, rgba(64, 18, 42, .80)), url('/v8/zonas/nara-yoshino-900.webp');
+/* ── Portada (29-12-2026) ── Composición de github.com: imagen a todo el ancho y todo
+   el contenido centrado encima. El velo oscuro da el contraste del texto blanco. */
+.v7-simple .pt .pt-heroe { position: relative; display: flex; align-items: center; justify-content: center; min-height: 620px; min-height: calc(100vh - 60px); overflow: hidden; background: #27364d; }
+.v7-simple .pt .pt-visor { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.v7-simple .pt .v7-visor-f { overflow: hidden; }
+.v7-simple .pt .v7-visor-f img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.v7-simple .pt .v7-visor::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; background: linear-gradient(180deg, rgba(16, 26, 44, .3) 0%, rgba(16, 26, 44, .52) 42%, rgba(16, 26, 44, .66) 100%); }
+/* La caja del texto deja pasar el dedo a la foto; sus enlaces, no. */
+.v7-simple .pt .pt-heroe-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: min(100% - 40px, 860px); padding: 40px 0 64px; text-align: center; color: #fff; pointer-events: none; }
+.v7-simple .pt .pt-heroe-texto a { pointer-events: auto; }
+.v7-simple .pt .pt-foto { margin: 0 0 18px; }
+.v7-simple .pt .pt-foto img { display: block; width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; border: 3px solid #fff; object-fit: cover; object-position: 50% 25%; }
+.v7-simple .pt .pt-foto { width: auto; }
+.v7-simple .pt .pt-foto figcaption { margin-top: 8px; white-space: nowrap; font-size: 1rem; font-weight: 600; line-height: 1.3; color: #fff; }
+html .v7.v7-simple .pt .pt-heroe h1 { margin: 0 0 16px; max-width: 17ch; color: #fff; font-size: clamp(2.125rem, 5.6vw, 4.5rem); line-height: 1.08; text-wrap: balance; }
+.v7-simple .pt .pt-heroe .pt-lead { margin: 0 0 26px; max-width: 54ch; color: #fff; font-size: 1.1875rem; line-height: 1.5; }
+.v7-simple .pt .pt-heroe .pt-acciones { justify-content: center; }
+.v7-simple .pt .pt-heroe .pt-pildora { min-height: 54px; padding: 10px 24px; background: #fff; color: var(--tinta); }
+.v7-simple .pt .pt-heroe .pt-pildora:hover { background: var(--pt-rosa); color: var(--tinta); }
+.v7-simple .pt .pt-heroe a:focus-visible { outline-color: #fff; }
+.v7-simple .pt .pt-nota { margin: 16px 0 0; }
+.v7-simple .pt .pt-nota a { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4em; min-height: 44px; color: #fff; font-size: 1.0625rem; font-weight: 500; text-decoration: none; }
+.v7-simple .pt .pt-nota b { font-size: 1.375rem; font-weight: 700; font-stretch: 112%; }
+.v7-simple .pt .pt-nota span { color: #ffc94d; letter-spacing: 2px; }
+/* Puntos del visor: iguales en móvil y ordenador, sin las cajas de los botones generales. */
+.v7-simple .pt .v7-visor .v7-visor-i { z-index: 2; top: auto; bottom: 10px; left: 0; right: 0; gap: 0; justify-content: center; }
+.v7-simple .pt .v7-visor .v7-visor-i button:not(#x) { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; min-width: 0; height: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.v7-simple .pt .v7-visor .v7-visor-i span { width: 8px; height: 8px; border-radius: 8px; overflow: hidden; text-indent: 20px; white-space: nowrap; background: rgba(255, 255, 255, .6); box-shadow: none; transition: width .3s; }
+.v7-simple .pt .v7-visor .v7-visor-i button[aria-pressed='true'] span { width: 24px; background: #fff; }
+@media (max-width: 759px) {
+  .v7-simple .pt .pt-heroe-texto { padding: 24px 0 52px; }
+  .v7-simple .pt .pt-foto { margin-bottom: 12px; }
+  .v7-simple .pt .pt-foto img { width: 92px; height: 92px; }
+  .v7-simple .pt .pt-heroe .pt-lead { margin-bottom: 20px; font-size: 1.0625rem; }
+  .v7-simple .pt .pt-acciones { flex-direction: column; width: 100%; }
+  .v7-simple .pt .pt-acciones .pt-boton { width: 100%; max-width: 340px; }
+  .v7-simple .pt .pt-heroe .pt-pildora { min-height: 44px; padding: 8px 20px; }
+  .v7-simple .pt .pt-nota { margin-top: 8px; }
+  .v7-simple .pt .pt-nota a { flex-wrap: nowrap; font-size: 1rem; white-space: nowrap; }
+  .v7-simple .pt .pt-nota span { letter-spacing: 0; }
 }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) > :is(h2, .v7-entradilla, .v7-opinar, .rs-opinar, .rs-resumen, .rs-mandos),
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) :is(.rs-cifras, .rs-cifras b, .rs-nota strong, .rs-pista, .rs-opinar a, .v7-opinar a) { color: #fff; }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-resumen p { margin: 0; }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-nota { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-nota strong { font-size: clamp(6.5rem, 34vw, 13rem); line-height: 1; margin-block: -.08em .04em; letter-spacing: -.05em; }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) figure { color: var(--tinta); }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-nota .v7-estrellas { font-size: clamp(1.9rem, 8vw, 3rem); color: #ffc93c; }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-cifras { font-size: 1.125rem; }
-html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) .rs-mandos button { background: #fff; color: var(--tinta); border-color: #fff; }
-@media (min-width: 760px) {
-  html .v7.v7-troncal.v7-simple .pt #resenas:not(#x) {
-    margin-top: 64px; padding-block: 72px 48px;
-    background-image: linear-gradient(180deg, rgba(64, 18, 42, .70), rgba(64, 18, 42, .28) 50%, rgba(64, 18, 42, .78)), url('/v8/zonas/nara-yoshino.webp');
-  }
+/* Letra de la casa: cifras y titulares anchos; las reseñas, a tamaño cómodo. */
+html .v7.v7-simple .pt :is(.pt-precios b, .pt-tarjeta h3) { font-stretch: 112%; font-weight: 700; }
+
+/* ── Fotos grandes con la información delante (29-12-2026) ── */
+.v7-simple:not(.lang-ar) .pt .pt-heroe { margin-top: -64px; min-height: 100vh; }
+/* Destinos: en el móvil, una foto grande cada vez que pasa con el dedo; en ordenador, cuatro altas por fila. */
+.v7-simple .pt .pt-tarjeta { position: relative; border: 0; border-radius: 20px; background: #1e2a36; }
+.v7-simple .pt .pt-marco::before { padding-top: 128%; }
+.v7-simple .pt .pt-marco::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(to top, rgba(12, 18, 30, .82) 0%, rgba(12, 18, 30, .4) 34%, rgba(12, 18, 30, 0) 62%); }
+.v7-simple .pt .pt-marco img { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+html .v7.v7-simple .pt .pt-tarjeta h3 { position: absolute; bottom: 48px; left: 0; right: 0; margin: 0 20px; color: #fff; font-size: 1.75rem; line-height: 1.1; }
+.v7-simple .pt .pt-tarjeta p { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0 20px; color: #fff; font-size: 1.0625rem; }
+.v7-simple .pt .pt-tarjeta b { color: #fff; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .v7-simple .pt .pt-tarjeta:hover img { transform: scale(1.05); } }
+@media (max-width: 759px) {
+  .v7-simple .pt .pt-tarjetas { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .v7-simple .pt .pt-tarjetas::-webkit-scrollbar { display: none; }
+  .v7-simple .pt .pt-tarjetas li { flex: 0 0 78%; scroll-snap-align: start; }
 }
+/* Opiniones y precios: foto a todo el ancho, velo y texto blanco centrado. */
+.v7-simple .pt :is(.ru, .pt-plena) { position: relative; overflow: hidden; margin-top: 56px; background: #1b2434; color: #fff; text-align: center; scroll-margin-top: 0; }
+.v7-simple .pt .pt-plena { margin-top: 0; }
+.v7-simple .pt :is(.ru-foto, .pt-plena-foto) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.v7-simple .pt :is(.ru, .pt-plena)::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(14, 20, 34, .64); }
+.v7-simple .pt :is(.ru-in, .pt-plena-in) { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(100% - 40px, 860px); min-height: 640px; margin: 0 auto; padding: 72px 0; }
+html .v7.v7-simple .pt :is(#resenas, #precios) h2 { margin: 0 0 14px; color: #fff; font-size: clamp(1.75rem, 3.4vw, 2.6rem); line-height: 1.15; max-width: none; }
+.v7-simple .pt .ru-nota { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin: 0; font-size: 1.0625rem; color: #fff; }
+.v7-simple .pt .ru-nota strong { font-size: 2rem; font-weight: 700; font-stretch: 112%; line-height: 1; color: #fff; }
+.v7-simple .pt .ru-estrellas { color: #ffc94d; font-size: 1.25rem; letter-spacing: 1px; }
+.v7-simple .pt .ru-fila { display: flex; width: 100%; margin: 36px 0 28px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.v7-simple .pt .ru-fila::-webkit-scrollbar { display: none; }
+.v7-simple .pt .ru-fila:focus-visible { outline: 2px solid #fff; outline-offset: 8px; border-radius: 8px; }
+.v7-simple .pt .ru-fila figure { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; margin: 0; padding: 0 4px; scroll-snap-align: center; scroll-snap-stop: always; }
+html .v7.v7-simple .pt .ru-fila blockquote { margin: 0; padding: 0; border: 0; background: none; color: #fff; font-family: var(--titular); font-size: clamp(1.3125rem, 2.6vw, 2rem); font-weight: 500; font-style: normal; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+html .v7.v7-simple .pt .ru-fila .v7-resena-recorte:not(.abierto) blockquote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+html .v7.v7-simple .pt .ru-fila .v7-resena-leer { min-height: 44px; margin: 4px auto 0; padding: 0 12px; border: 0; background: none; color: #fff; font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
+html .v7.v7-simple .pt .ru-fila :is(.v7-resena-traducida, .v7-resena-traducida *) { color: #fff; }
+.v7-simple .pt .ru-fila figcaption { display: block; margin: 22px 0 0; padding: 0; border: 0; color: #fff; }
+.v7-simple .pt .ru-fila figcaption strong { display: block; font-size: 1.125rem; color: #fff; }
+.v7-simple .pt .ru-fila figcaption small { display: block; margin-top: 2px; font-size: 1rem; color: #fff; }
+.v7-simple .pt .ru-mandos { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.v7-simple .pt .ru-mandos button { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%; background: none; color: #fff; font-size: 1.25rem; cursor: pointer; }
+.v7-simple .pt .ru-mandos button:hover { background: #fff; color: #1e2a36; }
+.v7-simple .pt .ru-mandos a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #fff; color: #1e2a36; font-weight: 600; text-decoration: none; }
+.v7-simple .pt :is(.ru, .pt-plena) :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* Precios: tres cifras grandes, sin caja. */
+.v7-simple .pt .pt-plena .pt-precios { width: 100%; margin: 18px 0 10px; padding: 0; background: none; border-radius: 0; }
+.v7-simple .pt .pt-plena .pt-precios li, .v7-simple .pt .pt-plena .pt-precios li + li { display: block; padding: 12px 0; border: 0; font-size: 1.0625rem; }
+.v7-simple .pt .pt-plena .pt-precios b { display: block; color: #fff; font-size: clamp(2.5rem, 4.6vw, 3.25rem); line-height: 1.15; letter-spacing: -.02em; }
+.v7-simple .pt .pt-plena .pt-letra { max-width: 58ch; margin: 10px 0 0; color: #fff; font-size: 1rem; }
+.v7-simple .pt .pt-plena .pt-pildora { min-height: 52px; margin-top: 26px; padding: 0 24px; background: #fff; color: #1e2a36; }
+/* Contacto y enlaces finales, en blanco y sin cajas. */
+html .v7.v7-troncal.v7-simple { background: #fff; }
+html[lang] .v7.v7-troncal.v7-simple:not(.v7-expedicion) .pt #contacto { background: none; padding: 0; margin-top: 56px; width: min(100% - 40px, 860px); }
+.v7-simple .pt .pt-mas { width: min(100% - 40px, 860px); }
+.v7-simple .pt .pt-puertas { display: block; margin: 14px 0 0; }
+.v7-simple .pt .pt-puertas a { display: inline-flex; align-items: center; height: auto; min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.v7-simple .pt .pt-puertas a:hover { background: none; }
+/* Cabecera árabe: la misma idea, transparente sobre la foto y blanca al bajar. */
+html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not(#x) { border: 0; border-radius: 0; box-shadow: none; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background-color .25s; }
+html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not(#x) :is(.v7-idiomas, .v7-idiomas a, .v7-idiomas a[aria-current]) { background: none; border: 0; box-shadow: none; }
+html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not(#x) .v7-idiomas a[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not(#x) .v7-anclas { display: none; }
+html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not([data-bajo]):not(#x) { background: transparent; }
+html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not([data-bajo]):not(#x) :is(.v7-idiomas a, .v7-logo-texto) { color: #fff; }
+
+/* El velo rosa fijo de 30 px tapaba la foto por arriba; aquí la cabecera ya cubre esa franja al bajar. */
+html .v7.v7-pagina.v7-troncal.v7-simple:not(#x)::after { content: none; display: none; }
+html .v7.v7-simple.lang-ar .v7-cabecera[data-foto]:not(#x) { top: 0; }

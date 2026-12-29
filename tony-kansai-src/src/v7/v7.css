@@ -3,6 +3,12 @@
 @import '@fontsource-variable/geist';
 /* Titulares: los pone estilo-sereno.css (Zen Old Mincho; Amiri en árabe y Source Serif 4 en ruso). */
 
+/* TK Sans: la letra de la casa (29-12-2026). Es Mona Sans, la de github.com (OFL 1.1), recortada a
+   latín, pesos 400-800 y anchos 100-112, y renombrada porque la licencia reserva «Mona».
+   El ancho 112 es para titulares y cifras; el texto va a 100. Licencia en public/v7/letra. */
+@font-face { font-family: 'TK Sans'; font-style: normal; font-weight: 400 800; font-stretch: 100% 112%; font-display: swap; src: url('/v7/letra/tk-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212; }
+@font-face { font-family: 'TK Sans'; font-style: normal; font-weight: 400 800; font-stretch: 100% 112%; font-display: swap; src: url('/v7/letra/tk-sans-latin-ext.woff2') format('woff2'); unicode-range: U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0; }
+
 /* ══ Web v7: cristal de Apple ═══════════════════════════════════════════════
    Letra del sistema (SF Pro en Apple), superficies claras, un solo acento.
    El desenfoque real (backdrop-filter) sólo en piezas pequeñas: cabecera,
@@ -35,7 +41,7 @@
   --ancho: 1180px;
   background-color: var(--fondo);
   color: var(--tinta);
-  font-family: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;

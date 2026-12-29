@@ -15,7 +15,7 @@
   --pe-rosa: #ee9fb5;
   --pe-verde: #2d684c;
   --pe-linea: rgba(30, 42, 54, .16);
-  --pe-titular: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
+  --pe-titular: 'TK Sans', 'Geist TK', system-ui, -apple-system, 'Segoe UI', sans-serif;
   display: block; width: 100%; max-width: none; margin: 0; padding: clamp(40px, 6vw, 64px) 0 20px;
   background: var(--pe-banda); color: var(--pe-tenue); border: 0;
   font: 400 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: start;
@@ -42,8 +42,8 @@ html[data-tema='oscuro'] .pie-es {
 .pie-es .v7-logo .v7-logo-torii { display: none; }
 .pie-es .v7-logo .v7-logo-sakura { display: block; flex: none; width: 30px; height: 30px; }
 /* Igual que la cabecera: «Tony Kansai» en mincho y «GUIDE» pequeño (25-11-2026). */
-html .pie-es.pie-es .pie-es-marca .v7-logo .v7-logo-texto.v7-logo-texto { display: inline-flex; align-items: baseline; gap: 7px; font-family: 'Zen Old Mincho', 'Zen Mincho TK', 'Hiragino Mincho ProN', serif; font-weight: 500; font-size: 20px; letter-spacing: .01em; line-height: 1; text-transform: none; color: var(--pe-tinta); padding: 0; background: none; }
-html .pie-es.pie-es .pie-es-marca .v7-logo .v7-logo-guia { font-family: 'Geist Variable', 'Geist TK', system-ui, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--pe-vino); }
+html .pie-es.pie-es .pie-es-marca .v7-logo .v7-logo-texto.v7-logo-texto { display: inline-flex; align-items: baseline; gap: 7px; font-family: 'TK Sans', 'Geist TK', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: .01em; line-height: 1; text-transform: none; color: var(--pe-tinta); padding: 0; background: none; }
+html .pie-es.pie-es .pie-es-marca .v7-logo .v7-logo-guia { font-family: 'TK Sans', 'Geist Variable', 'Geist TK', system-ui, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--pe-vino); }
 .pie-es .v7-logo-texto { display: inline; font-family: var(--pe-titular); font-weight: 600; font-size: 18px; letter-spacing: .01em; color: var(--pe-tinta); }
 .pie-es .pie-es-foto { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; color: var(--pe-tinta); }
 .pie-es .pie-es-foto img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }

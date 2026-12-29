@@ -148,9 +148,9 @@
 
   /* Letras (--mincho y --titular los usan v7.css, v8.css, sellos.css, kit-guia.css). */
   --mincho: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif CJK JP', 'Noto Serif JP', 'Sereno Kanji', serif;
-  --titular: var(--mincho);
-  --letra: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --letra-cifras: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --titular: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --letra: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --letra-cifras: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   color-scheme: light;
   background-color: var(--fondo);
@@ -219,10 +219,11 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
    aprieta (v7.css ponía −0,045 em): apretado se ve sucio. */
 .v7:not(.v7-expedicion):not(.v7-sin-pixel):not(.lang-ar):not(.lang-ru) :is(h1, h2, .v9-fila h3, .v8-otra > span) {
   font-family: var(--titular);
-  font-weight: 500;
+  font-weight: 700;
+  font-stretch: 112%;
   font-synthesis: none;
-  letter-spacing: 0.005em;
-  line-height: 1.14;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel).lang-ru :is(h1, h2, .v9-fila h3, .v8-otra > span) {
@@ -233,7 +234,7 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
   text-wrap: balance;
 }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel).lang-ar :is(h1, h2, .v9-fila h3, .v8-otra > span) {
-  font-family: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', 'SF Arabic', 'Segoe UI', Tahoma, serif;
+  font-family: 'IBM Plex Sans Arabic', 'SF Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.45;
@@ -676,7 +677,7 @@ html[data-tema='oscuro']:has(#root .v7:not(.v7-expedicion):not(.v7-sin-pixel)) :
    Sigue arriba, pero en el móvil ahora cae sobre la FOTO (el titular y el
    WhatsApp van debajo de ella). Radio 16 con relleno 6 → botón a 10. */
 html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-sugerencia-idioma {
-  font-family: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #1e2a36; background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(30, 42, 54, 0.12); border-radius: 16px;
   box-shadow: 0 18px 48px -20px rgba(30, 42, 54, 0.35);
@@ -696,7 +697,7 @@ html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-sugerencia-idioma a { b
    blanca parecía un error. La forma (una línea, abajo del todo o encima de
    la barra de WhatsApp) está en v7.css, porque vale también para Montaña. */
 html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) .v7-cookies {
-  font-family: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   /* Opaco: sin desenfoque, al 97 % se transparentaban los titulares de debajo. */
   color: #1e2a36; background: #ffffff;
   border: 1px solid rgba(30, 42, 54, 0.12); border-radius: 15px;
@@ -763,7 +764,7 @@ html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-
   margin: 16px 10px 0; font-family: var(--titular); font-weight: 500;
   font-size: 1.35rem; line-height: 1.2; letter-spacing: 0; text-wrap: balance;
 }
-.v7:not(.v7-expedicion):not(.v7-sin-pixel).lang-ar .v7-exp h3 { font-family: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', serif; font-weight: 700; line-height: 1.45; }
+.v7:not(.v7-expedicion):not(.v7-sin-pixel).lang-ar .v7-exp h3 { font-family: var(--titular); font-weight: 700; line-height: 1.45; }
 .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-exp p { margin: 6px 10px 0; color: var(--tenue); font-size: 15px; line-height: 1.55; }
 @media (hover: hover) {
   .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-exp:hover { transform: translateY(-2px); box-shadow: var(--sombra-2); }
@@ -870,7 +871,7 @@ html:has(.v7:not(.v7-expedicion):not(.v7-sin-pixel)) section.eq.eq-react { --eq-
 }
 /* La raíz «/» no tiene .v7 (es HTML estático): mismo aviso claro que /es/. */
 html:has(#portada-texto) .v7-cookies {
-  font-family: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #1e2a36; background: #ffffff; border: 1px solid rgba(30, 42, 54, 0.12);
   box-shadow: 0 18px 48px -20px rgba(30, 42, 54, 0.35); -webkit-backdrop-filter: none; backdrop-filter: none;
 }
@@ -900,7 +901,7 @@ html:has(#portada-texto) .v7-cookies button.si { background: #2a7352; color: #ff
 .v7 .v7-resena-inicial {
   flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
   background: var(--sakura-velo, #f6e3e8); color: var(--tinta);
-  font-family: 'Zen Old Mincho', var(--titular, serif); font-weight: 500; font-size: 18px; line-height: 1;
+  font-family: var(--titular, sans-serif); font-weight: 700; font-size: 18px; line-height: 1;
 }
 .v7 .v7-resenas figcaption small { color: var(--tenue); }
 .v7 .v7-resena-corta blockquote { font-size: inherit; line-height: inherit; font-weight: inherit; }
@@ -1005,7 +1006,7 @@ html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-otono-dia span { 
 html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-logo { gap: 9px; }
 html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-logo-texto {
   display: inline-flex; align-items: baseline; gap: 7px; padding: 0; background: none;
-  font-family: var(--mincho); font-weight: 500; letter-spacing: 0.01em; font-size: 19px; line-height: 1; color: #1e2a36;
+  font-family: var(--titular); font-weight: 500; letter-spacing: 0.01em; font-size: 19px; line-height: 1; color: #1e2a36;
 }
 html[lang="es"] .v7:not(.v7-expedicion):not(.v7-sin-pixel) .v7-logo-guia {
   font-family: var(--letra); font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #9d4569;
@@ -1043,3 +1044,6 @@ html[data-tema='oscuro'] .v7 .v7-temporadas-tabla tr.v7-tp-sakura { background: 
 /* Foto de Tony en el pie de las ciudades en árabe. */
 .v7 .v7-pie-foto { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 600; }
 .v7 .v7-pie-foto img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+
+/* ── TK Sans (29-12-2026) ── Ruso: sin cirílico en TK Sans, sigue en Geist entera. */
+.v7.lang-ru, .v7.v7-larion { --letra: 'Geist Variable', system-ui, sans-serif; --letra-cifras: 'Geist Variable', system-ui, sans-serif; }

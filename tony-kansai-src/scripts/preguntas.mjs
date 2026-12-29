@@ -44,9 +44,9 @@ async function precios() {
 const CSS = `
 :root{--pq-fondo:#fff;--pq-caja:#f9e4e9;--pq-tinta:#2b2326;--pq-acento:#9d4569;--pq-boton:#2d684c;--pq-linea:#ecd9df}
 html[lang=en]{--pq-caja:#efe9dc;--pq-tinta:#1c2733;--pq-acento:#7d5f1c;--pq-boton:#1f3a5f;--pq-linea:#e2d9c6}
-@font-face{font-family:'Geist TK';src:url(/v7/letra/geist-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'TK Sans';src:url(/v7/letra/tk-sans-latin.woff2) format('woff2');font-weight:400 800;font-stretch:100% 112%;font-display:swap}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--pq-fondo);color:var(--pq-tinta);font:17px/1.6 'Geist TK',-apple-system,'Segoe UI',sans-serif}
+body{margin:0;background:var(--pq-fondo);color:var(--pq-tinta);font:17px/1.6 'TK Sans',-apple-system,'Segoe UI',sans-serif}
 [dir=rtl] body{font-family:-apple-system,'SF Arabic','Geeza Pro','Segoe UI',Tahoma,sans-serif}
 .pq{width:min(100% - 32px,800px);margin:0 auto;padding:36px 0 56px}
 .pq h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.12;margin:0 0 18px;font-weight:650;letter-spacing:-.02em}[dir=rtl] .pq h1{letter-spacing:0;line-height:1.4}

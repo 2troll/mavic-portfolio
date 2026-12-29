@@ -13,7 +13,7 @@
    (#fbf1f4), basta con poner ese --eq-fondo en section.eq.eq-react. */
 section.eq {
   --eq-fondo: #fdfcfa; --eq-linea: rgba(30, 42, 54, 0.10); --eq-texto: #1e2a36; --eq-tenue: #56606c; --eq-acento: #2a7352;
-  --eq-cuerpo: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --eq-cuerpo: 'TK Sans', 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   box-sizing: border-box; clear: both; width: 100%; margin: 0; padding: 20px 16px 24px;
   font: 400 14px/1.5 var(--eq-cuerpo); color: var(--eq-tenue);
   background: var(--eq-fondo); border-top: 1px solid var(--eq-linea);

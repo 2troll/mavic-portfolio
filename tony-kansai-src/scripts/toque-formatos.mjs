@@ -44,7 +44,8 @@ const BASE = 'a,button,[role=button],summary{-webkit-tap-highlight-color:transpa
 
 // familia: [efecto, paso, [selector, corte, plano?]…]
 export const FAMILIAS = {
-  tony: ['petalos', 'sube', ['.v7-visor,.v8-portada-foto', 'peldanos']],
+  // Sin recorte: la portada es una foto entera a todo el ancho (Tony, 29-12-2026).
+  tony: ['petalos', 'sube'],
   iheb: ['confeti', 'zoom'], francais: ['confeti', 'zoom'],
   'guias-musulmanas': ['onda', 'sube', ['.heroe .foto', 'arco']],
   empleo: ['sello', 'telon', ['main>.heroe', 'cinta']],

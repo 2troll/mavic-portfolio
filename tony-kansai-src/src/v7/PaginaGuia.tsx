@@ -34,9 +34,10 @@ import { CREDITOS_SONIDO } from './sonido'
 import { Logo } from './Logo'
 import { CabeceraEs } from './CabeceraEs'
 import { CabeceraEn } from './CabeceraEn'
+import { ResenasUna } from './ResenasUna'
+import { useBajo } from './useBajo'
 import { PieEn } from './PieEn'
 import './marca-en.css'
-import './resenas-en.css'
 import './marca-es.css'
 import { PieEs, PieColumna, Creditos, DESTINOS_EXTRA } from './PieEs'
 import { useCambio } from './cambio'
@@ -46,7 +47,6 @@ import { IconoCanal } from './IconoWa'
 import './figuras.css'
 // Lo que les falta a las piezas de la portada troncal (después de la hoja de estilo general).
 import './portada.css'
-import './resenas-es.css'
 import './pie-es.css'
 import { PortadaTony } from './PortadaTony'
 import { useAparicion } from './aparicion'
@@ -59,7 +59,6 @@ import { CIUDADES, CIUDADES_LARION, CIUDADES_TONY } from '../v8/ciudades'
 import type { Lengua } from '../v8/ciudades'
 import resenasTony from '../../public/reviews.json'
 // Miniaturas webp locales de las fotos de reseñas (scripts/miniaturas-resenas.mjs, a mano).
-import MINIS_RESENAS from './resenas-min.json'
 import { CuandoCerca } from './CuandoCerca'
 import { MiraDentro } from '../v8/MiraDentro'
 import { Oracion } from '../v8/Oracion'
@@ -302,88 +301,6 @@ function TextoRecortable({ largo, lang, children }: { largo: boolean; lang: stri
   )
 }
 
-/** /es/: la tarjeta pide la miniatura local (≤ 640 px, ~35 KB) si el script la
- *  generó; si no (foto nueva del Worker), la completa. El enlace sigue a la grande. */
-const MINIS = MINIS_RESENAS as Record<string, { src: string; w: number; h: number; mini: string }>
-function atributosFotoEs(photo: string) {
-  const m = MINIS[photo]
-  return { decoding: 'async' as const, fetchpriority: 'low', ...(m ? { src: m.src, width: m.w, height: m.h } : { width: 600, height: 480 }) }
-}
-
-/** /es/: fila de fotos de clientes (miniaturas de 160 px, ~7 KB) que lleva a su
- *  reseña dentro de la fila deslizable. Solo las que tienen miniatura local. */
-/** Textos de la portada simple (/es/ y /en/) alrededor de las reseñas. */
-const TXT_RS: Record<'es' | 'en' | 'ar', { fotos: string; verDe: string; media: (m: string, n: number) => string; clientes: string; conFotos: string; desliza: (n: number) => string; ant: string; sig: string }> = {
-  es: { fotos: 'Fotos de nuestros viajeros', verDe: 'Ver la reseña de', media: (m, n) => `Nota media ${m} de 5 en ${n} reseñas`, clientes: 'reseñas de clientes', conFotos: 'con fotos de su viaje', desliza: (n) => `Desliza para leer las ${n}`, ant: 'Reseña anterior', sig: 'Reseña siguiente' },
-  en: { fotos: 'Photos from our guests', verDe: 'Read the review by', media: (m, n) => `Average rating ${m} out of 5 from ${n} reviews`, clientes: 'guest reviews', conFotos: 'with photos of their trip', desliza: (n) => `Swipe to read all ${n}`, ant: 'Previous review', sig: 'Next review' },
-  ar: { fotos: 'صور من ضيوفنا', verDe: 'اقرأ مراجعة', media: (m, n) => `متوسط التقييم ${m} من 5 من ${n} مراجعة`, clientes: 'مراجعة من الضيوف', conFotos: 'مع صور من رحلتهم', desliza: (n) => `اسحب لقراءة المراجعات (${n})`, ant: 'المراجعة السابقة', sig: 'المراجعة التالية' },
-}
-const txtRs = (lang: string) => TXT_RS[lang === 'en' || lang === 'ar' ? lang : 'es']
-
-/** Portada española: nota media y número real de reseñas, calculados de la
- *  lista que se pinta (reviews.json + las aprobadas en el Worker), nunca a mano. */
-function ResumenResenas({ resenas, lang }: { resenas: Resena[]; lang: string }) {
-  const media = resenas.reduce((a, r) => a + r.stars, 0) / resenas.length
-  const llenas = Math.round(media)
-  const conFoto = resenas.filter((r) => r.photo).length
-  return (
-    <div className="rs-resumen" role="group" aria-label={txtRs(lang).media(mediaResenas(resenas, lang), resenas.length)}>
-      <p className="rs-nota" aria-hidden="true">
-        <strong>{mediaResenas(resenas, lang)}</strong>
-        <span className="v7-estrellas">{'★'.repeat(llenas)}<span className="v7-estrellas-vacias">{'★'.repeat(5 - llenas)}</span></span>
-      </p>
-      <p className="rs-cifras"><b>{resenas.length}</b> {txtRs(lang).clientes}{conFoto > 0 && <> · <b>{conFoto}</b> {txtRs(lang).conFotos}</>}</p>
-    </div>
-  )
-}
-
-/** Flechas de la fila de reseñas (/es/): pasan una tarjeta. En el móvil se
- *  desliza con el dedo y con teclado la fila (tabIndex 0) se mueve con las flechas. */
-function MandosFila({ fila, total, lang = 'es' }: { fila: RefObject<HTMLDivElement | null>; total: number; lang?: string }) {
-  const mover = (dir: 1 | -1) => {
-    const f = fila.current
-    const t = f?.querySelector('figure')
-    if (!f || !t) return
-    const paso = t.getBoundingClientRect().width + parseFloat(getComputedStyle(f).columnGap || '0')
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    f.scrollBy({ left: dir * paso, behavior: quieto ? 'auto' : 'smooth' })
-  }
-  // La fila mide lo que las tarjetas A LA VISTA, no lo que la más larga: a 360 px,
-  // al pasar a una reseña corta quedaba un hueco de ~300 px bajo ella (auditoría 24-11).
-  useEffect(() => {
-    const f = fila.current
-    if (!f || typeof ResizeObserver === 'undefined') return
-    let raf = 0
-    const ajustar = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const caja = f.getBoundingClientRect()
-        let alto = 0
-        f.querySelectorAll('figure').forEach((t) => {
-          const r = t.getBoundingClientRect()
-          if (r.right > caja.left + 1 && r.left < caja.right - 1) alto = Math.max(alto, r.height)
-        })
-        if (!alto) return
-        const cs = getComputedStyle(f)
-        const relleno = cs.boxSizing === 'border-box' ? parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) : 0
-        f.style.height = `${Math.ceil(alto + relleno)}px`
-      })
-    }
-    const ro = new ResizeObserver(ajustar)
-    f.querySelectorAll('figure').forEach((t) => ro.observe(t))
-    ro.observe(f)
-    f.addEventListener('scroll', ajustar, { passive: true })
-    ajustar()
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); f.removeEventListener('scroll', ajustar) }
-  }, [fila, total])
-  return (
-    <div className="rs-mandos">
-      <span className="rs-pista">{txtRs(lang).desliza(total)}</span>
-      <button type="button" onClick={() => mover(-1)} aria-label={txtRs(lang).ant}>←</button>
-      <button type="button" onClick={() => mover(1)} aria-label={txtRs(lang).sig}>→</button>
-    </div>
-  )
-}
 
 function useResenas(activas: boolean, fuente?: string) {
   // Larion tiene su propio archivo (`fuente`): ese sigue llegando por petición.
@@ -434,6 +351,7 @@ const ATAJOS_TRONCAL: Record<string, [string, string, string]> = {
 
 function Cabecera({ p, troncal }: { p: Pagina; troncal: boolean }) {
   const activa = useSeccionActiva(troncal ? ['experiencias', 'precios', 'resenas', 'contacto'] : ['zona', 'ciudades', 'rutas', 'como', 'precios', 'contacto'])
+  const bajo = useBajo(troncal)
   const g = GUIAS[p.guia]
   const msg = p.contacto.plantilla(VACIO)
   const [exp, , opiniones] = ATAJOS_TRONCAL[p.lang] ?? ATAJOS_TRONCAL.en
@@ -441,7 +359,7 @@ function Cabecera({ p, troncal }: { p: Pagina; troncal: boolean }) {
     ? [['experiencias', exp], ['precios', p.nav.precios], ['resenas', opiniones]]
     : [['ciudades', p.nav.zona], ['rutas', ({ es: 'Mira dentro', en: 'Step inside', ar: 'ادخل إلى المشهد', ru: 'Загляните внутрь' } as Record<string, string>)[p.lang]], ['como', p.nav.como], ['precios', p.nav.precios]]
   return (
-    <header className="v7-cabecera cristal">
+    <header className="v7-cabecera cristal" data-foto={troncal ? '' : undefined} data-bajo={bajo ? '' : undefined}>
       <Link to="/" className="v7-marca" aria-label="Tony Kansai Guide"> <Logo />
       </Link>
       <nav className="v7-anclas" aria-label={p.nav.idioma}>
@@ -1228,7 +1146,6 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
   // (portada → reseñas → experiencias → contacto) con identidad propia (paleta-en.css).
   const enEn = troncal && p.lang === 'en'
   const simple = esEs || enEn
-  const filaResenas = useRef<HTMLDivElement>(null)
   // Foto de portada sin «.jpg»: base de sus variantes webp (-600, -900, -1200, -retrato…).
   // El Fuji con cerezos (26-12-2026, Tony: «una foto más interesante» que el castillo).
   const baseHero = '/v7/fotos/fuji-sakura'
@@ -1301,7 +1218,16 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
 
   // Reseñas: en /es/ suben justo tras la portada (Tony, 24-11: «las reseñas son lo
   // importante»); en el resto de idiomas siguen tras el precio, como estaban.
-  const seccionResenas = (
+  const seccionResenas = troncal ? (p.resenas && resenas.length > 0 && (
+    <ResenasUna titulo={p.resenas.titulo} media={mediaResenas(resenas, p.lang)} lang={p.lang} opiniones={resenasVistas.map((r) => {
+      const m = r.meta?.[p.lang]
+      return {
+        id: String(r.id), nombre: m?.name ?? r.name, estrellas: r.stars,
+        lugar: [lugarEn(m?.tour ?? r.tour, p.lang, !!m), m?.country ?? r.country].filter(Boolean).join(' · '),
+        texto: <TextoRecortable largo={textoEn(r, p.lang).length > 180} lang={p.lang}><TextoResena r={r} lang={p.lang} /></TextoRecortable>,
+      }
+    })} />
+  )) : (
     <>
       {/* Reseñas reales, justo después de los tours: el cliente quiere ver pronto que otros quedaron contentos.
         Troncal: una fila que se desliza, sin el resumen de estrellas (todas son de 5★
@@ -1309,9 +1235,8 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
     {p.resenas && resenas.length > 0 && (
       <section className={`v7-seccion${esEs ? ' rs-es' : enEn ? ' rs-en' : ''}`} id="resenas">
         <h2>{p.resenas.titulo}</h2>
-        {(simple || (p.guia === 'tony' && p.lang === 'ar')) && <ResumenResenas resenas={resenas} lang={p.lang} />}
         {p.resenas.nota && <p className="v7-entradilla">{p.resenas.nota}</p>}
-        {!simple && <p className="v7-opinar"><a href={p.resenas.fuente ? '/ru/otzyv/' : `/opinar.html?lang=${p.lang}`}>{p.resenas.opinar} {p.dir === 'rtl' ? '←' : '→'}</a></p>}
+        <p className="v7-opinar"><a href={p.resenas.fuente ? '/ru/otzyv/' : `/opinar.html?lang=${p.lang}`}>{p.resenas.opinar} {p.dir === 'rtl' ? '←' : '→'}</a></p>
         {!troncal && resenas.length >= 20 && (() => {
           // Resumen con el reparto real de estrellas: que se vea que no todo es 5★.
           const cuenta = [5, 4, 3, 2, 1].map((n) => [n, resenas.filter((r) => r.stars === n).length] as const).filter(([, c]) => c > 0)
@@ -1341,23 +1266,22 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             ))}
           </div>
         ) : (
-        <div ref={simple ? filaResenas : undefined} className={`v7-resenas${troncal ? ' v7-resenas-fila' : ''}`} {...(troncal ? { role: 'region', 'aria-label': p.resenas.titulo, tabIndex: 0 } : {})}>
+        <div className={`v7-resenas${troncal ? ' v7-resenas-fila' : ''}`} {...(troncal ? { role: 'region', 'aria-label': p.resenas.titulo, tabIndex: 0 } : {})}>
           {(troncal ? resenasVistas : resenasVistas.slice(0, verResenas)).map((r) => {
             const m = r.meta?.[p.lang]
             const nombre = m?.name ?? r.name, pais = m?.country ?? r.country, lugar = lugarEn(m?.tour ?? r.tour, p.lang, !!m)
             const texto = textoEn(r, p.lang)
             return (
-            <figure key={r.id} className={`tarjeta${r.photo ? ' v7-resena-con-foto' : ''}`} {...(simple ? { id: `resena-${r.id}` } : {})}>
+            <figure key={r.id} className={`tarjeta${r.photo ? ' v7-resena-con-foto' : ''}`}>
               {/* Foto arriba y siempre del mismo tamaño: antes iba al final con su altura
                   natural y la rejilla quedaba como un puzle mal encajado. */}
               {r.photo
-                ? <a href={r.photoFull || (r.photo.startsWith('/') ? r.photo : `/${r.photo}`)} target="_blank" rel="noopener" style={{ cursor: 'zoom-in' }} aria-label={`${FOTO_DE[p.lang] ?? FOTO_DE.en} ${nombre}`}><img className="v7-resena-foto" loading="lazy" src={r.photo.startsWith('/') ? r.photo : `/${r.photo}`} alt={`${FOTO_DE[p.lang] ?? FOTO_DE.en} ${nombre}`} onError={sinFoto} {...(simple ? atributosFotoEs(r.photo) : {})} /></a>
+                ? <a href={r.photoFull || (r.photo.startsWith('/') ? r.photo : `/${r.photo}`)} target="_blank" rel="noopener" style={{ cursor: 'zoom-in' }} aria-label={`${FOTO_DE[p.lang] ?? FOTO_DE.en} ${nombre}`}><img className="v7-resena-foto" loading="lazy" src={r.photo.startsWith('/') ? r.photo : `/${r.photo}`} alt={`${FOTO_DE[p.lang] ?? FOTO_DE.en} ${nombre}`} onError={sinFoto} /></a>
                 : <div className="v7-resena-sinfoto" aria-hidden="true"><span lang="ja">{kanjiDe(r.tour)}</span></div>}
               <div className="v7-resena-cabeza">
                 <div className="v7-estrellas" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}<span className="v7-estrellas-vacias">{'★'.repeat(5 - r.stars)}</span></div>
               </div>
-              {/* En /es/ el recorte es más corto (6 líneas en el móvil, resenas-es.css): la tarjeta cabe en una pantalla. */}
-              <TextoRecortable largo={texto.length > (simple ? 220 : 320)} lang={p.lang}>
+              <TextoRecortable largo={texto.length > 320} lang={p.lang}>
                 <TextoResena r={r} lang={p.lang} />
               </TextoRecortable>
               <figcaption>
@@ -1369,8 +1293,6 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
           })}
         </div>
         )}
-        {simple && <MandosFila fila={filaResenas} total={resenasVistas.length} lang={p.lang} />}
-        {simple && <p className="v7-opinar rs-opinar"><a href={`/opinar.html?lang=${p.lang}`}>{p.resenas.opinar} →</a></p>}
         {!troncal && resenasVistas.length > verResenas && (
           <p className="v7-ver-mas"><button type="button" onClick={() => setVerResenas((n) => n + 24)}>
             {VER_MAS[p.lang] ?? VER_MAS.en} ({resenasVistas.length - verResenas})
@@ -1419,8 +1341,8 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
 
       <a className="v7-saltar" href="#contacto">{p.nav.contacto}</a>
       {/* Español: la cabecera común de todas las páginas (marca + ☰). EN/AR, la suya. */}
-      {esEs ? <CabeceraEs activo="inicio" enPagina={[{ texto: 'Experiencias', ruta: '#experiencias' }, { texto: 'Precio', ruta: '#precios' }, { texto: 'Reseñas', ruta: '#resenas' }]} />
-        : enEn ? <CabeceraEn activo="inicio" enPagina={[{ texto: 'Reviews', ruta: '#resenas' }, { texto: 'Experiences', ruta: '#experiencias' }, { texto: 'Price', ruta: '#precios' }, { texto: 'Contact', ruta: '#contacto' }]} />
+      {esEs ? <CabeceraEs activo="inicio" sobreFoto />
+        : enEn ? <CabeceraEn activo="inicio" sobreFoto />
         : <Cabecera p={p} troncal={troncal} />}
 
       <main ref={principal}>
@@ -1435,7 +1357,11 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             musulmanes={MUSULMANES[p.lang]}
             visor={(
               <VisorPortada lang={p.lang}>
-                <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="(min-width: 901px) 620px, 75vw" src={`${baseHero}.webp`} alt={altHero} width={1800} height={1206} {...{ fetchpriority: 'high' }} />
+                <picture>
+                  {/* Móvil: recorte vertical de la misma foto. Igual en scripts/rutas-estaticas.mjs, que la precarga. */}
+                  <source media="(max-width: 900px)" srcSet={`${baseHero}-alta-600.webp 600w, ${baseHero}-alta-800.webp 804w`} sizes="75vw" />
+                  <img srcSet={`${baseHero}-600.webp 600w, ${baseHero}-900.webp 900w, ${baseHero}-1200.webp 1200w, ${baseHero}.webp 1800w`} sizes="100vw" src={`${baseHero}.webp`} alt={altHero} width={1800} height={1206} {...{ fetchpriority: 'high' }} />
+                </picture>
               </VisorPortada>
             )}
             resenas={seccionResenas}

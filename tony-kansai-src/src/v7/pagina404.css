@@ -6,7 +6,7 @@
   --p4-fondo: #0b0b0d; --p4-panel: #111114; --p4-linea: rgba(255, 255, 255, .1); --p4-linea-fuerte: rgba(255, 255, 255, .22);
   --p4-texto: #f4f4f5; --p4-suave: rgba(244, 244, 245, .62); --p4-tenue: rgba(244, 244, 245, .4);
   --p4-bermellon: #e0483c; --p4-verde: #25d366;
-  font-family: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'TK Sans', 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--p4-texto); background: var(--p4-fondo); letter-spacing: 0; min-height: 100vh;
   padding: clamp(104px, 12vw, 136px) 16px clamp(40px, 6vw, 72px);
 }
