@@ -57,7 +57,7 @@ export function escenaIheb({ lang, fotos, dato, contenu, elegir, icono }) {
 <ul class="esc-t esc-tb">${t.datos.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
 </div>
 <div class="escena-b">${parrafo}
-<nav class="historias" aria-label="${t.historias}"><ul>${t.h.map(([k, x, h]) => `<li><a href="${h}"><span><img src="${FT}${k}-${k === 'iheb-cara' ? 160 : 640}.webp" alt="" width="68" height="68" loading="lazy" decoding="async"></span>${x}</a></li>`).join('')}</ul></nav></div></section>`
+<nav class="historias" aria-label="${t.historias}"><ul>${t.h.map(([k, x, h]) => `<li><a href="${h}"><span><img src="${FT}${k}-${k === 'iheb-cara' ? 160 : 'mini'}.webp" alt="" width="68" height="68" loading="lazy" decoding="async"></span>${x}</a></li>`).join('')}</ul></nav></div></section>`
 }
 
 const FIRMA = { fr: ['/fr/', 'Iheb', 'FR · AR · EN'], en: ['/en/tokyo-anime-guide/', 'Iheb', 'EN · FR · AR'], ar: ['/ar/tokyo/', 'إيهاب', 'AR · FR · EN'] }
@@ -149,6 +149,7 @@ html[lang=ar] .esc-tb b,html[lang=ar] .esc-p b{font-family:Lalezar,Tajawal,syste
 .firma b{display:block;font:400 1.1rem/1.2 "Dela Gothic One",system-ui,sans-serif}.firma small{font-size:.84rem;font-weight:800;color:var(--soluk);white-space:nowrap}
 html[lang=ar] .firma b{font-family:Lalezar,Tajawal,system-ui,sans-serif}
 .kahraman:not(.escena) .kap{padding-top:16px}
+.kahraman .hero-precio{margin:0 0 6px;font-size:1rem;line-height:1.5}.hero-precio a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-underline-offset:.2em}
 /* Etiquetas finas, como las de la referencia */
 .rozetler li{background:none;border:1.5px solid var(--cizgi)}
 @media (min-width:62rem) and (max-width:75rem){.escena .ortu{width:56%}.esc-panel{width:250px}}

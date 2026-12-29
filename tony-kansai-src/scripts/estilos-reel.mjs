@@ -83,6 +83,8 @@ export const CSS_REEL = `
 .rl a{text-underline-offset:.2em}
 .rl h1{font-family:var(--ff);font-weight:var(--fw);letter-spacing:var(--ls,normal);text-transform:var(--tt,none);color:var(--hc,var(--fg));text-shadow:none;margin:0;max-width:none;text-wrap:balance;overflow-wrap:break-word;line-height:var(--lh,1.06)}
 .rl .rl-h1{font-size:calc(clamp(2.1rem,1.1rem + 3.9vw,4.5rem)*var(--k,1))}.rl .rl-h2{font-size:calc(clamp(1.85rem,1.1rem + 3vw,3.5rem)*var(--k,1))}.rl .rl-h3{font-size:calc(clamp(1.6rem,1.1rem + 2.1vw,2.7rem)*var(--k,1))}
+@media(max-width:400px){html[lang=ru] .rl .rl-h1{font-size:calc(1.85rem*var(--k,1));overflow-wrap:break-word}html[lang=ru] .rl .rl-h2{font-size:calc(1.7rem*var(--k,1));overflow-wrap:break-word}}
+@media(max-width:350px){html[lang=ru] .rl .rl-h1{font-size:calc(1.6rem*var(--k,1))}html[lang=ru] .rl .rl-h2{font-size:calc(1.5rem*var(--k,1))}}
 .rl-ceja{margin:0 0 12px;font-size:.95rem;font-weight:700;line-height:1.35;color:var(--ct,var(--ac))}.rl-ceja a{color:inherit}
 .rl-resto{margin-top:18px;font-size:1.06rem;line-height:1.6}.rl-resto>:first-child{margin-top:0}.rl-resto p{max-width:44rem}
 .rl-resto :is(p,li,small,span,div,ol,em):not(a *):not(button *):not(.btn){color:inherit!important}.rl .hero-fila{display:block}.rl .h1-alt,.rl .dev{display:block;-webkit-text-stroke:0;filter:none}.rl .h1-alt{margin-top:.35em;font-size:.48em;line-height:1.25;letter-spacing:0}

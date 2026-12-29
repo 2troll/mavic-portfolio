@@ -97,7 +97,7 @@ export function mazoIheb(lang, ruta = '') {
   const orden = [...CARTAS].sort((a, b) => (t.c[b[0]][3] === ruta) - (t.c[a[0]][3] === ruta))
   const li = ([id, c, l, h]) => {
     const [n, frase, ats, url] = t.c[id], num = CARTAS.findIndex((x) => x[0] === id) + 1
-    return `<li style="--c:${c};--l:${l}"><article class="mz-i"><div class="mz-a"><img src="/fr/foto/iheb-carta-${id}-640.webp" srcset="/fr/foto/iheb-carta-${id}-440.webp 440w, /fr/foto/iheb-carta-${id}-640.webp 640w, /fr/foto/iheb-carta-${id}-864.webp 864w" sizes="(max-width:430px) 74vw, 310px" alt="${esc(`Iheb · ${n}`)}" loading="lazy" width="864" height="1152"></div>
+    return `<li style="--c:${c};--l:${l}"><article class="mz-i"><div class="mz-a"><img src="/fr/foto/iheb-carta-${id}-640.webp" srcset="/fr/foto/iheb-carta-${id}-440.webp 440w, /fr/foto/iheb-carta-${id}-640.webp 640w, /fr/foto/iheb-carta-${id}-864.webp 864w" sizes="(max-width:430px) 60vw, 310px" alt="${esc(`Iheb · ${n}`)}" loading="lazy" width="864" height="1152"></div>
 <div class="mz-r"><span>${t.raro}</span><bdi>${num}/8</bdi></div><h3>${n}</h3><p>${frase}</p><dl>${ats.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
 <p class="mz-p">${t.desde} <bdi>${yen(BAJA[h], lang)}</bdi> · ${HORAS[h]} ${t.h1}</p><div class="mz-b"><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent(t.msg(n))}">${t.elegir}</a>${url === ruta ? '' : `<a href="${url}">${t.ver}</a>`}</div></article></li>`
   }

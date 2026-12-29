@@ -38,6 +38,22 @@ export const bromaFinalHTML = () => `<section class="raras" data-nosnippet>${log
 export const enlaceCreditos = (lang) => `<a href="${CREDITOS[lang][0]}">${CREDITOS[lang][1]}</a>`
 
 
+// 29-12-2026: en las páginas de ruta el precio salía unas 7 pantallas más abajo (móvil).
+// Mismas cifras que el FAQ y la página de tarifas. No va en las de agencias ni en la propia de tarifas.
+const PRECIO = {
+  fr: ['/fr/tarifs-transferts-excursions/', 'Dès 36\u00a0000\u00a0¥ les 4\u00a0h, 55\u00a0000\u00a0¥ les 8\u00a0h, par groupe'],
+  en: ['/en/tokyo-anime-guide/prices/', 'From ¥36,000 for 4\u00a0h, ¥55,000 for 8\u00a0h, per group'],
+  ar: ['/ar/tokyo/asaar/', 'من 36,000 ين لـ4 ساعات، و55,000 ين لـ8 ساعات، للمجموعة'],
+}
+// Estas ya enseñan los precios justo debajo de la portada.
+const YA_LO_TIENE = /<h1>[^<]*(Maghreb|المغرب|بوكيمون|from India)/
+const conPrecio = (lang, contenu) => {
+  const boton = contenu.lastIndexOf('<p><a class="btn" href="https://wa.me/')
+  if (boton < 0 || YA_LO_TIENE.test(contenu) || /¥| ين|agenc|وكالات|الأسعار|[Tt]arifs|[Pp]rices/.test(contenu.replace(/<a[^>]*>/g, ''))) return contenu
+  return `${contenu.slice(0, boton)}<p class="hero-precio"><a href="${PRECIO[lang][0]}">${PRECIO[lang][1]}</a></p>
+${contenu.slice(boton)}`
+}
+
 /**
  * Portada (varias fotos): escenaIheb, en iheb-recortes.mjs. Demás páginas: texto a un lado y
  * foto en escalera al otro.
@@ -53,7 +69,7 @@ export function heroIheb({ fotos, dato, contenu, elegir = '', lang }) {
       : `data-src="${d.src}" data-srcset="${d.srcset}" alt="${f.alt}" decoding="async"`
     return `<figure class="visor-f" data-activa="${n === 0}"${n ? ' aria-hidden="true"' : ''}><img ${img} sizes="(min-width:62rem) 50vw, 100vw" width="${d.w}" height="${d.h}">${f.lugar ? `<a class="visor-pie" href="${f.href}" aria-label="${f.lugar}"${n ? ' tabindex="-1"' : ''}></a>` : ''}</figure>`
   }).join('')
-  return `<section class="kahraman"><div class="kap"><div class="ortu">${contenu}</div>
+  return `<section class="kahraman"><div class="kap"><div class="ortu">${conPrecio(lang, contenu)}</div>
 <div class="visor escalon"><div class="visor-m">${figuras}</div>${firmaIheb(lang)}</div></div></section>`
 }
 
