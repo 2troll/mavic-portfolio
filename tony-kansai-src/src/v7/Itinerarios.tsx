@@ -5,6 +5,7 @@
 //
 // Rutas: Tony /es/rutas/, /en/routes/, /ar/routes/; Larion /ru/routes/, /larion/routes/.
 
+import { SEDE } from './sede'
 import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -190,7 +191,7 @@ export default function Itinerarios({ id }: { id: ItinPaginaId }) {
 
       {lang === 'es' ? <PieEs p={PAGINAS.es} creditos={CREDITOS_ITIN} idiomas={hermanas.filter((k) => k !== id).map((k) => ({ lang: PAGINAS_ITIN[k].lang, ruta: PAGINAS_ITIN[k].ruta, texto: PAGINAS_ITIN[k].etiqueta }))} /> : lang === 'en' && guia === 'tony' ? <PieEn p={PAGINAS.en} creditos={CREDITOS_ITIN} idiomas={hermanas.filter((k) => k !== id).map((k) => ({ lang: PAGINAS_ITIN[k].lang, ruta: PAGINAS_ITIN[k].ruta, texto: PAGINAS_ITIN[k].etiqueta }))} /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{guia !== 'larion' && SEDE[lang] && <p>{SEDE[lang]}</p>}</div>
           <nav>
             <Link to={`/legal/?lang=${lang}`}>{(PIE[lang] ?? PIE.en).legal}</Link>
             <Link to={`/terms/?lang=${lang}`}>{(PIE[lang] ?? PIE.en).condiciones}</Link>

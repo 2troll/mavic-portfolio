@@ -3,6 +3,7 @@
 // datosViajeros.ts; aquí solo la maqueta, igual para todos los mercados.
 
 // Texto visible sin «hasta 6» ni primera persona (vozEmpresa.ts); los datos no cambian.
+import { SEDE } from './sede'
 import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { visible } from './vozEmpresa'
 import { useEffect } from 'react'
@@ -173,7 +174,7 @@ export default function Viajeros({ id }: { id: MercadoId }) {
 
       {m.lang === 'es' ? <PieEs p={PAGINAS.es} creditos={credito ? [credito] : undefined} /> : m.lang === 'en' && (m.guia ?? 'tony') === 'tony' ? <PieEn p={PAGINAS.en} creditos={credito ? [credito] : undefined} /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{SEDE[m.lang] && <p>{SEDE[m.lang]}</p>}</div>
           <nav>
             <Link to={m.inicio}>Tony Kansai Guide</Link>
             <Link to={`/legal/?lang=${m.lang}`}>{pie.legal}</Link>

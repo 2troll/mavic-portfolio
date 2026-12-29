@@ -5,6 +5,7 @@
 // datosGuias.ts; cada guía solo enlaza (hreflang, idiomas) con las de su grupo.
 
 // Texto visible sin «hasta 6» ni primera persona (vozEmpresa.ts); los datos no cambian.
+import { SEDE } from './sede'
 import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { visible } from './vozEmpresa'
 import { useEffect } from 'react'
@@ -180,7 +181,7 @@ export default function GuiaTransporte({ id }: { id: GuiaId }) {
 
       {p.lang === 'es' ? <PieEs p={PAGINAS.es} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: x.lang === 'es' ? 'Español' : 'English' }))} /> : p.lang === 'en' ? <PieEn p={PAGINAS.en} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: x.lang === 'es' ? 'Español' : 'English' }))} /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}</div>
           <nav>
             <Link to={p.inicio}>Tony Kansai Guide</Link>
             <Link to={`/legal/?lang=${p.lang}`}>{pie.legal}</Link>

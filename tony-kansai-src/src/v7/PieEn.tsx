@@ -4,6 +4,7 @@
 // in short columns, accordions on a phone — with the English identity: a deep
 // aizome band (pie-en.css). Static pages paint the same footer: scripts/pie-en.mjs.
 // Stable signature: <PieEn p={PAGINAS.en} />. Never on /larion/.
+import { SEDE } from './sede'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { CREDITOS } from './contenido'
@@ -100,7 +101,7 @@ export function PieEn({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
               ))}
             </ul>
           </details>
-          <span className="pie-en-copy">© Tony Kansai Guide</span>
+          <span className="pie-en-copy">© Tony Kansai Guide · {SEDE.en}</span>
         </div>
       </div>
     </footer>

@@ -14,6 +14,7 @@
 // pulsar fuera o con Escape, abre el menú del móvil y pliega el pie en el móvil.
 // variante: 'tr' | 'fr' | 'kndr' | 'familias' | 'private' toma los colores de esa página
 // (/private/ tiene dos juegos: modo FAN de neón y modo EASY claro, por clase en <html>).
+import { SEDE } from '../src/v7/sede.ts'
 
 const VARIANTES = ['tr', 'fr', 'kndr', 'familias', 'private', 'filipp']
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -53,6 +54,9 @@ function listaPlegada(enlaces, visibles, mas, claseUl = '', claseA = '') {
     + (resto.length ? `<details class="mn-mas"><summary>${esc(mas)} (${enlaces.length})</summary><ul${claseUl ? ` class="${claseUl}"` : ''}>${resto.map(li).join('')}</ul></details>` : '')
 }
 
+/** Las páginas árabes de Tony llevan la sede junto al nombre (es/en usan pie-es/pie-en). */
+const conSede = (fin, mas) => /[\u0600-\u06ff]/.test(mas) ? fin.replace('© Tony Kansai Guide', `© Tony Kansai Guide · ${SEDE.ar}`) : fin
+
 /**
  * Contenido del <footer>: intro (HTML, la frase que leen las IAs), columnas,
  * franja del equipo (HTML de equipoHTML) y línea final (HTML).
@@ -65,7 +69,7 @@ export function pieHTML({ intro = '', columnas, equipo = '', fin, mas = 'See all
   return `<div class="mn-pie${variante(v)}"><div class="kap mn-cols" style="--mn-n:${columnas.length}">`
     + `<div class="mn-intro">${intro}</div>${cols}</div>`
     + equipo
-    + `<div class="kap mn-fin">${fin}</div></div>`
+    + `<div class="kap mn-fin">${conSede(fin, mas)}</div></div>`
     + `<script>${JS}</script>`
 }
 

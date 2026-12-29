@@ -54,6 +54,14 @@ export const proximaVentana = (md: [string, string], hoy: string): { desde: stri
   throw new Error(`proximaVentana: sin ventana para ${md.join('–')}`)
 }
 
+/** Temporada de una fecha ISO (AAAA-MM-DD): la que cubre su mes y día; si ninguna, «normal».
+ *  El 29 de febrero cuenta como invierno (la ventana acaba el 28). */
+export const temporadaDe = (iso: string) => {
+  const md = iso.slice(5) === '02-29' ? '02-28' : iso.slice(5)
+  return TEMPORADAS_PRECIO.find((t) => t.md && (t.md[0] <= t.md[1] ? md >= t.md[0] && md <= t.md[1] : md >= t.md[0] || md <= t.md[1]))
+    ?? TEMPORADAS_PRECIO.find((t) => t.id === 'normal')!
+}
+
 /** Precio de una tarifa base en una temporada, redondeado a mil yenes (o el fijo de esa base, si lo hay). */
 export const precioTemporada = (base: number, recargo: number, fijo?: Record<number, number>) =>
   fijo?.[base] ?? Math.round((base * (1 + recargo)) / 1000) * 1000

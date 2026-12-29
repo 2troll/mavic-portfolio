@@ -5,6 +5,7 @@
 // pintan el mismo pie en HTML (scripts/pie-es.mjs) con el mismo CSS (pie-es.css).
 // PieColumna, Creditos y DESTINOS_EXTRA los usa también el pie de /en/, /ar/ y
 // /ru/ en PaginaGuia: no cambian.
+import { SEDE } from './sede'
 import { Children, useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -149,7 +150,7 @@ export function PieEs({ p, creditos, idiomas }: { p: Pagina; creditos?: CreditoP
               ))}
             </ul>
           </details>
-          <span className="pie-es-copy">© Tony Kansai Guide</span>
+          <span className="pie-es-copy">© Tony Kansai Guide · {SEDE.es}</span>
         </div>
       </div>
     </footer>

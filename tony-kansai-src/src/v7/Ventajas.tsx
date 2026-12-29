@@ -14,6 +14,7 @@
 // códigos, apps, herramientas, acuerdos con socios y preguntas) y cada parte acaba en una
 // sola acción. Cada socio enseña «cómo funciona» con él (Acuerdo.tsx) y la parte de
 // acuerdos los junta en una tabla filtrable. Nunca comisiones ni códigos de agente.
+import { SEDE } from './sede'
 import { nombreFicha, tituloFicha } from './nombreFicha'
 import { PlanesVenta } from './PlanesVenta'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -275,6 +276,7 @@ function Pie({ id }: { id: VentajasId }) {
     <footer className="vt-pie">
       <span><Logo /></span>
       <a href={`mailto:${CORREO}`}>{CORREO}</a>
+      {SEDE[id] && <span>{SEDE[id]}</span>}
       <nav>
         <Link to={`/legal/?lang=${id}`}>{pie.legal}</Link>
         <Link to={`/terms/?lang=${id}`}>{pie.condiciones}</Link>

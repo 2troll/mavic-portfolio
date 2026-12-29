@@ -3,6 +3,7 @@
 // frase, una tabla o lista con fuentes y fecha, y al final el tour de Tony.
 // Textos, fuentes y rutas en datosRespuestas.ts. Misma piel que GuiaTransporte.
 
+import { SEDE } from './sede'
 import { PreciosPorTemporada, textoPorTemporada } from './PreciosPorTemporada'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -209,7 +210,7 @@ export default function PaginaRespuesta({ id }: { id: RespuestaId }) {
 
       {p.lang === 'es' ? <PieEs p={PAGINAS.es} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : p.lang === 'en' ? <PieEn p={PAGINAS.en} creditos={CREDITO ? [{ foto: p.foto.lugar, ...CREDITO }] : undefined} idiomas={hermanas.filter(([k]) => k !== id).map(([, x]) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_IDIOMA[x.lang] }))} /> : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}</div>
           <nav>
             <Link to={p.inicio}>Tony Kansai Guide</Link>
             <Link to={`/legal/?lang=${p.lang}`}>{pie.legal}</Link>

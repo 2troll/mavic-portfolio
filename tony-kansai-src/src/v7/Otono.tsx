@@ -5,6 +5,7 @@
 // que busca quien viene a ver los arces rojos. Los textos, en datosOtono.ts.
 
 // Texto visible sin «hasta 6» ni primera persona (vozEmpresa.ts); los datos no cambian.
+import { SEDE } from './sede'
 import { visible } from './vozEmpresa'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -254,7 +255,7 @@ export default function Otono({ id }: { id: OtonoId }) {
         <PieEn p={PAGINAS.en} creditos={[{ foto: lugar, autor: credito.autor, licencia: credito.licencia, url: credito.url }]} idiomas={familia.filter((x) => x !== p).map((x) => ({ lang: x.lang, ruta: x.ruta, texto: NOMBRE_LANG[x.lang] }))} />
       ) : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong><Logo /></strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}</div>
           <nav>
             <Link to={p.inicio}>Tony Kansai Guide</Link>
             <Link to={`/legal/?lang=${p.lang}`}>{pie.legal}</Link>

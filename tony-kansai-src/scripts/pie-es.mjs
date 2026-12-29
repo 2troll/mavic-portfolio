@@ -3,6 +3,7 @@
 //
 //   import { pieEsHTML, pieEsCSS } from './pie-es.mjs'
 //   <style>…${pieEsCSS}</style> … ${pieEsHTML({ idiomas, creditos, extra, equipo })}
+import { SEDE } from '../src/v7/sede.ts'
 import { fotoTony } from './foto-tony.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -47,7 +48,7 @@ export function pieEsHTML({ idiomas = [], creditos = '', extra = '', equipo = ''
     + `<div class="pie-es-base"><nav class="pie-es-idiomas" aria-label="${esc(ARBOL.otrosIdiomas)}">${idiomasHTML(idiomas)}</nav>`
     + `<nav class="pie-es-legal" aria-label="${esc(ARBOL.legal[0].texto)}">${ARBOL.legal.map((e) => `<a href="${esc(e.ruta)}">${esc(e.texto)}</a>`).join('')}</nav>`
     + `<details class="pie-es-creditos"><summary>${esc(ARBOL.creditos)}</summary><ul dir="ltr">${creditos}${comunes}</ul></details>`
-    + `${extra ? `<span class="pie-es-extra">${extra}</span>` : ''}<span class="pie-es-copy">© Tony Kansai Guide</span></div>`
+    + `${extra ? `<span class="pie-es-extra">${extra}</span>` : ''}<span class="pie-es-copy">© Tony Kansai Guide · ${SEDE.es}</span></div>`
     + `</div>${equipo}</footer><script>${JS}</script>`
 }
 

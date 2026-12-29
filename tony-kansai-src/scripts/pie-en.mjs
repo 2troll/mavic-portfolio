@@ -3,6 +3,7 @@
 //
 //   import { pieEnHTML, pieEnCSS } from './pie-en.mjs'
 //   <style>…${pieEnCSS}</style> … ${pieEnHTML({ idiomas, creditos, extra, equipo })}
+import { SEDE } from '../src/v7/sede.ts'
 import { fotoTony } from './foto-tony.mjs'
 import { ARBOL_EN, cssDe, esc, iconoWa, logoEn, idiomasEnHTML } from './cabecera-en.mjs'
 
@@ -42,6 +43,6 @@ export function pieEnHTML({ idiomas = [], creditos = '', extra = '', equipo = ''
     + `<div class="pie-en-base"><nav class="pie-en-idiomas" aria-label="${esc(ARBOL_EN.otrosIdiomas)}">${idiomasEnHTML(idiomas, '')}</nav>`
     + `<nav class="pie-en-legal" aria-label="${esc(ARBOL_EN.legal[0].texto)}">${ARBOL_EN.legal.map((e) => `<a href="${esc(e.ruta)}">${esc(e.texto)}</a>`).join('')}</nav>`
     + `<details class="pie-en-creditos"><summary>${esc(ARBOL_EN.creditos)}</summary><ul dir="ltr">${creditos}${comunes}</ul></details>`
-    + `${extra ? `<span class="pie-en-extra">${extra}</span>` : ''}<span class="pie-en-copy">© Tony Kansai Guide</span></div>`
+    + `${extra ? `<span class="pie-en-extra">${extra}</span>` : ''}<span class="pie-en-copy">© Tony Kansai Guide · ${SEDE.en}</span></div>`
     + `</div>${equipo}</footer><script>${JS}</script>`
 }

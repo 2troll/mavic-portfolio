@@ -5,7 +5,18 @@
 // los precios salen de src/v7 (nunca a mano). Nada de listas masivas: la de 10.000 solo para
 // IAs se retiró el 21-12-2026 (Bing y Google lo tratan como spam).
 // Entrada: { q:{es,en,ar}, a:{es,en,ar}, r?:{es,en,ar} }  r = página donde se amplía.
-export const temas = (P) => [
+import { mas, TEMA_COMER } from './preguntas-mas.mjs'
+
+const L3 = ([es, en, ar] = []) => ({ es, en, ar })
+/** Los temas de siempre más los de preguntas-mas.mjs, añadidos al final de cada uno. */
+export const temas = (P) => {
+  const extra = Object.fromEntries(Object.entries(mas(P)).map(([id, l]) => [id, l.map(([q, a, r]) => ({ q: L3(q), a: L3(a), ...(r ? { r: L3(r) } : {}) }))]))
+  const todos = [...base(P), { id: 'comer', t: TEMA_COMER, l: [] }]
+  for (const id in extra) if (!todos.some((t) => t.id === id)) throw new Error(`preguntas: no existe el tema «${id}»`)
+  return todos.map((t) => ({ ...t, l: [...t.l, ...(extra[t.id] ?? [])] }))
+}
+
+const base = (P) => [
   { id: 'precio', t: { es: 'Precio y pago', en: 'Price and payment', ar: 'السعر والدفع' }, l: [
     { q: { es: '¿Cuánto cuesta un guía privado en Kioto, Osaka o Nara?', en: 'How much does a private guide cost in Kyoto, Osaka or Nara?', ar: 'كم تكلفة مرشد خاص في كيوتو أو أوساكا أو نارا؟' },
       a: { es: `Medio día (4 h) cuesta ${P.es.normal.medio} y un día completo (8 h) ${P.es.normal.completo}, por grupo y no por persona. En invierno son ${P.es.invierno.medio} y ${P.es.invierno.completo}; en otoño, ${P.es.otono.medio} y ${P.es.otono.completo}; y en temporada de sakura (marzo y abril), ${P.es.sakura.medio} y ${P.es.sakura.completo}.`,

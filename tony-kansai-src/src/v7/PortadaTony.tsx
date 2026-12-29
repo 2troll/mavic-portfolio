@@ -57,10 +57,10 @@ interface Props {
 }
 
 /** Página de preguntas con buscador (scripts/preguntas.mjs). */
-const PREGUNTAS: Record<Idioma, { texto: string; ruta: string }> = {
-  es: { texto: 'Todas las preguntas y respuestas', ruta: '/es/preguntas/' },
-  en: { texto: 'All questions and answers', ruta: '/en/questions/' },
-  ar: { texto: 'كل الأسئلة والأجوبة', ruta: '/ar/questions/' },
+const PREGUNTAS: Record<Idioma, { titulo: string; sub: string; boton: string; mas: string; texto: string; ruta: string }> = {
+  es: { titulo: '¿Tienes una pregunta?', sub: 'Precios, trenes, niños, lluvia, comida halal… Escríbela y mira la respuesta.', boton: 'Ver todas las preguntas', mas: 'Precios por temporada y más información', texto: 'Todas las preguntas y respuestas', ruta: '/es/preguntas/' },
+  en: { titulo: 'Do you have a question?', sub: 'Prices, trains, children, rain, halal food… Type it and see the answer.', boton: 'See all the questions', mas: 'Prices by season and more information', texto: 'All questions and answers', ruta: '/en/questions/' },
+  ar: { titulo: 'هل لديك سؤال؟', sub: 'الأسعار، القطارات، الأطفال، المطر، الطعام الحلال… اكتب سؤالك واقرأ الجواب.', boton: 'كل الأسئلة', mas: 'الأسعار حسب الموسم ومعلومات أخرى', texto: 'كل الأسئلة والأجوبة', ruta: '/ar/questions/' },
 }
 
 export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes, visor, resenas, contacto, plegados }: Props) {
@@ -128,6 +128,12 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
       {/* Sigue el ritmo de arriba: foto · blanco · foto. Tras los precios, las preguntas
           sobre blanco; y cierra «Cuéntanos tu viaje» sobre foto (Tony, 29-12-2026). */}
       <section className="pt-bloque pt-mas">
+        <h2>{PREGUNTAS[l].titulo}</h2>
+        <p className="pt-mas-sub">{PREGUNTAS[l].sub}</p>
+        <a className="pt-mas-boton" href={PREGUNTAS[l].ruta}>{PREGUNTAS[l].boton}</a>
+        {/* Sigue en el HTML: respalda el FAQPage y lo leen los buscadores. */}
+        <details className="pt-mas-todo">
+        <summary>{PREGUNTAS[l].mas}</summary>
         {plegados(
           <ul className="pt-puertas">
             {musulmanes && <li><a href={musulmanes.ruta}>{musulmanes.txt} {flecha}</a></li>}
@@ -143,6 +149,7 @@ export function PortadaTony({ p, wa, precio, temporada, nota, gratis, musulmanes
             {e.lista.map((x) => <p key={x.ruta}><a href={x.ruta}><b>{x.titulo}</b></a>. {x.texto}</p>)}
           </details>
         )}
+        </details>
       </section>
 
       {contacto}

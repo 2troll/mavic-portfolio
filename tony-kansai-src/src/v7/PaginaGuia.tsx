@@ -53,7 +53,9 @@ import { useAparicion } from './aparicion'
 import { HistoriaManga } from '../v8/HistoriaManga'
 import { DIA, HISTORIA_LISTA, ROTULOS } from '../v8/historia'
 import { PRECIO } from './datosRutas'
-import { TEMPORADAS_PRECIO, TXT_TEMPORADAS, TEMPORADAS_RU, TXT_TEMPORADAS_RU, filaTemporada } from './preciosTemporada'
+import { SEDE } from './sede'
+import type CalendarioTour from './CalendarioTour'
+import { TEMPORADAS_PRECIO, TXT_TEMPORADAS, TEMPORADAS_RU, TXT_TEMPORADAS_RU, filaTemporada, temporadaDe } from './preciosTemporada'
 import { listaTours } from '../v8/seoTours'
 import { CIUDADES, CIUDADES_LARION, CIUDADES_TONY } from '../v8/ciudades'
 import type { Lengua } from '../v8/ciudades'
@@ -768,10 +770,10 @@ function PieRamas({ ar, children }: { ar: boolean; children: React.ReactNode }) 
 }
 
 /** Textos del formulario de toques. El país no se pregunta: lo dice el prefijo del WhatsApp. */
-const TXT_FORM: Record<string, { dia: string; elige: string; cuantos: string; gusta: string; opcional: string; local: string }> = {
-  es: { dia: '¿Qué día?', elige: 'Elige el día', cuantos: '¿Cuántos sois?', gusta: '¿Qué os apetece?', opcional: 'opcional', local: 'es-ES' },
-  en: { dia: 'What day?', elige: 'Choose the day', cuantos: 'How many people?', gusta: 'What would you like?', opcional: 'optional', local: 'en-GB' },
-  ar: { dia: 'في أي يوم؟', elige: 'اختر اليوم', cuantos: 'كم عددكم؟', gusta: 'ماذا تحبون؟', opcional: 'اختياري', local: 'ar-EG-u-ca-gregory-nu-latn' },
+const TXT_FORM: Record<string, { dia: string; elige: string; cuantos: string; gusta: string; opcional: string; local: string; cambia: string; cuanto: string; grupo: string; alDia: string; aMedida: string }> = {
+  es: { dia: '¿Qué día?', elige: 'Elige el día', cuantos: '¿Cuántos sois?', gusta: '¿Qué os apetece?', opcional: 'opcional', local: 'es-ES', cambia: 'Cambiar', cuanto: '¿Medio día o día completo?', grupo: 'por grupo, no por persona', alDia: 'cada día, por grupo', aMedida: 'Para este viaje te damos el precio cerrado por WhatsApp.' },
+  en: { dia: 'What day?', elige: 'Choose the day', cuantos: 'How many people?', gusta: 'What would you like?', opcional: 'optional', local: 'en-GB', cambia: 'Change', cuanto: 'Half day or full day?', grupo: 'per group, not per person', alDia: 'each day, per group', aMedida: 'For this trip we give you one fixed price on WhatsApp.' },
+  ar: { dia: 'في أي يوم؟', elige: 'اختر اليوم', cuantos: 'كم عددكم؟', gusta: 'ماذا تحبون؟', opcional: 'اختياري', local: 'ar-EG-u-ca-gregory-nu-latn', cambia: 'تغيير', cuanto: 'نصف يوم أم يوم كامل؟', grupo: 'للمجموعة لا للشخص', alDia: 'لكل يوم، للمجموعة', aMedida: 'لهذه الرحلة نعطيك سعراً ثابتاً عبر واتساب.' },
 }
 /** «2027-01-14» → «14 de enero de 2027», sin pasar por UTC (cambiaría de día). */
 function diaEscrito(iso: string, local: string) {
@@ -792,7 +794,25 @@ function ContactoTroncal({ p }: { p: Pagina }) {
   const [hoy, setHoy] = useState<string>()
   // Solo en el navegador: el HTML se genera antes y «hoy» no coincidiría al hidratar.
   useEffect(() => { const n = new Date(); setHoy(`${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`) }, [])
-  const msg = useMemo(() => p.contacto.plantilla({ ...d, fechas: diaEscrito(d.fechas, t.local) }), [d, p, t])
+  // Precio publicado de la temporada de ese día. A medida (sin precio): más de 6, Tokio/Fuji u otra zona.
+  const l = (p.lang === 'es' || p.lang === 'ar' ? p.lang : 'en') as 'es' | 'en' | 'ar'
+  const op = p.contacto.opcionesIntereses
+  const aMedida = d.personas === '7+' || d.intereses.includes(op[3]) || d.intereses.includes(op[5])
+  const [duracion, setDuracion] = useState<'medio' | 'completo'>()
+  const temporada = d.fechas ? temporadaDe(d.fechas) : undefined
+  const tarifa = temporada && filaTemporada(PRECIO, temporada)
+  const msg = useMemo(() => {
+    const dia = diaEscrito(d.fechas, t.local)
+    const extra = tarifa && duracion && !aMedida ? ` (${TXT_TEMPORADAS[l][duracion]}: ${yenLocal(tarifa[duracion], l)})` : ''
+    return p.contacto.plantilla({ ...d, fechas: dia + extra })
+  }, [d, p, t, l, tarifa, duracion, aMedida])
+  // El calendario se descarga al ir a usarlo; si la red falla, queda el del móvil.
+  const [abierto, setAbierto] = useState(false)
+  const [foco, setFoco] = useState(false)
+  const [Cal, setCal] = useState<{ C: typeof CalendarioTour } | 'falla'>()
+  const botonDia = useRef<HTMLButtonElement>(null)
+  const cargaCal = () => { if (!Cal || Cal === 'falla') import('./CalendarioTour').then((m) => setCal({ C: m.default }), () => setCal('falla')) }
+  const cierra = () => { setAbierto(false); botonDia.current?.focus({ preventScroll: true }) }
   if (!c) return null
   const alterna = (i: string) => setD((x) => ({ ...x, intereses: x.intereses.includes(i) ? x.intereses.filter((y) => y !== i) : [...x.intereses, i] }))
   const avisaAnalytics = (canal: string) => window.gtag?.('event', 'generate_lead', { pagina: p.id, canal })
@@ -807,14 +827,33 @@ function ContactoTroncal({ p }: { p: Pagina }) {
         avisaAnalytics('whatsapp')
         window.open(enlaceGuia(p.guia, msg), '_blank', 'noopener')
       }}>
-        <label className="pt-dia" data-vacio={d.fechas ? undefined : ''}>
-          <span>{t.dia}</span>
-          <span className="pt-dia-caja">
-            <input type="date" value={d.fechas} min={hoy} onChange={(e) => { const v = e.target.value; setD((x) => ({ ...x, fechas: v })) }}
-              onClick={(e) => { try { e.currentTarget.showPicker?.() } catch { /* el navegador ya abre el suyo */ } }} />
-            <span className="pt-dia-elige" aria-hidden="true">{t.elige}</span>
-          </span>
-        </label>
+        <div className="pt-dia" onKeyDown={(e) => { if (e.key === 'Escape' && abierto) cierra() }}>
+          <span id="pt-dia-t">{t.dia}</span>
+          <button type="button" ref={botonDia} className="pt-dia-boton" aria-expanded={abierto} aria-controls="pt-dia-cal" aria-describedby="pt-dia-t"
+            onPointerEnter={cargaCal} onFocus={cargaCal}
+            onClick={(e) => { cargaCal(); setFoco(e.detail === 0); setAbierto((x) => !x) }}>
+            <span suppressHydrationWarning>{d.fechas ? diaEscrito(d.fechas, t.local) : t.elige}</span>
+            {d.fechas && <small>{t.cambia}</small>}
+          </button>
+          <div id="pt-dia-cal" className="pt-dia-cal" hidden={!abierto}>
+            {abierto && Cal === 'falla' && <input type="date" aria-label={t.elige} value={d.fechas} min={hoy} onChange={(e) => { const v = e.target.value; setD((x) => ({ ...x, fechas: v })) }} />}
+            {abierto && Cal && Cal !== 'falla' && <Cal.C lang={l} local={t.local} valor={d.fechas} foco={foco} alElegir={(v) => { setD((x) => ({ ...x, fechas: v })); cierra() }} />}
+          </div>
+        </div>
+        {tarifa && temporada && (aMedida
+          ? <p className="pt-tarifa-nota" role="status">{t.aMedida}</p>
+          : (
+            <fieldset className="pt-tarifa">
+              <legend>{t.cuanto}</legend>
+              <div>
+                {(['medio', 'completo'] as const).map((x) => (
+                  <label key={x}><input type="radio" name="duracion" value={x} checked={duracion === x} onChange={() => setDuracion(x)} />
+                    <span><span>{TXT_TEMPORADAS[l][x]}</span><b><bdi>{yenLocal(tarifa[x], l)}</bdi></b></span></label>
+                ))}
+              </div>
+              <p className="pt-tarifa-nota" role="status">{temporada.nombre[l]} · {d.intereses.includes(op[4]) ? t.alDia : t.grupo}</p>
+            </fieldset>
+          ))}
         <fieldset className="pt-cuantos">
           <legend>{t.cuantos}</legend>
           <div dir="ltr">
@@ -1116,7 +1155,6 @@ function MasEs({ p, enlaces }: { p: Pagina; enlaces: React.ReactNode }) {
   const hayTemporada = useTemporadas().length > 0
   return (
     <>
-      <h2>{PREGUNTAS_FRECUENTES[p.lang] ?? PREGUNTAS_FRECUENTES.es}</h2>
       {p.guia === 'tony' && TXT_TEMPORADAS[p.lang as 'es' | 'en' | 'ar'] && (
         <details className="v7-plegado v7-plegado-temporadas">
           <summary>{TXT_TEMPORADAS[p.lang as 'es' | 'en' | 'ar'].titulo}</summary>
@@ -1153,7 +1191,6 @@ function MasEs({ p, enlaces }: { p: Pagina; enlaces: React.ReactNode }) {
 const RESPUESTAS_TITULO: Record<string, string> = { es: 'Guías y precios', en: 'Guides and prices', ar: 'أدلة وأسعار' }
 const TODAS_LAS_PREGUNTAS: Record<string, string> = { es: 'Todas las preguntas', en: 'All questions', ar: 'كل الأسئلة' }
 /** Título de la zona de preguntas en la portada troncal. */
-const PREGUNTAS_FRECUENTES: Record<string, string> = { es: 'Preguntas frecuentes', en: 'Frequently asked questions', ar: 'الأسئلة الشائعة' }
 export default function PaginaGuia({ id }: { id: PaginaId }) {
   const p = PAGINAS[id]
   const g = GUIAS[p.guia]
@@ -1659,6 +1696,7 @@ export default function PaginaGuia({ id }: { id: PaginaId }) {
             <p className="v7-pie-wa"><a href={enlaceGuia(p.guia, msgCorto)} target="_blank" rel="noopener noreferrer"><IconoCanal tg={!!g.tg} /> <bdi dir="ltr">{g.tg ? `Telegram ${TG_LARION_VISIBLE}` : telefono(g.wa ?? '')}</bdi></a></p>
             {g.tg && <p className="v7-nota-tg">{notaTg(p)} · WhatsApp <a href={WA_LARION_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WA_LARION_VISIBLE}</bdi></a></p>}
             <p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>
+            {p.guia === 'tony' && SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}
           </div>
           <PieRamas ar={p.lang === 'ar'}>
           {/* Columnas cortas con título (patrón de nawatravel.ae): en el móvil son

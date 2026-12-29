@@ -1,5 +1,6 @@
 // Página de montaña (una por idioma): /es/montana/, /en/hiking/, /ar/hiking/, /ru/hiking/.
 
+import { SEDE } from './sede'
 import { useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -351,7 +352,7 @@ export default function Montana({ id }: { id: MontanaId }) {
         </>
       ) : <footer className="v7-pie">
         <div className="v7-pie-fila">
-          <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p></div>
+          <div><strong>Tony Kansai Guide</strong><p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>{p.guias[0] !== 'larion' && SEDE[p.lang] && <p>{SEDE[p.lang]}</p>}</div>
           <nav>
             <Link to={`/legal/?lang=${p.lang}`}>{(PIE[p.lang] ?? PIE.en).legal}</Link>
             <Link to={`/terms/?lang=${p.lang}`}>{(PIE[p.lang] ?? PIE.en).condiciones}</Link>
