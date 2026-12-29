@@ -916,7 +916,7 @@ ${fuentes ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link re
 </head>
 <body>
 <a class="saltar" href="#contenido">${esc(c.saltar)}</a>
-${lang === 'es' ? cabeceraEsHTML({ actual: RUTA[clave].es, enPagina: c.herr, tituloPagina: c.nav.g1, idiomas: otros.map((o) => ({ lang: o.lang, ruta: o.h, texto: o.t })) }) : lang === 'en' ? cabeceraEnHTML({ actual: RUTA[clave].en, enPagina: c.herr, tituloPagina: c.nav.g1, ramasPagina: [{ titulo: c.nav.g2, enlaces: c.tours }, { titulo: c.nav.g3, enlaces: c.mas }], idiomas: otros.map((o) => ({ lang: o.lang, ruta: o.h, texto: o.t })) }) : `<header class="top"><div class="kap"><a class="marca" href="/${lang}/">${lang === 'es' ? LOGO_SAKURA : '<span aria-hidden="true">⛩</span>'} Tony Kansai Guide</a>
+${lang === 'es' ? cabeceraEsHTML({ actual: RUTA[clave].es, enPagina: c.herr, tituloPagina: c.nav.g1, idiomas: otros.map((o) => ({ lang: o.lang, ruta: o.h, texto: o.t })) }) : lang === 'en' ? cabeceraEnHTML({ actual: RUTA[clave].en, enPagina: c.herr, tituloPagina: c.nav.g1, ramasPagina: [{ titulo: c.nav.g2, enlaces: c.tours }, { titulo: c.nav.g3, enlaces: c.mas }], idiomas: otros.map((o) => ({ lang: o.lang, ruta: o.h, texto: o.t })) }) : `<header class="top"><div class="kap"><a class="marca" href="/${lang}/">${LOGO_SAKURA} Tony Kansai Guide</a>
 ${navHTML({ etiqueta: c.nav.etiqueta, abrir: c.nav.abrir, grupos: [
   { t: c.nav.g1, enlaces: c.herr.map(([n, h]) => [esc(n), h]) },
   { t: c.nav.g2, enlaces: c.tours.map(([n, h]) => [esc(n), h]) },

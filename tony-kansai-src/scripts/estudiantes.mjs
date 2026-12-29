@@ -307,7 +307,7 @@ ${fuentes ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link re
 </head>
 <body>
 <a class="saltar" href="#${PAQUETES[0].id}">${esc(t.indice)}</a>
-<header class="top"><div class="kap"><a class="marca" href="/${lang}/"><span aria-hidden="true">⛩</span> Tony Kansai Guide</a>
+<header class="top"><div class="kap"><a class="marca" href="/${lang}/"><img src="/logo-sello-96.webp" width="28" height="28" alt="" style="border-radius:4px;vertical-align:middle;margin-inline-end:8px">Tony Kansai Guide</a>
 ${navHTML({ etiqueta: t.nav.etiqueta, abrir: t.nav.abrir, grupos: [
   { t: t.nav.g1, enlaces: [...PAQUETES.map((p) => [esc(t.p[p.id].n), `#${p.id}`]), [esc(t.faqH), '#preguntas'], [esc(t.extrasNav), '#extras'], [esc(t.incNav), '#incluye']] },
   { t: t.nav.g2, enlaces: t.nav.tours.map(([n, h]) => [esc(n), h]) },

@@ -987,7 +987,7 @@ function cabecera({ lang, rutas, clave, secciones, t }) {
   if (lang === 'en') return cabeceraEnHTML({ actual: rutas.en, enPagina: secciones.map(([id, n]) => [n, `#${id}`]),
     ramasPagina: [{ titulo: C.nav.g2, enlaces: C.herramientas.map(([n, k]) => [n, enlaceRuta(k, lang)]) }, { titulo: C.nav.g3, enlaces: C.mas.map(([n, k]) => [n, enlaceRuta(k, lang)]) }],
     idiomas: LANGS.filter((l) => l !== lang).map((l) => ({ lang: l, ruta: rutas[l], texto: C.idioma[l] })) })
-  return `<header class="top"><div class="kap"><a class="marca" href="/${lang}/">${lang === 'es' ? LOGO_SAKURA : '<span aria-hidden="true">⛩</span>'} Tony Kansai Guide</a>
+  return `<header class="top"><div class="kap"><a class="marca" href="/${lang}/">${LOGO_SAKURA} Tony Kansai Guide</a>
 ${navHTML({ etiqueta: C.nav.etiqueta, abrir: C.nav.abrir, grupos: [
     { t: C.nav.g1, enlaces: secciones.map(([id, n]) => [esc(n), `#${id}`]) },
     { t: C.nav.g2, enlaces: C.herramientas.filter(([, k]) => k !== clave).map(([n, k]) => [esc(n), enlaceRuta(k, lang)]) },
