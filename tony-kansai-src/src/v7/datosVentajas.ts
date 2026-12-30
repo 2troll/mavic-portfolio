@@ -349,9 +349,9 @@ const LISTA: App[] = [
     clave: 'airhelp', cat: 'utiles', nombre: 'AirHelp', enlace: 'https://airhelp.tpk.ro/xUhwrt3z',
     marca: { fondo: '#0B6CF0', tinta: '#ffffff', boton: '#ffffff', botonTinta: '#0B6CF0', palabra: 'AirHelp' },
     t: {
-      es: { que: 'Si tu vuelo se retrasa, se cancela o pierdes la conexión, te ayuda a reclamar la compensación que te corresponda.', ventaja: 'Con mi enlace, 11 % de descuento en AirHelp+ (hasta el 30 de noviembre de 2026; no válido en EE. UU.).' },
-      en: { que: 'If your flight is delayed, cancelled or you miss a connection, it helps you claim the compensation you are owed.', ventaja: 'My link gives you 11% off AirHelp+ (until 30 November 2026; not valid in the US).' },
-      ar: { que: 'إن تأخرت رحلتك أو أُلغيت أو فاتتك رحلة الربط، يساعدك على المطالبة بالتعويض المستحق لك.', ventaja: 'برابطي خصم 11٪ على AirHelp+ (حتى 30 نوفمبر 2026؛ غير صالح في الولايات المتحدة).' },
+      es: { que: 'Si tu vuelo se retrasa, se cancela o pierdes la conexión, te ayuda a reclamar la compensación que te corresponda.', ventaja: 'Comprobar si tienes derecho a compensación no cuesta nada.' },
+      en: { que: 'If your flight is delayed, cancelled or you miss a connection, it helps you claim the compensation you are owed.', ventaja: 'Checking whether you are owed compensation is free.' },
+      ar: { que: 'إن تأخرت رحلتك أو أُلغيت أو فاتتك رحلة الربط، يساعدك على المطالبة بالتعويض المستحق لك.', ventaja: 'التحقق من أحقيتك في التعويض مجاني.' },
     },
   },
   {
@@ -365,13 +365,13 @@ const LISTA: App[] = [
     },
   },
   {
-    clave: 'wargo', cat: 'experiencias', ciudad: 'kioto', otrasCiudades: ['osaka'], conTony: true, nombre: 'Kimono Wargo', enlace: 'https://kyotokimonorental.com/en', codigo: '261013_wgtn', descuento: '10 %', caduca: '2026-12-31',
+    clave: 'wargo', cat: 'experiencias', ciudad: 'kioto', otrasCiudades: ['osaka'], conTony: true, nombre: 'Kimono Wargo', enlace: 'https://kyotokimonorental.com/en', codigo: '261013_wgtn', descuento: '10 %', caduca: '2027-12-31',
     marca: { fondo: '#b5274a', tinta: '#ffffff', boton: '#ffffff', botonTinta: '#b5274a', palabra: '着物' },
     vistazo: { reserva: 'web' },
     t: {
-      es: { que: 'Alquiler de kimono y yukata en Kioto (te lo ponen en la tienda y sales a pasear por Higashiyama o Gion) y también en Osaka, en Shinsaibashi.', ventaja: 'Con el código 261013_wgtn, 10 % de descuento al reservar en su web (hasta el 31-12-2026). Vale en todas sus tiendas, también en la de Osaka Shinsaibashi.' },
-      en: { que: 'Kimono and yukata rental in Kyoto (they dress you in the shop and you walk out into Higashiyama or Gion) and also in Osaka, at Shinsaibashi.', ventaja: 'Code 261013_wgtn gives 10% off when you book on their website (until 31 Dec 2026). It works at all their stores, Osaka Shinsaibashi included.' },
-      ar: { que: 'استئجار الكيمونو واليوكاتا في كيوتو (يُلبسونك في المتجر وتخرج للتنزه في هيغاشياما أو غيون)، وأيضًا في أوساكا بفرع شينسايباشي.', ventaja: 'بالرمز 261013_wgtn خصم 10% عند الحجز من موقعهم (حتى 31-12-2026). يصلح في جميع فروعهم، ومنها فرع أوساكا شينسايباشي.' },
+      es: { que: 'Alquiler de kimono y yukata en Kioto (te lo ponen en la tienda y sales a pasear por Higashiyama o Gion) y también en Osaka, en Shinsaibashi.', ventaja: 'Con el código 261013_wgtn, 10 % de descuento al reservar en su web (hasta el 31-12-2027). Vale en todas sus tiendas, también en la de Osaka Shinsaibashi.' },
+      en: { que: 'Kimono and yukata rental in Kyoto (they dress you in the shop and you walk out into Higashiyama or Gion) and also in Osaka, at Shinsaibashi.', ventaja: 'Code 261013_wgtn gives 10% off when you book on their website (until 31 Dec 2027). It works at all their stores, Osaka Shinsaibashi included.' },
+      ar: { que: 'استئجار الكيمونو واليوكاتا في كيوتو (يُلبسونك في المتجر وتخرج للتنزه في هيغاشياما أو غيون)، وأيضًا في أوساكا بفرع شينسايباشي.', ventaja: 'بالرمز 261013_wgtn خصم 10% عند الحجز من موقعهم (حتى 31-12-2027). يصلح في جميع فروعهم، ومنها فرع أوساكا شينسايباشي.' },
     },
   },
   {

@@ -96,10 +96,10 @@ export const REGLAS: Record<string, Record<Lang, string[]>> = {
     ru: ['Только онлайн, до 24 ч до начала', 'Все их чайные дома и кимоно', 'Перевод — только на частной церемонии'],
   },
   wargo: {
-    es: ['Hasta el 31-12-2026', 'Todas sus tiendas, también Osaka'],
-    en: ['Until 31 Dec 2026', 'All their shops, Osaka too'],
-    ar: ['حتى 31 ديسمبر 2026', 'كل الفروع، وأوساكا أيضًا'],
-    ru: ['До 31.12.2026', 'Во всех салонах, и в Осаке тоже'],
+    es: ['Hasta el 31-12-2027', 'Todas sus tiendas, también Osaka'],
+    en: ['Until 31 Dec 2027', 'All their shops, Osaka too'],
+    ar: ['حتى 31 ديسمبر 2027', 'كل الفروع، وأوساكا أيضًا'],
+    ru: ['До 31.12.2027', 'Во всех салонах, и в Осаке тоже'],
   },
   foodsample: {
     es: ['En TableCheck, campo «PROMO CODE»', 'La comida no es halal: hay plan sin comida'],
