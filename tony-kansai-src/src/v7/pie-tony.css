@@ -10,10 +10,10 @@
 .pie-tk .pie-tk-labs img:not(#x) { display: block; flex: none; width: 40px; height: 40px; margin: 0; border: 0; border-radius: 0; background: none; }
 .pie-tk .pie-tk-labs a:not(#x) { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 400 14px/1.4 'TK Sans', system-ui, sans-serif !important; text-decoration: none; }
 .pie-tk .pie-tk-labs a:not(#x):hover b, .pie-tk .pie-tk-labs a:not(#x):focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
-.pie-tk .pie-tk-labs span:not(#x) { color: #f4f1ea; font: 600 17px/1.3 'TK Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
+.pie-tk .pie-tk-labs span:not(#x) { font: 800 19px/1.3 'TK Sans', system-ui, sans-serif !important; letter-spacing: -.01em; color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(110deg, #aebccb 40%, #fff 50%, #aebccb 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; }
 /* Oro con brillo que lo recorre: ShinyText de React Bits, en CSS puro. */
 .pie-tk .pie-tk-labs b:not(#x) { font: 800 19px/1.3 'TK Sans', system-ui, sans-serif !important; letter-spacing: -.01em; color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(110deg, #e6bd62 42%, #fffaf0 50%, #e6bd62 58%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; }
-@media (prefers-reduced-motion: no-preference) { .pie-tk .pie-tk-labs b:not(#x) { animation: pie-tk-brillo 4.5s linear infinite; } }
+@media (prefers-reduced-motion: no-preference) { .pie-tk .pie-tk-labs span:not(#x), .pie-tk .pie-tk-labs b:not(#x) { animation: pie-tk-brillo 4.5s linear infinite; } }
 @keyframes pie-tk-brillo { 0%, 25% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
 .pie-tk a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 /* Movimiento (public/vida/vida.js, motores de React Bits): letras, brillo y reflejo de los botones. */
