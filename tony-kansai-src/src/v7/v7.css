@@ -1602,3 +1602,19 @@ html[lang="es"] .v7-legal .prose-custom li.flex.gap-2 > span:first-child { margi
   .v7 .v7-resenas.v7-resenas-clasico .v7-resenas-col { flex-direction: row; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 4px 0 14px; }
   .v7 .v7-resenas.v7-resenas-clasico .v7-resenas-col figure { flex: 0 0 86%; min-width: 0; margin: 0; box-sizing: border-box; scroll-snap-align: start; }
 }
+
+/* Aviso de cookies en cristal ahumado (Tony, 31-12-2026), del azul noche del pie. Es una sola pieza
+   pequeña que se va a los 12 s: por eso aquí sí hay desenfoque, y no en tarjetas ni cabecera.
+   Sin backdrop-filter se queda el fondo opaco de siempre, para que no se lea lo de debajo. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .v7-cookies:not(#x) {
+    color: #fff; background: rgba(20, 32, 43, .66); border: 0; border-radius: 18px;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important; backdrop-filter: blur(22px) saturate(180%) !important;
+    box-shadow: 0 14px 40px -12px rgba(10, 17, 24, .5);
+  }
+  .v7-cookies:not(#x) a { color: #fff; font-weight: 600; text-decoration-color: rgba(255, 255, 255, .5); text-decoration-thickness: 1px; }
+  .v7-cookies:not(#x) button { border-radius: 12px; box-shadow: none; }
+  .v7-cookies:not(#x) button:not(.si) { color: #fff; background: rgba(255, 255, 255, .16); }
+  .v7-cookies:not(#x) button:not(.si):hover { background: rgba(255, 255, 255, .26); }
+  .v7-cookies:not(#x) button.si { color: #14202b; background: #fff; }
+}
