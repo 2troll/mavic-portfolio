@@ -19,7 +19,8 @@
   "@id": "https://tonykansaiguide.com/#negocio",
   "name": "Tony Kansai Guide",
   "url": "https://tonykansaiguide.com",
-  "areaServed": "Kansai, Japan"
+  "areaServed": "Kansai, Japan",
+  "sameAs": ["https://www.tripadvisor.com/34859694"]
 }
 </script>
 <!-- REVIEWS-JSONLD:END -->
@@ -329,6 +330,9 @@ No hemos podido tener mejor guía.</blockquote>
       <h2 class="serif" data-t="askH">¿Has viajado con nosotros?</h2>
       <p data-t="askP">Cuéntale tu día a otros viajeros. Es un minuto, y puedes añadir una foto.</p>
       <a class="go" href="/opinar.html" data-t="askGo">Deja tu reseña</a>
+      <p style="margin-top:22px" data-t="verP">Estas reseñas nos llegan por nuestro formulario. También estamos en plataformas independientes:</p>
+      <p><a style="text-decoration:underline;margin:0 10px" href="https://www.tripadvisor.com/34859694" target="_blank" rel="noopener" data-t="verT">Ver en Tripadvisor</a>
+        <a style="text-decoration:underline;margin:0 10px" href="https://g.page/r/CR9R1rZI_rLLEAE/review" target="_blank" rel="noopener" data-t="verG">Opinar en Google</a></p>
     </div>
   </div>
 </main>
@@ -373,6 +377,7 @@ const T = {
     vacio:"Si has viajado con nosotros, tu reseña puede ser la que ayude al siguiente viajero a decidirse.",
     askH:"¿Has viajado con nosotros?",
     askP:"Cuéntale tu día a otros viajeros. Es un minuto, y puedes añadir una foto.",
+    verP:"Estas reseñas nos llegan por nuestro formulario. También estamos en plataformas independientes:", verT:"Ver en Tripadvisor", verG:"Opinar en Google",
     askGo:"Deja tu reseña", cerrar:"Cerrar", fotoDe:"Foto de",
     estrellasDe:v => v + " de 5 estrellas",
     basadoEn:n => "Sobre " + n + (n === 1 ? " reseña" : " reseñas") + " de clientes",
@@ -386,6 +391,7 @@ const T = {
     vacio:"If you have travelled with us, your review could be the one that helps the next traveller decide.",
     askH:"Travelled with us?",
     askP:"Tell other travellers about your day. It takes a minute, and you can add a photo.",
+    verP:"These reviews come through our own form. You can also find us on independent platforms:", verT:"See us on Tripadvisor", verG:"Review us on Google",
     askGo:"Leave your review", cerrar:"Close", fotoDe:"Photo by",
     estrellasDe:v => v + " out of 5 stars",
     basadoEn:n => "Based on " + n + " guest review" + (n === 1 ? "" : "s"),
@@ -399,6 +405,7 @@ const T = {
     vacio:"إن كنت قد سافرت معنا، فقد يكون رأيك هو ما يساعد المسافر التالي على اتخاذ قراره.",
     askH:"هل سافرت معنا؟",
     askP:"احكِ يومك لمسافرين آخرين. لا يستغرق سوى دقيقة، ويمكنك إضافة صورة.",
+    verP:"تصلنا هذه التقييمات عبر نموذج موقعنا. ويمكنك أيضًا أن تجدنا على منصات مستقلة:", verT:"صفحتنا على Tripadvisor", verG:"قيّمنا على Google",
     askGo:"اكتب رأيك", cerrar:"إغلاق", fotoDe:"صورة من",
     estrellasDe:v => v + " من 5 نجوم",
     basadoEn:n => "استناداً إلى " + n + (n === 1 ? " رأي" : " آراء") + " من الضيوف",
@@ -412,6 +419,7 @@ const T = {
     vacio:"Если вы путешествовали с нами, ваш отзыв может помочь следующему гостю решиться.",
     askH:"Путешествовали с нами?",
     askP:"Расскажите другим о своём дне. Это минута, и можно добавить фото.",
+    verP:"Эти отзывы приходят через форму на нашем сайте. Мы есть и на независимых площадках:", verT:"Мы на Tripadvisor", verG:"Отзыв в Google",
     askGo:"Оставить отзыв", cerrar:"Закрыть", fotoDe:"Фото:",
     estrellasDe:v => v + " из 5 звёзд",
     basadoEn:n => "По " + n + " отзыв" + (n === 1 ? "у" : (n < 5 ? "ам" : "ам")) + " гостей",
@@ -425,6 +433,7 @@ const T = {
     vacio:"Pokud jste cestovali s námi, vaše recenze může pomoct dalšímu cestovateli rozhodnout se.",
     askH:"Cestovali jste s námi?",
     askP:"Povězte ostatním o svém dni. Je to na minutu a můžete přidat fotku.",
+    verP:"Tyto recenze přicházejí přes náš formulář. Najdete nás i na nezávislých platformách:", verT:"Náš profil na Tripadvisoru", verG:"Recenze na Google",
     askGo:"Napsat recenzi", cerrar:"Zavřít", fotoDe:"Fotka od",
     estrellasDe:v => v + " z 5 hvězdiček",
     basadoEn:n => "Na základě " + n + (n === 1 ? " recenze" : (n < 5 ? " recenzí" : " recenzí")) + " hostů",
